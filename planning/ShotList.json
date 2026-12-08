@@ -1,0 +1,3402 @@
+{
+  "project": {
+    "name": "neo-bpsys 宣传片 / Phase 1",
+    "date": "2026-12-09",
+    "status": "planning_for_human_review",
+    "width": 3840,
+    "height": 2160,
+    "fps": 60,
+    "durationFrames": 4236,
+    "durationSeconds": 70.6,
+    "audio": {
+      "file": "../iMeiden - Destination.mp3",
+      "sha256": "a3156d124356c36636d5a599c5e9daf0bbdfd20167034bbc790e0d73b1006ca1",
+      "sourceInSeconds": 69.9,
+      "sourceOutSeconds": 140.5,
+      "sourceDurationSeconds": 279.5914739229025,
+      "edit": "single_continuous_excerpt",
+      "rate": 1,
+      "fadeOutSeconds": 0.8
+    },
+    "scope": "仅策划；未初始化Remotion、未采集正式素材、未修改产品代码",
+    "sourceCommits": {
+      "software": "c96c04fd433a7abb2b880b353ae85dfaef732f93",
+      "docs": "fce4ccac47061750d3a88efe083d851a2461acad"
+    }
+  },
+  "conventions": {
+    "frameIntervals": "[startFrame,endFrameExclusive)，帧为最终权威；秒字段为可读近似",
+    "paths": "相对planning目录",
+    "musicSource": "所有sourceIn/out指原曲，不能当录屏源入出点",
+    "captureSource": "captureIn/Out待正式采集后填写；本阶段无正式录屏",
+    "stateDefinitions": "AssetList.json.stateDefinitions",
+    "assetDefinitions": "AssetList.json.assets",
+    "rate": "原生动画和关键操作1倍速",
+    "montage": "S01为同场预示；S41–S47是已见片段回看，不是线性比赛时间",
+    "stateFields": "stateId/stateOutId为结束状态，stateInId为开始状态，stateTransition保留人工可读转换；均引用AssetList.stateDefinitions",
+    "takeFields": "takeId为人工标签，takeIds为实际母带ID数组；素材源入出点待采集后填写"
+  },
+  "musicAnalysis": {
+    "method": "FFmpeg解码22,050Hz单声道；NumPy 2048点Hann STFT/220sample hop；宽带正向log谱差+35–160Hz正向能量差；自相关与110–181 BPM/.02步长及10ms相位网格比对。原始MP3另由ffprobe验证。",
+    "tempoBpm": 170,
+    "halfTimeBpm": 85,
+    "referenceBeatPeriodSeconds": 0.35294117647058826,
+    "gridPhaseSeconds": 0.04,
+    "timeBase": "FFmpeg实际解码样本起点=0；ffprobe容器start_time=0.025057不重复加到时间码",
+    "uncertainty": "瞬态检测时间分辨率9.98ms，不等于音乐听感精度；鼓/和声起音可能错位。4/4与下拍相位为结构候选，未进行人工听审；不是训练过的downbeat模型输出。",
+    "beatPairStats": {
+      "count": 200,
+      "paired": 168,
+      "unpaired": 32,
+      "medianAbsoluteOffsetMs": 15,
+      "p90AbsoluteOffsetMs": 67
+    },
+    "beatEvents": [
+      {
+        "sourceGridSeconds": 69.9224,
+        "filmGridSeconds": 0.0224,
+        "measuredOnsetSeconds": 69.9077,
+        "relativeNovelty": 2.224,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 70.2753,
+        "filmGridSeconds": 0.3753,
+        "measuredOnsetSeconds": 70.2868,
+        "relativeNovelty": 3.224,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 70.6282,
+        "filmGridSeconds": 0.7282,
+        "measuredOnsetSeconds": 70.646,
+        "relativeNovelty": 2.187,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 70.9812,
+        "filmGridSeconds": 1.0812,
+        "measuredOnsetSeconds": 70.9952,
+        "relativeNovelty": 3.517,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 71.3341,
+        "filmGridSeconds": 1.4341,
+        "measuredOnsetSeconds": 71.3444,
+        "relativeNovelty": 3.716,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 71.6871,
+        "filmGridSeconds": 1.7871,
+        "measuredOnsetSeconds": 71.7036,
+        "relativeNovelty": 3.158,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 72.04,
+        "filmGridSeconds": 2.14,
+        "measuredOnsetSeconds": 72.0528,
+        "relativeNovelty": 3.352,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 72.3929,
+        "filmGridSeconds": 2.4929,
+        "measuredOnsetSeconds": 72.402,
+        "relativeNovelty": 3.158,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 72.7459,
+        "filmGridSeconds": 2.8459,
+        "measuredOnsetSeconds": 72.7612,
+        "relativeNovelty": 2.937,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 73.0988,
+        "filmGridSeconds": 3.1988,
+        "measuredOnsetSeconds": 73.1104,
+        "relativeNovelty": 2.934,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 73.4518,
+        "filmGridSeconds": 3.5518,
+        "measuredOnsetSeconds": 73.4496,
+        "relativeNovelty": 5.178,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 73.8047,
+        "filmGridSeconds": 3.9047,
+        "measuredOnsetSeconds": 73.8188,
+        "relativeNovelty": 3.226,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 74.1576,
+        "filmGridSeconds": 4.2576,
+        "measuredOnsetSeconds": 74.168,
+        "relativeNovelty": 4.371,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 74.5106,
+        "filmGridSeconds": 4.6106,
+        "measuredOnsetSeconds": 74.5272,
+        "relativeNovelty": 3.187,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 74.8635,
+        "filmGridSeconds": 4.9635,
+        "measuredOnsetSeconds": 74.8764,
+        "relativeNovelty": 3.202,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 75.2165,
+        "filmGridSeconds": 5.3165,
+        "measuredOnsetSeconds": 75.2356,
+        "relativeNovelty": 2.715,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 75.5694,
+        "filmGridSeconds": 5.6694,
+        "measuredOnsetSeconds": 75.5848,
+        "relativeNovelty": 2.99,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 75.9224,
+        "filmGridSeconds": 6.0224,
+        "measuredOnsetSeconds": 75.934,
+        "relativeNovelty": 3.223,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 76.2753,
+        "filmGridSeconds": 6.3753,
+        "measuredOnsetSeconds": 76.2932,
+        "relativeNovelty": 2.809,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 76.6282,
+        "filmGridSeconds": 6.7282,
+        "measuredOnsetSeconds": 76.6424,
+        "relativeNovelty": 4.202,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 76.9812,
+        "filmGridSeconds": 7.0812,
+        "measuredOnsetSeconds": 76.9916,
+        "relativeNovelty": 2.365,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 77.3341,
+        "filmGridSeconds": 7.4341,
+        "measuredOnsetSeconds": 77.3507,
+        "relativeNovelty": 3.515,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 77.6871,
+        "filmGridSeconds": 7.7871,
+        "measuredOnsetSeconds": 77.7,
+        "relativeNovelty": 3.451,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 78.04,
+        "filmGridSeconds": 8.14,
+        "measuredOnsetSeconds": 78.0591,
+        "relativeNovelty": 2.498,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 78.3929,
+        "filmGridSeconds": 8.4929,
+        "measuredOnsetSeconds": 78.4083,
+        "relativeNovelty": 3.154,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 78.7459,
+        "filmGridSeconds": 8.8459,
+        "measuredOnsetSeconds": 78.7576,
+        "relativeNovelty": 4.035,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 79.0988,
+        "filmGridSeconds": 9.1988,
+        "measuredOnsetSeconds": 79.1068,
+        "relativeNovelty": 2.553,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 79.4518,
+        "filmGridSeconds": 9.5518,
+        "measuredOnsetSeconds": 79.4659,
+        "relativeNovelty": 3.646,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 79.8047,
+        "filmGridSeconds": 9.9047,
+        "measuredOnsetSeconds": 79.8151,
+        "relativeNovelty": 4.903,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 80.1576,
+        "filmGridSeconds": 10.2576,
+        "measuredOnsetSeconds": 80.1644,
+        "relativeNovelty": 3.797,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 80.5106,
+        "filmGridSeconds": 10.6106,
+        "measuredOnsetSeconds": 80.5235,
+        "relativeNovelty": 3.079,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 80.8635,
+        "filmGridSeconds": 10.9635,
+        "measuredOnsetSeconds": 80.8827,
+        "relativeNovelty": 2.788,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 81.2165,
+        "filmGridSeconds": 11.3165,
+        "measuredOnsetSeconds": 81.2319,
+        "relativeNovelty": 3.317,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 81.5694,
+        "filmGridSeconds": 11.6694,
+        "measuredOnsetSeconds": 81.5911,
+        "relativeNovelty": 2.444,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 81.9224,
+        "filmGridSeconds": 12.0224,
+        "measuredOnsetSeconds": 81.9303,
+        "relativeNovelty": 2.414,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 82.2753,
+        "filmGridSeconds": 12.3753,
+        "measuredOnsetSeconds": 82.2895,
+        "relativeNovelty": 2.74,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 82.6282,
+        "filmGridSeconds": 12.7282,
+        "measuredOnsetSeconds": 82.6387,
+        "relativeNovelty": 2.586,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 82.9812,
+        "filmGridSeconds": 13.0812,
+        "measuredOnsetSeconds": 82.9979,
+        "relativeNovelty": 2.198,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 83.3341,
+        "filmGridSeconds": 13.4341,
+        "measuredOnsetSeconds": 83.3571,
+        "relativeNovelty": 2.598,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 83.6871,
+        "filmGridSeconds": 13.7871,
+        "measuredOnsetSeconds": 83.6963,
+        "relativeNovelty": 2.517,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 84.04,
+        "filmGridSeconds": 14.14,
+        "measuredOnsetSeconds": 84.0555,
+        "relativeNovelty": 2.693,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 84.3929,
+        "filmGridSeconds": 14.4929,
+        "measuredOnsetSeconds": 84.4147,
+        "relativeNovelty": 2.638,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 84.7459,
+        "filmGridSeconds": 14.8459,
+        "measuredOnsetSeconds": 84.7639,
+        "relativeNovelty": 2.553,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 85.0988,
+        "filmGridSeconds": 15.1988,
+        "measuredOnsetSeconds": 85.1231,
+        "relativeNovelty": 2.572,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 85.4518,
+        "filmGridSeconds": 15.5518,
+        "measuredOnsetSeconds": 85.4623,
+        "relativeNovelty": 2.647,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 85.8047,
+        "filmGridSeconds": 15.9047,
+        "measuredOnsetSeconds": 85.8215,
+        "relativeNovelty": 2.478,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 86.1576,
+        "filmGridSeconds": 16.2576,
+        "measuredOnsetSeconds": 86.1807,
+        "relativeNovelty": 2.281,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 86.5106,
+        "filmGridSeconds": 16.6106,
+        "measuredOnsetSeconds": 86.5199,
+        "relativeNovelty": 2.119,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 86.8635,
+        "filmGridSeconds": 16.9635,
+        "measuredOnsetSeconds": 86.8791,
+        "relativeNovelty": 2.802,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 87.2165,
+        "filmGridSeconds": 17.3165,
+        "measuredOnsetSeconds": 87.2383,
+        "relativeNovelty": 2.112,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 87.5694,
+        "filmGridSeconds": 17.6694,
+        "measuredOnsetSeconds": 87.5875,
+        "relativeNovelty": 2.768,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 87.9224,
+        "filmGridSeconds": 18.0224,
+        "measuredOnsetSeconds": 87.9167,
+        "relativeNovelty": 0.592,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 88.2753,
+        "filmGridSeconds": 18.3753,
+        "measuredOnsetSeconds": 88.2659,
+        "relativeNovelty": 0.554,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 88.6282,
+        "filmGridSeconds": 18.7282,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 88.9812,
+        "filmGridSeconds": 19.0812,
+        "measuredOnsetSeconds": 88.9444,
+        "relativeNovelty": 0.391,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 89.3341,
+        "filmGridSeconds": 19.4341,
+        "measuredOnsetSeconds": 89.3335,
+        "relativeNovelty": 0.581,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 89.6871,
+        "filmGridSeconds": 19.7871,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 90.04,
+        "filmGridSeconds": 20.14,
+        "measuredOnsetSeconds": 90.0319,
+        "relativeNovelty": 0.588,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 90.3929,
+        "filmGridSeconds": 20.4929,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 90.7459,
+        "filmGridSeconds": 20.8459,
+        "measuredOnsetSeconds": 90.7403,
+        "relativeNovelty": 0.614,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 91.0988,
+        "filmGridSeconds": 21.1988,
+        "measuredOnsetSeconds": 91.0995,
+        "relativeNovelty": 0.778,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 91.4518,
+        "filmGridSeconds": 21.5518,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 91.8047,
+        "filmGridSeconds": 21.9047,
+        "measuredOnsetSeconds": 91.8079,
+        "relativeNovelty": 3.703,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 92.1576,
+        "filmGridSeconds": 22.2576,
+        "measuredOnsetSeconds": 92.1471,
+        "relativeNovelty": 0.504,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 92.5106,
+        "filmGridSeconds": 22.6106,
+        "measuredOnsetSeconds": 92.5063,
+        "relativeNovelty": 0.73,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 92.8635,
+        "filmGridSeconds": 22.9635,
+        "measuredOnsetSeconds": 92.8655,
+        "relativeNovelty": 0.35,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 93.2165,
+        "filmGridSeconds": 23.3165,
+        "measuredOnsetSeconds": 93.1648,
+        "relativeNovelty": 1.753,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 93.5694,
+        "filmGridSeconds": 23.6694,
+        "measuredOnsetSeconds": 93.5439,
+        "relativeNovelty": 0.96,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 93.9224,
+        "filmGridSeconds": 24.0224,
+        "measuredOnsetSeconds": 93.953,
+        "relativeNovelty": 0.56,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 94.2753,
+        "filmGridSeconds": 24.3753,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 94.6282,
+        "filmGridSeconds": 24.7282,
+        "measuredOnsetSeconds": 94.6614,
+        "relativeNovelty": 1.007,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 94.9812,
+        "filmGridSeconds": 25.0812,
+        "measuredOnsetSeconds": 94.9707,
+        "relativeNovelty": 0.648,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 95.3341,
+        "filmGridSeconds": 25.4341,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 95.6871,
+        "filmGridSeconds": 25.7871,
+        "measuredOnsetSeconds": 95.7589,
+        "relativeNovelty": 1.243,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 96.04,
+        "filmGridSeconds": 26.14,
+        "measuredOnsetSeconds": 96.0682,
+        "relativeNovelty": 0.952,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 96.3929,
+        "filmGridSeconds": 26.4929,
+        "measuredOnsetSeconds": 96.3875,
+        "relativeNovelty": 0.652,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 96.7459,
+        "filmGridSeconds": 26.8459,
+        "measuredOnsetSeconds": 96.7467,
+        "relativeNovelty": 0.447,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 97.0988,
+        "filmGridSeconds": 27.1988,
+        "measuredOnsetSeconds": 97.1557,
+        "relativeNovelty": 0.863,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 97.4518,
+        "filmGridSeconds": 27.5518,
+        "measuredOnsetSeconds": 97.475,
+        "relativeNovelty": 1.222,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 97.8047,
+        "filmGridSeconds": 27.9047,
+        "measuredOnsetSeconds": 97.8841,
+        "relativeNovelty": 0.884,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 98.1576,
+        "filmGridSeconds": 28.2576,
+        "measuredOnsetSeconds": 98.1834,
+        "relativeNovelty": 1.15,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 98.5106,
+        "filmGridSeconds": 28.6106,
+        "measuredOnsetSeconds": 98.5625,
+        "relativeNovelty": 0.855,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 98.8635,
+        "filmGridSeconds": 28.9635,
+        "measuredOnsetSeconds": 98.8918,
+        "relativeNovelty": 1.269,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 99.2165,
+        "filmGridSeconds": 29.3165,
+        "measuredOnsetSeconds": 99.2111,
+        "relativeNovelty": 0.664,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 99.5694,
+        "filmGridSeconds": 29.6694,
+        "measuredOnsetSeconds": 99.5702,
+        "relativeNovelty": 0.446,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 99.9224,
+        "filmGridSeconds": 30.0224,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 100.2753,
+        "filmGridSeconds": 30.3753,
+        "measuredOnsetSeconds": 100.3086,
+        "relativeNovelty": 0.978,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 100.6282,
+        "filmGridSeconds": 30.7282,
+        "measuredOnsetSeconds": 100.6179,
+        "relativeNovelty": 0.591,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 100.9812,
+        "filmGridSeconds": 31.0812,
+        "measuredOnsetSeconds": 100.9771,
+        "relativeNovelty": 0.481,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 101.3341,
+        "filmGridSeconds": 31.4341,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 101.6871,
+        "filmGridSeconds": 31.7871,
+        "measuredOnsetSeconds": 101.7154,
+        "relativeNovelty": 1.003,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 102.04,
+        "filmGridSeconds": 32.14,
+        "measuredOnsetSeconds": 102.0346,
+        "relativeNovelty": 0.746,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 102.3929,
+        "filmGridSeconds": 32.4929,
+        "measuredOnsetSeconds": 102.3839,
+        "relativeNovelty": 0.513,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 102.7459,
+        "filmGridSeconds": 32.8459,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 103.0988,
+        "filmGridSeconds": 33.1988,
+        "measuredOnsetSeconds": 103.1222,
+        "relativeNovelty": 1.178,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 103.4518,
+        "filmGridSeconds": 33.5518,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 103.8047,
+        "filmGridSeconds": 33.9047,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 104.1576,
+        "filmGridSeconds": 34.2576,
+        "measuredOnsetSeconds": 104.2097,
+        "relativeNovelty": 0.765,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 104.5106,
+        "filmGridSeconds": 34.6106,
+        "measuredOnsetSeconds": 104.539,
+        "relativeNovelty": 1.392,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 104.8635,
+        "filmGridSeconds": 34.9635,
+        "measuredOnsetSeconds": 104.938,
+        "relativeNovelty": 1.572,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 105.2165,
+        "filmGridSeconds": 35.3165,
+        "measuredOnsetSeconds": 105.1576,
+        "relativeNovelty": 0.576,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 105.5694,
+        "filmGridSeconds": 35.6694,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 105.9224,
+        "filmGridSeconds": 36.0224,
+        "measuredOnsetSeconds": 105.9458,
+        "relativeNovelty": 1.044,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 106.2753,
+        "filmGridSeconds": 36.3753,
+        "measuredOnsetSeconds": 106.265,
+        "relativeNovelty": 0.834,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 106.6282,
+        "filmGridSeconds": 36.7282,
+        "measuredOnsetSeconds": 106.6242,
+        "relativeNovelty": 0.475,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 106.9812,
+        "filmGridSeconds": 37.0812,
+        "measuredOnsetSeconds": 107.0532,
+        "relativeNovelty": 1.127,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 107.3341,
+        "filmGridSeconds": 37.4341,
+        "measuredOnsetSeconds": 107.3625,
+        "relativeNovelty": 1.01,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 107.6871,
+        "filmGridSeconds": 37.7871,
+        "measuredOnsetSeconds": 107.6818,
+        "relativeNovelty": 0.605,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 108.04,
+        "filmGridSeconds": 38.14,
+        "measuredOnsetSeconds": 108.031,
+        "relativeNovelty": 0.416,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 108.3929,
+        "filmGridSeconds": 38.4929,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 108.7459,
+        "filmGridSeconds": 38.8459,
+        "measuredOnsetSeconds": 108.7693,
+        "relativeNovelty": 1.167,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 109.0988,
+        "filmGridSeconds": 39.1988,
+        "measuredOnsetSeconds": 109.0886,
+        "relativeNovelty": 0.586,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 109.4518,
+        "filmGridSeconds": 39.5518,
+        "measuredOnsetSeconds": 109.4777,
+        "relativeNovelty": 1.236,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 109.8047,
+        "filmGridSeconds": 39.9047,
+        "measuredOnsetSeconds": 109.8668,
+        "relativeNovelty": 0.879,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 110.1576,
+        "filmGridSeconds": 40.2576,
+        "measuredOnsetSeconds": 110.1861,
+        "relativeNovelty": 1.35,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 110.5106,
+        "filmGridSeconds": 40.6106,
+        "measuredOnsetSeconds": 110.5054,
+        "relativeNovelty": 0.668,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 110.8635,
+        "filmGridSeconds": 40.9635,
+        "measuredOnsetSeconds": 110.8646,
+        "relativeNovelty": 0.454,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 111.2165,
+        "filmGridSeconds": 41.3165,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 111.5694,
+        "filmGridSeconds": 41.6694,
+        "measuredOnsetSeconds": 111.6029,
+        "relativeNovelty": 0.976,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 111.9224,
+        "filmGridSeconds": 42.0224,
+        "measuredOnsetSeconds": 111.9122,
+        "relativeNovelty": 0.517,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 112.2753,
+        "filmGridSeconds": 42.3753,
+        "measuredOnsetSeconds": 112.2714,
+        "relativeNovelty": 0.505,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 112.6282,
+        "filmGridSeconds": 42.7282,
+        "measuredOnsetSeconds": 112.7104,
+        "relativeNovelty": 0.756,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 112.9812,
+        "filmGridSeconds": 43.0812,
+        "measuredOnsetSeconds": 113.0097,
+        "relativeNovelty": 0.995,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 113.3341,
+        "filmGridSeconds": 43.4341,
+        "measuredOnsetSeconds": 113.329,
+        "relativeNovelty": 0.632,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 113.6871,
+        "filmGridSeconds": 43.7871,
+        "measuredOnsetSeconds": 113.6782,
+        "relativeNovelty": 0.664,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 114.04,
+        "filmGridSeconds": 44.14,
+        "measuredOnsetSeconds": 114.1072,
+        "relativeNovelty": 0.816,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 114.3929,
+        "filmGridSeconds": 44.4929,
+        "measuredOnsetSeconds": 114.4165,
+        "relativeNovelty": 1.115,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 114.7459,
+        "filmGridSeconds": 44.8459,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 115.0988,
+        "filmGridSeconds": 45.1988,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 115.4518,
+        "filmGridSeconds": 45.5518,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 115.8047,
+        "filmGridSeconds": 45.9047,
+        "measuredOnsetSeconds": 115.8333,
+        "relativeNovelty": 1.4,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 116.1576,
+        "filmGridSeconds": 46.2576,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 116.5106,
+        "filmGridSeconds": 46.6106,
+        "measuredOnsetSeconds": 116.5317,
+        "relativeNovelty": 0.472,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 116.8635,
+        "filmGridSeconds": 46.9635,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 117.2165,
+        "filmGridSeconds": 47.3165,
+        "measuredOnsetSeconds": 117.2501,
+        "relativeNovelty": 1.07,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 117.5694,
+        "filmGridSeconds": 47.6694,
+        "measuredOnsetSeconds": 117.5594,
+        "relativeNovelty": 0.668,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 117.9224,
+        "filmGridSeconds": 48.0224,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 118.2753,
+        "filmGridSeconds": 48.3753,
+        "measuredOnsetSeconds": 118.3476,
+        "relativeNovelty": 0.932,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 118.6282,
+        "filmGridSeconds": 48.7282,
+        "measuredOnsetSeconds": 118.6569,
+        "relativeNovelty": 1.031,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 118.9812,
+        "filmGridSeconds": 49.0812,
+        "measuredOnsetSeconds": 118.9662,
+        "relativeNovelty": 0.664,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 119.3341,
+        "filmGridSeconds": 49.4341,
+        "measuredOnsetSeconds": 119.3353,
+        "relativeNovelty": 0.484,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 119.6871,
+        "filmGridSeconds": 49.7871,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 120.04,
+        "filmGridSeconds": 50.14,
+        "measuredOnsetSeconds": 120.0737,
+        "relativeNovelty": 1.092,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 120.3929,
+        "filmGridSeconds": 50.4929,
+        "measuredOnsetSeconds": 120.4628,
+        "relativeNovelty": 1.171,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 120.7459,
+        "filmGridSeconds": 50.8459,
+        "measuredOnsetSeconds": 120.7721,
+        "relativeNovelty": 1.034,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 121.0988,
+        "filmGridSeconds": 51.1988,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 121.4518,
+        "filmGridSeconds": 51.5518,
+        "measuredOnsetSeconds": 121.4805,
+        "relativeNovelty": 1.352,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 121.8047,
+        "filmGridSeconds": 51.9047,
+        "measuredOnsetSeconds": 121.7898,
+        "relativeNovelty": 0.706,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 122.1576,
+        "filmGridSeconds": 52.2576,
+        "measuredOnsetSeconds": 122.1489,
+        "relativeNovelty": 0.498,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 122.5106,
+        "filmGridSeconds": 52.6106,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 122.8635,
+        "filmGridSeconds": 52.9635,
+        "measuredOnsetSeconds": 122.8972,
+        "relativeNovelty": 0.977,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 123.2165,
+        "filmGridSeconds": 53.3165,
+        "measuredOnsetSeconds": 123.2065,
+        "relativeNovelty": 0.714,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 123.5694,
+        "filmGridSeconds": 53.6694,
+        "measuredOnsetSeconds": 123.5657,
+        "relativeNovelty": 0.573,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 123.9224,
+        "filmGridSeconds": 54.0224,
+        "measuredOnsetSeconds": 123.9947,
+        "relativeNovelty": 0.926,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 124.2753,
+        "filmGridSeconds": 54.3753,
+        "measuredOnsetSeconds": 124.304,
+        "relativeNovelty": 1.034,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 124.6282,
+        "filmGridSeconds": 54.7282,
+        "measuredOnsetSeconds": 124.6233,
+        "relativeNovelty": 0.629,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 124.9812,
+        "filmGridSeconds": 55.0812,
+        "measuredOnsetSeconds": 124.9825,
+        "relativeNovelty": 0.49,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 125.3341,
+        "filmGridSeconds": 55.4341,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 125.6871,
+        "filmGridSeconds": 55.7871,
+        "measuredOnsetSeconds": 125.7208,
+        "relativeNovelty": 1.1,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 126.04,
+        "filmGridSeconds": 56.14,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 126.3929,
+        "filmGridSeconds": 56.4929,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 126.7459,
+        "filmGridSeconds": 56.8459,
+        "measuredOnsetSeconds": 126.8283,
+        "relativeNovelty": 0.921,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 127.0988,
+        "filmGridSeconds": 57.1988,
+        "measuredOnsetSeconds": 127.1276,
+        "relativeNovelty": 1.379,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 127.4518,
+        "filmGridSeconds": 57.5518,
+        "measuredOnsetSeconds": 127.5267,
+        "relativeNovelty": 1.615,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 127.8047,
+        "filmGridSeconds": 57.9047,
+        "measuredOnsetSeconds": 127.7362,
+        "relativeNovelty": 0.642,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 128.1576,
+        "filmGridSeconds": 58.2576,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 128.5106,
+        "filmGridSeconds": 58.6106,
+        "measuredOnsetSeconds": 128.5444,
+        "relativeNovelty": 1.033,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 128.8635,
+        "filmGridSeconds": 58.9635,
+        "measuredOnsetSeconds": 128.8537,
+        "relativeNovelty": 0.666,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 129.2165,
+        "filmGridSeconds": 59.3165,
+        "measuredOnsetSeconds": 129.2129,
+        "relativeNovelty": 0.496,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 129.5694,
+        "filmGridSeconds": 59.6694,
+        "measuredOnsetSeconds": 129.6419,
+        "relativeNovelty": 0.934,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 129.9224,
+        "filmGridSeconds": 60.0224,
+        "measuredOnsetSeconds": 129.9512,
+        "relativeNovelty": 0.934,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 130.2753,
+        "filmGridSeconds": 60.3753,
+        "measuredOnsetSeconds": 130.2605,
+        "relativeNovelty": 0.67,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 130.6282,
+        "filmGridSeconds": 60.7282,
+        "measuredOnsetSeconds": 130.6297,
+        "relativeNovelty": 0.506,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 130.9812,
+        "filmGridSeconds": 61.0812,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 131.3341,
+        "filmGridSeconds": 61.4341,
+        "measuredOnsetSeconds": 131.358,
+        "relativeNovelty": 1.073,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 131.6871,
+        "filmGridSeconds": 61.7871,
+        "measuredOnsetSeconds": 131.7671,
+        "relativeNovelty": 0.989,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 132.04,
+        "filmGridSeconds": 62.14,
+        "measuredOnsetSeconds": 132.0664,
+        "relativeNovelty": 1.28,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 132.3929,
+        "filmGridSeconds": 62.4929,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 132.7459,
+        "filmGridSeconds": 62.8459,
+        "measuredOnsetSeconds": 132.7748,
+        "relativeNovelty": 1.394,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 133.0988,
+        "filmGridSeconds": 63.1988,
+        "measuredOnsetSeconds": 133.0941,
+        "relativeNovelty": 0.672,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 133.4518,
+        "filmGridSeconds": 63.5518,
+        "measuredOnsetSeconds": 133.4433,
+        "relativeNovelty": 0.451,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 133.8047,
+        "filmGridSeconds": 63.9047,
+        "measuredOnsetSeconds": 133.8723,
+        "relativeNovelty": 0.774,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 134.1576,
+        "filmGridSeconds": 64.2576,
+        "measuredOnsetSeconds": 134.1916,
+        "relativeNovelty": 1.026,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 134.5106,
+        "filmGridSeconds": 64.6106,
+        "measuredOnsetSeconds": 134.5009,
+        "relativeNovelty": 0.556,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 134.8635,
+        "filmGridSeconds": 64.9635,
+        "measuredOnsetSeconds": 134.86,
+        "relativeNovelty": 0.522,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 135.2165,
+        "filmGridSeconds": 65.3165,
+        "measuredOnsetSeconds": 135.299,
+        "relativeNovelty": 0.943,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 135.5694,
+        "filmGridSeconds": 65.6694,
+        "measuredOnsetSeconds": 135.5984,
+        "relativeNovelty": 1.024,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 135.9224,
+        "filmGridSeconds": 66.0224,
+        "measuredOnsetSeconds": 135.9077,
+        "relativeNovelty": 0.675,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 136.2753,
+        "filmGridSeconds": 66.3753,
+        "measuredOnsetSeconds": 136.2668,
+        "relativeNovelty": 0.502,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 136.6282,
+        "filmGridSeconds": 66.7282,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 136.9812,
+        "filmGridSeconds": 67.0812,
+        "measuredOnsetSeconds": 137.0052,
+        "relativeNovelty": 1.091,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 137.3341,
+        "filmGridSeconds": 67.4341,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 137.6871,
+        "filmGridSeconds": 67.7871,
+        "measuredOnsetSeconds": null,
+        "relativeNovelty": 0,
+        "kind": "grid_only"
+      },
+      {
+        "sourceGridSeconds": 138.04,
+        "filmGridSeconds": 68.14,
+        "measuredOnsetSeconds": 138.1226,
+        "relativeNovelty": 1.13,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 138.3929,
+        "filmGridSeconds": 68.4929,
+        "measuredOnsetSeconds": 138.3421,
+        "relativeNovelty": 0.518,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 138.7459,
+        "filmGridSeconds": 68.8459,
+        "measuredOnsetSeconds": 138.7312,
+        "relativeNovelty": 0.329,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 139.0988,
+        "filmGridSeconds": 69.1988,
+        "measuredOnsetSeconds": 139.0904,
+        "relativeNovelty": 0.564,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 139.4518,
+        "filmGridSeconds": 69.5518,
+        "measuredOnsetSeconds": 139.4396,
+        "relativeNovelty": 0.603,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 139.8047,
+        "filmGridSeconds": 69.9047,
+        "measuredOnsetSeconds": 139.7888,
+        "relativeNovelty": 0.768,
+        "kind": "grid_with_measured_transient"
+      },
+      {
+        "sourceGridSeconds": 140.1576,
+        "filmGridSeconds": 70.2576,
+        "measuredOnsetSeconds": 140.148,
+        "relativeNovelty": 0.649,
+        "kind": "grid_with_measured_transient"
+      }
+    ],
+    "sections": [
+      {
+        "sourceIn": 0,
+        "sourceOut": 1.5,
+        "role": "低能量起音前/淡入",
+        "evidence": "不适合70秒片占用开头"
+      },
+      {
+        "sourceIn": 1.5,
+        "sourceOut": 13.456,
+        "role": "开场稀疏周期",
+        "evidence": "适合较慢启动，非主选"
+      },
+      {
+        "sourceIn": 13.456,
+        "sourceOut": 24.032,
+        "role": "音色/能量增加",
+        "evidence": "结构候选"
+      },
+      {
+        "sourceIn": 24.032,
+        "sourceOut": 46.621,
+        "role": "铺陈段",
+        "evidence": "24–46s RMS约-12.11 dBFS"
+      },
+      {
+        "sourceIn": 46.621,
+        "sourceOut": 69.22,
+        "role": "第一次Build",
+        "evidence": "47–69s约-9.13dBFS，低频脉冲增强"
+      },
+      {
+        "sourceIn": 69.22,
+        "sourceOut": 81.93,
+        "role": "Build加密",
+        "evidence": "70–81s约-7.00dBFS"
+      },
+      {
+        "sourceIn": 81.93,
+        "sourceOut": 87.588,
+        "role": "密集瞬态/roll候选",
+        "evidence": "起音约0.17–0.18s间隔，不能把这里误叫稳定Drop"
+      },
+      {
+        "sourceIn": 87.588,
+        "sourceOut": 91.808,
+        "role": "低频铺满/张力",
+        "evidence": "88–91s RMS约-4.46dBFS；最响不等于Drop"
+      },
+      {
+        "sourceIn": 91.808,
+        "sourceOut": 93.216,
+        "role": "短暂抽空/预落点",
+        "evidence": "120–350Hz显著回落，低频重新起伏前的空隙"
+      },
+      {
+        "sourceIn": 93.216,
+        "sourceOut": 115.833,
+        "role": "第一次Drop前段",
+        "evidence": "重新出现规律的低频脉冲；94–115s约-5.51dBFS"
+      },
+      {
+        "sourceIn": 115.833,
+        "sourceOut": 138.123,
+        "role": "第一次Drop后段",
+        "evidence": "116–137s约-5.04dBFS；用视觉节奏而非每小节换功能"
+      },
+      {
+        "sourceIn": 138.123,
+        "sourceOut": 162.398,
+        "role": "Breakdown/重新铺陈",
+        "evidence": "140–150s约-15.17dBFS"
+      },
+      {
+        "sourceIn": 162.398,
+        "sourceOut": 183.589,
+        "role": "第二次Build",
+        "evidence": "164–182s约-9.06dBFS"
+      },
+      {
+        "sourceIn": 183.589,
+        "sourceOut": 194.854,
+        "role": "第二次加密",
+        "evidence": "184–194s约-7.14dBFS"
+      },
+      {
+        "sourceIn": 194.854,
+        "sourceOut": 200.521,
+        "role": "第二次roll候选",
+        "evidence": "与前次结构近似"
+      },
+      {
+        "sourceIn": 200.521,
+        "sourceOut": 206.108,
+        "role": "落点前张力/抽空",
+        "evidence": "须听审确认细分边界"
+      },
+      {
+        "sourceIn": 206.108,
+        "sourceOut": 251.385,
+        "role": "第二次Drop",
+        "evidence": "207–249s约-5.24dBFS"
+      },
+      {
+        "sourceIn": 251.385,
+        "sourceOut": 274,
+        "role": "Outro候选",
+        "evidence": "能量退出，仍有尾部材料"
+      },
+      {
+        "sourceIn": 274,
+        "sourceOut": 279.591474,
+        "role": "衰减/尾静",
+        "evidence": "原曲尾部"
+      }
+    ],
+    "selectedExcerpt": {
+      "in": 69.9,
+      "out": 140.5,
+      "duration": 70.6,
+      "reason": "一个连续片段中具备预示、加密、抽空、稳定脉冲与自然回落。93.216附近落点对应S15，138.123附近回落对应S47末与S48。",
+      "musicEdit": "无中间重组，无变速；尾部0.8秒音量衰减，最后帧无硬断"
+    },
+    "alternatives": [
+      {
+        "in": 183.59,
+        "out": 254.19,
+        "duration": 70.6,
+        "assessment": "第二Build/Drop连续备选，结构相近；更靠近后段收束，需人工听审旋律偏好，暂不用。"
+      },
+      {
+        "in": 46.62,
+        "out": 117.22,
+        "duration": 70.6,
+        "assessment": "前段铺陈更长，结尾仍在高能段；没有主选自然回落，暂不用。"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "title": "先看到比赛",
+      "startFrame": 0,
+      "endFrameExclusive": 66,
+      "startSeconds": 0,
+      "endSeconds": 1.1,
+      "durationFrames": 66,
+      "music": {
+        "sourceInSeconds": 69.9,
+        "sourceOutSeconds": 71,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 69.9077,
+        "transientOffsetMilliseconds": 8,
+        "transientRelativeStrength": 2.224
+      },
+      "stateId": "D1-FULL",
+      "function": "真实游戏录像",
+      "composition": "16:9 游戏画面，前锋位于左下三分点；截取一次向右的实际动作，保留场景而非只看 UI。作为开场的同场比赛预示，不声称在地图BP之前已经开赛。",
+      "softwareAction": "使用 A23 同一演示对局中前锋的游戏片段；不开任何模拟软件操作。",
+      "cursor": "隐藏；使用无指针游戏源。",
+      "cameraAndContinuity": "平视；小幅跟随角色向右。以运动方向硬切到队伍信息，下一镜视觉焦点仍在左侧。",
+      "onScreenText": "",
+      "assetIds": [
+        "A23"
+      ],
+      "takeId": "T-GAME",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-FULL",
+      "stateOutId": "D1-FULL",
+      "stateTransition": "D1-FULL",
+      "takeIds": [
+        "T-GAME"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "这是谁的比赛",
+      "startFrame": 66,
+      "endFrameExclusive": 129,
+      "startSeconds": 1.1,
+      "endSeconds": 2.15,
+      "durationFrames": 63,
+      "music": {
+        "sourceInSeconds": 71,
+        "sourceOutSeconds": 72.05,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 70.9952,
+        "transientOffsetMilliseconds": -5,
+        "transientRelativeStrength": 3.517
+      },
+      "stateId": "D0",
+      "function": "队伍信息与队徽",
+      "composition": "后台队伍信息页局部，雾港 MIST 队名和 M 字标同时可读；队徽位置约 x=0.3,y=0.45。",
+      "softwareAction": "在主队队名输入框确认雾港 MIST；Logo 已从 A05 导入，不展示文件选择器。",
+      "cursor": "出现；短直线到确认按钮，单击后停止。",
+      "cameraAndContinuity": "接前镜右向运动，镜头在点击后停住；以同一左边线切到上场名单。",
+      "onScreenText": "演示赛事",
+      "assetIds": [
+        "A05",
+        "A06",
+        "A07",
+        "A25"
+      ],
+      "takeId": "T-ROSTER",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D0",
+      "stateOutId": "D0",
+      "stateTransition": "D0",
+      "takeIds": [
+        "T-ROSTER"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "四个位置",
+      "startFrame": 129,
+      "endFrameExclusive": 213,
+      "startSeconds": 2.15,
+      "endSeconds": 3.55,
+      "durationFrames": 84,
+      "music": {
+        "sourceInSeconds": 72.05,
+        "sourceOutSeconds": 73.45,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 72.0528,
+        "transientOffsetMilliseconds": 3,
+        "transientRelativeStrength": 3.352
+      },
+      "stateId": "D0",
+      "function": "选手上场管理",
+      "composition": "同页求生者名单四行；焦点是第四位上场状态改变及顶部当前阵容。",
+      "softwareAction": "前三位已上场；点击 MIST·汐 的上场按钮，形成固定四人顺序。",
+      "cursor": "出现；移动到第四行，单击，无绕圈或点击光环。",
+      "cameraAndContinuity": "从队名下移到四行名单；切出时保留列表列线，与地图卡列线对齐。",
+      "onScreenText": "",
+      "assetIds": [
+        "A06",
+        "A07"
+      ],
+      "takeId": "T-ROSTER",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D0",
+      "stateOutId": "D0",
+      "stateTransition": "D0",
+      "takeIds": [
+        "T-ROSTER"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "选定永眠镇",
+      "startFrame": 213,
+      "endFrameExclusive": 341,
+      "startSeconds": 3.55,
+      "endSeconds": 5.683333,
+      "durationFrames": 128,
+      "music": {
+        "sourceInSeconds": 73.45,
+        "sourceOutSeconds": 75.583333,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 73.4496,
+        "transientOffsetMilliseconds": 0,
+        "transientRelativeStrength": 5.178
+      },
+      "stateId": "D1-MAP",
+      "function": "地图 BP 手动操作",
+      "composition": "后台地图页只保留相关选择区和永眠镇；先给目标，后给结果。",
+      "softwareAction": "对局引导已进入 PickMap；赤岸禁用红教堂后，主队选择永眠镇，设置客队先监管；地图 BP 是人工操作。",
+      "cursor": "出现；到 PickMapCombobox，展开并选择永眠镇；操作前后各停约0.3秒。",
+      "cameraAndContinuity": "轻推近控件；点击结果处切到前台同一地图卡；不表现为 SmartBP 自动识图。",
+      "onScreenText": "",
+      "assetIds": [
+        "A06",
+        "A08"
+      ],
+      "takeId": "T-MAP",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D0",
+      "stateOutId": "D1-MAP",
+      "stateTransition": "D0→D1-MAP",
+      "takeIds": [
+        "T-MAP"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "地图成为前台",
+      "startFrame": 341,
+      "endFrameExclusive": 425,
+      "startSeconds": 5.683333,
+      "endSeconds": 7.083333,
+      "durationFrames": 84,
+      "music": {
+        "sourceInSeconds": 75.583333,
+        "sourceOutSeconds": 76.983333,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 75.5848,
+        "transientOffsetMilliseconds": 1,
+        "transientRelativeStrength": 2.99
+      },
+      "stateId": "D1-MAP",
+      "function": "MapV2Window 与真实呼吸灯",
+      "composition": "永眠镇卡放大至中部，旁边保留一张被禁用的红教堂卡；队伍字标可辨。",
+      "softwareAction": "复用 T-MAP 前台轨：待选边框呼吸→选定→呼吸停止→队伍/阵营标记；不另做呼吸效果。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "以地图卡相同矩形匹配切入；约1.4秒内保留一次真实变化；最后沿卡片右缘切向后台高亮框。",
+      "onScreenText": "",
+      "assetIds": [
+        "A05",
+        "A08"
+      ],
+      "takeId": "T-MAP",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-MAP",
+      "stateOutId": "D1-MAP",
+      "stateTransition": "D1-MAP",
+      "takeIds": [
+        "T-MAP"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "规则给出下一步",
+      "startFrame": 425,
+      "endFrameExclusive": 510,
+      "startSeconds": 7.083333,
+      "endSeconds": 8.5,
+      "durationFrames": 85,
+      "music": {
+        "sourceInSeconds": 76.983333,
+        "sourceOutSeconds": 78.4,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 76.9916,
+        "transientOffsetMilliseconds": 8,
+        "transientRelativeStrength": 2.365
+      },
+      "stateId": "D1-BAN",
+      "function": "GameGuidance 引导",
+      "composition": "主窗口顶部当前步骤及禁用求生者页第一组高亮同框，不试图阅读整页。",
+      "softwareAction": "从 PickCamp 手动推进到 BanSur[0,1]；人工确认祭司、先知两个禁用，倒计时按实际规则启动。",
+      "cursor": "出现；一次下一步操作，随后离开焦点区。",
+      "cameraAndContinuity": "平视硬切，轻下移至高亮槽位；以第一格角色图标位置切前台。",
+      "onScreenText": "",
+      "assetIds": [
+        "A06",
+        "A09"
+      ],
+      "takeId": "T-BAN",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-BAN",
+      "stateOutId": "D1-BAN",
+      "stateTransition": "D1-BAN",
+      "takeIds": [
+        "T-BAN"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "禁用落到画面",
+      "startFrame": 510,
+      "endFrameExclusive": 574,
+      "startSeconds": 8.5,
+      "endSeconds": 9.566667,
+      "durationFrames": 64,
+      "music": {
+        "sourceInSeconds": 78.4,
+        "sourceOutSeconds": 79.466667,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 78.4083,
+        "transientOffsetMilliseconds": 8,
+        "transientRelativeStrength": 3.154
+      },
+      "stateId": "D1-BAN",
+      "function": "BpWindow 当前 Ban",
+      "composition": "前台左侧当前 Ban 行特写，祭司、先知占据相邻格；全局行暂不抢焦点。",
+      "softwareAction": "复用 T-BAN 前台轨的真实禁用更新；保持 G1 上半且全局禁用数量为0。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "图标原地匹配剪辑；不添加红色数字扫描或额外锁定动画。切到游戏同一角色区域。",
+      "onScreenText": "",
+      "assetIds": [
+        "A09"
+      ],
+      "takeId": "T-BAN",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-BAN",
+      "stateOutId": "D1-BAN",
+      "stateTransition": "D1-BAN",
+      "takeIds": [
+        "T-BAN"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "回到游戏选择",
+      "startFrame": 574,
+      "endFrameExclusive": 659,
+      "startSeconds": 9.566667,
+      "endSeconds": 10.983333,
+      "durationFrames": 85,
+      "music": {
+        "sourceInSeconds": 79.466667,
+        "sourceOutSeconds": 80.883333,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 79.4659,
+        "transientOffsetMilliseconds": -1,
+        "transientRelativeStrength": 3.646
+      },
+      "stateId": "D1-PRE",
+      "function": "真实 BP 画面",
+      "composition": "完整游戏 BP 界面先出现，再推向尚未确认的前锋位置；保留倒计时/选手区作为来源证据。",
+      "softwareAction": "A23 BP 原片停在确认前；此时软件中前两位 Pick 仍为空。",
+      "cursor": "游戏原指针若存在则保留，不添加后期指针。",
+      "cameraAndContinuity": "从角色图标匹配到游戏头像；结尾切 SmartBP 页面。",
+      "onScreenText": "",
+      "assetIds": [
+        "A23"
+      ],
+      "takeId": "T-GAME",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-PRE",
+      "stateOutId": "D1-PRE",
+      "stateTransition": "D1-PRE",
+      "takeIds": [
+        "T-GAME"
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "启用实际识别链",
+      "startFrame": 659,
+      "endFrameExclusive": 828,
+      "startSeconds": 10.983333,
+      "endSeconds": 13.8,
+      "durationFrames": 169,
+      "music": {
+        "sourceInSeconds": 80.883333,
+        "sourceOutSeconds": 83.7,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 80.8827,
+        "transientOffsetMilliseconds": -1,
+        "transientRelativeStrength": 2.788
+      },
+      "stateId": "D1-PRE",
+      "function": "SmartBP 设置与启动",
+      "composition": "SmartBP 页面局部，自动应用、同步引导开关和启动按钮同框；捕获源名留一行。",
+      "softwareAction": "预先安装模块与 Paddle 模型、配置裁剪区域；开启自动应用和引导同步，关闭跟随页面导航；启动自动识别。",
+      "cursor": "出现；只点击启动，开关预设状态清楚可见。",
+      "cameraAndContinuity": "2.8秒稳定构图，音乐密集时画面不跟着抖。开头可显示 SmartBP 一次，随后撤去。",
+      "onScreenText": "SmartBP",
+      "assetIds": [
+        "A06",
+        "A10",
+        "A23",
+        "A25"
+      ],
+      "takeId": "T-SMART",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-PRE",
+      "stateOutId": "D1-PRE",
+      "stateTransition": "D1-PRE",
+      "takeIds": [
+        "T-SMART"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "游戏确认，识别出现",
+      "startFrame": 828,
+      "endFrameExclusive": 997,
+      "startSeconds": 13.8,
+      "endSeconds": 16.616667,
+      "durationFrames": 169,
+      "music": {
+        "sourceInSeconds": 83.7,
+        "sourceOutSeconds": 86.516667,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 83.6963,
+        "transientOffsetMilliseconds": -4,
+        "transientRelativeStrength": 2.517
+      },
+      "stateId": "D1-PAIR",
+      "function": "SmartBP 捕获与 OCR 结果",
+      "composition": "先看实际游戏确认，随后以相同头像位置切到 SmartBP 捕获预览/识别结果；只读前锋和击球手两个名字。",
+      "softwareAction": "播放 A23 中真实确认前锋、击球手的连续画面；WGC 捕获该游戏窗口或无边框原片播放器，等待真实 OCR 输出。",
+      "cursor": "无后期指针；保留原游戏操作指针时须与 A23 一致。",
+      "cameraAndContinuity": "同一次 T-SMART 原始多源记录拆镜；仅删长等待，保留来源→识别顺序，不加虚构连线。",
+      "onScreenText": "",
+      "assetIds": [
+        "A10",
+        "A23"
+      ],
+      "takeId": "T-SMART",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-PRE",
+      "stateOutId": "D1-PAIR",
+      "stateTransition": "D1-PRE→D1-PAIR",
+      "takeIds": [
+        "T-SMART"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "后台跟上",
+      "startFrame": 997,
+      "endFrameExclusive": 1166,
+      "startSeconds": 16.616667,
+      "endSeconds": 19.433333,
+      "durationFrames": 169,
+      "music": {
+        "sourceInSeconds": 86.516667,
+        "sourceOutSeconds": 89.333333,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 86.5199,
+        "transientOffsetMilliseconds": 3,
+        "transientRelativeStrength": 2.119
+      },
+      "stateId": "D1-PAIR",
+      "function": "自动应用与引导追赶",
+      "composition": "后台 PickPage 前两格和顶部步骤同框；前锋、击球手填入，随后步骤到 BanSur[2]。",
+      "softwareAction": "保留实际自动写入；不点击角色选择器。引导仅在已有两个槽位完成后向下一步推进。",
+      "cursor": "隐藏或停在远离角色区的空白处；不得作出手动填入的动作。",
+      "cameraAndContinuity": "稳定停留约2.8秒；从后端前锋头像向下切到真实前台同一槽位。",
+      "onScreenText": "",
+      "assetIds": [
+        "A10"
+      ],
+      "takeId": "T-SMART",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-PAIR",
+      "stateOutId": "D1-PAIR",
+      "stateTransition": "D1-PAIR",
+      "takeIds": [
+        "T-SMART"
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "选择成为动画",
+      "startFrame": 1166,
+      "endFrameExclusive": 1250,
+      "startSeconds": 19.433333,
+      "endSeconds": 20.833333,
+      "durationFrames": 84,
+      "music": {
+        "sourceInSeconds": 89.333333,
+        "sourceOutSeconds": 90.733333,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 89.3335,
+        "transientOffsetMilliseconds": 0,
+        "transientRelativeStrength": 0.581
+      },
+      "stateId": "D1-PAIR",
+      "function": "BpWindow 内置角色入场动画",
+      "composition": "前锋立绘占左侧约40%，保留槽位边框与名字条，不裁掉运动终点。",
+      "softwareAction": "使用 T-SMART 前台轨真实 Selection.CharacterPick 动画；完整保留本次入场与落定。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "以头像位置匹配切入；仅裁切/平移录屏，动画保持1倍速；沿相邻槽位移向下一镜。",
+      "onScreenText": "",
+      "assetIds": [
+        "A10"
+      ],
+      "takeId": "T-SMART",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-PAIR",
+      "stateOutId": "D1-PAIR",
+      "stateTransition": "D1-PAIR",
+      "takeIds": [
+        "T-SMART"
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "第二个位置",
+      "startFrame": 1250,
+      "endFrameExclusive": 1292,
+      "startSeconds": 20.833333,
+      "endSeconds": 21.533333,
+      "durationFrames": 42,
+      "music": {
+        "sourceInSeconds": 90.733333,
+        "sourceOutSeconds": 91.433333,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 90.7403,
+        "transientOffsetMilliseconds": 7,
+        "transientRelativeStrength": 0.614
+      },
+      "stateId": "D1-PAIR",
+      "function": "相邻角色动画",
+      "composition": "击球手槽位与上镜等大，第一位前锋仍留边缘作为空间参照。",
+      "softwareAction": "复用同一原录屏中第二槽位的入场末段，不重新制造孤立动画。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "小幅横向跟移，切到完成后的全阵容；后续 BP 等待和人工天赋步骤在此省略。",
+      "onScreenText": "",
+      "assetIds": [
+        "A10"
+      ],
+      "takeId": "T-SMART",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-PAIR",
+      "stateOutId": "D1-PAIR",
+      "stateTransition": "D1-PAIR",
+      "takeIds": [
+        "T-SMART"
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "留住落点前的空隙",
+      "startFrame": 1292,
+      "endFrameExclusive": 1399,
+      "startSeconds": 21.533333,
+      "endSeconds": 23.316667,
+      "durationFrames": 107,
+      "music": {
+        "sourceInSeconds": 91.433333,
+        "sourceOutSeconds": 93.216667,
+        "cueType": "动作/构图切点，不强贴瞬态",
+        "nearestMeasuredTransientSeconds": 91.5485,
+        "transientOffsetMilliseconds": 115,
+        "transientRelativeStrength": 0.739
+      },
+      "stateId": "D1-FULL",
+      "function": "完整 BP 输出的局部",
+      "composition": "从已经完成的四人角色行缓慢拉开，暂时不露全部赛事画面；保留原曲抽空。",
+      "softwareAction": "T-SMART 后段已依规则完成后续 Ban/Pick，天赋和特质经人工设置；此镜无操作。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "约1.8秒低运动量，停止缩放于93.216秒附近；下一镜直接展开完整16:9前台合成。",
+      "onScreenText": "",
+      "assetIds": [
+        "A10",
+        "A23"
+      ],
+      "takeId": "T-SMART",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-FULL",
+      "stateOutId": "D1-FULL",
+      "stateTransition": "D1-FULL",
+      "takeIds": [
+        "T-SMART"
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "完整上屏",
+      "startFrame": 1399,
+      "endFrameExclusive": 1569,
+      "startSeconds": 23.316667,
+      "endSeconds": 26.15,
+      "durationFrames": 170,
+      "music": {
+        "sourceInSeconds": 93.216667,
+        "sourceOutSeconds": 96.05,
+        "cueType": "结构落点（93.216s候选下拍）",
+        "nearestMeasuredTransientSeconds": 93.1648,
+        "transientOffsetMilliseconds": -52,
+        "transientRelativeStrength": 1.753
+      },
+      "stateId": "D1-FULL",
+      "function": "真实游戏 + BP 主前台",
+      "composition": "完整16:9；游戏主体在透明中心，四求生者/蜘蛛/队伍/地图沿实际布局显示；别把透明区填成假UI。",
+      "softwareAction": "使用 T-SMART 完成态真实前台叠在 A23 相同对局游戏源上；倒计时应已停止或是实际最终值。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "在音乐稳定低频进入处硬切全景，保持约2.8秒；镜头仅2%缓推。末尾定位 SurPick0 边框。",
+      "onScreenText": "",
+      "assetIds": [
+        "A10",
+        "A23"
+      ],
+      "takeId": "T-SMART",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-FULL",
+      "stateOutId": "D1-FULL",
+      "stateTransition": "D1-FULL",
+      "takeIds": [
+        "T-SMART"
+      ]
+    },
+    {
+      "id": "S16",
+      "title": "找到它的画布",
+      "startFrame": 1569,
+      "endFrameExclusive": 1633,
+      "startSeconds": 26.15,
+      "endSeconds": 27.216667,
+      "durationFrames": 64,
+      "music": {
+        "sourceInSeconds": 96.05,
+        "sourceOutSeconds": 97.116667,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 96.0682,
+        "transientOffsetMilliseconds": 18,
+        "transientRelativeStrength": 0.952
+      },
+      "stateId": "P0",
+      "function": "Designer v3 画布与图层",
+      "composition": "设计器全窗建立空间：左图层、中画布、右属性；SurPick0 与上镜前锋框处于相同屏幕位置。",
+      "softwareAction": "进入 BpWindow 的设计器，选中 SurPick0；预览仍是源码固有的幸运儿/厂长与 HomeTeam，不修改为假实时预览。",
+      "cursor": "出现；从选中框边缘进入，短暂停。",
+      "cameraAndContinuity": "按边框形状匹配切入，不让前锋变形为幸运儿；保留设计器预览语境，文字 Designer v3 出现一次。",
+      "onScreenText": "Designer v3",
+      "assetIds": [
+        "A11",
+        "A25"
+      ],
+      "takeId": "T-DESIGN",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "P0",
+      "stateOutId": "P0",
+      "stateTransition": "P0",
+      "takeIds": [
+        "T-DESIGN"
+      ]
+    },
+    {
+      "id": "S17",
+      "title": "拖动后，属性也改变",
+      "startFrame": 1633,
+      "endFrameExclusive": 1813,
+      "startSeconds": 27.216667,
+      "endSeconds": 30.216667,
+      "durationFrames": 180,
+      "music": {
+        "sourceInSeconds": 97.116667,
+        "sourceOutSeconds": 100.116667,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 97.1557,
+        "transientOffsetMilliseconds": 39,
+        "transientRelativeStrength": 0.863
+      },
+      "stateId": "P1",
+      "function": "画布拖拽、缩放与属性",
+      "composition": "画布和右侧 Left/Top/Width 同框；只改 SurPick0 框的位置，焦点是拖动结果与数值。",
+      "softwareAction": "在用户副本中将 SurPick0 的 Left 增加4逻辑像素、Width 减少8，保持中心与原槽位内边界，不与相邻框重叠；拖动后在属性面板确认；不改数据绑定。",
+      "cursor": "出现；一次连续拖动，再短拖右边缩放柄；落定后停止。",
+      "cameraAndContinuity": "沿鼠标运动轻跟随，避免画布和摄影机同时大幅缩放；镜头末尾停稳。",
+      "onScreenText": "",
+      "assetIds": [
+        "A11"
+      ],
+      "takeId": "T-DESIGN",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "P0",
+      "stateOutId": "P1",
+      "stateTransition": "P0→P1",
+      "takeIds": [
+        "T-DESIGN"
+      ]
+    },
+    {
+      "id": "S18",
+      "title": "层次确实可编辑",
+      "startFrame": 1813,
+      "endFrameExclusive": 1877,
+      "startSeconds": 30.216667,
+      "endSeconds": 31.283333,
+      "durationFrames": 64,
+      "music": {
+        "sourceInSeconds": 100.116667,
+        "sourceOutSeconds": 101.183333,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 100.099,
+        "transientOffsetMilliseconds": -18,
+        "transientRelativeStrength": 0.719
+      },
+      "stateId": "P1",
+      "function": "图层 / ZIndex",
+      "composition": "左侧 SurPick0 图层行与被选中控件边框同时可见；保留图层编号作为真实UI。",
+      "softwareAction": "把 SurPick0 移至预先建立的相邻安全层级后撤销复位；避免遮挡名字条或复制角色。",
+      "cursor": "出现；短垂直拖拽，使用真实鼠标路径。",
+      "cameraAndContinuity": "从画布左移到图层列；剪辑省略菜单等待，显示一次层级反馈。",
+      "onScreenText": "",
+      "assetIds": [
+        "A11"
+      ],
+      "takeId": "T-DESIGN",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "P1",
+      "stateOutId": "P1",
+      "stateTransition": "P1",
+      "takeIds": [
+        "T-DESIGN"
+      ]
+    },
+    {
+      "id": "S19",
+      "title": "绑定的是队伍",
+      "startFrame": 1877,
+      "endFrameExclusive": 2004,
+      "startSeconds": 31.283333,
+      "endSeconds": 33.4,
+      "durationFrames": 127,
+      "music": {
+        "sourceInSeconds": 101.183333,
+        "sourceOutSeconds": 103.3,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 101.1866,
+        "transientOffsetMilliseconds": 3,
+        "transientRelativeStrength": 1.352
+      },
+      "stateId": "P1",
+      "function": "TextBinding 编辑",
+      "composition": "队名文本控件的 TextBinding 对话框局部；Sources[0] 路径与预览 HomeTeam 可辨。",
+      "softwareAction": "选择队名 Text 控件，在专用 TextBinding 对话框选 CurrentGame.SurTeam.Name，确认提交；不可把旧 BindingPath 当作 Text 内容来源。",
+      "cursor": "出现；在绑定浏览器选择路径后确认对话框；不高速打出长代码。",
+      "cameraAndContinuity": "对话框平视，停留约2秒；切到右侧行为区域的相近对齐线。",
+      "onScreenText": "",
+      "assetIds": [
+        "A12"
+      ],
+      "takeId": "T-BIND",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "P1",
+      "stateOutId": "P1",
+      "stateTransition": "P1",
+      "takeIds": [
+        "T-BIND"
+      ]
+    },
+    {
+      "id": "S20",
+      "title": "动画何时发生",
+      "startFrame": 2004,
+      "endFrameExclusive": 2131,
+      "startSeconds": 33.4,
+      "endSeconds": 35.516667,
+      "durationFrames": 127,
+      "music": {
+        "sourceInSeconds": 103.3,
+        "sourceOutSeconds": 105.416667,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 103.3018,
+        "transientOffsetMilliseconds": 2,
+        "transientRelativeStrength": 1.627
+      },
+      "stateId": "P1",
+      "function": "行为触发器与过滤器",
+      "composition": "SurPick0 的 CharacterPickTransition 行为；TransitionTrigger 和 Camp=Sur、PlayerIndex=0 过滤器。",
+      "softwareAction": "选择现有过渡行为，展示 Selection.CharacterPick 及两个过滤器；本镜不新建额外事件、不将预览运行按钮冒充业务触发。",
+      "cursor": "出现；选择行为并打开动画编辑器。",
+      "cameraAndContinuity": "锁定触发器区域，沿按钮点击切到节点图；不覆盖真实字段。",
+      "onScreenText": "",
+      "assetIds": [
+        "A13"
+      ],
+      "takeId": "T-GRAPH",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "P1",
+      "stateOutId": "P1",
+      "stateTransition": "P1",
+      "takeIds": [
+        "T-GRAPH"
+      ]
+    },
+    {
+      "id": "S21",
+      "title": "连上一条真实的线",
+      "startFrame": 2131,
+      "endFrameExclusive": 2300,
+      "startSeconds": 35.516667,
+      "endSeconds": 38.333333,
+      "durationFrames": 169,
+      "music": {
+        "sourceInSeconds": 105.416667,
+        "sourceOutSeconds": 108.233333,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 105.4269,
+        "transientOffsetMilliseconds": 10,
+        "transientRelativeStrength": 1.201
+      },
+      "stateId": "P1",
+      "function": "动画节点图端口连接",
+      "composition": "进入动画 EnterGraph 的五节点短图：Start → Reset(Self/Content) → Set(ClipInsetLeft=100%) → Animate(100%→0%) → End；最后一条待连接线为焦点。",
+      "softwareAction": "在Promo-B副本中把SurPick0现有过渡行为的进入图设置为上述五节点；退出图和Selection.CharacterPick触发器保留。拍摄前已放好节点，仅断开Set→Animate；录制拖线恢复。图不读取Event字段，因此可在现有无事件payload的预览中执行。",
+      "cursor": "出现；可见从输出到输入的连续弧线拖拽，0.3秒起停余量。",
+      "cameraAndContinuity": "顺连接线向右平移；连线落定后切节点右侧属性，不能用后期画线代替。",
+      "onScreenText": "",
+      "assetIds": [
+        "A13"
+      ],
+      "takeId": "T-GRAPH",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "P1",
+      "stateOutId": "P1",
+      "stateTransition": "P1",
+      "takeIds": [
+        "T-GRAPH"
+      ]
+    },
+    {
+      "id": "S22",
+      "title": "改的是入场时间",
+      "startFrame": 2300,
+      "endFrameExclusive": 2385,
+      "startSeconds": 38.333333,
+      "endSeconds": 39.75,
+      "durationFrames": 85,
+      "music": {
+        "sourceInSeconds": 108.233333,
+        "sourceOutSeconds": 109.65,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 108.2405,
+        "transientOffsetMilliseconds": 7,
+        "transientRelativeStrength": 1.287
+      },
+      "stateId": "P2",
+      "function": "动画节点参数",
+      "composition": "Self / Content / ClipInsetLeft / 100%→0% 与 DurationMs 字段同框。",
+      "softwareAction": "选中简化进入图的AnimateProperty，将DurationMs从500改为700并提交。先Reset(Self/Content/All)，再Set初值；避免旧退出图留下Opacity=0。",
+      "cursor": "出现；点数值、输入700、确认；不显示命令行。",
+      "cameraAndContinuity": "构图停住给数值变化约1.4秒；以同一角色框切预览区。",
+      "onScreenText": "",
+      "assetIds": [
+        "A13"
+      ],
+      "takeId": "T-GRAPH",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "P1",
+      "stateOutId": "P2",
+      "stateTransition": "P1→P2",
+      "takeIds": [
+        "T-GRAPH"
+      ]
+    },
+    {
+      "id": "S23",
+      "title": "先看预览结果",
+      "startFrame": 2385,
+      "endFrameExclusive": 2512,
+      "startSeconds": 39.75,
+      "endSeconds": 41.866667,
+      "durationFrames": 127,
+      "music": {
+        "sourceInSeconds": 109.65,
+        "sourceOutSeconds": 111.766667,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 109.6473,
+        "transientOffsetMilliseconds": -3,
+        "transientRelativeStrength": 1.579
+      },
+      "stateId": "P2",
+      "function": "节点图运行预览",
+      "composition": "上方运行预览按钮短暂可见，随后下方预览框占画面70%；保留幸运儿的预览身份。",
+      "softwareAction": "运行不读取Event字段的五节点进入图；观察幸运儿700ms ClipInsetLeft展开；点击重置当前目标供重录。现有预览不提供HasNewCharacter等事件payload，不能直接假装内置条件图已被完整触发。",
+      "cursor": "出现于点击，播放时停在预览外。",
+      "cameraAndContinuity": "按一下→下移到预览→原生动画结束后停住。下一镜回到保存入口；不把此镜当正式输出。",
+      "onScreenText": "",
+      "assetIds": [
+        "A13"
+      ],
+      "takeId": "T-GRAPH",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "P2",
+      "stateOutId": "P2",
+      "stateTransition": "P2",
+      "takeIds": [
+        "T-GRAPH"
+      ]
+    },
+    {
+      "id": "S24",
+      "title": "保存到布局",
+      "startFrame": 2512,
+      "endFrameExclusive": 2576,
+      "startSeconds": 41.866667,
+      "endSeconds": 42.933333,
+      "durationFrames": 64,
+      "music": {
+        "sourceInSeconds": 111.766667,
+        "sourceOutSeconds": 112.833333,
+        "cueType": "动作/构图切点，不强贴瞬态",
+        "nearestMeasuredTransientSeconds": 111.9122,
+        "transientOffsetMilliseconds": 146,
+        "transientRelativeStrength": 0.517
+      },
+      "stateId": "L-B",
+      "function": "保存图与布局",
+      "composition": "节点图保存、主设计器保存布局的真实按钮各出现一次，可用同take两个短切片。",
+      "softwareAction": "先保存图，再 Ctrl+S 保存主布局，等待验证通过和前台重载；录入时间可长于成片，剪掉等待。",
+      "cursor": "出现；点击保存后移开；Ctrl+S 时不添加键盘浮层。",
+      "cameraAndContinuity": "两个紧邻的平视短切，无假成功弹窗；用 SurPick0 外框进入实际输出。",
+      "onScreenText": "",
+      "assetIds": [
+        "A11",
+        "A13"
+      ],
+      "takeId": "T-DESIGN+T-GRAPH",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "P2",
+      "stateOutId": "L-B",
+      "stateTransition": "P2→L-B",
+      "takeIds": [
+        "T-DESIGN",
+        "T-GRAPH"
+      ]
+    },
+    {
+      "id": "S25",
+      "title": "同一修改，实际输出",
+      "startFrame": 2576,
+      "endFrameExclusive": 2745,
+      "startSeconds": 42.933333,
+      "endSeconds": 45.75,
+      "durationFrames": 169,
+      "music": {
+        "sourceInSeconds": 112.833333,
+        "sourceOutSeconds": 115.65,
+        "cueType": "动作/构图切点，不强贴瞬态",
+        "nearestMeasuredTransientSeconds": 112.7104,
+        "transientOffsetMilliseconds": -123,
+        "transientRelativeStrength": 0.756
+      },
+      "stateId": "D1-REPLAY",
+      "function": "保存后真实前台动画",
+      "composition": "真实 MIST·岚 / 前锋框与预览框同位；名字和角色随硬切明确变化为正式演示数据。",
+      "softwareAction": "在录制前恢复 D1 缺少第0位选择的快照；保存重载成功后通过真实角色选择服务或UI再次选择前锋，录下700ms入场和新几何。",
+      "cursor": "隐藏；触发操作位于独立后台窗口，不做假指针。",
+      "cameraAndContinuity": "按外框做匹配切换；保持完整原生动画及1秒落定。此为演示状态重放，不声称原比赛进行了第二次同名选择。",
+      "onScreenText": "",
+      "assetIds": [
+        "A06",
+        "A14"
+      ],
+      "takeId": "T-REPLAY",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-REPLAY",
+      "stateOutId": "D1-REPLAY",
+      "stateTransition": "D1-REPLAY",
+      "takeIds": [
+        "T-REPLAY"
+      ]
+    },
+    {
+      "id": "S26",
+      "title": "选一个布局方案",
+      "startFrame": 2745,
+      "endFrameExclusive": 2809,
+      "startSeconds": 45.75,
+      "endSeconds": 46.816667,
+      "durationFrames": 64,
+      "music": {
+        "sourceInSeconds": 115.65,
+        "sourceOutSeconds": 116.716667,
+        "cueType": "节拍附近，视觉动作优先",
+        "nearestMeasuredTransientSeconds": 115.5739,
+        "transientOffsetMilliseconds": -76,
+        "transientRelativeStrength": 0.699
+      },
+      "stateId": "D1-FULL",
+      "function": "BPUI 布局包激活",
+      "composition": "前台管理的布局包列表；仅看到 builtin 与 Promo-B 两个实际包，侧边仍留同场队名。",
+      "softwareAction": "恢复 D1-FULL；激活 builtin 原版，下一步再激活设计器保存的 Promo-B 副本；等待各次加载结束。",
+      "cursor": "出现；一次选择和激活，避免拍文件导入路径。",
+      "cameraAndContinuity": "列表点击后切全屏输出；不把包切换等待伪装成产品变形动画。",
+      "onScreenText": "",
+      "assetIds": [
+        "A06",
+        "A15"
+      ],
+      "takeId": "T-BPUI",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-FULL",
+      "stateOutId": "D1-FULL",
+      "stateTransition": "D1-FULL",
+      "takeIds": [
+        "T-BPUI"
+      ]
+    },
+    {
+      "id": "S27",
+      "title": "同一数据，原版",
+      "startFrame": 2809,
+      "endFrameExclusive": 2871,
+      "startSeconds": 46.816667,
+      "endSeconds": 47.85,
+      "durationFrames": 62,
+      "music": {
+        "sourceInSeconds": 116.716667,
+        "sourceOutSeconds": 117.75,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 116.7213,
+        "transientOffsetMilliseconds": 5,
+        "transientRelativeStrength": 1.173
+      },
+      "stateId": "D1-FULL",
+      "function": "builtin BPUI 输出",
+      "composition": "完整或下半部放大，前锋面部锚点 x≈0.25,y≈0.65，队伍与比分可读。",
+      "softwareAction": "builtin 包完成重载后保持不操作。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "预先记录角色脸部、队名字条和中心比分三个锚点；无3D倾斜。",
+      "onScreenText": "",
+      "assetIds": [
+        "A15",
+        "A23"
+      ],
+      "takeId": "T-BPUI",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-FULL",
+      "stateOutId": "D1-FULL",
+      "stateTransition": "D1-FULL",
+      "takeIds": [
+        "T-BPUI"
+      ]
+    },
+    {
+      "id": "S28",
+      "title": "同一数据，自己的布局",
+      "startFrame": 2871,
+      "endFrameExclusive": 2935,
+      "startSeconds": 47.85,
+      "endSeconds": 48.916667,
+      "durationFrames": 64,
+      "music": {
+        "sourceInSeconds": 117.75,
+        "sourceOutSeconds": 118.816667,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 117.7489,
+        "transientOffsetMilliseconds": -1,
+        "transientRelativeStrength": 1.09
+      },
+      "stateId": "D1-FULL",
+      "function": "Promo-B BPUI 输出",
+      "composition": "使用同一 D1 数据；用画布调整后的框、经过软件配置的墨黑/纸白字条形成差别，字符内容不变。",
+      "softwareAction": "激活 Promo-B，等待重载后录制；此布局在后续阶段通过设计器完成，不在当前策划阶段制作。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "以脸部锚点硬切，再用4–6帧微小平移对齐剩余构图；不让软件窗口变形。",
+      "onScreenText": "",
+      "assetIds": [
+        "A15",
+        "A23"
+      ],
+      "takeId": "T-BPUI",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-FULL",
+      "stateOutId": "D1-FULL",
+      "stateTransition": "D1-FULL",
+      "takeIds": [
+        "T-BPUI"
+      ]
+    },
+    {
+      "id": "S29",
+      "title": "另一种前台视图",
+      "startFrame": 2935,
+      "endFrameExclusive": 2999,
+      "startSeconds": 48.916667,
+      "endSeconds": 49.983333,
+      "durationFrames": 64,
+      "music": {
+        "sourceInSeconds": 118.816667,
+        "sourceOutSeconds": 119.883333,
+        "cueType": "动作/构图切点，不强贴瞬态",
+        "nearestMeasuredTransientSeconds": 118.9662,
+        "transientOffsetMilliseconds": 150,
+        "transientRelativeStrength": 0.664
+      },
+      "stateId": "D1-FULL",
+      "function": "BpOverviewWindow",
+      "composition": "BP 总览窗口的真实角色/地图组合，不把它称为第三套BPUI。",
+      "softwareAction": "通过前台管理显示 BpOverviewWindow；内容仍取 D1。可选用已获提供的社区包替换本镜，字幕不得暗示内置。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "用四头像节奏承接上一镜四人行；直接切入，无新章节标题。",
+      "onScreenText": "",
+      "assetIds": [
+        "A16"
+      ],
+      "takeId": "T-OVERVIEW",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-FULL",
+      "stateOutId": "D1-FULL",
+      "stateTransition": "D1-FULL",
+      "takeIds": [
+        "T-OVERVIEW"
+      ]
+    },
+    {
+      "id": "S30",
+      "title": "也能进入浏览器",
+      "startFrame": 2999,
+      "endFrameExclusive": 3084,
+      "startSeconds": 49.983333,
+      "endSeconds": 51.4,
+      "durationFrames": 85,
+      "music": {
+        "sourceInSeconds": 119.883333,
+        "sourceOutSeconds": 121.3,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 119.8541,
+        "transientOffsetMilliseconds": -29,
+        "transientRelativeStrength": 0.729
+      },
+      "stateId": "D1-FULL",
+      "function": "Web Renderer（实验性插件）",
+      "composition": "浏览器先留一小段地址栏/浏览器外框建立输出媒介，内容与 WPF 相同；不要展示手机或远程设备。",
+      "softwareAction": "插件预先安装重启、sidecar已运行；打开本机 BpWindow render URL；无 unsupported 控件才采用本镜。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "同一中心比分位置匹配到浏览器输出；仅停留1.4秒，实验性标签不能省略。",
+      "onScreenText": "Web Renderer · 实验性",
+      "assetIds": [
+        "A17",
+        "A23",
+        "A25"
+      ],
+      "takeId": "T-WEB",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-FULL",
+      "stateOutId": "D1-FULL",
+      "stateTransition": "D1-FULL",
+      "takeIds": [
+        "T-WEB"
+      ]
+    },
+    {
+      "id": "S31",
+      "title": "赛后的原始表格",
+      "startFrame": 3084,
+      "endFrameExclusive": 3148,
+      "startSeconds": 51.4,
+      "endSeconds": 52.466667,
+      "durationFrames": 64,
+      "music": {
+        "sourceInSeconds": 121.3,
+        "sourceOutSeconds": 122.366667,
+        "cueType": "节拍附近，视觉动作优先",
+        "nearestMeasuredTransientSeconds": 121.221,
+        "transientOffsetMilliseconds": -79,
+        "transientRelativeStrength": 0.731
+      },
+      "stateId": "D1-POST",
+      "function": "真实游戏结算数据",
+      "composition": "游戏结算表，前锋143%、击球手252%、调香师7%、魔术师111%为固定参考列；主版本取 A23 实际值。",
+      "softwareAction": "使用同一游戏原片结算页；若用仓库样本回放则显式显示游戏结算样本，不能声称与前段同一次实战。",
+      "cursor": "隐藏；使用原片。",
+      "cameraAndContinuity": "角色列与下镜软件表格角色列对齐；先看到来源再看到回填。",
+      "onScreenText": "",
+      "assetIds": [
+        "A18",
+        "A23"
+      ],
+      "takeId": "T-POST",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-POST",
+      "stateOutId": "D1-POST",
+      "stateTransition": "D1-POST",
+      "takeIds": [
+        "T-POST"
+      ]
+    },
+    {
+      "id": "S32",
+      "title": "数据回填",
+      "startFrame": 3148,
+      "endFrameExclusive": 3275,
+      "startSeconds": 52.466667,
+      "endSeconds": 54.583333,
+      "durationFrames": 127,
+      "music": {
+        "sourceInSeconds": 122.366667,
+        "sourceOutSeconds": 124.483333,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 122.3684,
+        "transientOffsetMilliseconds": 2,
+        "transientRelativeStrength": 1.136
+      },
+      "stateId": "D1-POST",
+      "function": "SmartBP 赛后 OCR",
+      "composition": "赛后数据页的识别按钮和四行数据；裁切在目标列，保留角色名。",
+      "softwareAction": "捕获实际结算帧，点击赛后数据识别，等待解析并写入 CurrentGame 玩家Data；只剪等待，不手工填数冒充识别。",
+      "cursor": "出现；只点击识别，结果出现时停在表外。",
+      "cameraAndContinuity": "从原表行线匹配到软件行线，约2秒保留开始和结果；原始take须完整覆盖等待。",
+      "onScreenText": "",
+      "assetIds": [
+        "A18",
+        "A19"
+      ],
+      "takeId": "T-POST",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-POST",
+      "stateOutId": "D1-POST",
+      "stateTransition": "D1-POST",
+      "takeIds": [
+        "T-POST"
+      ]
+    },
+    {
+      "id": "S33",
+      "title": "数据成为赛事画面",
+      "startFrame": 3275,
+      "endFrameExclusive": 3402,
+      "startSeconds": 54.583333,
+      "endSeconds": 56.7,
+      "durationFrames": 127,
+      "music": {
+        "sourceInSeconds": 124.483333,
+        "sourceOutSeconds": 126.6,
+        "cueType": "动作/构图切点，不强贴瞬态",
+        "nearestMeasuredTransientSeconds": 124.6233,
+        "transientOffsetMilliseconds": 140,
+        "transientRelativeStrength": 0.629
+      },
+      "stateId": "D1-POST",
+      "function": "GameDataWindow",
+      "composition": "真实赛后数据前台完整呈现，角色名字、队名、实际数据留足阅读时间。",
+      "softwareAction": "通过前台管理人工显示 GameDataWindow，叠合真实比赛背景；显示的是回填Data，比分仍待人工结算。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "从数值特写拉到完整数据窗口，约2.1秒稳定停留；以同一数字对齐到比分按钮附近。",
+      "onScreenText": "",
+      "assetIds": [
+        "A20",
+        "A23"
+      ],
+      "takeId": "T-POST",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-POST",
+      "stateOutId": "D1-POST",
+      "stateTransition": "D1-POST",
+      "takeIds": [
+        "T-POST"
+      ]
+    },
+    {
+      "id": "S34",
+      "title": "第一半场，三跑",
+      "startFrame": 3402,
+      "endFrameExclusive": 3465,
+      "startSeconds": 56.7,
+      "endSeconds": 57.75,
+      "durationFrames": 63,
+      "music": {
+        "sourceInSeconds": 126.6,
+        "sourceOutSeconds": 127.65,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 126.5988,
+        "transientOffsetMilliseconds": -1,
+        "transientRelativeStrength": 1.464
+      },
+      "stateId": "D2",
+      "function": "ScoreV2 半场结果",
+      "composition": "比分控制标准模式，当前进度第1局上半与3跑按钮同框。",
+      "softwareAction": "手动点击3跑（GameResult.Escape3），写入当前半场：MIST 3、REEF 1。OCR不负责推断这一步。",
+      "cursor": "出现；一次单击。",
+      "cameraAndContinuity": "以按钮行线硬切；让3跑文字与结果更新可见，不出现自由模式的大比分结算按钮。",
+      "onScreenText": "",
+      "assetIds": [
+        "A21"
+      ],
+      "takeId": "T-SCORE",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D2",
+      "stateOutId": "D2",
+      "stateTransition": "D2",
+      "takeIds": [
+        "T-SCORE"
+      ]
+    },
+    {
+      "id": "S35",
+      "title": "小比分先更新",
+      "startFrame": 3465,
+      "endFrameExclusive": 3528,
+      "startSeconds": 57.75,
+      "endSeconds": 58.8,
+      "durationFrames": 63,
+      "music": {
+        "sourceInSeconds": 127.65,
+        "sourceOutSeconds": 128.7,
+        "cueType": "节拍附近，视觉动作优先",
+        "nearestMeasuredTransientSeconds": 127.7362,
+        "transientOffsetMilliseconds": 86,
+        "transientRelativeStrength": 0.642
+      },
+      "stateId": "D2",
+      "function": "半场 / Game 小比分",
+      "composition": "ScoreGlobalWindow 上半格3/1及局内比分输出；大比分仍W0D0。",
+      "softwareAction": "复用同一次 T-SCORE 更新；展示半场3:1，尚不结算整局大比分。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "数字3的位置匹配；约1秒后沿进度标签切后台。",
+      "onScreenText": "",
+      "assetIds": [
+        "A21"
+      ],
+      "takeId": "T-SCORE",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D2",
+      "stateOutId": "D2",
+      "stateTransition": "D2",
+      "takeIds": [
+        "T-SCORE"
+      ]
+    },
+    {
+      "id": "S36",
+      "title": "换边，下半场",
+      "startFrame": 3528,
+      "endFrameExclusive": 3592,
+      "startSeconds": 58.8,
+      "endSeconds": 59.866667,
+      "durationFrames": 64,
+      "music": {
+        "sourceInSeconds": 128.7,
+        "sourceOutSeconds": 129.766667,
+        "cueType": "动作/构图切点，不强贴瞬态",
+        "nearestMeasuredTransientSeconds": 128.8537,
+        "transientOffsetMilliseconds": 154,
+        "transientRelativeStrength": 0.666
+      },
+      "stateId": "D3-PRE",
+      "function": "比赛进度与阵营交换",
+      "composition": "顶部进度第1局下半、当前求生者REEF/监管者MIST同框，避免只拍一个换边图标。",
+      "softwareAction": "保持D2仍在第1局上半，停止引导并保存；点击顶部下一局，在确认框选择“是”（重置并推进到第1局下半），随后手动换边为REEF求生/MIST监管。不要先选下半再点默认下一局，否则会再次推进；若直接调用服务，则显式设进度后调用NewGame。",
+      "cursor": "出现；快速片段来自同一连续操作录屏，中间等待可剪。",
+      "cameraAndContinuity": "沿进度下拉框展开方向下切；接下镜同位置显示下半标签。",
+      "onScreenText": "",
+      "assetIds": [
+        "A06",
+        "A21"
+      ],
+      "takeId": "T-SCORE",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D2",
+      "stateOutId": "D3-PRE",
+      "stateTransition": "D2→D3-PRE",
+      "takeIds": [
+        "T-SCORE"
+      ]
+    },
+    {
+      "id": "S37",
+      "title": "下半场，平局",
+      "startFrame": 3592,
+      "endFrameExclusive": 3655,
+      "startSeconds": 59.866667,
+      "endSeconds": 60.916667,
+      "durationFrames": 63,
+      "music": {
+        "sourceInSeconds": 129.766667,
+        "sourceOutSeconds": 130.816667,
+        "cueType": "动作/构图切点，不强贴瞬态",
+        "nearestMeasuredTransientSeconds": 129.6419,
+        "transientOffsetMilliseconds": -125,
+        "transientRelativeStrength": 0.934
+      },
+      "stateId": "D3",
+      "function": "ScoreV2 当前半场结果",
+      "composition": "第1局下半 + 平局按钮；用实际顶部队伍方向说明当前REEF是求生者。",
+      "softwareAction": "在已导入/配置的下半演示状态点击平局；此段省略了一整个下半场比赛，不声称一秒打完比赛。",
+      "cursor": "出现；一次单击平局。",
+      "cameraAndContinuity": "硬切至新半场的同一比分面板；以结果数字切出。",
+      "onScreenText": "",
+      "assetIds": [
+        "A06",
+        "A21"
+      ],
+      "takeId": "T-SCORE",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D3",
+      "stateOutId": "D3",
+      "stateTransition": "D3",
+      "takeIds": [
+        "T-SCORE"
+      ]
+    },
+    {
+      "id": "S38",
+      "title": "整局比分归属队伍",
+      "startFrame": 3655,
+      "endFrameExclusive": 3740,
+      "startSeconds": 60.916667,
+      "endSeconds": 62.333333,
+      "durationFrames": 85,
+      "music": {
+        "sourceInSeconds": 130.816667,
+        "sourceOutSeconds": 132.233333,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 130.8292,
+        "transientOffsetMilliseconds": 13,
+        "transientRelativeStrength": 1.187
+      },
+      "stateId": "D3",
+      "function": "ScoreGlobalWindow 与大比分联动",
+      "composition": "上下半两格和整局5:3一起可读；MIST W1D0 / REEF W0D0。",
+      "softwareAction": "复用T-SCORE；上半主队3客队1，下半主队2客队2，合计5:3；不以当前Sur/Hun位置直取历史分。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "约1.4秒稳定构图；切出以Game1行头像进入下一局记录。",
+      "onScreenText": "",
+      "assetIds": [
+        "A21"
+      ],
+      "takeId": "T-SCORE",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D3",
+      "stateOutId": "D3",
+      "stateTransition": "D3",
+      "takeIds": [
+        "T-SCORE"
+      ]
+    },
+    {
+      "id": "S39",
+      "title": "下一局继续",
+      "startFrame": 3740,
+      "endFrameExclusive": 3804,
+      "startSeconds": 62.333333,
+      "endSeconds": 63.4,
+      "durationFrames": 64,
+      "music": {
+        "sourceInSeconds": 132.233333,
+        "sourceOutSeconds": 133.3,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 132.236,
+        "transientOffsetMilliseconds": 3,
+        "transientRelativeStrength": 1.654
+      },
+      "stateId": "D4",
+      "function": "比赛进度、全局禁选记录",
+      "composition": "后台进度改第2局上半，当前MIST求生者/REEF监管者；全局自动记录开关可见。",
+      "softwareAction": "从D3第1局下半停止引导，点击下一局确认“是”推进第2局上半；手动换回MIST求生/REEF监管。录前在地图页执行重置地图BP，再将已用永眠镇设全局禁用，保持本局未选图；再启动引导让G1记录生效。NewGame服务本身不会清图、换边或推进。",
+      "cursor": "出现；选进度/启动引导的短切，完整操作在母带保留。",
+      "cameraAndContinuity": "以进度标签连贯切入；下一镜直接显示已生效记录。",
+      "onScreenText": "",
+      "assetIds": [
+        "A06",
+        "A22"
+      ],
+      "takeId": "T-NEXT",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D3",
+      "stateOutId": "D4",
+      "stateTransition": "D3→D4",
+      "takeIds": [
+        "T-NEXT"
+      ]
+    },
+    {
+      "id": "S40",
+      "title": "上一局留下记录",
+      "startFrame": 3804,
+      "endFrameExclusive": 3888,
+      "startSeconds": 63.4,
+      "endSeconds": 64.8,
+      "durationFrames": 84,
+      "music": {
+        "sourceInSeconds": 133.3,
+        "sourceOutSeconds": 134.7,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 133.2737,
+        "transientOffsetMilliseconds": -26,
+        "transientRelativeStrength": 0.855
+      },
+      "stateId": "D4",
+      "function": "全局禁选联动的真实前台",
+      "composition": "BpWindow Game1全局行：MIST四个已用求生者、REEF蜘蛛；未启用行的锁状态保留。",
+      "softwareAction": "复用T-NEXT真实输出；G2规则SurGlobalBan=4、HunGlobalBan=1；新一局当前Pick为空，不能重用已禁角色。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "沿四图标横向轻移；到此完成主叙事，后六个快闪明确作为前面同场片段回看。",
+      "onScreenText": "",
+      "assetIds": [
+        "A22"
+      ],
+      "takeId": "T-NEXT",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D4",
+      "stateOutId": "D4",
+      "stateTransition": "D4",
+      "takeIds": [
+        "T-NEXT"
+      ]
+    },
+    {
+      "id": "S41",
+      "title": "回看：前锋",
+      "startFrame": 3888,
+      "endFrameExclusive": 3909,
+      "startSeconds": 64.8,
+      "endSeconds": 65.15,
+      "durationFrames": 21,
+      "music": {
+        "sourceInSeconds": 134.7,
+        "sourceOutSeconds": 135.05,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 134.6805,
+        "transientOffsetMilliseconds": -19,
+        "transientRelativeStrength": 0.911
+      },
+      "stateId": "D1-FULL",
+      "function": "真实产品角色立绘",
+      "composition": "只取前锋立绘与既有框边；主体位置承接上一镜第一个全局头像。",
+      "softwareAction": "复用A10完成态特写；无新操作。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "21帧原地硬切；不重新生成角色。",
+      "onScreenText": "",
+      "assetIds": [
+        "A10"
+      ],
+      "takeId": "T-SMART",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-FULL",
+      "stateOutId": "D1-FULL",
+      "stateTransition": "D1-FULL",
+      "takeIds": [
+        "T-SMART"
+      ]
+    },
+    {
+      "id": "S42",
+      "title": "回看：蜘蛛",
+      "startFrame": 3909,
+      "endFrameExclusive": 3930,
+      "startSeconds": 65.15,
+      "endSeconds": 65.5,
+      "durationFrames": 21,
+      "music": {
+        "sourceInSeconds": 135.05,
+        "sourceOutSeconds": 135.4,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 135.0696,
+        "transientOffsetMilliseconds": 20,
+        "transientRelativeStrength": 1.377
+      },
+      "stateId": "D1-FULL",
+      "function": "真实产品监管者立绘",
+      "composition": "蜘蛛立绘眼部/身体重心接前镜角色头部；保留原画比例。",
+      "softwareAction": "复用A10右侧监管者完成态。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "21帧硬切，不做脸部变形。",
+      "onScreenText": "",
+      "assetIds": [
+        "A10"
+      ],
+      "takeId": "T-SMART",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-FULL",
+      "stateOutId": "D1-FULL",
+      "stateTransition": "D1-FULL",
+      "takeIds": [
+        "T-SMART"
+      ]
+    },
+    {
+      "id": "S43",
+      "title": "回看：永眠镇",
+      "startFrame": 3930,
+      "endFrameExclusive": 3951,
+      "startSeconds": 65.5,
+      "endSeconds": 65.85,
+      "durationFrames": 21,
+      "music": {
+        "sourceInSeconds": 135.4,
+        "sourceOutSeconds": 135.75,
+        "cueType": "动作/构图切点，不强贴瞬态",
+        "nearestMeasuredTransientSeconds": 135.299,
+        "transientOffsetMilliseconds": -101,
+        "transientRelativeStrength": 0.943
+      },
+      "stateId": "D1-MAP",
+      "function": "地图卡",
+      "composition": "永眠镇真实卡片的外框等大承接立绘框。",
+      "softwareAction": "复用A08已选卡片。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "21帧硬切，保留真实纸张纹理，不加新纹理。",
+      "onScreenText": "",
+      "assetIds": [
+        "A08"
+      ],
+      "takeId": "T-MAP",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-MAP",
+      "stateOutId": "D1-MAP",
+      "stateTransition": "D1-MAP",
+      "takeIds": [
+        "T-MAP"
+      ]
+    },
+    {
+      "id": "S44",
+      "title": "回看：5比3",
+      "startFrame": 3951,
+      "endFrameExclusive": 3972,
+      "startSeconds": 65.85,
+      "endSeconds": 66.2,
+      "durationFrames": 21,
+      "music": {
+        "sourceInSeconds": 135.75,
+        "sourceOutSeconds": 136.1,
+        "cueType": "动作/构图切点，不强贴瞬态",
+        "nearestMeasuredTransientSeconds": 135.5984,
+        "transientOffsetMilliseconds": -152,
+        "transientRelativeStrength": 1.024
+      },
+      "stateId": "D3",
+      "function": "真实比分数字",
+      "composition": "5:3占中心，仍带两队名字；不能裁成无归属的孤立数字。",
+      "softwareAction": "复用A21整局结算态。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "21帧硬切，数字不做额外计数动画。",
+      "onScreenText": "",
+      "assetIds": [
+        "A21"
+      ],
+      "takeId": "T-SCORE",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D3",
+      "stateOutId": "D3",
+      "stateTransition": "D3",
+      "takeIds": [
+        "T-SCORE"
+      ]
+    },
+    {
+      "id": "S45",
+      "title": "回看：队伍",
+      "startFrame": 3972,
+      "endFrameExclusive": 3993,
+      "startSeconds": 66.2,
+      "endSeconds": 66.55,
+      "durationFrames": 21,
+      "music": {
+        "sourceInSeconds": 136.1,
+        "sourceOutSeconds": 136.45,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 136.0972,
+        "transientOffsetMilliseconds": -3,
+        "transientRelativeStrength": 0.86
+      },
+      "stateId": "D1-FULL",
+      "function": "真实前台队徽",
+      "composition": "软件前台中M与R字标相对，保持左右队伍顺序。",
+      "softwareAction": "复用A15两个队徽区域。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "21帧硬切，用Logo基线衔接下一镜名字条。",
+      "onScreenText": "",
+      "assetIds": [
+        "A15"
+      ],
+      "takeId": "T-BPUI",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-FULL",
+      "stateOutId": "D1-FULL",
+      "stateTransition": "D1-FULL",
+      "takeIds": [
+        "T-BPUI"
+      ]
+    },
+    {
+      "id": "S46",
+      "title": "回看：四个人",
+      "startFrame": 3993,
+      "endFrameExclusive": 4014,
+      "startSeconds": 66.55,
+      "endSeconds": 66.9,
+      "durationFrames": 21,
+      "music": {
+        "sourceInSeconds": 136.45,
+        "sourceOutSeconds": 136.8,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 136.4863,
+        "transientOffsetMilliseconds": 36,
+        "transientRelativeStrength": 1.178
+      },
+      "stateId": "D1-FULL",
+      "function": "真实BP四求生者行",
+      "composition": "四人整行缩至可见完整名字条的位置，视线从单点回到组合。",
+      "softwareAction": "复用A10完整阵容下栏。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "21帧硬切，末帧四人行位置与下镜GameData角色列建立节奏衔接。",
+      "onScreenText": "",
+      "assetIds": [
+        "A10"
+      ],
+      "takeId": "T-SMART",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-FULL",
+      "stateOutId": "D1-FULL",
+      "stateTransition": "D1-FULL",
+      "takeIds": [
+        "T-SMART"
+      ]
+    },
+    {
+      "id": "S47",
+      "title": "让前台停留",
+      "startFrame": 4014,
+      "endFrameExclusive": 4110,
+      "startSeconds": 66.9,
+      "endSeconds": 68.5,
+      "durationFrames": 96,
+      "music": {
+        "sourceInSeconds": 136.8,
+        "sourceOutSeconds": 138.4,
+        "cueType": "实测瞬态附近",
+        "nearestMeasuredTransientSeconds": 136.7857,
+        "transientOffsetMilliseconds": -14,
+        "transientRelativeStrength": 0.673
+      },
+      "stateId": "D1-POST",
+      "function": "完整赛后数据前台",
+      "composition": "完整GameDataWindow与比赛背景；不再出现鼠标、工具栏或新卖点。",
+      "softwareAction": "复用A20已录干净输出；这是同场片段回看，不是从G2倒退修改比赛。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "1.6秒几乎静止，允许观众看到作品；原曲开始回落时切品牌。",
+      "onScreenText": "",
+      "assetIds": [
+        "A20",
+        "A23"
+      ],
+      "takeId": "T-POST",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "D1-POST",
+      "stateOutId": "D1-POST",
+      "stateTransition": "D1-POST",
+      "takeIds": [
+        "T-POST"
+      ]
+    },
+    {
+      "id": "S48",
+      "title": "产品名收束",
+      "startFrame": 4110,
+      "endFrameExclusive": 4236,
+      "startSeconds": 68.5,
+      "endSeconds": 70.6,
+      "durationFrames": 126,
+      "music": {
+        "sourceInSeconds": 138.4,
+        "sourceOutSeconds": 140.5,
+        "cueType": "结构回落后的品牌收束",
+        "nearestMeasuredTransientSeconds": 138.3421,
+        "transientOffsetMilliseconds": -58,
+        "transientRelativeStrength": 0.518
+      },
+      "stateId": "BRAND",
+      "function": "品牌尾板",
+      "composition": "墨黑底、实际neo-bpsys图标与产品名；说明用途只一行，不加功能卡片、CTA或假下载地址。",
+      "softwareAction": "后续由Remotion排版静态字与真实图标。最后约0.45秒画面、0.8秒音乐渐隐。",
+      "cursor": "隐藏。",
+      "cameraAndContinuity": "12帧以内淡入或直接切入；保持平面。尾板至少1.3秒稳定可读。",
+      "onScreenText": "neo-bpsys\n第五人格赛事导播系统",
+      "assetIds": [
+        "A02",
+        "A25"
+      ],
+      "takeId": "T-BRAND",
+      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "stateInId": "BRAND",
+      "stateOutId": "BRAND",
+      "stateTransition": "BRAND",
+      "takeIds": [
+        "T-BRAND"
+      ]
+    }
+  ]
+}

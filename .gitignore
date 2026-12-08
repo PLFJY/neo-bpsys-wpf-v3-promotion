@@ -1,0 +1,47 @@
+# Music and other source audio
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.opus
+*.wma
+*.aif
+*.aiff
+
+# Raw recordings, historical match footage, and rendered video
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.avi
+*.webm
+*.mxf
+*.m2ts
+/recordings/
+/footage/
+/music/
+/audio/
+/media/raw/
+/media/large/
+/assets/raw/
+/assets/large/
+
+# Render outputs and generated caches
+/out/
+/output/
+/renders/
+/render/
+/.remotion/
+/.cache/
+/.temp/
+/node_modules/
+/bin/
+/obj/
+/dist/
+/build/
+/coverage/
+*.log
+*.tmp
+*.temp

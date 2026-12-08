@@ -1,0 +1,1957 @@
+{
+  "project": {
+    "name": "neo-bpsys 宣传片 / Phase 1",
+    "date": "2026-12-09",
+    "status": "planning_for_human_review",
+    "width": 3840,
+    "height": 2160,
+    "fps": 60,
+    "durationFrames": 4236,
+    "durationSeconds": 70.6,
+    "audio": {
+      "file": "../iMeiden - Destination.mp3",
+      "sha256": "a3156d124356c36636d5a599c5e9daf0bbdfd20167034bbc790e0d73b1006ca1",
+      "sourceInSeconds": 69.9,
+      "sourceOutSeconds": 140.5,
+      "sourceDurationSeconds": 279.5914739229025,
+      "edit": "single_continuous_excerpt",
+      "rate": 1,
+      "fadeOutSeconds": 0.8
+    },
+    "scope": "仅策划；未初始化Remotion、未采集正式素材、未修改产品代码",
+    "sourceCommits": {
+      "software": "c96c04fd433a7abb2b880b353ae85dfaef732f93",
+      "docs": "fce4ccac47061750d3a88efe083d851a2461acad"
+    }
+  },
+  "conventions": {
+    "paths": "相对planning目录；空sourcePaths表示尚未取得/制作",
+    "status": "existing=已有；existing_reference_only=仅参考；capture_pending=未采集；external_needed=外部依赖；planned=后续准备；optional_external=可选",
+    "classification": {
+      "1": "可从软件/文档直接提取",
+      "2": "运行软件/UI Automation/鼠标采集",
+      "3": "现有业务服务/ProductTour/插件接口初始化或触发；不代表已有通用采集工具",
+      "4": "真实游戏录像或游戏环境",
+      "5": "用户可选社区BPUI/历史赛事外部资源",
+      "6": "后续Remotion生成"
+    },
+    "assetShotRelation": "shotIds含支持性/参考性关联；实际入画依赖以ShotList.shots.assetIds为准",
+    "simulatedMatch": "策划数据，不是产品Game JSON持久化格式"
+  },
+  "simulatedMatch": {
+    "id": "DEMO-01",
+    "label": "演示赛事",
+    "boMode": "BO3",
+    "notOfficialRules": true,
+    "recordPolicy": "展示姓名固定，GameId须在A23原片确定后统一改为真实游戏ID；不得伪造游戏画面中的名字。主方案要求同场录像；如不符合角色、地图、结果，录前统一替换全套状态及所有关联镜头，不逐镜随意替换。",
+    "teams": [
+      {
+        "id": "MIST",
+        "teamType": "HomeTeam",
+        "name": "雾港 MIST",
+        "logoAssetId": "A05",
+        "color": "#B9C9CC",
+        "survivors": [
+          {
+            "slot": 0,
+            "name": "MIST·岚",
+            "gameId": "MIST_Lan",
+            "character": "前锋"
+          },
+          {
+            "slot": 1,
+            "name": "MIST·川",
+            "gameId": "MIST_Chuan",
+            "character": "击球手"
+          },
+          {
+            "slot": 2,
+            "name": "MIST·禾",
+            "gameId": "MIST_He",
+            "character": "调香师"
+          },
+          {
+            "slot": 3,
+            "name": "MIST·汐",
+            "gameId": "MIST_Xi",
+            "character": "魔术师"
+          }
+        ],
+        "hunter": {
+          "name": "MIST·夜",
+          "gameId": "MIST_Ye",
+          "character": "摄影师"
+        }
+      },
+      {
+        "id": "REEF",
+        "teamType": "AwayTeam",
+        "name": "赤岸 REEF",
+        "logoAssetId": "A05",
+        "color": "#A66D63",
+        "survivors": [
+          {
+            "slot": 0,
+            "name": "REEF·澜",
+            "gameId": "REEF_Lan",
+            "character": "佣兵"
+          },
+          {
+            "slot": 1,
+            "name": "REEF·岸",
+            "gameId": "REEF_An",
+            "character": "祭司"
+          },
+          {
+            "slot": 2,
+            "name": "REEF·朔",
+            "gameId": "REEF_Shuo",
+            "character": "先知"
+          },
+          {
+            "slot": 3,
+            "name": "REEF·舟",
+            "gameId": "REEF_Zhou",
+            "character": "古董商"
+          }
+        ],
+        "hunter": {
+          "name": "REEF·烬",
+          "gameId": "REEF_Jin",
+          "character": "蜘蛛"
+        }
+      }
+    ],
+    "map": {
+      "picked": "EversleepingTown",
+      "pickedName": "永眠镇",
+      "banned": [
+        "TheRedChurch"
+      ],
+      "bannedNames": [
+        "红教堂"
+      ],
+      "pickedBy": "MIST",
+      "bannedBy": "REEF",
+      "firstSurvivorTeam": "MIST"
+    },
+    "game1": {
+      "firstHalf": {
+        "surTeam": "MIST",
+        "hunTeam": "REEF",
+        "survivors": [
+          "前锋",
+          "击球手",
+          "调香师",
+          "魔术师"
+        ],
+        "hunter": "蜘蛛",
+        "currentSurBans": [
+          "祭司",
+          "先知",
+          "佣兵",
+          "古董商"
+        ],
+        "currentHunBans": [],
+        "talents": {
+          "survivors": [
+            "BorrowedTime",
+            "KneeJerkReflex"
+          ],
+          "hunter": [
+            "Detention",
+            "TrumpCard"
+          ],
+          "trait": "Blink",
+          "entry": "人工设置，不属于SmartBP OCR"
+        },
+        "result": "Escape3",
+        "homeMinor": 3,
+        "awayMinor": 1
+      },
+      "secondHalf": {
+        "surTeam": "REEF",
+        "hunTeam": "MIST",
+        "survivors": [
+          "佣兵",
+          "祭司",
+          "先知",
+          "古董商"
+        ],
+        "hunter": "摄影师",
+        "currentSurBans": [
+          "前锋",
+          "击球手",
+          "调香师",
+          "魔术师"
+        ],
+        "currentHunBans": [],
+        "result": "Tie",
+        "homeMinor": 2,
+        "awayMinor": 2
+      },
+      "final": {
+        "homeMinor": 5,
+        "awayMinor": 3,
+        "homeMajor": "W1 D0",
+        "awayMajor": "W0 D0"
+      }
+    },
+    "postGameData": {
+      "mode": "A23真实识别值为主；以下是现有结算样本的独立演示备用值，不能声称由同场录像得到",
+      "samplePath": "../../neo-bpsys-docs-next/src/user-guide/images/SmartBp-MatchStatisticsSample.webp",
+      "survivors": [
+        {
+          "character": "前锋",
+          "DecodingProgress": "143",
+          "PalletStrikes": "1",
+          "Rescues": "1",
+          "Heals": "1",
+          "ContainmentTime": "64"
+        },
+        {
+          "character": "击球手",
+          "DecodingProgress": "252",
+          "PalletStrikes": "-",
+          "Rescues": "-",
+          "Heals": "-",
+          "ContainmentTime": "40"
+        },
+        {
+          "character": "调香师",
+          "DecodingProgress": "7",
+          "PalletStrikes": "3",
+          "Rescues": "-",
+          "Heals": "-",
+          "ContainmentTime": "136"
+        },
+        {
+          "character": "魔术师",
+          "DecodingProgress": "111",
+          "PalletStrikes": "-",
+          "Rescues": "3",
+          "Heals": "-",
+          "ContainmentTime": "68"
+        }
+      ],
+      "hunter": {
+        "character": "蜘蛛",
+        "RemainingCipher": "0",
+        "PalletsDestroyed": "7",
+        "SurvivorHits": "27",
+        "TerrorShocks": "1",
+        "Knockdowns": "11"
+      },
+      "resultCannotBeInferredFromTheseStatistics": true
+    },
+    "globalBanGame2": {
+      "surTeam": "MIST",
+      "hunTeam": "REEF",
+      "surGlobalBanCount": 4,
+      "hunGlobalBanCount": 1,
+      "activeMISTSurvivors": [
+        "前锋",
+        "击球手",
+        "调香师",
+        "魔术师"
+      ],
+      "activeREEFHunter": [
+        "蜘蛛"
+      ],
+      "currentPicks": [],
+      "majorCarry": {
+        "home": "W1 D0",
+        "away": "W0 D0"
+      },
+      "map": "第2局尚未选图；在地图页人工重置地图BP，再把G1已用永眠镇设全局禁用；NewGame不会自动清图或识图",
+      "matchTotalMinorCarry": {
+        "home": 5,
+        "away": 3
+      },
+      "currentGame2Result": null
+    },
+    "designerPreview": {
+      "id": "P0",
+      "service": "DesignerPreviewSharedDataService",
+      "surTeam": "HomeTeam",
+      "hunTeam": "AwayTeam",
+      "survivors": [
+        "幸运儿",
+        "幸运儿",
+        "幸运儿",
+        "幸运儿"
+      ],
+      "hunter": "厂长",
+      "map": "EversleepingTown",
+      "players": [
+        "Player 1",
+        "Player 2",
+        "Player 3",
+        "Player 4",
+        "Player 5"
+      ],
+      "scores": "源码预览自带比分；非DEMO-01，不作为真实比分证据"
+    },
+    "layouts": [
+      {
+        "id": "L-A",
+        "name": "builtin",
+        "source": "内置原版"
+      },
+      {
+        "id": "L-B",
+        "name": "Promo-B",
+        "source": "内置用户副本；后续通过设计器编辑",
+        "changes": [
+          "SurPick0.Left 0→4；Width 141→133，保持中心，不能遮挡相邻框",
+          "SurTeamName使用TextBinding.Sources[0].Path=CurrentGame.SurTeam.Name",
+          "保留CharacterPickTransition触发器与退出图；进入图改为不读取Event的五节点700ms ClipInsetLeft展开",
+          "可在软件实际属性范围内调整字条墨黑/纸白对比；不加粒子、发光或虚构数据流"
+        ]
+      }
+    ]
+  },
+  "stateDefinitions": [
+    {
+      "id": "D0",
+      "progress": "Game1FirstHalf",
+      "survivorTeam": "MIST",
+      "hunterTeam": "REEF",
+      "description": "录前基础：4名主队求生者、1名客队监管者；上场前3人，第四人用于S03；Pick空、比分未记录。"
+    },
+    {
+      "id": "D1-MAP",
+      "progress": "Game1FirstHalf",
+      "survivorTeam": "MIST",
+      "hunterTeam": "REEF",
+      "description": "永眠镇已选、红教堂已禁、双方首发阵营确定；角色Pick仍空。"
+    },
+    {
+      "id": "D1-BAN",
+      "progress": "Game1FirstHalf",
+      "survivorTeam": "MIST",
+      "hunterTeam": "REEF",
+      "description": "祭司/先知已Ban；引导进入PickSur[0,1]，全局禁用计数0。"
+    },
+    {
+      "id": "D1-PRE",
+      "progress": "Game1FirstHalf",
+      "survivorTeam": "MIST",
+      "hunterTeam": "REEF",
+      "description": "与D1-BAN相同；SmartBP开始前；前两Pick空；启动识别设置已准备。"
+    },
+    {
+      "id": "D1-PAIR",
+      "progress": "Game1FirstHalf",
+      "survivorTeam": "MIST",
+      "hunterTeam": "REEF",
+      "description": "前锋/击球手自动写入0/1；引导按完成槽追赶到BanSur[2]，不跳过缺失步骤。"
+    },
+    {
+      "id": "D1-FULL",
+      "progress": "Game1FirstHalf",
+      "survivorTeam": "MIST",
+      "hunterTeam": "REEF",
+      "description": "完成四Sur+蜘蛛，后两Ban补齐；人工设置天赋/闪现，停止计时；暂存Game1全局记录；比分均未结算。"
+    },
+    {
+      "id": "D1-REPLAY",
+      "progress": "Game1FirstHalf",
+      "survivorTeam": "MIST",
+      "hunterTeam": "REEF",
+      "description": "D1完成态的演示重放：录前让0位为空，再选前锋；正式镜头仅展示保存后L-B动画结果。"
+    },
+    {
+      "id": "D1-POST",
+      "progress": "Game1FirstHalf",
+      "survivorTeam": "MIST",
+      "hunterTeam": "REEF",
+      "description": "当前角色与D1-FULL一致，Data由真实结算帧OCR回填；比分尚未手动录入。"
+    },
+    {
+      "id": "D2",
+      "progress": "Game1FirstHalf",
+      "survivorTeam": "MIST",
+      "hunterTeam": "REEF",
+      "description": "人工录入Escape3；第一半主3客1，大比分仍0:0。"
+    },
+    {
+      "id": "D3-PRE",
+      "progress": "Game1SecondHalf",
+      "survivorTeam": "REEF",
+      "hunterTeam": "MIST",
+      "description": "通过UI下一局推进G1下半后手动换边，保持第一半3:1；本半结果未录入，首发角色按固定下半阵容。直接NewGame服务调用须自行设进度。"
+    },
+    {
+      "id": "D3",
+      "progress": "Game1SecondHalf",
+      "survivorTeam": "REEF",
+      "hunterTeam": "MIST",
+      "description": "本半Tie(2:2)，整局主5客3，MIST W1D0 / REEF W0D0；两半阵营历史不随换边改变。"
+    },
+    {
+      "id": "D4",
+      "progress": "Game2FirstHalf",
+      "survivorTeam": "MIST",
+      "hunterTeam": "REEF",
+      "description": "新局当前Pick空；G1历史5:3与整场大比分主W1D0客W0D0保留，第2局半场Result未录入；SurGlobalBan4/HunGlobalBan1；G1主队四Sur与客队蜘蛛生效。"
+    },
+    {
+      "id": "P0",
+      "progress": null,
+      "survivorTeam": "HomeTeam",
+      "hunterTeam": "AwayTeam",
+      "description": "产品固有隔离预览；幸运儿/厂长/Player1–5，非模拟赛事快照。"
+    },
+    {
+      "id": "P1",
+      "progress": null,
+      "survivorTeam": "HomeTeam",
+      "hunterTeam": "AwayTeam",
+      "description": "P0，加几何与TextBinding编辑；图层操作最终复位。"
+    },
+    {
+      "id": "P2",
+      "progress": null,
+      "survivorTeam": "HomeTeam",
+      "hunterTeam": "AwayTeam",
+      "description": "P1，加五节点700ms进入图；先保存图，再保存布局为L-B。"
+    },
+    {
+      "id": "L-B",
+      "progress": null,
+      "survivorTeam": null,
+      "hunterTeam": null,
+      "description": "布局保存产物，不是比赛状态；正式赛事仍为DEMO-01。"
+    },
+    {
+      "id": "BRAND",
+      "progress": null,
+      "survivorTeam": null,
+      "hunterTeam": null,
+      "description": "实际产品图标与文字尾板，无比赛状态。"
+    }
+  ],
+  "capturePolicy": {
+    "resolutionPolicy": "16:9成片3840×2160/60 CFR。WPF逻辑尺寸与物理像素分开记录；后台优先4K且字可读，实机通常需150–200%DPI；前台按窗口原比例放大，不拉伸长条窗口。",
+    "nativeLayouts": [
+      {
+        "window": "BpWindow",
+        "windowLogicalWidth": 1440,
+        "windowLogicalHeight": 810,
+        "canvasWidth": 1440,
+        "canvasHeight": 810
+      },
+      {
+        "window": "CutSceneWindow",
+        "windowLogicalWidth": 1440,
+        "windowLogicalHeight": 810,
+        "canvasWidth": 1440,
+        "canvasHeight": 810
+      },
+      {
+        "window": "GameDataWindow",
+        "windowLogicalWidth": 1440,
+        "windowLogicalHeight": 810,
+        "canvasWidth": 1440,
+        "canvasHeight": 810
+      },
+      {
+        "window": "MapV2Window",
+        "windowLogicalWidth": 1270,
+        "windowLogicalHeight": 170,
+        "canvasWidth": 1905,
+        "canvasHeight": 255
+      },
+      {
+        "window": "BpOverviewWindow",
+        "windowLogicalWidth": 1132,
+        "windowLogicalHeight": 182,
+        "canvasWidth": 1132,
+        "canvasHeight": 182
+      },
+      {
+        "window": "ScoreGlobalWindow",
+        "windowLogicalWidth": 1440,
+        "windowLogicalHeight": 195,
+        "canvasWidth": 1440,
+        "canvasHeight": 195
+      },
+      {
+        "window": "ScoreSurWindow",
+        "windowLogicalWidth": 480,
+        "windowLogicalHeight": 152,
+        "canvasWidth": 480,
+        "canvasHeight": 152
+      },
+      {
+        "window": "ScoreHunWindow",
+        "windowLogicalWidth": 480,
+        "windowLogicalHeight": 152,
+        "canvasWidth": 480,
+        "canvasHeight": 152
+      }
+    ],
+    "recordingPolicy": "所有动态素材以原生60fps为目标；有30fps游戏素材须标注，不能声称插帧为原生60。可见点击和原生动画1倍速，母带前3秒后5秒余量。建议高质量中间编码/CFR；具体编码方案在下一阶段验证。",
+    "transparencyPolicy": "独立前台优先保留可合成alpha；先试RGBA/PNG序列等实际能力。普通OBS NV12/MKV不默认有alpha。若alpha不可靠，直接在已确定的真实游戏背景上录合成结果，并保留独立窗口原片；不能抠去半透明边缘。",
+    "syncPolicy": "同源动作母带保留同步标记/原声时间码；A10至少连续三源总览。正式多路高分辨率方案待设备试录；不默认已有Source Record等额外插件。无法并行时用连续总览作证明，高清特写另录且如实记录复现。",
+    "storagePolicy": "后续建议raw/<AssetId>/<take>_{backend|frontend|game}.mkv及sidecar记录D状态、布局版本、DPI、客户端像素、fps、色彩、录制时间码；本阶段不创建素材目录或sidecar工具。",
+    "takes": [
+      "T-GAME=A23一次提供BP/动作/结算",
+      "T-ROSTER=A07，S02–03",
+      "T-MAP=A08，S04–05/S43",
+      "T-BAN=A09，S06–07",
+      "T-SMART=A10，S09–15/S41–42/S46；A23供S08/S01背景",
+      "T-DESIGN=A11，S16–18/S24；T-BIND=A12，S19",
+      "T-GRAPH=A13，S20–24",
+      "T-REPLAY=A14，S25",
+      "T-BPUI=A15，S26–28/S45",
+      "T-OVERVIEW=A16，S29；T-WEB=A17，S30",
+      "T-POST=A18/A19/A20，S31–33/S47",
+      "T-SCORE=A21，S34–38/S44；T-NEXT=A22，S39–40",
+      "T-BRAND=A02/A25，S48"
+    ],
+    "acquisitionOrder": "先T-ROSTER→T-MAP→T-BAN→T-SMART→T-POST→T-SCORE→T-NEXT，连续保留真实G1选角暂存记录；再Designer/绑定/节点/保存重放，最后BPUI/总览/Web/补录干净前台。剪辑顺序不等于采集顺序。"
+  },
+  "automationFeasibility": [
+    {
+      "method": "FlaUI / UIA3",
+      "use": "标准文本框、ComboBox、Button、TreeView、Toggle和窗口定位；A07/A09/A12/A21",
+      "evidence": "标准XAML控件与x:Name目标存在，未在运行进程检查UIA树；x:Name不能单独保证外部AutomationId稳定。",
+      "limits": "当前抽查画布/图表代码未见语义化拖拽/连线AutomationPeer，不能承诺全UIA；虚拟化/模板控件要实际定位。",
+      "url": "https://github.com/FlaUI/FlaUI/blob/main/README.md"
+    },
+    {
+      "method": "Win32 SendInput / 鼠标模拟",
+      "use": "真实可见点击、画布拖动、8向resize、图层拖放、节点端口连线；A11/A13",
+      "evidence": "节点代码使用鼠标捕获、拖动和客户区坐标；适合固定DPI/窗口大小后执行。",
+      "limits": "前台窗口与焦点必须正确；坐标由UIA边框/客户区和Zoom换算。UIPI限制跨更高完整性级别输入，不能以管理员产品窗配普通驱动。",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendinput"
+    },
+    {
+      "method": "现有DI/业务服务/独立演示插件",
+      "use": "准备固定状态、可重复触发角色/比分/窗口输出；A06/A14/A21/A22",
+      "evidence": "真实服务与ExamplePlugin注册入口已读；UI Dispatcher、选择服务动画队列、MatchScore历史应保留。",
+      "limits": "没有现成通用远程演示API；若下一阶段确需插件，是单独实现工作。不能替代A10/A19的真实OCR证明；插件通常安装后重启。",
+      "url": null
+    },
+    {
+      "method": "ProductTour与教程沙盒",
+      "use": "复用稳定目标名称/Tag、页面ready判断、signal和BringIntoView的知识；可用于后续定位研究",
+      "evidence": "当前默认注册NoOpGameTutorialSandboxService；没有初始化真实比赛的宿主实现。",
+      "limits": "不能把ProductTour当演示状态工厂或录屏工具；教程overlay会遮画面，正式take关闭。",
+      "url": null
+    },
+    {
+      "method": "OBS WebSocket",
+      "use": "录制启停、场景/源配置、获取录制状态；录像环节而非产品业务操作",
+      "evidence": "官方协议存在StartRecord/StopRecord/GetRecordStatus等请求；后续先查询可用请求与录制配置。",
+      "limits": "不控制WPF业务；普通OBS输出是合成流，不能默认各源独立4K或保留alpha。多源方案与性能需下一阶段验证。",
+      "url": "https://raw.githubusercontent.com/obsproject/obs-websocket/master/docs/generated/protocol.md"
+    },
+    {
+      "method": "Windows Graphics Capture / 既有WindowCaptureService",
+      "use": "窗口源捕获、SmartBP输入与录屏方案的窗口帧来源；A08/A10/A19",
+      "evidence": "当前源码有WGC/BitBlt、帧缓存、预览；官方WGC支持窗口/显示器捕获。",
+      "limits": "现有服务未提供完整4K60编码框架；最小化、尺寸变化、DPI、GPU读回和alpha必须测；不能声称本阶段已取得60fps。",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/develop/media-authoring-processing/screen-capture"
+    },
+    {
+      "method": "Web Renderer",
+      "use": "A17可选浏览器镜；也可在支持的布局中作后续Browser Source备选",
+      "evidence": "独立插件/sidecar、ASP.NET Core10 x64、本机render URL、共享比赛状态和过渡桥接存在。",
+      "limits": "实验性；缺Web adapter显示unsupported。字体与WPF可能不同。不能替代WPF旗舰输出或承诺全插件兼容。",
+      "url": null
+    }
+  ],
+  "researchSources": [
+    {
+      "id": "R01",
+      "title": "CharacterSelection角色选择与动画队列",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/CharacterSelectionService.cs",
+      "finding": "SelectSurvivorAsync/CommitSurvivorPick/CommitHunterPick；选择提交、动画入队、分局暂存全局记录。"
+    },
+    {
+      "id": "R02",
+      "title": "SmartBP协调",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/Recognition/SmartBpAutoRecognitionCoordinator.cs",
+      "finding": "自动应用与引导同步均为显式设置；OCR/对账链路。"
+    },
+    {
+      "id": "R03",
+      "title": "SmartBP操作应用",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/Recognition/SmartBpDetectedOperationApplier.cs",
+      "finding": "低置信度/未解析/同槽无变化跳过；调用统一选择服务，非改前台像素。"
+    },
+    {
+      "id": "R04",
+      "title": "SmartBP逐步追赶",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/Recognition/SmartBpReconciliationService.cs",
+      "finding": "对账后逐步NextStepAsync；最早未完成槽位会阻止继续。"
+    },
+    {
+      "id": "R05",
+      "title": "赛后OCR",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/SmartBpService.cs",
+      "finding": "完整捕获帧坐标表解析、Data回填；求生者按角色匹配，未从表格自动结算比分。"
+    },
+    {
+      "id": "R06",
+      "title": "引导与实际规则",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/GameGuidanceService.cs",
+      "finding": "StartGuidance设置Ban数并从记录更新生效列表；HandleStepChange提供事件与高亮。"
+    },
+    {
+      "id": "R07",
+      "title": "GameRule配置",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf/GameRule.json",
+      "finding": "G1上半4Sur当前Ban/0Hun当前Ban；G2上半4Sur/1Hun全局Ban；它是本地配置，非官方赛规声明。"
+    },
+    {
+      "id": "R08",
+      "title": "地图联动",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Pages/MapBpPageViewModel.cs",
+      "finding": "地图引导步骤联动呼吸，选择地图与OperationTeam写共享状态。"
+    },
+    {
+      "id": "R09",
+      "title": "ScoreV2写入",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/MatchScoreService.cs",
+      "finding": "SetCurrentHalfResult保存记录时主客阵营映射，重算并刷新进度显示。"
+    },
+    {
+      "id": "R10",
+      "title": "Score后台实际入口",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Pages/ScorePageViewModel.cs",
+      "finding": "标准模式Escape3/Tie等写当前半场；自由模式另走路径。"
+    },
+    {
+      "id": "R11",
+      "title": "当前比赛保存恢复",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/SharedDataService.cs",
+      "finding": "ISharedDataService.NewGame保留进度/地图并克隆MatchScore；ImportGameAsync清理暂存全局记录。UI下一局的额外推进见R29。"
+    },
+    {
+      "id": "R12",
+      "title": "全局记录生效",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf.Core/Models/Team.cs",
+      "finding": "UpdateGlobalBanFromRecord仅把非空暂存记录复制到生效列表。"
+    },
+    {
+      "id": "R13",
+      "title": "TeamInfo实际XAML",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf/Views/Pages/TeamInfoPage.xaml",
+      "finding": "上场ToggleButton与成员编辑，四Sur/一Hun限制由实际业务承担。"
+    },
+    {
+      "id": "R14",
+      "title": "游戏ID模型",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf.Core/Models/Member.cs",
+      "finding": "GameId用于角色分配阶段匹配；为空退回Name，展示名可独立于游戏名。"
+    },
+    {
+      "id": "R15",
+      "title": "设计器XAML",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf/Views/Windows/FrontedDesignerWindow.xaml",
+      "finding": "图层、InteractionLayer、属性区、保存按钮均为真实控件；画布交互不是标准列表操作。"
+    },
+    {
+      "id": "R16",
+      "title": "独立预览数据",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/FrontedDesigner/DesignerPreviewSharedDataService.cs",
+      "finding": "HomeTeam/AwayTeam、幸运儿/厂长、Player1–5与预览比分是固定独立数据。"
+    },
+    {
+      "id": "R17",
+      "title": "节点连接交互",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf/Views/FrontedDesigner/GraphEditor/FrontedNodeGraphEditorView.xaml.cs",
+      "finding": "端口CaptureMouse、拖拽、Thumb、图表坐标；不能假设UIA可直接Connect。"
+    },
+    {
+      "id": "R18",
+      "title": "节点预览上下文",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/FrontedDesigner/GraphEditor/FrontedNodeGraphEditorViewModel.Preview.cs",
+      "finding": "创建的GraphExecutionContext没有事件payload；Event条件图会提示缺上下文。"
+    },
+    {
+      "id": "R19",
+      "title": "真实内置选择动画",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/FrontedBehaviors/BpWindow.behaviors.json",
+      "finding": "SurPick0过渡由Selection.CharacterPick+Sur/0过滤；内置500ms裁切/300ms透明度、引导呼吸循环均为产品自身行为。"
+    },
+    {
+      "id": "R20",
+      "title": "实际布局与绑定",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/FrontedLayouts/BpWindow.json",
+      "finding": "1440×810，SurPick0为Left0/Top616/141×161；SurTeamName内容来自TextBinding。"
+    },
+    {
+      "id": "R21",
+      "title": "ProductTour默认沙盒",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf.ProductTour/ProductTourServiceCollectionExtensions.cs",
+      "finding": "TryAddSingleton注册NoOpGameTutorialSandboxService；没有可直接复用的真实教学比赛初始化沙盒。"
+    },
+    {
+      "id": "R22",
+      "title": "教程目标查找",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf.ProductTour/TargetElementFinder.cs",
+      "finding": "可借鉴名字/Tag/VisualTree/BringIntoView找元素，但教程系统不是外部UIA驱动或录像器。"
+    },
+    {
+      "id": "R23",
+      "title": "已有窗口捕获",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/WindowCaptureService.cs",
+      "finding": "WGC/BitBlt、窗口枚举、最新帧缓存与预览；GetCurrentFrame非视频编码/alpha导出接口。"
+    },
+    {
+      "id": "R24",
+      "title": "插件真实扩展点",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf.ExamplePlugin/ExamplePlugin.cs",
+      "finding": "注册后台、XAML窗口、v3布局窗口、控件、行为事件和DI；不是运行时热加载。"
+    },
+    {
+      "id": "R25",
+      "title": "Web Renderer插件",
+      "path": "../../neo-bpsys-wpf/Built-inPlugins/neo-bpsys-wpf.WebRenderer/WebRendererPlugin.cs",
+      "finding": "管理页、sidecar、状态发布与过渡装饰器；实验性，WPF仍持有业务提交。"
+    },
+    {
+      "id": "R26",
+      "title": "设计器交互与保存规范",
+      "path": "../../neo-bpsys-wpf/docs/frontend/fronted-designer-editor.md",
+      "finding": "TextBinding、几何、保存后重载、独立预览；结合源码核对。"
+    },
+    {
+      "id": "R27",
+      "title": "实际能力边界",
+      "path": "../../neo-bpsys-wpf/docs/known-limitations-and-roadmap.md",
+      "finding": "未实现地图/天赋识别与自动切屏；Queue/AllowParallel/AutoReverse不能仅凭枚举宣传。"
+    },
+    {
+      "id": "R28",
+      "title": "用户指南与视觉参考",
+      "path": "../../neo-bpsys-docs-next/src/user-guide/advanced/v3-designer.md",
+      "finding": "真实布局、绑定与节点图参考；截图不当成当前运行验证。"
+    },
+    {
+      "id": "R29",
+      "title": "顶部下一局的UI分支",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Windows/MainWindowViewModel.cs",
+      "finding": "NextGameAsync的确认主按钮调用StartNewGameAndAdvanceToNextGame；仅重置走StartNewGame，抑制确认时也默认推进；换边仍是独立Swap命令。"
+    }
+  ],
+  "assets": [
+    {
+      "id": "A01",
+      "name": "iMeiden — Destination 原曲",
+      "category": 1,
+      "type": "音频",
+      "status": "existing",
+      "shotIds": [],
+      "windowOrPage": "无",
+      "initialState": "不改原文件",
+      "operations": [
+        "后续截取69.90–140.50秒，1倍速连续使用，最后0.8秒渐隐"
+      ],
+      "recording": {
+        "resolution": "44.1kHz双声道320kbps",
+        "fps": null,
+        "recommendedRawSeconds": 279.591474,
+        "handlesSeconds": null,
+        "cursor": "不适用"
+      },
+      "postConditions": "保留原始MP3；后续剪辑内部可解码48kHz PCM，不变速贴网格。",
+      "acquisition": {
+        "primary": "直接引用当前工作区文件",
+        "sourcePaths": [
+          "../iMeiden - Destination.mp3"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "已在本地；本阶段未核实音乐商业发布许可，发布前由项目方确认使用范围。"
+      },
+      "dependencyAssetIds": [],
+      "notes": "SHA256 a3156d124356c36636d5a599c5e9daf0bbdfd20167034bbc790e0d73b1006ca1"
+    },
+    {
+      "id": "A02",
+      "name": "产品实际图标",
+      "category": 1,
+      "type": "透明PNG",
+      "status": "existing",
+      "shotIds": [
+        "S48"
+      ],
+      "windowOrPage": "品牌尾板",
+      "initialState": "使用实际图标，不重绘",
+      "operations": [
+        "从icon.png引用，核实alpha与边缘"
+      ],
+      "recording": {
+        "resolution": "原像素，按实际尺寸评估",
+        "fps": null,
+        "recommendedRawSeconds": null,
+        "handlesSeconds": null,
+        "cursor": "无"
+      },
+      "postConditions": "保留alpha，不把小favicon放满4K。",
+      "acquisition": {
+        "primary": "源码资源提取",
+        "sourcePaths": [
+          "../../neo-bpsys-wpf/icon.png"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "无需用户采集。"
+      },
+      "dependencyAssetIds": [],
+      "notes": ""
+    },
+    {
+      "id": "A03",
+      "name": "角色、地图、天赋、背景与字体资源",
+      "category": 1,
+      "type": "透明图片 / 背景 / 字体",
+      "status": "existing",
+      "shotIds": [
+        "S04",
+        "S05",
+        "S07",
+        "S12",
+        "S13",
+        "S15",
+        "S25",
+        "S27",
+        "S28",
+        "S29",
+        "S33",
+        "S40",
+        "S41",
+        "S42",
+        "S43",
+        "S46",
+        "S47"
+      ],
+      "windowOrPage": "软件资源",
+      "initialState": "保留文件本色、透明度",
+      "operations": [
+        "提取主阵容四Sur、蜘蛛、永眠镇/红教堂、闪现和对应天赋",
+        "背景用于真实前台运行，不拼成虚构软件界面"
+      ],
+      "recording": {
+        "resolution": "原始尺寸；贴图不宣称原生4K",
+        "fps": null,
+        "recommendedRawSeconds": null,
+        "handlesSeconds": null,
+        "cursor": "无"
+      },
+      "postConditions": "透明PNG的查看器白底不烘焙进素材；字体保留来源。",
+      "acquisition": {
+        "primary": "直接引用资源目录",
+        "sourcePaths": [
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/surBig/前锋.png",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/surBig/击球手.png",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/surBig/调香师.png",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/surBig/魔术师.png",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/map/EversleepingTown.png",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/map/TheRedChurch.png",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/trait/white/Blink.png",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/bpui/",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Assets/Fonts/"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "资源已有；猎人和天赋具体文件按实际资源映射提取。"
+      },
+      "dependencyAssetIds": [],
+      "notes": "快闪优先裁真实输出，资源只做运行依赖。"
+    },
+    {
+      "id": "A04",
+      "name": "文档截图和GIF构图参考",
+      "category": 1,
+      "type": "静态截图 / GIF",
+      "status": "existing_reference_only",
+      "shotIds": [
+        "S04",
+        "S05",
+        "S09",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S34",
+        "S38"
+      ],
+      "windowOrPage": "用户文档",
+      "initialState": "非正式4K素材",
+      "operations": [
+        "参考Designer全窗、节点图、属性及地图呼吸",
+        "GIF抽样了解运动与拖动；正式片重录当前软件"
+      ],
+      "recording": {
+        "resolution": "按原尺寸，部分是小尺寸局部图",
+        "fps": null,
+        "recommendedRawSeconds": null,
+        "handlesSeconds": null,
+        "cursor": "原图有指针时保留参考"
+      },
+      "postConditions": "旧比分局部截图不能当当前标准模式；HomeTeam预览不能当MIST实战。",
+      "acquisition": {
+        "primary": "读取文档资源",
+        "sourcePaths": [
+          "../../neo-bpsys-docs-next/src/user-guide/advanced/images/V3Designer-Overview.webp",
+          "../../neo-bpsys-docs-next/src/user-guide/advanced/images/V3Designer-AnimationGraph.webp",
+          "../../neo-bpsys-docs-next/src/user-guide/advanced/images/V3Designer-AdjustControl.gif",
+          "../../neo-bpsys-docs-next/src/user-guide/advanced/images/V3Designer-AdjustZIndex.gif",
+          "../../neo-bpsys-docs-next/src/user-guide/images/MapBP-BreathingLight.gif",
+          "../../neo-bpsys-docs-next/src/user-guide/images/SmartBp-AutoRecognition.webp",
+          "../../neo-bpsys-docs-next/src/user-guide/images/ScoreSystem-ScorePageStandard.webp"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "已有，不要求用户补截图。"
+      },
+      "dependencyAssetIds": [],
+      "notes": "已查看代表性静态图与GIF四帧抽样：Map呼吸41帧/2.83秒，画布调整57帧/4.22秒，图层调整63帧/5.01秒。低帧率GIF仅作动作与构图参考。"
+    },
+    {
+      "id": "A05",
+      "name": "MIST / REEF 演示字标",
+      "category": 6,
+      "type": "透明PNG两枚",
+      "status": "planned",
+      "shotIds": [
+        "S02",
+        "S05"
+      ],
+      "windowOrPage": "队伍信息Logo",
+      "initialState": "虚构演示队，非真实战队",
+      "operations": [
+        "后续用Remotion图形导出简单M/R字标，1024方形透明底",
+        "导入软件，由实际前台显示；纸白/墨黑两色"
+      ],
+      "recording": {
+        "resolution": "1024×1024",
+        "fps": null,
+        "recommendedRawSeconds": null,
+        "handlesSeconds": null,
+        "cursor": "无"
+      },
+      "postConditions": "保留alpha，不替换产品图标。",
+      "acquisition": {
+        "primary": "后续Remotion生成，再通过既有队伍Logo导入",
+        "sourcePaths": [],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "后续代理完成，无需用户设计Logo。"
+      },
+      "dependencyAssetIds": [],
+      "notes": "本阶段只定义需求。"
+    },
+    {
+      "id": "A06",
+      "name": "统一赛事状态与布局副本",
+      "category": 3,
+      "type": "团队JSON / 软件导出Game快照 / BPUI",
+      "status": "planned",
+      "shotIds": [
+        "S02",
+        "S03",
+        "S04",
+        "S06",
+        "S09",
+        "S25",
+        "S26",
+        "S36",
+        "S37",
+        "S39"
+      ],
+      "windowOrPage": "队伍信息 / 比赛管理 / 前台管理",
+      "initialState": "DEMO-01与D0–D4；P0–P2独立",
+      "operations": [
+        "按simulatedMatch导入团队，确认4Sur/1Hun上场",
+        "用软件现有保存/导入格式导出D0–D4及D1各阶段；不猜写完整Game JSON",
+        "复制builtin为Promo-B；GameId按A23原片统一更新",
+        "ISharedDataService.NewGame保留进度与地图并克隆比分，不自动换边/推进；但顶部下一局按钮的“是”会先重置再推进，选择“仅重置”则不推进；按所用入口核对，不能重复推进",
+        "Game导入会清除暂存全局记录，D4应从连续流程生成或核验生效列表"
+      ],
+      "recording": {
+        "resolution": "数据文件",
+        "fps": null,
+        "recommendedRawSeconds": null,
+        "handlesSeconds": null,
+        "cursor": "初始化不录制"
+      },
+      "postConditions": "策划数据不是产品持久化Schema；保留软件实际导出文件。",
+      "acquisition": {
+        "primary": "优先UI导入/保存恢复；未来必要时独立演示插件在UI Dispatcher调用现有服务；本阶段不开发",
+        "sourcePaths": [
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/SharedDataService.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/CharacterSelectionService.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/MatchScoreService.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf.Core/Models/Member.cs",
+          "../../neo-bpsys-docs-next/src/user-guide/advanced/import-team-from-json.md"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "只需A23游戏来源，其余可后续准备。"
+      },
+      "dependencyAssetIds": [
+        "A03",
+        "A05"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "A07",
+      "name": "队名与上场名单母带",
+      "category": 2,
+      "type": "操作录屏",
+      "status": "capture_pending",
+      "shotIds": [
+        "S02",
+        "S03"
+      ],
+      "windowOrPage": "TeamInfoPage",
+      "initialState": "D0；前三人已上场，第四人未上场",
+      "operations": [
+        "确认雾港MIST队名",
+        "点击MIST·汐上场，保持四人顺序",
+        "额外录一次选手换序后恢复作备选"
+      ],
+      "recording": {
+        "resolution": "优先3840×2160；不足则2560×1440独立窗",
+        "fps": 60,
+        "recommendedRawSeconds": 35,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "真实鼠标"
+      },
+      "postConditions": "主窗口单独录，不拍通知；留点击前后余量。",
+      "acquisition": {
+        "primary": "FlaUI UIA3定位文本/按钮，可见操作用实际鼠标；不足用SendInput",
+        "sourcePaths": [
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Views/Pages/TeamInfoPage.xaml",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Pages/TeamInfoViewModel.cs"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "可后续模拟鼠标采集。"
+      },
+      "dependencyAssetIds": [
+        "A06"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "A08",
+      "name": "地图后台与MapV2前台母带",
+      "category": 2,
+      "type": "操作录屏 + 原生动画",
+      "status": "capture_pending",
+      "shotIds": [
+        "S04",
+        "S05",
+        "S43"
+      ],
+      "windowOrPage": "MapBpPage / MapV2Window",
+      "initialState": "D0→D1-MAP，地图引导步骤，呼吸开启",
+      "operations": [
+        "REEF禁红教堂",
+        "MIST选永眠镇，第一半REEF监管",
+        "同步记录呼吸→选定→停止→队伍/阵营标记",
+        "独立前台多留10秒选择态"
+      ],
+      "recording": {
+        "resolution": "后台3840×2160；MapV2保持1270:170窗口/1905:255画布原比例，优先录到至少2540×340像素，合入16:9成片",
+        "fps": 60,
+        "recommendedRawSeconds": 45,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "后台有，前台无"
+      },
+      "postConditions": "MapV2为横向地图条，不能按假栅格铺满16:9；透明区合成真实游戏。",
+      "acquisition": {
+        "primary": "既有地图页/引导事件；WGC或OBS按窗口记录",
+        "sourcePaths": [
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Pages/MapBpPageViewModel.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/FrontedLayouts/MapV2Window.json",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/FrontedBehaviors/MapV2Window.behaviors.json"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "后续由软件采集。"
+      },
+      "dependencyAssetIds": [
+        "A03",
+        "A05",
+        "A06"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "A09",
+      "name": "引导与当前Ban母带",
+      "category": 2,
+      "type": "后台 + 前台录屏",
+      "status": "capture_pending",
+      "shotIds": [
+        "S06",
+        "S07"
+      ],
+      "windowOrPage": "GameGuidance / BanSurPage / BpWindow",
+      "initialState": "D1-MAP→D1-BAN，G1上半",
+      "operations": [
+        "PickCamp后手动到BanSur[0,1]",
+        "祭司/先知，保留高亮、计时、前台图标",
+        "停在PickSur[0,1]供SmartBP接续"
+      ],
+      "recording": {
+        "resolution": "后台4K；前台按真实窗口等比",
+        "fps": 60,
+        "recommendedRawSeconds": 35,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "后台有，前台无"
+      },
+      "postConditions": "G1没有HunCurrentBan；不剪出监管Ban假因果。",
+      "acquisition": {
+        "primary": "既有页面点击；后台初始化可选业务服务，可见点击必须真实",
+        "sourcePaths": [
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/GameGuidanceService.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/GameRule.json",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Views/Pages/PickPage.xaml"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "无需用户手动采集。"
+      },
+      "dependencyAssetIds": [
+        "A06"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "A10",
+      "name": "SmartBP真实因果三源母带",
+      "category": 2,
+      "type": "游戏源 / 后台 / 前台动画",
+      "status": "capture_pending",
+      "shotIds": [
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S41",
+        "S42",
+        "S46"
+      ],
+      "windowOrPage": "SmartBpPage / 预览 / PickPage / BpWindow",
+      "initialState": "D1-PRE；模块/Paddle/区域就绪；前两Pick为空",
+      "operations": [
+        "选择游戏窗口或播放A23的无边框窗口；录像输入要在制作记录注明",
+        "开启自动应用、同步引导，关闭跟随页面导航；启动识别",
+        "播放前锋/击球手真实确认，等OCR和应用；保留全部等待、日志和前台轨",
+        "遵循规则完成后续Ban/Pick；天赋与未自动步骤由人工完成，完整母带保留",
+        "完整四Sur/蜘蛛后停止计时，录干净输出至少15秒"
+      ],
+      "recording": {
+        "resolution": "各源4K60优先；游戏最低1080p60；并行性能后续验证",
+        "fps": 60,
+        "recommendedRawSeconds": 150,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "启动时有；自动填入不点击；前台无"
+      },
+      "postConditions": "三源同一时码/同步标记。至少一份连续三源总览证明真实因果；高清特写可另录，不能以服务注入冒充OCR成功。前台独立图层。",
+      "acquisition": {
+        "primary": "真实SmartBP OCR + 已有WGC；正式多源录制另选OBS等；GetCurrentFrame不是成片录像器",
+        "sourcePaths": [
+          "../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/Recognition/SmartBpAutoRecognitionCoordinator.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/Recognition/SmartBpDetectedOperationApplier.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/Recognition/SmartBpReconciliationService.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/CharacterSelectionService.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/FrontedBehaviors/BpWindow.behaviors.json"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "依赖必需的A23游戏来源；此项软件后台和前台由代理采集，无需用户额外录制。"
+      },
+      "dependencyAssetIds": [
+        "A03",
+        "A06",
+        "A23"
+      ],
+      "notes": "可行性中等，未实机OCR验证；S10–S15拆同一take，允许省等待，不倒置事件。"
+    },
+    {
+      "id": "A11",
+      "name": "Designer画布、几何、图层与保存母带",
+      "category": 2,
+      "type": "操作录屏",
+      "status": "capture_pending",
+      "shotIds": [
+        "S16",
+        "S17",
+        "S18",
+        "S24"
+      ],
+      "windowOrPage": "FrontedDesignerWindow / BpWindow",
+      "initialState": "P0，激活Promo-B副本",
+      "operations": [
+        "SurPick0 Left0→4、Width141→133，保留中心和邻格",
+        "录拖动/缩放与属性更新；图层移动后恢复",
+        "主布局最终保存，保留校验与重载等待"
+      ],
+      "recording": {
+        "resolution": "3840×2160，建议系统200%或可读比例",
+        "fps": 60,
+        "recommendedRawSeconds": 80,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "真实鼠标"
+      },
+      "postConditions": "设计器与正式前台分窗；P0占位不伪装实时比赛。",
+      "acquisition": {
+        "primary": "标准按钮UIA；画布hitbox/手柄/图层用鼠标拖动，字段校准精确值",
+        "sourcePaths": [
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Views/Windows/FrontedDesignerWindow.xaml",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Windows/FrontedDesignerWindowViewModel.PropertyEditing.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/FrontedDesigner/DesignerPreviewSharedDataService.cs"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "可自动定位/鼠标模拟。"
+      },
+      "dependencyAssetIds": [
+        "A06"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "A12",
+      "name": "TextBinding实际编辑",
+      "category": 2,
+      "type": "操作录屏",
+      "status": "capture_pending",
+      "shotIds": [
+        "S19"
+      ],
+      "windowOrPage": "SurTeamName / TextBinding / Binding Browser",
+      "initialState": "P1，选中SurTeamName",
+      "operations": [
+        "打开专用TextBinding编辑",
+        "Sources中浏览选CurrentGame.SurTeam.Name",
+        "确认整个弹窗提交，停留HomeTeam；后续实际前台MIST证明绑定"
+      ],
+      "recording": {
+        "resolution": "3840×2160",
+        "fps": 60,
+        "recommendedRawSeconds": 40,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "真实鼠标"
+      },
+      "postConditions": "保留路径原文与真实弹窗，不重绘界面。",
+      "acquisition": {
+        "primary": "UIA定位TreeView和确认按钮；必须确认专用弹窗，不能只写缓冲",
+        "sourcePaths": [
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Views/Windows/FrontedBindingBrowserWindow.xaml",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Windows/FrontedDesignerWindowViewModel.PropertyEditing.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/FrontedLayouts/BpWindow.json"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "可由后续软件采集。"
+      },
+      "dependencyAssetIds": [
+        "A11"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "A13",
+      "name": "触发器、节点连线、参数与预览母带",
+      "category": 2,
+      "type": "录屏 + 原生设计器预览",
+      "status": "capture_pending",
+      "shotIds": [
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24"
+      ],
+      "windowOrPage": "BehaviorAnimationEditor / GraphEditor",
+      "initialState": "P1，SurPick0现有过渡行为",
+      "operations": [
+        "保留Selection.CharacterPick，Camp=Sur/PlayerIndex=0与原ExitGraph",
+        "用户副本EnterGraph用Start→Reset(Self/Content/All)→Set(ClipInsetLeft=100%)→Animate(100%→0%,500ms,等待)→End；不读Event字段",
+        "事前断开Set→Animate，录制真实端口拖线恢复",
+        "DurationMs改700，运行进入图预览，重置并保存图；接A11主布局保存"
+      ],
+      "recording": {
+        "resolution": "3840×2160，节点区按可读程度放大",
+        "fps": 60,
+        "recommendedRawSeconds": 150,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "真实鼠标，拖线完整"
+      },
+      "postConditions": "现有预览EventPayload为空；不能假装给内置HasNewCharacter条件注入事件。五节点图不依赖此值。",
+      "acquisition": {
+        "primary": "属性/按钮尝试UIA；节点移动和端口连接用实际鼠标，坐标基于客户区与Zoom",
+        "sourcePaths": [
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Views/FrontedDesigner/GraphEditor/FrontedNodeGraphEditorView.xaml.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/FrontedDesigner/GraphEditor/FrontedNodeGraphEditorViewModel.Preview.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/FrontedDesigner/FrontedBehaviorAnimationEditorViewModel.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/FrontedBehaviors/BpWindow.behaviors.json"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "无需用户手工连线。"
+      },
+      "dependencyAssetIds": [
+        "A11"
+      ],
+      "notes": "是真实布局编辑，不改业务代码；此阶段尚未制作。"
+    },
+    {
+      "id": "A14",
+      "name": "保存后正式前台700ms入场",
+      "category": 3,
+      "type": "前台动画录屏",
+      "status": "capture_pending",
+      "shotIds": [
+        "S25"
+      ],
+      "windowOrPage": "真实BpWindow",
+      "initialState": "D1-REPLAY与L-B；保存重载已结束",
+      "operations": [
+        "录前恢复D1但0位为空",
+        "用真实选择器或SelectSurvivorAsync(0,前锋,playAnimation:true)产生新选择",
+        "录700ms进入、新4/133几何和落定后5秒",
+        "不能在同名已提交槽位直接重选来期待动画，先确保从空变为前锋"
+      ],
+      "recording": {
+        "resolution": "优先3840×2160，16:9",
+        "fps": 60,
+        "recommendedRawSeconds": 25,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "前台无"
+      },
+      "postConditions": "正式前台与预览分开存；保留L-B版本标识。",
+      "acquisition": {
+        "primary": "现有业务服务/插件API适合复现，无演示接口则直接UI；此阶段不写工具",
+        "sourcePaths": [
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/CharacterSelectionService.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf.Core/Abstractions/Services/ICharacterSelectionService.cs"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "由后续软件或既有业务接口完成。"
+      },
+      "dependencyAssetIds": [
+        "A06",
+        "A11",
+        "A13"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "A15",
+      "name": "两套BPUI，同一赛事数据",
+      "category": 2,
+      "type": "布局切换 + 两段前台",
+      "status": "capture_pending",
+      "shotIds": [
+        "S26",
+        "S27",
+        "S28",
+        "S45"
+      ],
+      "windowOrPage": "布局包管理 / BpWindow",
+      "initialState": "D1-FULL固定；L-A与L-B均可用",
+      "operations": [
+        "激活builtin，录稳定态15秒",
+        "激活Promo-B，等待重载，录同数据稳定态15秒",
+        "记录激活按钮；每次核对队伍/角色/地图/比分/停表值一致",
+        "记录脸部、队名、比分三个匹配锚点"
+      ],
+      "recording": {
+        "resolution": "前台3840×2160，原位16:9",
+        "fps": 60,
+        "recommendedRawSeconds": 60,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "列表有，前台无"
+      },
+      "postConditions": "包切换会重载，不承诺软件内即时变形；只有两套，不假设仓库已有社区包。",
+      "acquisition": {
+        "primary": "既有BPUI复制/激活/窗口重载",
+        "sourcePaths": [
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/FrontedLayouts/",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/FrontedBehaviors/",
+          "../../neo-bpsys-wpf/docs/frontend/bpui-package-v3.md"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "基础版无需社区BPUI。"
+      },
+      "dependencyAssetIds": [
+        "A06",
+        "A11",
+        "A13",
+        "A23"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "A16",
+      "name": "BP总览干净输出",
+      "category": 2,
+      "type": "前台录屏",
+      "status": "capture_pending",
+      "shotIds": [
+        "S29"
+      ],
+      "windowOrPage": "BpOverviewWindow",
+      "initialState": "D1-FULL，同一赛事",
+      "operations": [
+        "从前台管理打开，记录稳定画面与角色行特写余量"
+      ],
+      "recording": {
+        "resolution": "BpOverview保持1132:182原比例，可按2倍像素捕获；在4K画面中等比构图",
+        "fps": 60,
+        "recommendedRawSeconds": 20,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "无"
+      },
+      "postConditions": "独立窗口，不把窗口种类称为皮肤。",
+      "acquisition": {
+        "primary": "前台管理窗口开关",
+        "sourcePaths": [
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/FrontedLayouts/BpOverviewWindow.json"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "可软件采集。"
+      },
+      "dependencyAssetIds": [
+        "A06",
+        "A03"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "A17",
+      "name": "浏览器真实输出",
+      "category": 3,
+      "type": "浏览器录屏",
+      "status": "capture_pending",
+      "shotIds": [
+        "S30"
+      ],
+      "windowOrPage": "Web Renderer管理页 / 本机render URL",
+      "initialState": "D1-FULL；插件启用重启；ASP.NET Core10 x64运行时可用",
+      "operations": [
+        "启动sidecar、确认健康与目标URL",
+        "打开BpWindow实际render URL，确认无unsupported/绑定占位",
+        "录一小段浏览器外框与真实内容；不展示LAN或手机同步"
+      ],
+      "recording": {
+        "resolution": "3840×2160/60优先；浏览器100%等比",
+        "fps": 60,
+        "recommendedRawSeconds": 25,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "无"
+      },
+      "postConditions": "浏览器字体略有差异；不能把WPF图贴入浏览器。未通过时整镜换CutSceneWindow并删实验性字幕。",
+      "acquisition": {
+        "primary": "现有实验插件及真实浏览器；此阶段不启动/配置",
+        "sourcePaths": [
+          "../../neo-bpsys-wpf/Built-inPlugins/neo-bpsys-wpf.WebRenderer/WebRendererPlugin.cs",
+          "../../neo-bpsys-wpf/Built-inPlugins/neo-bpsys-wpf.WebRenderer/Services/WebRendererSidecarService.cs",
+          "../../neo-bpsys-wpf/docs/plugin/web-renderer-experimental.md"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "后续代理处理环境依赖；不是必备主卖点。"
+      },
+      "dependencyAssetIds": [
+        "A06",
+        "A03"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "A18",
+      "name": "真实结算页与仓库备用样本",
+      "category": 4,
+      "type": "游戏录像片段 / 备用截图",
+      "status": "source_partially_available",
+      "shotIds": [
+        "S31",
+        "S32"
+      ],
+      "windowOrPage": "游戏结算界面",
+      "initialState": "主版与A23同场、同阵容",
+      "operations": [
+        "从A23取5–15秒无遮挡结算表；备用仅可用已存在样本并标明游戏结算样本"
+      ],
+      "recording": {
+        "resolution": "最低1920×1080，保留原始fps",
+        "fps": 60,
+        "recommendedRawSeconds": 15,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "优先无"
+      },
+      "postConditions": "不修改数值/字体后送入OCR；备用不冒充前段同一实战。",
+      "acquisition": {
+        "primary": "主方案A23提取，备用仓库截图",
+        "sourcePaths": [
+          "../../neo-bpsys-docs-next/src/user-guide/images/SmartBp-MatchStatisticsSample.webp"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "由A23同场结算页提取，无需额外提供；仓库已有1920×1080备用样本。"
+      },
+      "dependencyAssetIds": [
+        "A23"
+      ],
+      "notes": "备用数据143/252/7/111及猎人0/7/27/1/11写于simulatedMatch；无法从数据表推断三跑。"
+    },
+    {
+      "id": "A19",
+      "name": "赛后OCR到回填完整母带",
+      "category": 2,
+      "type": "操作录屏",
+      "status": "capture_pending",
+      "shotIds": [
+        "S32"
+      ],
+      "windowOrPage": "赛后数据页 / SmartBP入口",
+      "initialState": "D1-POST；Data点击前为空，Paddle就绪",
+      "operations": [
+        "捕获A18原始帧，点击赛后识别，等待完成",
+        "保留源角色与四行对应；录后对照原图核查Data",
+        "失败时换清晰源重试，不能API预填冒充成功"
+      ],
+      "recording": {
+        "resolution": "3840×2160",
+        "fps": 60,
+        "recommendedRawSeconds": 60,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "点击有，等待/结果静止"
+      },
+      "postConditions": "母带完整保留等待；成片仅省等待；样本窗口捕获要如实称样本。",
+      "acquisition": {
+        "primary": "现有AutoFillGameData；真实WGC捕获游戏/播放器/图片窗口",
+        "sourcePaths": [
+          "../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/SmartBpService.cs"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "已有样本可做备用演示，主版依赖A18。"
+      },
+      "dependencyAssetIds": [
+        "A06",
+        "A18"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "A20",
+      "name": "赛后数据前台",
+      "category": 2,
+      "type": "前台窗口录屏",
+      "status": "capture_pending",
+      "shotIds": [
+        "S33",
+        "S47"
+      ],
+      "windowOrPage": "GameDataWindow",
+      "initialState": "D1-POST，A19实际回填完成，比分未结算",
+      "operations": [
+        "人工显示窗口；完整干净画面与各行多录余量；S33/S47复用同take"
+      ],
+      "recording": {
+        "resolution": "3840×2160按实际画布原比例",
+        "fps": 60,
+        "recommendedRawSeconds": 30,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "无"
+      },
+      "postConditions": "独立窗口与真实透明区；人工比分不称OCR结果。",
+      "acquisition": {
+        "primary": "窗口开关与真实Data绑定",
+        "sourcePaths": [
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/FrontedLayouts/GameDataWindow.json",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf.Core/Models/PlayerData.cs"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "后续软件采集。"
+      },
+      "dependencyAssetIds": [
+        "A03",
+        "A19"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "A21",
+      "name": "ScoreV2跨半场连续母带",
+      "category": 3,
+      "type": "后台 + 比分前台录屏",
+      "status": "capture_pending",
+      "shotIds": [
+        "S34",
+        "S35",
+        "S36",
+        "S37",
+        "S38",
+        "S44"
+      ],
+      "windowOrPage": "ScorePage / ScoreGlobalWindow / ScoreSurWindow / ScoreHunWindow",
+      "initialState": "D1-POST；BO3标准模式，两半Result为null",
+      "operations": [
+        "优先在A10→A19之后不恢复快照直接连续录Score与Next，再开始Designer采集；若需导入快照，先在G1上半经真实选角服务/选择器重建四Sur及蜘蛛的暂存记录",
+        "G1上半点3跑得主3客1，记录D2",
+        "保持G1上半进度，保存并停引导；点下一局确认“是”推进G1下半，随后手动换边，保留MatchScore；若预先手动选进度，确认框必须选仅重置",
+        "初始化约定下半阵容，留第1局下半标签，点击平局得主2客2",
+        "记录两半格3/1与2/2、整局5:3、大比分主W1D0客W0D0",
+        "S34–38/S44拆同一长take，下半整场比赛明确省略"
+      ],
+      "recording": {
+        "resolution": "后台4K；ScoreGlobal保持1440:195，Sur/Hun保持480:152，独立录制后在4K画面等比构图",
+        "fps": 60,
+        "recommendedRawSeconds": 110,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "后台有，前台无"
+      },
+      "postConditions": "主客历史不随Sur/Hun交换；不混半场/Game/Match分；不使用自由模式大比分结算按钮。",
+      "acquisition": {
+        "primary": "现有ScorePage按钮；IMatchScoreService可准备状态，有鼠标镜用实际UI",
+        "sourcePaths": [
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Pages/ScorePageViewModel.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/MatchScoreService.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf.Core/Models/ScoreSystem/MatchScoreState.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/FrontedLayouts/ScoreGlobalWindow.json"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "可通过软件/既有服务完成。"
+      },
+      "dependencyAssetIds": [
+        "A06"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "A22",
+      "name": "下一局全局禁选生效",
+      "category": 3,
+      "type": "后台 + 前台母带",
+      "status": "capture_pending",
+      "shotIds": [
+        "S39",
+        "S40"
+      ],
+      "windowOrPage": "比赛管理 / PickPage全局记录 / BpWindow",
+      "initialState": "从D3连续接录，G1暂存角色仍在",
+      "operations": [
+        "从G1下半停引导，下一局确认“是”推进G2上半，再手动换回MIST求生/REEF监管；在地图页重置地图BP，再把已用永眠镇全局禁用，最后启引导；不要重复手动推进",
+        "核对规则SurGlobalBan4/HunGlobalBan1",
+        "前台Game1行四Sur与蜘蛛生效，新局当前Pick为空，保留Game1比分"
+      ],
+      "recording": {
+        "resolution": "3840×2160按原比例",
+        "fps": 60,
+        "recommendedRawSeconds": 45,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "后台有，前台无"
+      },
+      "postConditions": "优先A21连续接录；导入快照会清理暂存记录，必须检查生效列表。",
+      "acquisition": {
+        "primary": "现有Guidance/SharedData/Team记录联动；无需新功能",
+        "sourcePaths": [
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/GameGuidanceService.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/SharedDataService.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf.Core/Models/Team.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/CharacterSelectionService.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/GameRule.json"
+        ],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "后续代理通过软件完成。"
+      },
+      "dependencyAssetIds": [
+        "A06",
+        "A10",
+        "A21"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "A23",
+      "name": "同场游戏源：BP、动作、结算",
+      "category": 4,
+      "type": "游戏录像 / 可访问游戏环境",
+      "status": "external_needed",
+      "shotIds": [
+        "S01",
+        "S08",
+        "S09",
+        "S10",
+        "S14",
+        "S15",
+        "S27",
+        "S28",
+        "S30",
+        "S31",
+        "S33",
+        "S47"
+      ],
+      "windowOrPage": "第五人格自定义赛事/观战环境或原片播放窗口",
+      "initialState": "以DEMO-01阵容、永眠镇、三跑为目标；真实GameId待填",
+      "operations": [
+        "优先一份完整母带：四Sur前锋/击球手/调香师/魔术师对蜘蛛的BP确认、永眠镇、10–20秒游戏动作、三跑结算与数据表稳定10秒",
+        "如开放已登录游戏环境，后续由代理采集；用户只处理账号/组局等必要环节",
+        "已有录像若阵容不同，录前统一改整套fixture与OCR/比分/全局记录，不要求用户为了1秒镜头重打一局"
+      ],
+      "recording": {
+        "resolution": "最低1080p60，优先1440p或4K60，原始编码",
+        "fps": 60,
+        "recommendedRawSeconds": 900,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "动作/结算优先无，BP原始指针可保留"
+      },
+      "postConditions": "不加水印字幕或覆盖识别区的BPUI；保留原声同步；不后期篡改角色/队名/分数。",
+      "acquisition": {
+        "primary": "用户原片，或后续可访问游戏环境；本阶段未采集",
+        "sourcePaths": [],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": true,
+        "description": "主方案唯一硬性外部内容依赖；一次母带或环境即可，软件录屏无需用户手采。"
+      },
+      "dependencyAssetIds": [],
+      "notes": "没有有效BP源就不能证明SmartBP因果；备用须改成标明样本/手动选择演示，禁止伪造自动识别。"
+    },
+    {
+      "id": "A24",
+      "name": "可选社区BPUI",
+      "category": 5,
+      "type": "社区.bpui及资源",
+      "status": "optional_external",
+      "shotIds": [
+        "S29"
+      ],
+      "windowOrPage": "社区包实际前台",
+      "initialState": "同一D1-FULL，依赖满足",
+      "operations": [
+        "可选提供1–2套当前可导入的.bpui与作者署名要求；成功运行后替换S29，片长不变"
+      ],
+      "recording": {
+        "resolution": "4K60捕获，包内贴图保留原尺寸",
+        "fps": 60,
+        "recommendedRawSeconds": 30,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "前台无"
+      },
+      "postConditions": "缺插件占位不当成品；不承诺旧包全部兼容。",
+      "acquisition": {
+        "primary": "用户文件或可访问链接；后续通过既有包管理导入",
+        "sourcePaths": [],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "可选；基础版使用BpOverviewWindow，不必额外收集。"
+      },
+      "dependencyAssetIds": [
+        "A06"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "A25",
+      "name": "必要标题、品牌尾板与剪辑相机",
+      "category": 6,
+      "type": "Remotion平面排版 / 裁切",
+      "status": "planned",
+      "shotIds": [
+        "S02",
+        "S09",
+        "S16",
+        "S30",
+        "S48"
+      ],
+      "windowOrPage": "后续视频合成",
+      "initialState": "实际图标、字体、产品画面色",
+      "operations": [
+        "只生成演示赛事、SmartBP、Designer v3、Web Renderer · 实验性及品牌尾板文字；备用样本镜才加游戏结算样本",
+        "4K安全区横约280、纵200；标题180–240px，用途70–90px，1080p审片核读",
+        "相机只做必要裁切/缩放/锚点对齐，不重造产品UI或原生动画"
+      ],
+      "recording": {
+        "resolution": "3840×2160",
+        "fps": 60,
+        "recommendedRawSeconds": 2.1,
+        "handlesSeconds": null,
+        "cursor": "无"
+      },
+      "postConditions": "后续以frame驱动；尾板2.1秒，主标签不长期常驻；无额外粒子/科技背景。",
+      "acquisition": {
+        "primary": "下一阶段Remotion；此阶段仅需求",
+        "sourcePaths": [],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "无需用户设计或录制。"
+      },
+      "dependencyAssetIds": [
+        "A02"
+      ],
+      "notes": "未初始化Remotion项目或生成素材。"
+    },
+    {
+      "id": "A26",
+      "name": "可选历史赛事原片",
+      "category": 5,
+      "type": "真实赛事录像",
+      "status": "optional_external",
+      "shotIds": [
+        "S01"
+      ],
+      "windowOrPage": "历史比赛",
+      "initialState": "已知赛事、时间码、使用范围",
+      "operations": [
+        "可选提供10–20秒干净游戏动作，只替换S01，避开冲突队名/比分；不用于主SmartBP因果链"
+      ],
+      "recording": {
+        "resolution": "保留原分辨率fps，最低1080p优先60",
+        "fps": 60,
+        "recommendedRawSeconds": 20,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "无"
+      },
+      "postConditions": "不改队名混充同场比赛；强水印/已有叠加BPUI则不采用。",
+      "acquisition": {
+        "primary": "用户原片或授权访问文件",
+        "sourcePaths": [],
+        "feasibility": "源码调查结论；未做正式运行采集验证"
+      },
+      "userProvision": {
+        "required": false,
+        "description": "可选，基础版用A23同场动作。"
+      },
+      "dependencyAssetIds": [],
+      "notes": ""
+    }
+  ]
+}
