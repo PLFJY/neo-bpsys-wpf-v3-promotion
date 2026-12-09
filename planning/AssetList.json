@@ -1469,11 +1469,11 @@
       },
       "postConditions": "GameId逐一复核；历史全局未知不编造；自动跟随是否能通过完整流程须实测，失败不叠假状态；允许关闭引导追赶展示BP识别主能力；核对录像“亡灵”与本地“博士”的名称解析差异，不改产品代码。",
       "acquisition": {
-        "primary": "独立WPF窗口播放已有真实赛事录像；SmartBP选择WGC输入；后台与赛事前台各自独立WGC录制；已完成部分区间实机验证",
+        "primary": "PromoCapture WPF源窗口通过WGC输入SmartBP并同时独立WGC录制GAME；后台与builtin赛事前台分别录制WGC HWND，均带首帧时间及独立光标侧车。",
         "sourcePaths": [
           "../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/Recognition/SmartBpDetectedOperationApplier.cs"
         ],
-        "feasibility": "现有资源已读/已抽帧；WGC源捕获、自动识别和引导联动已实机验证部分区间；完整388.95秒识别与逐帧阵容一致性仍待复核"
+        "feasibility": "T-SMART-WGC-12三路均完成实机采集、全片解码和抽帧检查。源录像偏移100–180秒的识别实际到Game2SecondHalf/DistributeChara step7；输出前台出现心理学家×2、守墓人、机械师；角色及玩家映射仍不完整，猎手未识别，目标名单不相同。WGC动态采集实测约52.1–55.3fps，不作60个独立帧/秒宣称。剩余全视频388.95秒覆盖和角色匹配仍需后续评估。"
       },
       "dependencyAssetIds": [
         "A06",
@@ -1483,8 +1483,9 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "captureEvidence": "captures/validation/T-SMART-WGC-10-BACKEND.mkv; captures/validation/T-SMART-WGC-10-FRONT.mkv; captures/validation/T-SMART-WGC-10-BACKEND.mkv.events.json; captures/validation/T-SMART-WGC-10-BACKEND.cursor.json; captures/validation/T-SMART-WGC-10-FRONT.mkv.events.json; captures/validation/T-SMART-WGC-10-FRONT.cursor.json",
-      "captureNote": "有效的新版WGC代表性采集：后台原生1010×800、前台1440×810 FFV1/BGRA，分别独立录制并保留Alpha；录制不含鼠标图像，轨迹侧车分别记录9183/9322个实际样点与34个输入事件。视频源仅在WGC输入、识别流程确认启动后才播放。真实OCR检测并应用禁选/选角信息，BO5第2局下半引导从BanSur前进到DistributeChara（step 7）。实际识别的队员/角色与目标宣传片阵容不完全一致，且本次只覆盖源视频局部；故仍为partial_capture。旧版T-SMART-17缺光标侧车、T-SMART-WGC-08/09分别为不完整推进的诊断录制，均不得替代本take作为当前正式候选。"
+      "captureEvidence": "captures/validation/T-SMART-WGC-12-GAME.mkv; captures/validation/T-SMART-WGC-12-BACKEND.mkv; captures/validation/T-SMART-WGC-12-FRONT.mkv; captures/validation/T-SMART-WGC-12-GAME.mkv.events.json; captures/validation/T-SMART-WGC-12-GAME.cursor.json; captures/validation/T-SMART-WGC-12-BACKEND.mkv.events.json; captures/validation/T-SMART-WGC-12-BACKEND.cursor.json; captures/validation/T-SMART-WGC-12-FRONT.mkv.events.json; captures/validation/T-SMART-WGC-12-FRONT.cursor.json",
+      "captureNote": "当前三轨WGC实录，GAME、BACKEND、FRONT均完整解码并抽帧。GAME 1920×1080 H.264，158.117秒/8235帧/52.082fps；后台原生1010×800 FFV1/BGRA，157.384秒/8706帧/55.317fps；builtin前台原生1440×810 FFV1/BGRA，152.467秒/8218帧/53.900fps。三窗独立WGC首帧、events与cursor；每轨视频cursorIncluded=false，侧车各有约54–60Hz采样和34动作。真实视频从偏移100s播放80s，只有识别捕获确认后才开始。最终识别状态为Game2SecondHalf/DistributeChara(step7)，识别填入心理学家×2、守墓人、机械师；与原游戏对应及指定阵容不完全相符、歌剧演员仍空。仅验证真实识别与引导前进，A14仍partial_capture；不声称全赛事完成或无误识别。未插帧/补重复帧。",
+      "takeId": "T-SMART-WGC-12"
     },
     {
       "id": "A15",
@@ -1589,8 +1590,8 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "captureEvidence": "captures/validation/T-ANIMATION-AUTO-14.mkv",
-      "captureNote": "有效全流程自动采集。WGC HWND，1280×760，FFV1/BGRA，21.567秒，60/1帧率，完整解码；.events.json记录真实节点操作，媒体时间基于首帧时钟；.cursor.json记录1313个采样点、14个动作。抽帧确认Delay节点、Parallel.Branch2→Delay.In有效连线及预览日志；视频无鼠标指针；关闭时放弃图编辑，未保存builtin布局。旧T-ANIMATION-BUILTIN-03及AUTO-10/12/13为诊断素材。"
+      "captureEvidence": "captures/validation/T-ANIMATION-AUTO-19.mkv; captures/validation/T-ANIMATION-AUTO-19.mkv.events.json; captures/validation/T-ANIMATION-AUTO-19.cursor.json",
+      "captureNote": "新版时间基准录制。WGC HWND原生1280×760 FFV1/BGRA，20.934秒，1212帧完整解码，约57.896帧/秒。events和cursor以WGC首帧HostTicks为媒体零点；轨迹1273点、14动作。抽帧确认真实Delay拖拽、Parallel.Branch2→Delay.In连线及原生预览，无光标叠层。自动打开并关闭节点编辑器/Designer，放弃修改，未保存builtin布局。"
     },
     {
       "id": "A17",
@@ -1906,10 +1907,11 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "captureEvidence": "captures/validation/T-POST-WGC-02-SOURCE.mkv; captures/validation/T-POST-WGC-02-BACKEND.mkv; captures/validation/T-POST-WGC-02-FRONT.mkv; captures/validation/T-POST-WGC-02-SOURCE.mkv.events.json; captures/validation/T-POST-WGC-02-SOURCE.cursor.json; captures/validation/T-POST-WGC-02-BACKEND.mkv.events.json; captures/validation/T-POST-WGC-02-BACKEND.cursor.json; captures/validation/T-POST-WGC-02-FRONT.mkv.events.json; captures/validation/T-POST-WGC-02-FRONT.cursor.json",
-      "captureNote": "同次场景分别录制真实输入截图WGC HWND源、后台WGC HWND和builtin GameDataWindow前台WGC HWND，并按各自UTC/单调时钟事件侧车关联；三个视频均禁用光标绘制。SOURCE 1920×1080 H.264、118.584秒、6992帧、58.962FPS；BACKEND原生1010×800 H.264、40.717秒、2354帧、57.814FPS；FRONT原生1440×810 FFV1/BGRA、13.017秒、749帧、57.540FPS；全片均完整解码。真实OCR识别48行文字和5个玩家/角色重建结果，蜘蛛/医生等存在原始误识，部分列为空。最终GameDataWindow只展示到监管者Gr mlx的数值，求生者表格仍空；分镜仅快速呈现真实过程及该可见结果，不宣称全表正确或完整回填。旧T-POST-RECORD-08和T-POST-WGC-FRONT-OVER-SOURCE为无新版光标侧车/未同步的历史材料，不再用作S40/S41候选。",
-      "plannedTakeId": "T-POST-WGC-02",
-      "takeId": "T-POST-WGC-02"
+      "captureEvidence": "captures/validation/T-POST-WGC-03-SOURCE.mkv; captures/validation/T-POST-WGC-03-BACKEND.mkv; captures/validation/T-POST-WGC-03-FRONT.mkv; captures/validation/T-POST-WGC-03-SOURCE.mkv.events.json; captures/validation/T-POST-WGC-03-SOURCE.cursor.json; captures/validation/T-POST-WGC-03-BACKEND.mkv.events.json; captures/validation/T-POST-WGC-03-BACKEND.cursor.json; captures/validation/T-POST-WGC-03-FRONT.mkv.events.json; captures/validation/T-POST-WGC-03-FRONT.cursor.json",
+      "captureNote": "首帧时间基准版三轨WGC采集；全片解码通过并抽帧检查。SOURCE 1920×1080、117.184秒/6856帧/58.506fps；BACKEND原生1010×800、39.484秒/2252帧/57.036fps；FRONT原生1440×810 FFV1/BGRA、12.984秒/743帧/57.224fps。各轨首帧/UTC、events与cursor独立，可通过monotonic HostTicks映射。OCR实录48行、5行数据重建；姓名/角色有误识、部分数值为空。前台仅真实显示监管者Gr统计，求生者表为空，不得补填或声称完整识别。S40/41应使用本take新时间码，旧T-POST-WGC-02仅历史诊断。",
+      "plannedTakeId": "T-POST-WGC-03",
+      "takeId": "T-POST-WGC-03",
+      "captureStatus": "captured_partial_review"
     },
     {
       "id": "A22",
@@ -2136,8 +2138,8 @@
         "required": false,
         "description": "复用指定队伍、阵容和现有软件；无需额外提供。"
       },
-      "captureEvidence": "captures/validation/T-GUIDANCE-WGC-01-BASE.mkv; captures/validation/T-GUIDANCE-WGC-01-FRONT.mkv",
-      "captureNote": "两轨完整解码。BASE: WGC HWND 1010×800 H.264, 27.167s；FRONT: WGC HWND 1440×810 FFV1/BGRA, 26.850s。InfoBar打开2.33s、关闭4.40s；BanSur 5.64s、BanHun 13.97s、PickSur 19.19s。两轨各有.events.json和.cursor.json，按首帧单调时钟对齐；前台Alpha留白抽帧确认，视频无鼠标/Computer Use叠层；InfoBar已完整退场。"
+      "captureEvidence": "captures/validation/T-GUIDANCE-WGC-02-BASE.mkv; captures/validation/T-GUIDANCE-WGC-02-FRONT.mkv; captures/validation/T-GUIDANCE-WGC-02-BASE.mkv.events.json; captures/validation/T-GUIDANCE-WGC-02-BASE.cursor.json; captures/validation/T-GUIDANCE-WGC-02-FRONT.mkv.events.json; captures/validation/T-GUIDANCE-WGC-02-FRONT.cursor.json",
+      "captureNote": "新版首帧时间基准WGC双轨实录，完整解码和抽帧通过。BASE后台原生1010×800 H.264，27.417秒/1555帧/56.717fps；FRONT builtin透明前台原生1440×810 FFV1/BGRA，27.334秒/1554帧/56.852fps。InfoBar真实出现2.753秒、关闭4.881秒，BanSur 6.213秒、BanHun 14.776秒、PickSur 20.114秒。前台相应事件1.423、3.551、4.883、13.446、18.784秒。各轨WGC首帧/HostTicks独立；轨迹光标不进入视频。InfoBar正常入场、停留、关闭退场；结束无残留。抽帧未见系统/Codex光标或其他覆盖。"
     },
     {
       "id": "A27",
@@ -2171,16 +2173,16 @@
           "tools/PromoCapture/StartupMatte.cs",
           "tools/PromoCapture/Recording.cs"
         ],
-        "feasibility": "两段真实应用启动采集均使用WGC显示器源、进程启动前开录、默认后台1010×800且不含鼠标。T-STARTUP-04：1920×1080、15.7秒、86帧，Splash/后台切换及后段Loading Failed，只作旧诊断候选。T-STARTUP-05：1920×1080 H.264、17.25秒、95帧，WGC窗口创建前录制成功；抽帧看到黑底、原生Splash、默认后台稳定画面，无桌面/鼠标覆盖。事件日志标记窗口出现；媒体非恒定60个新帧/秒，仍为启动动画候选而非验收母带。对应events/cursor侧车与真实素材均在captures/validation。"
+        "feasibility": "T-STARTUP-11为真实软件启动WGC候选：开录后再启动进程，保留Splash、默认尺寸后台和短暂稳定画面，无桌面/光标覆盖。130帧/17.15秒完整解码；Splash动态片段55帧/1.05秒，接近60fps但最大间隔66ms；全片VFR均值7.58仅由大量静止帧不重复造成，不可将其当独帧稳定度。保持额外候选且不调整52镜时间轴。使用STARTUP隔离profile隐藏更新提示，不修改正式应用设置。"
       },
       "dependencyAssetIds": [],
       "userProvision": {
         "required": false,
         "description": "使用产品现有启动动画，无需外部资源。"
       },
-      "captureEvidence": "captures/validation/T-STARTUP-05.mkv",
-      "takeId": "T-STARTUP-05",
-      "captureNote": "完整解码，WGC monitor 1920×1080 H.264，17.25秒、95帧；均值5.51帧/秒。Splash与稳定后台可见，静态重复间隔较长，不作60FPS动画验收素材。配套.events.json及.cursor.json。"
+      "captureEvidence": "captures/validation/T-STARTUP-11.mkv; captures/validation/T-STARTUP-11.mkv.events.json; captures/validation/T-STARTUP-11.cursor.json",
+      "takeId": "T-STARTUP-11",
+      "captureNote": "WGC显示器在产品进程启动前开始采集，黑色底板隔离桌面；1920×1080 H.264，17.15秒，完整解码130帧。真实Splash切至默认1010×800后台；事件、轨迹以WGC首帧为0。Splash媒体3.45–4.50秒有55帧，平均间隔19.4ms、最大66ms；全片真实VFR，静止段不填重复帧，全片均值7.58帧/秒。无指针/桌面覆盖；脚本校验旧进程并正常关闭所启进程。仅为额外候选，不改52镜时间轴。隔离profile仅折叠更新提示，无业务代码改动。"
     }
   ],
   "communityPluginSelection": {

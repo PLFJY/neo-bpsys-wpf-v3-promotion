@@ -18,20 +18,20 @@
       "rate": 1,
       "fadeOutSeconds": 0.8
     },
-    "scope": "仅策划；未初始化Remotion、未采集正式素材、未修改产品代码",
+    "scope": "Phase 2.1 automated capture validation; no Remotion implementation",
     "sourceCommits": {
       "software": "c96c04fd433a7abb2b880b353ae85dfaef732f93",
       "docs": "fce4ccac47061750d3a88efe083d851a2461acad"
     },
-    "revision": "Phase 2.1 capture review",
+    "revision": "Phase 2.1 WGC capture validation",
     "shotCount": 52,
-    "reviewChanges": "加入对局引导启动、人工下一步、计时/高亮与前台呼吸响应；保持MAIN阵容比分、SMART/POST语境及原曲连续区间。"
+    "reviewChanges": "Updated validated guidance, animation, startup and postgame takes; records use WGC-first-frame media timestamps and real recognition output."
   },
   "conventions": {
     "frameIntervals": "[startFrame,endFrameExclusive)，帧为最终权威；秒字段为可读近似",
     "paths": "相对planning目录",
     "musicSource": "所有sourceIn/out指原曲，不能当录屏源入出点",
-    "captureSource": "正式母带尚未采集；captureIn/Out为null，原录像候选范围只作定位，不能冒充精确确认帧。",
+    "captureSource": "Capture ranges are exact only where the relevant WGC event or cursor sidecar is verified; otherwise remain null pending frame review. Each HWND track has its own WGC first-frame time origin.",
     "stateDefinitions": "AssetList.json.stateDefinitions",
     "assetDefinitions": "AssetList.json.assets",
     "rate": "原生动画和关键操作1倍速",
@@ -1927,23 +1927,24 @@
         "A10",
         "A12"
       ],
-      "takeId": "T-GUIDANCE-WGC-01",
+      "takeId": "T-GUIDANCE-WGC-02",
       "takeIds": [
-        "T-GUIDANCE-WGC-01"
+        "T-GUIDANCE-WGC-02"
       ],
-      "captureInSeconds": 2.0,
-      "captureOutSeconds": 5.64,
+      "captureInSeconds": 2.753,
+      "captureOutSeconds": 6.213,
       "playbackPolicy": "真实UI操作保持1倍速；源入出点按事件时间戳定位，最终镜头可按音乐剪短。后台参考与透明前台分别取同名BASE/FRONT轨。",
       "captureTrackRangesSeconds": {
         "BASE": [
-          2.0,
-          5.64
+          2.753,
+          6.213
         ],
         "FRONT": [
-          1.04,
-          4.67
+          1.423,
+          4.883
         ]
-      }
+      },
+      "captureStatus": "captured_verified"
     },
     {
       "id": "S10",
@@ -1976,23 +1977,24 @@
         "A10",
         "A12"
       ],
-      "takeId": "T-GUIDANCE-WGC-01",
+      "takeId": "T-GUIDANCE-WGC-02",
       "takeIds": [
-        "T-GUIDANCE-WGC-01"
+        "T-GUIDANCE-WGC-02"
       ],
-      "captureInSeconds": 13.97,
-      "captureOutSeconds": 19.19,
+      "captureInSeconds": 14.776,
+      "captureOutSeconds": 20.114,
       "playbackPolicy": "真实UI操作保持1倍速；源入出点按事件时间戳定位，最终镜头可按音乐剪短。后台参考与透明前台分别取同名BASE/FRONT轨。",
       "captureTrackRangesSeconds": {
         "BASE": [
-          13.97,
-          19.19
+          14.776,
+          20.114
         ],
         "FRONT": [
-          13.0,
-          18.22
+          13.446,
+          18.784
         ]
-      }
+      },
+      "captureStatus": "captured_verified"
     },
     {
       "id": "S11",
@@ -2291,9 +2293,9 @@
         "A14",
         "A25"
       ],
-      "takeId": "T-SMART",
+      "takeId": "T-SMART-WGC-12",
       "takeIds": [
-        "T-SMART"
+        "T-SMART-WGC-12"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
@@ -2329,9 +2331,9 @@
         "A13",
         "A14"
       ],
-      "takeId": "T-SMART",
+      "takeId": "T-SMART-WGC-12",
       "takeIds": [
-        "T-SMART"
+        "T-SMART-WGC-12"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
@@ -2339,7 +2341,14 @@
       "captureCandidateSourceRangeSeconds": [
         50,
         90
-      ]
+      ],
+      "captureStatus": "captured_partial_review",
+      "captureTrackRangesSeconds": {
+        "GAME": [
+          71.824,
+          90.0
+        ]
+      }
     },
     {
       "id": "S20",
@@ -2370,13 +2379,20 @@
         "A01",
         "A14"
       ],
-      "takeId": "T-SMART",
+      "takeId": "T-SMART-WGC-12",
       "takeIds": [
-        "T-SMART"
+        "T-SMART-WGC-12"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_partial_review",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          63.795,
+          152.075
+        ]
+      }
     },
     {
       "id": "S21",
@@ -2408,9 +2424,9 @@
         "A13",
         "A14"
       ],
-      "takeId": "T-SMART",
+      "takeId": "T-SMART-WGC-12",
       "takeIds": [
-        "T-SMART"
+        "T-SMART-WGC-12"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
@@ -2418,7 +2434,14 @@
       "captureCandidateSourceRangeSeconds": [
         80,
         175
-      ]
+      ],
+      "captureStatus": "captured_partial_review",
+      "captureTrackRangesSeconds": {
+        "GAME": [
+          71.824,
+          152.075
+        ]
+      }
     },
     {
       "id": "S22",
@@ -2449,13 +2472,20 @@
         "A01",
         "A14"
       ],
-      "takeId": "T-SMART",
+      "takeId": "T-SMART-WGC-12",
       "takeIds": [
-        "T-SMART"
+        "T-SMART-WGC-12"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_partial_review",
+      "captureTrackRangesSeconds": {
+        "FRONT": [
+          71.824,
+          152.075
+        ]
+      }
     },
     {
       "id": "S23",
@@ -2487,17 +2517,17 @@
         "A13",
         "A14"
       ],
-      "takeId": "T-SMART",
-      "takeIds": [
-        "T-SMART"
-      ],
+      "takeId": null,
+      "takeIds": [],
       "captureInSeconds": null,
       "captureOutSeconds": null,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
       "captureCandidateSourceRangeSeconds": [
         210,
         230
-      ]
+      ],
+      "captureStatus": "planned",
+      "captureTrackRangesSeconds": null
     },
     {
       "id": "S24",
@@ -2528,13 +2558,13 @@
         "A01",
         "A14"
       ],
-      "takeId": "T-SMART",
-      "takeIds": [
-        "T-SMART"
-      ],
+      "takeId": null,
+      "takeIds": [],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "planned",
+      "captureTrackRangesSeconds": null
     },
     {
       "id": "S25",
@@ -2714,13 +2744,14 @@
         "A01",
         "A16"
       ],
-      "takeId": "T-ANIMATION-AUTO-14",
+      "takeId": "T-ANIMATION-AUTO-19",
       "takeIds": [
-        "T-ANIMATION-AUTO-14"
+        "T-ANIMATION-AUTO-19"
       ],
-      "captureInSeconds": 0.84,
-      "captureOutSeconds": 2.96,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "captureInSeconds": 0.88,
+      "captureOutSeconds": 3.012,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified"
     },
     {
       "id": "S30",
@@ -2751,13 +2782,14 @@
         "A01",
         "A16"
       ],
-      "takeId": "T-ANIMATION-AUTO-14",
+      "takeId": "T-ANIMATION-AUTO-19",
       "takeIds": [
-        "T-ANIMATION-AUTO-14"
+        "T-ANIMATION-AUTO-19"
       ],
-      "captureInSeconds": 2.96,
-      "captureOutSeconds": 10.56,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "captureInSeconds": 3.012,
+      "captureOutSeconds": 9.878,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified"
     },
     {
       "id": "S31",
@@ -2788,13 +2820,14 @@
         "A01",
         "A16"
       ],
-      "takeId": "T-ANIMATION-AUTO-14",
+      "takeId": "T-ANIMATION-AUTO-19",
       "takeIds": [
-        "T-ANIMATION-AUTO-14"
+        "T-ANIMATION-AUTO-19"
       ],
-      "captureInSeconds": 10.56,
-      "captureOutSeconds": 12.47,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "captureInSeconds": 9.878,
+      "captureOutSeconds": 11.795,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified"
     },
     {
       "id": "S32",
@@ -2825,13 +2858,14 @@
         "A01",
         "A16"
       ],
-      "takeId": "T-ANIMATION-AUTO-14",
+      "takeId": "T-ANIMATION-AUTO-19",
       "takeIds": [
-        "T-ANIMATION-AUTO-14"
+        "T-ANIMATION-AUTO-19"
       ],
-      "captureInSeconds": 12.47,
-      "captureOutSeconds": 17.75,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "captureInSeconds": 11.795,
+      "captureOutSeconds": 17.069,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified"
     },
     {
       "id": "S33",
@@ -3127,15 +3161,21 @@
         "A21",
         "A25"
       ],
-      "takeId": "T-POST-WGC-02",
+      "takeId": "T-POST-WGC-03",
       "takeIds": [
-        "T-POST-WGC-02"
+        "T-POST-WGC-03"
       ],
-      "captureInSeconds": 3.683,
-      "captureOutSeconds": 40.206,
+      "captureInSeconds": 4.036,
+      "captureOutSeconds": 37.47,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureTrack": "SOURCE+BACKEND",
-      "captureStatus": "captured_partial_review"
+      "captureTrack": "BACKEND",
+      "captureStatus": "captured_partial_review",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          4.036,
+          37.47
+        ]
+      }
     },
     {
       "id": "S41",
@@ -3166,15 +3206,21 @@
         "A01",
         "A21"
       ],
-      "takeId": "T-POST-WGC-02",
+      "takeId": "T-POST-WGC-03",
       "takeIds": [
-        "T-POST-WGC-02"
+        "T-POST-WGC-03"
       ],
-      "captureInSeconds": 0,
-      "captureOutSeconds": 13.017,
+      "captureInSeconds": 0.857,
+      "captureOutSeconds": 10.861,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
       "captureTrack": "FRONT",
-      "captureStatus": "captured_partial_review"
+      "captureStatus": "captured_partial_review",
+      "captureTrackRangesSeconds": {
+        "FRONT": [
+          0.857,
+          10.861
+        ]
+      }
     },
     {
       "id": "S42",

@@ -114,7 +114,12 @@ internal static class Program
                 case "activate-window":
                     NativeInput.Activate(new IntPtr(long.Parse(args[1])));
                     break;
-                case "bridge": Console.WriteLine(BridgeClient.Call(args[1],args[2],args.Length>3?args[3]:null));break;
+                case "bridge":
+                    var bridgeRoot=Path.GetFullPath(args[1]);
+                    var bridgeArgument=args.Length>3?args[3]:null;
+                    if(args[2]=="load-smartbp"&&bridgeArgument is not null)bridgeArgument=Path.GetFullPath(bridgeArgument);
+                    Console.WriteLine(BridgeClient.Call(bridgeRoot,args[2],bridgeArgument));
+                    break;
                 case "open-file":
                     using(var ui=new UiSession(int.Parse(args[1])))ui.CompleteOpenFile(args[2]);
                     break;
@@ -332,34 +337,66 @@ internal static class Program
     private static object CaptureStartup(string exe,string root,string output,int seconds)
     {
         if(seconds<1||seconds>90)throw new ArgumentOutOfRangeException(nameof(seconds),"Startup capture duration must be 1–90 seconds");
-        using var matte=new StartupMatte();
-        using var recording=new Recording(output);
-        recording.Mark("startup-matte-ready",new{bounds=matte.Bounds,capture="FFmpeg Windows Graphics Capture monitor source",cursorIncluded=false});
-        var clock=Stopwatch.StartNew();
-        var process=StartIsolatedProcess(exe,root);
-        recording.Mark("scenario",new{takeId=Path.GetFileNameWithoutExtension(output),pid=process.Id,exe,dataRoot=root,action="launch original software with its default window size and native startup animation",cursorIncluded=false});
-        NativeInput.WindowInfo? mainWindow=null;
-        var originalTopmost=false;
-        while(clock.ElapsedMilliseconds<20000&&!process.HasExited)
+        var running=FindRunningRuntimeProcessIds(exe);
+        if(running.Length>0)throw new InvalidOperationException("Startup capture requires a fresh process; close existing isolated runtime PID(s) first: "+string.Join(", ",running));
+        Process? process=null;
+        try
         {
-            mainWindow=NativeInput.Windows(process.Id).FirstOrDefault(window=>window.Title is "后台管理" or "Backend" or "Classic Backend Shell");
-            if(mainWindow is not null)
+            using var matte=new StartupMatte();
+            using var recording=new Recording(output);
+            recording.Mark("startup-matte-ready",new{bounds=matte.Bounds,capture="FFmpeg Windows Graphics Capture monitor source",cursorIncluded=false});
+            var clock=Stopwatch.StartNew();
+            process=StartIsolatedProcess(exe,root);
+            recording.Mark("scenario",new{takeId=Path.GetFileNameWithoutExtension(output),pid=process.Id,exe,dataRoot=root,action="launch original software with its default window size and native startup animation",cursorIncluded=false});
+            NativeInput.WindowInfo? mainWindow=null;
+            var originalTopmost=false;
+            while(clock.ElapsedMilliseconds<20000&&!process.HasExited)
             {
-                var hwnd=new IntPtr(mainWindow.Handle);
-                originalTopmost=NativeInput.IsTopmost(hwnd);
-                NativeInput.Topmost(hwnd,true);
-                NativeInput.Activate(hwnd);
-                break;
+                mainWindow=NativeInput.Windows(process.Id).FirstOrDefault(window=>window.Title is "后台管理" or "Backend" or "Classic Backend Shell");
+                if(mainWindow is not null)
+                {
+                    var hwnd=new IntPtr(mainWindow.Handle);
+                    originalTopmost=NativeInput.IsTopmost(hwnd);
+                    NativeInput.Topmost(hwnd,true);
+                    NativeInput.Activate(hwnd);
+                    break;
+                }
+                Thread.Sleep(100);
             }
-            Thread.Sleep(100);
+            if(mainWindow is not null)
+                recording.Mark("default-startup-window-visible",new{mainWindow.Title,mainWindow.Handle,bounds=NativeInput.WindowBounds(new IntPtr(mainWindow.Handle)),originalTopmost,temporaryTopmost=true});
+            else recording.Mark("main-window-not-observed-before-timeout",new{pid=process.Id,processExited=process.HasExited});
+            var remaining=seconds*1000-(int)clock.ElapsedMilliseconds;
+            if(remaining>0)Thread.Sleep(remaining);
+            if(mainWindow is not null)NativeInput.Topmost(new IntPtr(mainWindow.Handle),originalTopmost);
+            recording.Mark("startup-capture-complete",new{durationSeconds=seconds});
+            return new{process.Id,exe,dataRoot=root,output,durationSeconds=seconds,defaultWindowSizePreserved=true,cursorIncluded=false,capture="WGC monitor with black matte until HWND exists, then original app HWND raised without resizing",launchedProcessClosedAfterCapture=true};
         }
-        if(mainWindow is not null)
-            recording.Mark("default-startup-window-visible",new{mainWindow.Title,mainWindow.Handle,bounds=NativeInput.WindowBounds(new IntPtr(mainWindow.Handle)),originalTopmost,temporaryTopmost=true});
-        else recording.Mark("main-window-not-observed-before-timeout",new{pid=process.Id,processExited=process.HasExited});
-        var remaining=seconds*1000-(int)clock.ElapsedMilliseconds;
-        if(remaining>0)Thread.Sleep(remaining);
-        if(mainWindow is not null)NativeInput.Topmost(new IntPtr(mainWindow.Handle),originalTopmost);
-        return new{process.Id,exe,dataRoot=root,output,durationSeconds=seconds,defaultWindowSizePreserved=true,cursorIncluded=false,capture="WGC monitor with black matte until HWND exists, then original app HWND raised without resizing"};
+        finally
+        {
+            if(process is not null&&!process.HasExited)CloseSoftware(process.Id);
+            process?.Dispose();
+        }
+    }
+
+    private static int[] FindRunningRuntimeProcessIds(string exe)
+    {
+        var expected=Path.GetFullPath(exe);
+        var ids=new List<int>();
+        foreach(var candidate in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(expected)))
+        {
+            using(candidate)
+            {
+                try
+                {
+                    var path=candidate.MainModule?.FileName;
+                    if(path is not null&&string.Equals(Path.GetFullPath(path),expected,StringComparison.OrdinalIgnoreCase))ids.Add(candidate.Id);
+                }
+                catch(InvalidOperationException) { }
+                catch(System.ComponentModel.Win32Exception) { }
+            }
+        }
+        return ids.ToArray();
     }
 
     private static Process StartIsolatedProcess(string exe,string root)
@@ -405,11 +442,12 @@ internal static class Program
             {
                 using var automation=new UIA3Automation();
                 var dialog=automation.FromHandle(new IntPtr(prompt.Handle));
-                if(!dialog.Name.Contains("是否确认退出",StringComparison.Ordinal))
+                if(dialog.Name is not ("是否确认退出" or "Are you sure you want to exit?"))
                     throw new InvalidOperationException("Refusing to answer an unrelated modal while closing: "+dialog.Name);
                 if(!confirmed)
                 {
-                    var button=dialog.FindAllDescendants(cf=>cf.ByName("确认").And(cf.ByControlType(FlaUI.Core.Definitions.ControlType.Button))).Single();
+                    var buttonName=dialog.Name=="是否确认退出"?"确认":"Confirm";
+                    var button=dialog.FindAllDescendants(cf=>cf.ByName(buttonName).And(cf.ByControlType(FlaUI.Core.Definitions.ControlType.Button))).Single();
                     var bounds=button.BoundingRectangle;
                     NativeInput.Click(new Point(bounds.Left+bounds.Width/2,bounds.Top+bounds.Height/2),120,80,120);
                     confirmed=true;

@@ -19,7 +19,8 @@ internal static class SmartBpVideoScenario
         output=Path.GetFullPath(output);
         var backendOutput=output+"-BACKEND.mkv";
         var frontOutput=output+"-FRONT.mkv";
-        if(File.Exists(backendOutput) || File.Exists(frontOutput))throw new IOException("One or more WGC recording outputs already exist for: "+output);
+        var gameOutput=output+"-GAME.mkv";
+        if(File.Exists(gameOutput) || File.Exists(backendOutput) || File.Exists(frontOutput))throw new IOException("One or more WGC recording outputs already exist for: "+output);
         var playerMarker=backendOutput+".source.json";
 
         var captureHost=Path.Combine(AppContext.BaseDirectory,"PromoCapture.exe");
@@ -46,8 +47,8 @@ internal static class SmartBpVideoScenario
             var source=UiSession.Wait(()=>NativeInput.Windows(sourcePlayer.Id).SingleOrDefault(w=>w.Title.Contains("PROMO_SMARTBP_GAME_SOURCE",StringComparison.Ordinal)),"isolated SmartBP video source window",20000);
             var main=NativeInput.Windows(pid).Single(w=>w.Title is "后台管理" or "Backend" or "Classic Backend Shell");
             var mainHwnd=new IntPtr(main.Handle);
-            // Keep each visual source as an independent WGC layer. The original
-            // game video is reused by timecode, avoiding a desktop flatten pass.
+            // Keep the real game input, backend and transparent front as
+            // independent WGC layers; never flatten them through the desktop.
             NativeInput.MovePreservingSize(mainHwnd,Point.Empty);
             var sourceHwnd=new IntPtr(source.Handle);
             NativeInput.MovePreservingSize(sourceHwnd,Point.Empty);
@@ -64,12 +65,14 @@ internal static class SmartBpVideoScenario
             NativeInput.MovePreservingSize(new IntPtr(front.Handle),new Point(1200,0));
             NativeInput.Activate(mainHwnd);
 
+            using var gameRecording=new Recording(gameOutput,"h264_nvenc","gfxcapture",[source.Handle],preserveAlpha:false);
             using var recording=new Recording(backendOutput,"ffv1","gfxcapture",[main.Handle]);
             using var frontRecording=new Recording(frontOutput,"ffv1","gfxcapture",[front.Handle]);
             var setup=new
             {
                 takeId=Path.GetFileNameWithoutExtension(output),
                 shotIds=new[]{"S20","S21","S22"},
+                gameOutput,
                 backendOutput,
                 frontOutput,
                 source=video,
@@ -81,8 +84,9 @@ internal static class SmartBpVideoScenario
                 preparedState=JsonDocument.Parse(prepared).RootElement.Clone(),
                 format="1920x1080 composition; native-size alpha-preserving WGC layers"
             };
+            gameRecording.Mark("scenario-prepared",setup);
             recording.Mark("scenario-prepared",setup);
-            frontRecording.Mark("paired-wgc-front",new{backend=backendOutput,gameSource=video,videoStartSeconds=startSeconds});
+            frontRecording.Mark("paired-wgc-front",new{backend=backendOutput,gameOutput,gameSource=video,videoStartSeconds=startSeconds});
 
             using var ui=new UiSession(pid);
             ui.RequireBuiltInLayoutActive();
@@ -126,6 +130,7 @@ internal static class SmartBpVideoScenario
             using(var captureState=JsonDocument.Parse(captureStatus))
                 if(!captureState.RootElement.GetProperty("result").GetProperty("isCapturing").GetBoolean())throw new InvalidOperationException("SmartBP did not start WGC capture: "+captureStatus);
             recording.Mark("wgc-source-capture-started",new{sourceTitle=source.Title,sourceHwnd=source.Handle});
+            gameRecording.Mark("wgc-source-capture-started",new{sourceTitle=source.Title,sourceHwnd=source.Handle});
             frontRecording.Mark("smartbp-input-capture-started",new{sourceTitle=source.Title,sourceHwnd=source.Handle});
             NativeInput.Move(new Point(450,980),180);
             Thread.Sleep(1800);
@@ -133,6 +138,7 @@ internal static class SmartBpVideoScenario
             ui.Click(start);
             var confirmWindow=UiSession.Wait(()=>NativeInput.Windows(pid).SingleOrDefault(w=>w.Title=="启动自动识别"),"SmartBP start confirmation",10000);
             recording.Mark("start-confirmation-opened",new{window=confirmWindow.Title,hwnd=confirmWindow.Handle});
+            gameRecording.Mark("start-confirmation-opened",new{window=confirmWindow.Title,hwnd=confirmWindow.Handle});
             frontRecording.Mark("start-confirmation-opened",new{window=confirmWindow.Title,hwnd=confirmWindow.Handle});
             var confirmRoot=ui.Automation.FromHandle(new IntPtr(confirmWindow.Handle));
             var confirmButton=confirmRoot.FindAllDescendants(cf=>cf.ByName("确认").And(cf.ByControlType(ControlType.Button))).Single();
@@ -141,9 +147,11 @@ internal static class SmartBpVideoScenario
             NativeInput.Click(new Point(confirmBounds.Left+confirmBounds.Width/2,confirmBounds.Top+confirmBounds.Height/2),180,100,220);
             UiSession.Wait(()=>root.FindAllDescendants(cf=>cf.ByName("停止智慧 BP 识别").And(cf.ByControlType(ControlType.Button))).SingleOrDefault(x=>x.IsEnabled),"SmartBP auto recognition start",10000);
             recording.Mark("full-flow-auto-recognition-started");
+            gameRecording.Mark("full-flow-auto-recognition-started");
             frontRecording.Mark("full-flow-auto-recognition-started");
             File.WriteAllText(playerMarker+".control","play");
             recording.Mark("game-video-playback-released",new{sourceMarker=playerMarker+".state",requestedOffsetSeconds=startSeconds});
+            gameRecording.Mark("game-video-playback-released",new{sourceMarker=playerMarker+".state",requestedOffsetSeconds=startSeconds});
             frontRecording.Mark("game-video-playback-released",new{sourceMarker=playerMarker+".state",requestedOffsetSeconds=startSeconds});
             NativeInput.Activate(mainHwnd);
             NativeInput.Move(new Point(450,980),180);
@@ -151,8 +159,10 @@ internal static class SmartBpVideoScenario
             var finalState=JsonDocument.Parse(BridgeClient.Call(bridgeContext,"snapshot")).RootElement.Clone();
             var smartBpState=JsonDocument.Parse(BridgeClient.Call(bridgeContext,"smartbp-status")).RootElement.Clone();
             recording.Mark("smartbp-state-after-playback",new{match=finalState,recognition=smartBpState});
+            gameRecording.Mark("smartbp-state-after-playback",new{match=finalState,recognition=smartBpState});
             frontRecording.Mark("smartbp-state-after-playback",new{match=finalState,recognition=smartBpState});
             recording.Mark("scenario-complete");
+            gameRecording.Mark("scenario-complete");
             frontRecording.Mark("scenario-complete");
 
             void SetToggle(string name,bool desired)

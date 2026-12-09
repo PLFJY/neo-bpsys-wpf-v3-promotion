@@ -41,31 +41,31 @@ dotnet tools/PromoCapture/bin/Debug/net10.0-windows/PromoCapture.dll startup-cap
 
 ## 已验证的自动动画采集
 
-`T-ANIMATION-AUTO-14.mkv`由脚本自动打开 v3 Designer 与 builtin `BpWindow` 的 `CharacterSwapAsSource` 行为图，执行 Delay 节点拖放、`Parallel.Branch2 → Delay.In` 连线和原生预览，并在结束时放弃图编辑。视频为 WGC 单窗原生 1280×760、FFV1/BGRA、21.567 秒、60/1 帧率，已完整解码并目视抽帧核对。配套文件：
+最新重录 `T-ANIMATION-AUTO-19.mkv`由脚本自动打开 v3 Designer 与 builtin `BpWindow` 的 `CharacterSwapAsSource` 行为图，执行 Delay 节点拖放、`Parallel.Branch2 → Delay.In` 连线和原生预览，并在结束时放弃图编辑。视频为 WGC 单窗原生 1280×760、FFV1/BGRA、20.934 秒，1212帧完整解码（约57.90帧/秒）。配套文件：
 
-- `captures/validation/T-ANIMATION-AUTO-14.mkv.events.json`：事件与媒体时间轴。
-- `captures/validation/T-ANIMATION-AUTO-14.cursor.json`：屏幕/采集窗口坐标、鼠标状态和轨迹采样。
+- `captures/validation/T-ANIMATION-AUTO-19.mkv.events.json`：事件与WGC首帧媒体时间轴。
+- `captures/validation/T-ANIMATION-AUTO-19.cursor.json`：屏幕/采集窗口坐标、鼠标状态和约64Hz轨迹采样。
 
 行为模板中的卡片名称和“打开动画编辑器”按钮未完整暴露 UIA。该步骤使用 UIA 完成可访问操作，再按窗口边界和实测控件位置以 SendInput 点击；节点拖拽和连线也由真实鼠标完成。正式视频不包含鼠标图像。
 
 ## 已验证的引导双轨采集
 
-`T-GUIDANCE-WGC-01`用WGC分别录制真实后台管理窗口和builtin透明BP前台。后台素材为原生1010×800；前台为1440×810、FFV1/BGRA，Alpha抽样范围0–255。事件侧车记录InfoBar出现/关闭及BanSur、BanHun、PickSur状态；BASE和FRONT各有匹配的事件与光标轨迹文件，并通过单调时钟起点对齐。S09/S10在`planning/ShotList.json`中使用该take的分轨源时间。
+`T-GUIDANCE-WGC-02`用WGC分别录制后台管理窗口和builtin透明BP前台。后台原生1010×800，前台原生1440×810、FFV1/BGRA。新对局InfoBar真实入场、停留后关闭，记录退场；此后对局引导实际经过BanSur、BanHun、PickSur。两轨各有首帧媒体时间、事件与光标轨迹，视频无光标图像；完整解码和抽帧核对通过。S09/S10在`planning/ShotList.json`中使用该take的新分轨时间码。
 
 ## 启动动画与WGC刷新对照
 
-启动素材使用真实应用进程：`startup-capture`先打开WGC显示器捕获，再启动产品，不改变后台默认1010×800窗口大小。最新候选`captures/validation/T-STARTUP-05.mkv`为1920×1080 H.264、17.25秒、95帧，已完整解码及抽帧；显示黑底、原生Splash和稳定后台，未看到桌面或光标叠层。平均约5.51帧/秒，保留为候选、不视为60FPS母带，也不接入当前52镜时间轴；相关`.events.json`、`.cursor.json`已列入A27。
+启动素材使用真实应用进程：`startup-capture`先打开WGC显示器捕获，再启动产品，不改变后台默认1010×800窗口大小。脚本会在开录前拒绝同runtime残留实例，并在封口后正常关闭本次隔离进程。最新候选`captures/validation/T-STARTUP-11.mkv`为1920×1080 H.264、17.15秒、完整解码130帧。抽帧确认黑底→真实Splash→默认后台稳定画面；Splash动态段媒体3.45–4.50秒含55帧（平均间隔19.4ms，最大间隔66ms），全片VFR平均7.58帧/秒，低全片均值主要来自静止段没有重复填充，动态段仍有少量大间隔。视频不含指针或桌面覆盖，配套轨迹侧车。该启动片是额外候选，不接入52镜时间轴；`T-STARTUP-06`因旧实例只录到警告框，作废。
 
-窗口录制始终用WGC HWND；启动时还没有HWND，因此使用WGC显示器源。WGC窗口刷新对照发现，关闭RedrawWindow/DwmFlush后，窗口素材虽保持原生1280×760，却无法完整封口；采集器默认继续刷新窗口。无刷新诊断曾触发源选择分支错误、误捕获桌面；该错误已修复，`T-ANIMATION-AUTO-15`作废。修复后的`T-ANIMATION-AUTO-16`为正确WGC HWND画面，但仅143帧且容器截断，也只作诊断。已核对的动画母带仍为刷新开启的`T-ANIMATION-AUTO-14.mkv`。
+窗口录制始终用WGC HWND；启动时还没有HWND，因此使用WGC显示器源。采集器对目标HWND周期刷新以稳定透明静态窗口。`T-ANIMATION-AUTO-19`是当前自动动画操作母带：原生1280×760，完整解码1212帧/20.934秒，事件和轨迹已按WGC首帧重新校时。早期`T-ANIMATION-AUTO-14`仍是已核实的历史素材；AUTO-15误录整块桌面、AUTO-16容器截断，均作废。
 
 启动与刷新验证均使用真实软件，没有建立虚拟显示器或使用临时WPF Demo仿制启动画面。窗口素材按原生比例独立采集，后期再放入1920×1080主画布。
 
 ## SmartBP WGC代表性验证
 
-`T-SMART-WGC-10`将真实比赛MP4停在指定偏移，待SmartBP的WGC输入捕获和自动识别确认启动后才放行播放；后台与builtin赛事前台由两路独立WGC HWND录制。后台原生1010×800、前台1440×810，分别生成事件与鼠标轨迹侧车，视频均不烘焙系统/Codex光标。后台153.984秒、8758帧及前台149.300秒、8338帧均完整解码，平均56.876/55.847帧/秒。抽帧核对可见真实游戏选择画面、后台识别状态及前台阵容变化。隔离比赛引导从BanSur推进到DistributeChara，证明OCR/自动应用/引导联动在这段素材上工作。
+最新三轨代表性采集为`T-SMART-WGC-12`。真实比赛MP4在100秒处待命；SmartBP的WGC输入捕获、Paddle OCR及全流程自动识别确认后才放行播放。真实游戏源、后台、builtin赛事前台分别由独立WGC HWND录制；视频原生1920×1080、1010×800、1440×810，前台保留Alpha，各轨带独立事件/光标轨迹侧车。三轨完整解码：GAME 8235/158.117秒/52.082FPS，BACKEND 8706/157.384秒/55.317FPS，FRONT 8218/152.467秒/53.900FPS。抽帧确认真实游戏BP、识别后台和前台角色反馈，无鼠标或Computer Use覆盖层。引导推进到`DistributeChara`，但OCR阵容重复心理学家、猎手为空，选手映射未完整关联；A14仍为部分可用，不代表目标阵容或完整赛事无误识别。未插帧或填充重复帧。
 
 该源录像只覆盖真实比赛的一段局部，识别出的角色/队员与宣传片指定阵容不完全一致，因此A14仍标为`partial_capture`，不能作为目标阵容的正式成片素材。`T-SMART-17`是无新版游标侧车的历史验证；`T-SMART-WGC-06/08/09`是失败或未完整推进的诊断片，详见[Progress.md](tools/PromoCapture/Progress.md)和[AssetList.md](planning/AssetList.md)。演示用OCR模型只复制到被忽略的SMART隔离profile；没有改动主程序或相邻源码仓库。
 
 ## 赛后 OCR 三轨
 
-`T-POST-WGC-02`在一次自动化场景中分别以WGC捕获用户结算截图源、后台和builtin `GameDataWindow`。后台原生1010×800，结果窗原生1440×810/FFV1-BGRA；三轨各有`.events.json`与`.cursor.json`，并以事件时间戳关联。真实OCR读到48行文本并重建5行角色数据，但姓名/角色有误识，部分数值为空，结果窗当前只显示监管者统计，求生者表为空。S40展示真实识别进度，S41只快速呈现实际可见的监管者数据；资产仍标为部分可用。
+`T-POST-WGC-03`在一次自动化场景中分别以WGC捕获用户结算截图源、后台和builtin `GameDataWindow`。三轨均完整解码：SOURCE 1920×1080、117.184秒/6856帧；后台原生1010×800、39.484秒/2252帧；结果窗原生1440×810、FFV1/BGRA、12.984秒（解码检查见素材索引）。每轨有自己的首帧时间、`.events.json`与`.cursor.json`。OCR真实读到48行并重建5行，但姓名/角色有误识、数值有缺；输出窗实际只显示监管者统计，求生者表为空。S40/S41应按新版后台事件4.036–37.470秒和前台0.857–10.861秒取段；不沿用旧母带时间码，也不补造识别结果。

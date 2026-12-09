@@ -317,12 +317,12 @@ BP角色禁选自动识别、显式自动应用；引导追赶可选。地图、
 - 页面/窗口：播放器、SmartBP设置/后台、BP前台。
 - 初态：SMART-PRE；源已选，Provider可用，自动应用显式开启
 - 操作：正常1倍速播放完整388.95秒；同步留游戏/后台/前台连续证据；后台无人点击自动写入禁选；如引导停在天赋/分配步骤，单独记录必要手动介入，不能隐藏成无人值守全流程。
-- 录制：WGC分轨；后台1010×800、透明前台1440×810、游戏窗口1920×1080均按各自原生尺寸；成片再放入1920×1080/60FPS母版。完整源录像388.95秒，实际代表性验证片段`T-SMART-WGC-10`覆盖149–154秒，非全流程成片母带。
+- 录制：WGC分轨；后台1010×800、透明前台1440×810、游戏窗口1920×1080均按各自原生尺寸；成片再放入1920×1080/60FPS母版。完整用户源录像388.95秒；当前最新实录`T-SMART-WGC-12`只覆盖源100–180秒，为三路WGC链路代表性验证，不是全流程成片母带。
 - 鼠标：视频默认不包含系统光标或Computer Use覆盖；后台真实操作写入对应`.cursor.json`，游戏录像本身自带的游戏内画面内容保持原样。
 - 独立窗口/后期：GameId逐一复核；历史全局未知不编造；自动跟随是否能通过完整流程须实测，失败不叠假状态；允许关闭引导追赶展示BP识别主能力；核对录像“亡灵”与本地“博士”的名称解析差异，不改产品代码
 - 获取：独立WPF窗口播放已有真实赛事录像，SmartBP选择WGC输入；自动场景控制播放放行，后台与赛事前台各自独立WGC录制；已完成部分区间实机验证，完整388.95秒识别与逐帧阵容一致性仍待复核。
 - 现有来源：[SmartBpDetectedOperationApplier.cs](../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/Recognition/SmartBpDetectedOperationApplier.cs)
-- 新版有效代表性实录：`captures/validation/T-SMART-WGC-10-BACKEND.mkv`（1010×800）和`T-SMART-WGC-10-FRONT.mkv`（1440×810、FFV1/BGRA），各自带`.events.json`与`.cursor.json`。两窗独立WGC录制，前台保留Alpha；视频没有鼠标图像，轨迹侧车分别记录9183/9322个实际样点及34个输入事件。游戏源窗口在WGC捕获启动且自动识别确认后才播放。真实OCR检测并应用禁选/选角信息，BO5第2局下半引导从BanSur推进至DistributeChara（step 7）。本次只覆盖真实比赛录像的一个区间，识别到的具体队员/角色与目标宣传片阵容不完全一致，因此A14仍为partial_capture。
+- 新版全链路实录：`captures/validation/T-SMART-WGC-12-GAME.mkv`（WGC HWND 1920×1080 H.264，158.117秒/8235帧/52.082FPS）、`-BACKEND.mkv`（后台原生1010×800 FFV1/BGRA，157.384秒/8706帧/55.317FPS）和`-FRONT.mkv`（builtin透明前台原生1440×810 FFV1/BGRA，152.467秒/8218帧/53.900FPS），三轨全片解码通过。每轨有独立首帧/UTC/events/cursor，cursorIncluded=false、每路34个输入动作。真实比赛输入源、后台与前台分别WGC采集；SmartBP捕获和全流程识别确认后才放行源视频。抽帧确认真实BP源画面与前台角色更新。最终引导停在Game2SecondHalf/DistributeChara(step7)，OCR结果包含心理学家重复、守墓人和机械师，猎手仍空；角色/选手映射不完整且与指定宣传阵容不同。A14仍为partial_capture；约52–55fps真实帧率，不插帧，不声称完整BO5无误识别。
 - 历史/失败诊断：`T-SMART-17`真实识别曾推进共享状态，但没有鼠标轨迹侧车，不符合新版采集规范；`T-SMART-WGC-06`未能启动流程，`T-SMART-WGC-08/09`真实识别进入BanSur/PickSur但引导未完成目标推进。这些文件只留作诊断，不作为当前宣传片候选。
 - 依赖：A06, A13。
 - 用户提供：无需用户额外提供。
@@ -355,7 +355,7 @@ BP角色禁选自动识别、显式自动应用；引导追赶可选。地图、
 - 获取：UIA属性+真实端口拖拽；非代码生成动画。
 - 现有来源：[FrontedNodeGraphEditorView.xaml.cs](../../neo-bpsys-wpf/neo-bpsys-wpf/Views/FrontedDesigner/GraphEditor/FrontedNodeGraphEditorView.xaml.cs)
 - 现有来源：[FrontedNodeGraphEditorViewModel.Preview.cs](../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/FrontedDesigner/GraphEditor/FrontedNodeGraphEditorViewModel.Preview.cs)
-- 实机证据：`captures/validation/T-ANIMATION-AUTO-14.mkv`，配套`T-ANIMATION-AUTO-14.mkv.events.json`与`T-ANIMATION-AUTO-14.cursor.json`。原生WGC 1280×760 FFV1/BGRA，21.567秒，60FPS，完整解码；抽帧确认真实Delay节点、Parallel.Branch2→Delay.In连线和执行日志。事件时间基于WGC首帧媒体时钟；光标轨有1313个轨迹采样点和14个输入动作，视频本身无鼠标光标。采集自动打开窗口并关闭图编辑器/Designer，未保存builtin布局。
+- 新版实机证据：`captures/validation/T-ANIMATION-AUTO-19.mkv`及匹配的`.events.json`/`.cursor.json`。原生WGC 1280×760 FFV1/BGRA，20.934秒，1212帧完整解码，约57.896FPS；抽帧确认真实Delay节点、Parallel.Branch2→Delay.In连线和原生预览。首帧时间基准侧车记录1273个轨迹采样点、14个动作。视频不含鼠标指针；采集自动打开节点编辑器，结束关闭Designer并放弃修改，未保存builtin布局。
 - 自动化边界：行为名与“打开动画编辑器”按钮未完整暴露UIA。脚本用UIA选层/展开“动画/行为”，再按原生Designer边界与实际控件位置用SendInput点击行为卡和按钮；动画图内部继续使用真实鼠标拖拽、连线和预览。
 - 旧版`T-ANIMATION-BUILTIN-03.mkv`及`T-ANIMATION-AUTO-10/12/13`只作为历史/坐标诊断；10/12使用旧1920×1080假定坐标，13的连接落点触发端口不兼容提示，均不作为正式候选。
 - 依赖：A15。
@@ -405,7 +405,7 @@ BP角色禁选自动识别、显式自动应用；引导追赶可选。地图、
 - 获取：`T-POST`自动场景由真实结算图WGC输入SmartBP，独立WGC录制输入源、后台和结果前台；已按真实OCR识别内容做抽帧复核。
 - 现有来源：[SmartBpService.cs](../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/SmartBpService.cs)
 - 现有来源：[GameDataWindow.json](../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/FrontedLayouts/GameDataWindow.json)
-- 新版有效部分实录：`captures/validation/T-POST-WGC-02-SOURCE.mkv`、`-BACKEND.mkv`、`-FRONT.mkv`及三轨各自的`.events.json`、`.cursor.json`。真实OCR取到48行文本、5行重建，但玩家名/部分角色存在误识；GameDataWindow只显示监管者Gr mlx统计（蜘蛛33次命中等），求生者表仍空。S40/S41只快速展示可辨的真实内容，不表示全表正确或完整自动填回。旧`T-POST-RECORD-08`与`T-POST-WGC-FRONT-OVER-SOURCE`缺新版光标侧车/不同步，已从当前镜头候选移除。
+- 新版有效部分实录：`captures/validation/T-POST-WGC-03-SOURCE.mkv`、`-BACKEND.mkv`、`-FRONT.mkv`及三轨各自的`.events.json`、`.cursor.json`。SOURCE 1920×1080 117.184秒/6856帧/58.506FPS；后台原生1010×800 39.484秒/2252帧/57.036FPS；GameDataWindow原生1440×810 FFV1/BGRA 12.984秒/743帧/57.224FPS；三轨完整解码。每路使用WGC首帧媒体零点。OCR真实取到48行文本、5行重建，但姓名/部分角色误识、统计列有空值；GameDataWindow只显示监管者Gr mlx统计，求生者表仍空。S40使用BACKEND 4.036–37.470秒，S41使用FRONT 0.857–10.861秒；均已更新ShotList，未沿用旧T-POST-WGC-02时间码。
 - 依赖：A06, A20。
 - 用户提供：无需用户额外提供。
 ### A22 · 内置插件列表与秒表
@@ -455,7 +455,7 @@ BP角色禁选自动识别、显式自动应用；引导追赶可选。地图、
 - 现有来源：[MainWindow.xaml](../../neo-bpsys-wpf/neo-bpsys-wpf/Views/Windows/MainWindow.xaml)
 - 现有来源：[MainWindowViewModel.cs](../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Windows/MainWindowViewModel.cs)
 - 现有来源：[BpWindow.behaviors.json](../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/FrontedBehaviors/BpWindow.behaviors.json)
-- 实机证据：`captures/validation/T-GUIDANCE-WGC-01-BASE.mkv`与`-FRONT.mkv`，两轨均通过FFmpeg完整解码；`.events.json`与`.cursor.json`分别记录动作、媒体时间、原生边界/DPI与鼠标采样。后台1010×800 H.264 27.167秒；前台1440×810 FFV1/BGRA 26.850秒，抽帧确认Alpha留白及Wolves/Gr builtin前台。后台事件：InfoBar打开2.33秒、关闭4.40秒；推进BanSur 5.64秒、BanHun 13.97秒、PickSur 19.19秒；后期按各自轨的首帧媒体时钟匹配。InfoBar截图可读，关闭后无残留；视频不含系统/Codex光标或桌面。
+- 新版实机证据：`captures/validation/T-GUIDANCE-WGC-02-BASE.mkv`与`-FRONT.mkv`，两轨均通过完整解码。后台1010×800 H.264 27.417秒/1555帧/56.717FPS；builtin前台1440×810 FFV1/BGRA 27.334秒/1554帧/56.852FPS。InfoBar打开2.753秒、关闭4.881秒；BanSur 6.213秒、BanHun 14.776秒、PickSur 20.114秒。前台相应事件为1.423、3.551、4.883、13.446、18.784秒。按各WGC轨首帧HostTicks对齐；InfoBar原生入场与退场完整、关闭后无残留，帧中无鼠标或Computer Use覆盖。
 - 依赖：A06, A10, A12。
 - 用户提供：复用指定队伍、阵容和现有软件；无需额外提供。
 
@@ -470,7 +470,7 @@ BP角色禁选自动识别、显式自动应用；引导追赶可选。地图、
 - 鼠标：视频中排除系统/Codex光标；逐帧轨迹另存。
 - 独立窗口/后期：WGC监视器源仅用于窗口创建前的启动阶段；显示器全屏纯黑底遮住其它桌面内容，软件窗口出现后临时置顶且不改尺寸。
 - 获取：`dotnet run --project tools/PromoCapture -- scenario T-STARTUP .capture/runtime/neo-bpsys-wpf.exe .capture/environments/STARTUP captures/validation/T-STARTUP-XX.mkv 18`。
-- 状态：启动素材 `T-STARTUP-05.mkv` 是额外候选，不改52镜时间轴。真实隔离进程启动前先开WGC显示器捕获，后台默认尺寸1010×800；1920×1080、17.25秒、95帧，完整解码。抽帧确认黑底、软件原生Splash和默认后台稳定画面，画面未见桌面、Codex或光标覆盖；事件侧车记录实际窗口出现时刻。素材存在较长重复静态画面，时间戳不满足独帧60FPS，仍不能作为已验收母带。配套 `.events.json` 与 `.cursor.json`。旧 `T-STARTUP-04`后段出现“Loading Failed”，仅诊断；`T-STARTUP-01`含Codex桌面背景，也仅诊断。
+- 状态：启动素材 `T-STARTUP-11.mkv` 是额外候选，不改52镜时间轴。真实隔离进程启动前先开WGC显示器捕获，后台默认尺寸1010×800；1920×1080 H.264、17.15秒、130帧，完整解码。抽帧确认黑底→真实Splash→后台稳定画面，未见桌面或指针覆盖；Splash动态段3.45–4.50秒含55帧，平均19.4ms、最大66ms。全片VFR解码均值7.58帧/秒，静止段不重复填帧；动态片段接近60fps但仍有少量间隔，因此只列额外候选。隔离STARTUP配置仅折叠主页更新说明，未修改发行设置。脚本拒绝已有同runtime进程，并在录制后正常关闭本次进程。配套 `.events.json` 与 `.cursor.json`。旧 `T-STARTUP-06`只捕获“程序已在运行”警告框；`T-STARTUP-04`后段有“Loading Failed”；`T-STARTUP-01`含Codex桌面背景，均仅诊断。
 - 用户提供：无需额外提供。
 
 ## 3. 现有业务服务/DI/插件入口初始化或触发

@@ -221,3 +221,23 @@
 - `T-SMART-WGC-10`的业务快照由Game2SecondHalf / BanSur推进至step 7 / DistributeChara，确认了WGC源捕获、Paddle OCR、自动应用和引导联动。录像源的实际角色/队员不等于目标宣传片阵容；部分映射与MAIN指定选手不完全一致，不能作为目标阵容的最终出镜母带或宣称全388秒赛事无缝识别。A14仍为`partial_capture`。
 - `T-SMART-WGC-08`（95秒偏移、45秒窗口）完成WGC双轨和真实OCR，但引导只停在BanSur，诊断；`T-SMART-WGC-09`（100秒偏移、60秒窗口）阶段识别仍有时序偏差、引导未推进至目标终点，诊断；`T-SMART-WGC-06`有OCR未就绪/源捕获未就绪弹窗，诊断。较早的`T-SMART-17`曾推进到DistributeChara，但无新版光标侧车，归档为历史验证。均由A14明确标注，不再默认作为正式候选。
 - 抽帧核对文件：`captures/validation/SMART10-BACKEND-70.png`、`SMART10-BACKEND-120.png`、`SMART10-FRONT-70.png`、`SMART10-FRONT-120.png`。输出记录全部使用原生HWND尺寸；1920×1080只用于母版和WGC显示器参考轨。
+
+## 启动素材复采与事件/轨迹时间基准修正（2026-12-10）
+
+- 复核启动母带时间戳时发现，先前将首条FFmpeg `-progress`报告当成首帧时刻，会令事件和游标时间整体提前；`T-STARTUP-09`后台可见事件旧值为媒体-0.03秒，但抽帧稳定后台实际约在第4秒。现`Recording`、`CursorTimeline`统一以FFmpeg进程启动单调时钟为媒体零点，progress时刻/时间仅保存为诊断值。新`T-STARTUP-10`侧车记录后台出现媒体3.754秒，抽帧第4秒已经稳定显示后台，映射相符。旧录制侧车未追溯重写；新采集才应用修正。
+- 启动采集第一次二次运行`T-STARTUP-06`发现脚本遗留了上次启动进程，输出只包含“程序已在运行”警告，列为失败诊断。已修改`startup-capture`：开录前检测同runtime残留进程并中止；录制封口后按产品正常退出流程关闭本次进程。`close`现在识别精确中文及英文退出确认文本，不会响应其它模态窗口。T-STARTUP-10运行回传`launchedProcessClosedAfterCapture=true`，进程PID在检查时已退出。
+- 为稳定首页外观，仅在忽略的`.capture/environments/STARTUP-TAKE/AppData/Config.json`把`ShowAfterUpdateTip`设为false，折叠首页更新说明（其中有远端`Loading Failed`文本）；没改产品源码/正常安装配置。新候选`captures/validation/T-STARTUP-10.mkv`是WGC显示器1920×1080 H.264、18.95秒、138帧，完整解码；抽帧验证黑底→原生Splash→原生1010×800后台稳定画面，未见桌面或光标覆盖。Splash动画主体约媒体3–4秒，按PTS保留VFR，全片7.28个解码帧/秒；尚未达到“稳定60个独立动态帧/秒”验收，仍是额外候选，不进入52镜时间轴。关联`.events.json`、`.cursor.json`，Asset A27已切至T-STARTUP-10。
+- 时间零点修正后以真实节点拖拽场景复采`T-ANIMATION-AUTO-18.mkv`：WGC HWND原生1280×760 FFV1/BGRA、21.117秒、1229解码帧，完整解码，58.20个解码帧/秒；事件/光标侧车1275个样本、14个动作。拖拽Delay节点的光标button-down/up为媒体4.337/6.093秒，连接端口为8.509/10.259秒；抽帧时间序列显示拖入节点、完成连线及运行预览依次发生。视频元数据`cursorIncluded=false`，窗口独立捕获且无Codex覆盖层。对照旧脚本的进度报告时刻，本次样本的FFmpeg进程启动与首次progress相差485.95毫秒；侧车不再用该progress延迟推移媒体零点。
+- `dotnet build tools/PromoCapture/PromoCapture.csproj --no-restore`通过，0警告/0错误。启动与动画两段均用`ProbeRecording.ps1`完整解码并实际查看抽帧；旧52镜没有因此盲目重录。
+
+## WGC全链路采集复核与素材索引更新（2026-12-10）
+
+- 采集工具现将WGC首个实际视频帧作为每条媒体自己的0秒。`Recording`在输出视频滤镜中以`showinfo`取得首帧HostTicks；events/cursor仍保留FFmpeg启动单调时钟作诊断，首帧前动作可为负媒体秒。每个窗口独立录制时必须以各自`firstVideoFrameHostTicks`和UTC映射，不能直接对齐两个文件的媒体秒。`CursorTimeline`标签已改为首帧时间基准。
+- 常规产品窗口不统一缩放或最大化；录制文件使用WGC HWND原生尺寸。启动时目标HWND尚不存在，使用启动前已经运行的WGC显示器捕获并在黑底上保留真实软件窗口。没有建立虚拟显示器，也没有制作仿制启动画面的WPF Demo。FFmpeg video/screenshot输入仅使用`gfxcapture`；系统鼠标绘制关闭。真实鼠标操作继续用SendInput/UIA，独立轨迹记录在`.cursor.json`。
+- 启动候选`T-STARTUP-11.mkv`：真实软件进程、WGC显示器、1920×1080 H.264、17.150秒/130帧，全片完整解码。抽帧确认黑底→产品Splash→默认1010×800后台，无桌面/光标叠层。Splash媒体3.450–4.500秒采到55帧，平均帧间隔19.4ms、最大66ms；全片VFR均值7.58帧/秒主要因为静止段未填重复帧。启动段动态接近60fps但仍有间隔，保留额外候选，不改52镜时间轴。新脚本拒绝同runtime残留进程并在收尾正常关闭本次启动进程。隔离STARTUP profile仅折叠更新提示；不改正常配置或产品代码。
+- 动画母带更新为`T-ANIMATION-AUTO-19.mkv`：真实自动打开Designer与动画图，拖入Delay、连接`Parallel.Branch2→Delay.In`并运行预览。WGC HWND 1280×760 FFV1/BGRA，20.934秒/1212帧，完整解码，约57.896FPS。抽帧及事件/动作顺序核对通过；`.cursor.json`1273采样、14动作，视频无光标。S29–S32已改用新首帧时间码；退出时放弃编辑，没有保存builtin布局。
+- 引导母带更新为`T-GUIDANCE-WGC-02`。两路WGC HWND分别为后台1010×800 H.264、27.417秒/1555帧/56.717FPS，以及builtin前台1440×810 FFV1/BGRA、27.334秒/1554帧/56.852FPS；完整解码与抽帧核验通过。InfoBar真实入场、停留及UIA关闭退场：后台打开2.753秒、关闭4.881秒；其后BanSur 6.213秒、BanHun 14.776秒、PickSur 20.114秒。前台事件按自己的首帧分别为1.423、3.551、4.883、13.446、18.784秒。视频无鼠标/Computer Use图像，轨迹侧车保留真实操作。S09/S10与Asset A26已切到该母带新范围。
+- 赛后识别新版`T-POST-WGC-03`：SOURCE WGC HWND 1920×1080 H.264、117.184秒/6856帧/58.506FPS；BACKEND原生1010×800 H.264、39.484秒/2252帧/57.036FPS；FRONT原生1440×810 FFV1/BGRA、12.984秒/743帧/57.224FPS；三轨全片完整解码并目视抽帧。`.events/.cursor`各以本轨WGC首帧起算。真实OCR为48行文本、5行角色数据；玩家名/部分角色错误，数值缺失。结果窗实际展示Gr监管者蜘蛛统计，求生者表为空。S40改为BACKEND 4.036–37.470秒，S41为FRONT 0.857–10.861秒；ShotList/Storyboard/AssetList均更新，不复用旧`T-POST-WGC-02`的时间码，不伪造识别完整。
+- SmartBP场景`SmartBpVideoScenario`新增独立`-GAME.mkv` WGC HWND输出，使真实输入游戏源与后台、builtin透明前台分别留轨，三轨都有独立首帧、events、cursor。`T-SMART-WGC-12`从用户真实录像100秒偏移开始播放80秒。GAME 1920×1080 H.264、158.117秒/8235帧/52.082FPS；BACKEND原生1010×800 FFV1/BGRA、157.384秒/8706帧/55.317FPS；FRONT原生1440×810 FFV1/BGRA、152.467秒/8218帧/53.900FPS，三轨完整解码。GAME文件媒体时间71.824秒标记实际放行播放；源时间100–180秒，先等待识别准备，故游戏媒体与源视频时间按`.source.json.state`/events映射。三轨均`cursorIncluded=false`，每轨有约54–60Hz样本和34个输入动作。抽帧确认真实游戏Ban/Pick与前台内容变化，无系统/Codex鼠标和调试覆盖。
+- SmartBP最终真实状态是Game2SecondHalf、`DistributeChara`、step 7；自动识别推进到角色分配，但角色应用为心理学家重复、守墓人和机械师，猎手仍未识别，玩家/角色映射与指定宣传阵容不同。故A14仍是`partial_capture`，S20–S22标部分可用、保持镜头级入出点待逐帧复核；源视频210–230秒的猎手确认段未被本take覆盖，S23/S24仍计划中。不得称为完整赛事无误识别，也不把预设状态当成识别结果。
+- 三轨WGC实测动态帧数约52–57FPS，低于成片60FPS目标；保持原始时间戳，不做插帧或CFR重复帧伪装。不得将容器声明`60/1`写作60个独立新帧/秒。代表性操作、引导、前台、动画、SmartBP、POST素材均已抽帧检查，更新了根`README.md`、工具`README.md`、AssetList、ShotList和Storyboard。所有本地媒体、截图及Probe输出仍被Git忽略。

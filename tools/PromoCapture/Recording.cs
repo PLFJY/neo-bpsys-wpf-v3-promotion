@@ -1,12 +1,15 @@
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 
 namespace PromoCapture;
 
 /// <summary>Uses FFmpeg Windows Graphics Capture for window and monitor video sources.</summary>
 internal sealed class Recording : IDisposable
 {
+    private static readonly Regex FirstShowInfoFrame=new(@"\bn:\s*0\s+pts:\s*-?\d+\s+pts_time:\s*(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)",RegexOptions.CultureInvariant);
     private readonly Process? process;
     private readonly Task logTask;
     private readonly TextWriter log;
@@ -23,8 +26,10 @@ internal sealed class Recording : IDisposable
     private CursorTimeline? cursorTimeline;
     private long ffmpegStartTicks;
     private DateTimeOffset ffmpegStartedUtc;
-    private long firstFrameTicks;
-    private long firstFrameMediaMicroseconds;
+    private long firstVideoFrameTicks;
+    private long firstVideoFrameMediaMicroseconds;
+    private long firstProgressTicks;
+    private long firstProgressMediaMicroseconds;
     private CancellationTokenSource? refreshCancellation;
     private Task? refreshTask;
     private bool stopped;
@@ -55,16 +60,16 @@ internal sealed class Recording : IDisposable
             // may use H.264 to avoid very large intermediate files.
             foreach(var arg in new[]{"-f","lavfi","-i",$"gfxcapture=hwnd={windows[0]}:max_framerate=60:capture_cursor=0:output_fmt=bgra"})info.ArgumentList.Add(arg);
             info.ArgumentList.Add("-vf");info.ArgumentList.Add(preserveAlpha
-                ?"hwdownload,format=bgra,tpad=stop_mode=clone:stop_duration=2"
-                :"hwdownload,format=bgra,format=yuv420p");
+                ?"hwdownload,format=bgra,showinfo,tpad=stop_mode=clone:stop_duration=2"
+                :"hwdownload,format=bgra,format=yuv420p,showinfo");
             if(preserveAlpha)encoder="ffv1";
         }
         else if(backend=="gfxmonitor")
         {
             foreach(var arg in new[]{"-f","lavfi","-i","gfxcapture=monitor_idx=0:max_framerate=60:capture_cursor=0:output_fmt=bgra"})info.ArgumentList.Add(arg);
             info.ArgumentList.Add("-vf");info.ArgumentList.Add(desktopCrop is { } crop
-                ?$"hwdownload,format=bgra,crop={crop.Width}:{crop.Height}:{crop.X}:{crop.Y},format=yuv420p"
-                :"hwdownload,format=bgra,format=yuv420p");
+                ?$"hwdownload,format=bgra,crop={crop.Width}:{crop.Height}:{crop.X}:{crop.Y},format=yuv420p,showinfo"
+                :"hwdownload,format=bgra,format=yuv420p,showinfo");
         }
         else throw new ArgumentException("Video capture must use a WGC window handle or gfxmonitor backend");
         foreach(var arg in new[]{"-an","-c:v",encoder})info.ArgumentList.Add(arg);
@@ -75,7 +80,7 @@ internal sealed class Recording : IDisposable
         info.ArgumentList.Add(this.output);
         process=Process.Start(info) ?? throw new InvalidOperationException("FFmpeg did not start");
         ffmpegStartTicks=Stopwatch.GetTimestamp();ffmpegStartedUtc=DateTimeOffset.UtcNow;
-        logTask=Task.Run(async()=> { while(await process.StandardError.ReadLineAsync() is { } line) await log.WriteLineAsync(line); });
+        logTask=Task.Run(ReadFfmpegLog);
         progressTask=Task.Run(ReadProgress);
         cursorTimeline=new CursorTimeline(this.output,ffmpegStartedUtc,ffmpegStartTicks,windowCapture?new IntPtr(windows![0]):IntPtr.Zero);
         Mark("recording-process-started");
@@ -115,9 +120,8 @@ internal sealed class Recording : IDisposable
             refreshCancellation.Dispose();
         }
         logTask.GetAwaiter().GetResult();progressTask.GetAwaiter().GetResult();log.Dispose();
-        cursorTimeline?.Dispose(firstFrameTicks==0?null:firstFrameTicks,firstFrameTicks==0?null:firstFrameMediaMicroseconds);
-        var zeroTicks=firstFrameTicks==0?ffmpegStartTicks:firstFrameTicks;
-        if(firstFrameTicks!=0&&firstFrameMediaMicroseconds>0)zeroTicks-=firstFrameMediaMicroseconds*Stopwatch.Frequency/1_000_000;
+        cursorTimeline?.Dispose(firstVideoFrameTicks==0?null:firstVideoFrameTicks,firstVideoFrameTicks==0?null:firstVideoFrameMediaMicroseconds);
+        var zeroTicks=firstVideoFrameTicks==0?ffmpegStartTicks:firstVideoFrameTicks;
         object capture=traceOnly?new{backend=(string?)null,nativeWindowSize=(bool?)null,cursorIncluded=false,mode="trace-only",windowRefresh=(bool?)null}:new{backend=(string?)captureSource,nativeWindowSize=(bool?)windowCapture,cursorIncluded=false,mode="video",windowRefresh=windowCapture?windowRefreshEnabled:(bool?)null};
         var eventRows=events.Select(item=>new
         {
@@ -131,7 +135,7 @@ internal sealed class Recording : IDisposable
         {
             started,ended=DateTimeOffset.Now,output=traceOnly?null:output,exitCode=traceOnly?null:process?.ExitCode,
             masterCanvas=new{width=1920,height=1080,fps=60},capture,
-            timebase=new{kind="ffmpeg-process-monotonic-clock",ffmpegStartedUtc,firstVideoFrameHostTicks=firstFrameTicks==0?null:(long?)firstFrameTicks,firstVideoFrameMediaTimeMicroseconds=firstFrameTicks==0?null:(long?)firstFrameMediaMicroseconds,mediaZeroHostTicks=zeroTicks},events=eventRows
+            timebase=new{kind="wgc-first-video-frame-monotonic-clock",ffmpegStartedUtc,firstVideoFrameHostTicks=firstVideoFrameTicks==0?null:(long?)firstVideoFrameTicks,firstVideoFramePtsMicroseconds=firstVideoFrameTicks==0?null:(long?)firstVideoFrameMediaMicroseconds,timeToFirstVideoFrameMilliseconds=firstVideoFrameTicks==0?(double?)null:(firstVideoFrameTicks-ffmpegStartTicks)*1000d/Stopwatch.Frequency,firstProgressHostTicks=firstProgressTicks==0?null:(long?)firstProgressTicks,firstProgressMediaTimeMicroseconds=firstProgressTicks==0?null:(long?)firstProgressMediaMicroseconds,mediaZeroHostTicks=zeroTicks},events=eventRows
         },new JsonSerializerOptions{WriteIndented=true}));
         if(!traceOnly)process?.Dispose();
     }
@@ -144,11 +148,25 @@ internal sealed class Recording : IDisposable
         {
             if(line.StartsWith("frame=",StringComparison.Ordinal)&&long.TryParse(line.AsSpan(6).Trim(),out var frame))pendingFrame=frame;
             else if(line.StartsWith("out_time_us=",StringComparison.Ordinal)&&long.TryParse(line.AsSpan(12).Trim(),out var time))pendingTime=time;
-            else if(line.StartsWith("progress=",StringComparison.Ordinal)&&pendingFrame>0&&firstFrameTicks==0)
+            else if(line.StartsWith("progress=",StringComparison.Ordinal)&&pendingFrame>0&&firstProgressTicks==0)
             {
-                firstFrameMediaMicroseconds=pendingTime>0?pendingTime:0;
-                Interlocked.CompareExchange(ref firstFrameTicks,Stopwatch.GetTimestamp(),0);
+                firstProgressMediaMicroseconds=pendingTime>0?pendingTime:0;
+                Interlocked.CompareExchange(ref firstProgressTicks,Stopwatch.GetTimestamp(),0);
             }
+        }
+    }
+
+    private async Task ReadFfmpegLog()
+    {
+        if(process is null)return;
+        while(await process.StandardError.ReadLineAsync() is { } line)
+        {
+            await log.WriteLineAsync(line);
+            if(firstVideoFrameTicks!=0||!line.Contains("showinfo",StringComparison.Ordinal))continue;
+            var match=FirstShowInfoFrame.Match(line);
+            if(!match.Success||!double.TryParse(match.Groups[1].Value,NumberStyles.Float,CultureInfo.InvariantCulture,out var ptsSeconds))continue;
+            firstVideoFrameMediaMicroseconds=(long)Math.Round(ptsSeconds*1_000_000);
+            Interlocked.CompareExchange(ref firstVideoFrameTicks,Stopwatch.GetTimestamp(),0);
         }
     }
 

@@ -23,7 +23,7 @@ dotnet run --project tools/PromoCapture -- close <PID>
 dotnet run --project tools/PromoCapture -- restart <PID> .capture/runtime/neo-bpsys-wpf.exe .capture/environments/MAIN
 ```
 
-`inspect` 输出实际 UIA3 控件树、AutomationId、名称和屏幕坐标；不要从 XAML 名字猜定位。`launch`会校验采集runtime隔离标记和Core哈希；`restart`先正常关闭旧进程，再用同一隔离数据根重开。`T-STARTUP`先启动黑底WGC显示器录制，再启动隔离软件进程；窗口使用产品默认尺寸并收录原生启动动画。录制持续时间从启动进程时计算，启动窗口出现后只临时置顶，录制结束恢复原置顶状态。`close`和`restart`只会自动确认产品明确标为“是否确认退出”的对话框；遇到其他保存或模态对话框会报告并停止，不强制杀进程。
+`inspect` 输出实际 UIA3 控件树、AutomationId、名称和屏幕坐标；不要从 XAML 名字猜定位。`launch`会校验采集runtime隔离标记和Core哈希；`restart`先正常关闭旧进程，再用同一隔离数据根重开。`T-STARTUP`先启动黑底WGC显示器录制，再启动隔离软件进程；窗口使用产品默认尺寸并收录原生启动动画。录制持续时间从启动进程时计算，启动窗口出现后只临时置顶，录制结束恢复原置顶状态；封口后通过正常退出流程关闭本次启动进程。开录前会检查是否已有同runtime进程，若有则拒绝录制，避免只捕获“程序已在运行”提示。`close`和`restart`只自动确认产品明确标为“是否确认退出”或英文等价文案的对话框；遇到其他保存或模态对话框会报告并停止，不强制杀进程。
 
 `click <PID> id|button|content|name <value> [double]` 采用精确查找；`click-window <PID> <HWND> <selector> <value> [double]`用于多窗口应用；`button` 避免同名Button/Text歧义，`content`用于导航条内无独立AutomationId的文字，重复匹配会拒绝点击。`pointer X Y durationMs [smooth|linear|easeInOutCubic]`、`click-point X Y`、`double-click-point X Y`、`drag durationMs X,Y X,Y [...]`、`key <virtual-key> [...]`、`text <literal>` 和 `scroll <delta>`提供物理鼠标与键盘操作。窗口可用`place`/`place-window`调整；`activate-window`激活指定HWND。
 
@@ -40,7 +40,7 @@ dotnet run --project tools/PromoCapture -- screenshot <PID> captures/screenshots
 
 WGC窗口捕获与OBS窗口捕获一样指定一个已经创建的窗口HWND，能够独立录制透明前台；它不要求额外虚拟显示器。启动动画发生在目标窗口创建之前，所以`T-STARTUP`用显示器WGC先开录，再启动隔离的真实neo-bpsys进程；全屏黑底遮住其它桌面内容，产品使用原生默认窗口大小，保留实际启动动画。本阶段没有制作临时WPF仿制启动Demo，也没有把动画手工贴进视频。多窗口操作场景用黑底WGC显示器轨记录操作上下文，同时分别录制后台和透明前台HWND轨，后期按事件时间轴组合；只有需要捕获独立系统文件框等窗口时才保留显示器参考轨。
 
-每段视频写入同名`.cursor.json`。轨迹采样目标间隔约8ms，Windows调度下实测约60–65次/秒；记录系统鼠标屏幕坐标、目标窗口客户区坐标、按钮位、光标句柄、当前前台HWND与目标范围。鼠标按下/抬起、点击/双击、滚轮/拖拽以及UIA InvokePattern操作另作事件记录。时钟使用FFmpeg单调时钟，旁路报告首帧时间并保存媒体零点估计、目标HWND边界与DPI；每个视频轨有自己的时间基准，不能假设独立WGC进程的首帧时间相同。WGC录制期间仍对静态窗口请求DWM刷新，动画场景需要按实际动态帧时间与画面质量复核。
+每段视频写入同名`.cursor.json`。轨迹采样目标间隔约8ms，Windows调度下实测约60–65次/秒；记录系统鼠标屏幕坐标、目标窗口客户区坐标、按钮位、光标句柄、当前前台HWND与目标范围。鼠标按下/抬起、点击/双击、滚轮/拖拽以及UIA InvokePattern操作另作事件记录。事件、轨迹和视频共享单调时钟；FFmpeg `showinfo`捕获第一帧真实WGC主机时钟，该帧作为媒体0秒。首条`-progress`仅保留为诊断数据。每条WGC轨有独立首帧、启动时钟和UTC，配对分轨按`firstVideoFrameHostTicks`及事件时钟换算，不直接比较不同文件的媒体秒。首帧之前发生的操作可显示负媒体秒；动画帧率依实际PTS检查，不以60fps容器标称值代替。
 
 常规Scenario只将产品窗口移动到采集画布位置，不再把后台、设计器和前台窗口强制改成统一尺寸。所有来源保留产品窗口原始大小和比例，之后再放入1920×1080母版；虚拟游戏视频源按SmartBP输入要求保持其素材原生分辨率。WGC单窗不产生CFR补帧，输出按采集到的帧时间戳编码；保留动态交互真实帧率，不用重复帧冒充60FPS。
 
@@ -51,7 +51,7 @@ dotnet run --project tools/PromoCapture -- bridge .capture/environments/SMART lo
 dotnet run --project tools/PromoCapture -- scenario T-SMART <PID> .capture/environments/SMART <game-video.mp4> <source-offset-seconds> <duration-seconds> captures/validation/T-SMART-WGC-XX
 ```
 
-它会真实点击智慧BP的WGC方式、选取虚拟视频源、开启自动应用与调试日志并确认识别流程。视频源先停在指定起始时间，等WGC输入捕获和全流程识别都确认启动后才播放，避免页面准备时间消耗比赛素材。输出为`-BACKEND.mkv`（后台原生1010×800）和`-FRONT.mkv`（builtin透明赛事前台原生1440×810、BGRA）；另输出两个窗口各自的`.events.json`与`.cursor.json`。有效代表性实录`T-SMART-WGC-10`录制真实比赛录像的局部片段，识别使BO5第2局下半引导从BanSur推进到DistributeChara。该片段的识别角色/队员与宣传片目标阵容不完全一致，故当前只作SmartBP链路与采集验证，不当作目标阵容的正式镜头。不得用预设角色状态伪装识别结果。完整采集状态见`Progress.md`与`planning/AssetList.md`。
+它会真实点击智慧BP的WGC方式、选取虚拟视频源、开启自动应用与调试日志并确认识别流程。视频源先停在指定起始时间，等WGC输入捕获和全流程识别都确认启动后才播放，避免页面准备时间消耗比赛素材。输出为`-GAME.mkv`（WGC独立捕获1920×1080真实输入）、`-BACKEND.mkv`（后台原生1010×800）和`-FRONT.mkv`（builtin透明赛事前台原生1440×810、BGRA）；三窗各输出`.events.json`与`.cursor.json`，独立首帧UTC/单调时钟用来对齐。`T-SMART-WGC-12`从真实录像100秒处播放80秒：GAME 1920×1080、158.117秒/8235帧/52.082FPS；BACKEND 1010×800、157.384秒/8706帧/55.317FPS；FRONT 1440×810 FFV1/BGRA、152.467秒/8218帧/53.900FPS，三轨完整解码。识别真实推进BO5第2局下半至`DistributeChara`，前台出现识别到的角色状态。选手名未完整关联且角色/禁选来自录像中的真实局面，与宣传片指定阵容不完全相同，故仍仅作部分可用的SmartBP链路验证，不作为目标阵容母带。动态捕获帧率低于60，不插帧掩盖。不得用预设角色状态伪装识别结果。完整采集状态见`Progress.md`与`planning/AssetList.md`。
 
 演示与采集中的所有赛事BPUI输出均使用内置builtin布局。工作区提供的社区示例BPUI不激活、不录制、不用于署名镜头；包管理镜头如需演示导入导出，只使用从builtin派生的隔离包，并在赛事输出录制前恢复及核验builtin。
 
@@ -132,7 +132,7 @@ dotnet run --project tools/PromoCapture -- scenario T-ANIMATION <PID> <GRAPH-HWN
 
 ### T-POST（真实赛后截图识别）
 
-使用隔离SMART profile和已安装的中文V5 OCR模型，将用户结算截图置于独立WPF源窗口，SmartBP通过WGC读取。`T-POST`一次运行分别录制SOURCE截图输入、BACKEND操作/OCR、builtin GameDataWindow FRONT三条WGC HWND轨，输出各自`.events.json`和`.cursor.json`；不把三个窗口压成桌面录像。当前S40/S41候选`T-POST-WGC-02`的三轨已完整解码并抽帧核对。OCR真实产生48行文本与5行角色重建，但原始姓名/角色有误识、部分数据为空；前台目前只显示Gr监管者统计，求生者表仍空。只能快速展示真实可见片段，不得手填缺项或宣传成全表正确：
+使用隔离SMART profile和已安装的中文V5 OCR模型，将用户结算截图置于独立WPF源窗口，SmartBP通过WGC读取。`T-POST`一次运行分别录制SOURCE截图输入、BACKEND操作/OCR、builtin GameDataWindow FRONT三条WGC HWND轨，输出各自`.events.json`和`.cursor.json`；不把三个窗口压成桌面录像。当前S40/S41候选为新版`T-POST-WGC-03`三轨：SOURCE 1920×1080/117.184秒，BACKEND原生1010×800/39.484秒，FRONT原生1440×810/FFV1-BGRA/12.984秒，全部完整解码。OCR真实产生48行文本与5行角色重建，但原始姓名/角色有误识、部分数据为空；前台只显示Gr监管者统计，求生者表仍空。S40取BACKEND事件区间4.036–37.470秒，S41取FRONT 0.857–10.861秒；按各轨独立WGC首帧、UTC和单调时钟配对，不能复用T-POST-WGC-02旧时间码。只能快速展示真实可见片段，不得手填缺项或宣传成全表正确：
 
 ```powershell
 dotnet run --project tools/PromoCapture --no-build -- scenario T-POST <PID> .capture/environments/SMART "..\Screenshot OBS-2026-10-10 21-09-53.png" captures/validation/T-POST-WGC-XX-BACKEND.mkv captures/validation/T-POST-WGC-XX-FRONT.mkv
@@ -141,4 +141,8 @@ pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-POS
 pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-POST-WGC-XX-FRONT.mkv
 ```
 
-有效实机证据：`T-POST-WGC-02-SOURCE.mkv`（1920×1080，118.584秒）、`-BACKEND.mkv`（原生1010×800，40.717秒）和`-FRONT.mkv`（原生1440×810、FFV1/BGRA，13.017秒）。三路事件/轨迹侧车共享UTC与单调时间关系，事件标记对齐OCR启动和结果窗出现；每路视频禁用光标绘制。后台与前台分别按真实窗口帧取景。旧`T-POST-RECORD-08`/`T-POST-WGC-FRONT-OVER-SOURCE`不符合新版侧车/同步要求，只保留诊断，不再引用为正式候选。
+最新有效实录：`T-POST-WGC-03-SOURCE.mkv`（1920×1080，117.184秒，6856帧/约58.506FPS）、`-BACKEND.mkv`（原生1010×800，39.484秒，2252帧/约57.036FPS）和`-FRONT.mkv`（原生1440×810、FFV1/BGRA、12.984秒，743帧/约57.224FPS）。三路分别完整解码，配各自WGC首帧时间、UTC、`.events.json`与`.cursor.json`；每路视频禁用光标绘制。抽帧确认结果窗展示真实识别数据，保留OCR误识和空值。旧`T-POST-WGC-02`时间码不再套用至新录制；更早的`T-POST-RECORD-08`/`T-POST-WGC-FRONT-OVER-SOURCE`缺新版侧车或不同步，只保留历史诊断。
+
+### 时间基准
+
+视频、输入轨迹与业务事件统一记录单调时钟，并用FFmpeg `showinfo`捕获第一帧真实WGC主机时钟，设置该帧为媒体0秒。`firstProgressHostTicks`只作诊断，不再用于媒体零点。双轨/三轨素材分别有自己的WGC首帧时间；对齐时以`firstVideoFrameHostTicks`与事件UTC/单调时钟映射，不直接比较各文件的同名媒体秒。采集刚启动、首帧到达前发生的事件/轨迹可能具有负媒体秒数，表示它发生在文件首帧之前。`hostSecondsSinceFfmpegStart`用于诊断延迟；光标`mediaSeconds`按首帧时间换算，可与同轨媒体直接对应。

@@ -49,7 +49,7 @@ internal sealed class CursorTimeline : IDisposable
 
     public void Dispose()=>Dispose(null,null);
 
-    public void Dispose(long? firstFrameHostTicks,long? firstFrameMediaTimeMicroseconds)
+    public void Dispose(long? firstVideoFrameHostTicks,long? firstVideoFramePtsMicroseconds)
     {
         if(disposed)return;
         disposed=true;
@@ -57,9 +57,9 @@ internal sealed class CursorTimeline : IDisposable
         cancellation.Cancel();
         try{sampler.GetAwaiter().GetResult();}catch(OperationCanceledException){}
         cancellation.Dispose();
-        var zeroTicks=firstFrameHostTicks??ffmpegStartedTicks;
-        if(firstFrameHostTicks is not null&&firstFrameMediaTimeMicroseconds is not null)
-            zeroTicks-=firstFrameMediaTimeMicroseconds.Value*Stopwatch.Frequency/1_000_000;
+        // showinfo observes the first decoded WGC frame; progress reporting can
+        // be delayed for static sources and must not define the media origin.
+        var zeroTicks=firstVideoFrameHostTicks??ffmpegStartedTicks;
         TimedSample[] sampleCopy;TimedAction[] actionCopy;
         lock(gate){sampleCopy=samples.ToArray();actionCopy=actions.ToArray();}
         var targetInfo=targetWindow==IntPtr.Zero?null:NativeInput.CaptureWindowStatus(targetWindow.ToInt64());
@@ -67,17 +67,17 @@ internal sealed class CursorTimeline : IDisposable
         var dpi=NativeInput.DpiForWindow(targetWindow);
         var payload=new
         {
-            schemaVersion=1,
+            schemaVersion=2,
             media=mediaPath,
             timebase=new
             {
-                kind="ffmpeg-process-monotonic-clock",
+                kind="wgc-first-video-frame-monotonic-clock",
                 ffmpegStartedUtc,
                 ffmpegStartedMonotonicTicks=ffmpegStartedTicks,
-                firstVideoFrameHostTicks=firstFrameHostTicks,
-                firstVideoFrameMediaTimeMicroseconds=firstFrameMediaTimeMicroseconds,
+                firstVideoFrameHostTicks,
+                firstVideoFramePtsMicroseconds,
                 mediaZeroHostTicks=zeroTicks,
-                timeToFirstFrameMilliseconds=firstFrameHostTicks is null?(double?)null:(firstFrameHostTicks.Value-ffmpegStartedTicks)*1000d/Stopwatch.Frequency
+                timeToFirstVideoFrameMilliseconds=firstVideoFrameHostTicks is null?(double?)null:(firstVideoFrameHostTicks.Value-ffmpegStartedTicks)*1000d/Stopwatch.Frequency
             },
             coordinateSpace=new
             {
