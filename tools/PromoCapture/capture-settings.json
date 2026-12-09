@@ -1,0 +1,13 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "resolutionDecision": "用户在Phase 2.1指定1920x1080；优先于Phase 1原4K规划",
+  "softwareRoot": "../../../neo-bpsys-wpf",
+  "runtime": "../../.capture/runtime/neo-bpsys-wpf.exe",
+  "environmentRoot": "../../.capture/environments",
+  "captureRoot": "../../captures",
+  "layoutPackagePath": null,
+  "layoutCatalogPath": "../../data/layout-packages.json",
+  "layoutPolicy": "社区布局切换时以FFV1/BGRA录制WGC窗口，离线在中央留白叠加文件名署名；保留原生分辨率和Alpha"
+}

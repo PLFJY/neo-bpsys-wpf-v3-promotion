@@ -45,3 +45,9 @@
 *.log
 *.tmp
 *.temp
+/.capture/
+/captures/
+**/bin/
+**/obj/
+# Local source layout archives; keep their small metadata and editable JSON in Git.
+*.bpui

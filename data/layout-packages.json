@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-09",
+  "pathsRelativeTo": "data/layout-packages.json",
+  "credit": {
+    "position": "center-negative-space",
+    "marginX": 32,
+    "marginY": 24,
+    "fontSize": 24,
+    "color": "white",
+    "backing": "black@0.5",
+    "policy": "在该BPUI实际输出画面出现期间保留。署名放在画面中央留白区，两位署名完整显示，不替换成manifestAuthor。"
+  },
+  "packages": [
+    {
+      "id": "acs2sp_ui_1.0",
+      "file": "../acs2sp_ui_1.0-矢量工作室灯泡设计、林枫制作.bpui",
+      "sha256": "cfd245850eed471081c89500afbc2c3d35db51b7318c83036661730a1908f30e",
+      "name": "ACSIISP布局包 1.0（无动画）",
+      "filenameLabel": "acs2sp_ui_1.0",
+      "screenCredit": "矢量工作室灯泡设计、林枫制作",
+      "manifestAuthor": "矢量工作室",
+      "formatVersion": 3,
+      "layoutModel": "WindowCentric",
+      "creditSource": "用户明确规定文件名最后一个横杠后为画面署名；包内Author仅作来源记录",
+      "validationStatus": "archive_inspected_not_yet_imported"
+    },
+    {
+      "id": "igal_3_bpui",
+      "file": "../igal_3-安勒个德啊.bpui",
+      "sha256": "1d38a54a2ce9bbfac894e0a05976b1c3c3d7dcc0ad00ebc6468950d812dfa16a",
+      "name": "igal_3_bpui",
+      "filenameLabel": "igal_3",
+      "screenCredit": "安勒个德啊",
+      "manifestAuthor": "4679Ender",
+      "formatVersion": 3,
+      "layoutModel": "WindowCentric",
+      "creditSource": "用户明确规定文件名最后一个横杠后为画面署名；包内Author仅作来源记录",
+      "validationStatus": "archive_inspected_not_yet_imported"
+    }
+  ]
+}

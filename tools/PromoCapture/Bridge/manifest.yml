@@ -1,0 +1,7 @@
+id: promo.capture.bridge
+name: PromoCapture Development Bridge
+description: 宣传片独立配置的状态恢复与诊断，不随正式软件发行。
+entranceAssembly: PromoBridge.dll
+version: 0.1.0.0
+apiVersion: 3.0.0.0
+author: PLFJY

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RuntimeRoot>$(MSBuildThisFileDirectory)..\..\..\.capture\runtime</RuntimeRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="neo-bpsys-wpf.Core"><HintPath>$(RuntimeRoot)\neo-bpsys-wpf.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="neo-bpsys-wpf"><HintPath>$(RuntimeRoot)\neo-bpsys-wpf.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="CommunityToolkit.Mvvm"><HintPath>$(RuntimeRoot)\CommunityToolkit.Mvvm.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.Extensions.Hosting.Abstractions"><HintPath>$(RuntimeRoot)\Microsoft.Extensions.Hosting.Abstractions.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions"><HintPath>$(RuntimeRoot)\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath><Private>false</Private></Reference>
+    <None Update="manifest.yml" CopyToOutputDirectory="PreserveNewest" />
+    <PackageReference Include="System.Text.Json" Version="11.0.0" />
+    <PackageReference Include="System.Diagnostics.DiagnosticSource" Version="11.0.0" />
+  </ItemGroup>
+</Project>

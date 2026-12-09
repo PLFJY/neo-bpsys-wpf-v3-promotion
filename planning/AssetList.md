@@ -574,7 +574,7 @@ BP角色禁选自动识别、显式自动应用；引导追赶可选。地图、
 
 - **DI/业务服务/插件**：后续可通过独立演示插件或现有UI调用共享数据/角色选择/比分服务，先使用原有业务契约；不直接伪造前台像素或改业务代码。 本阶段不实现初始化器。
 
-- **WGC/OBS**：WindowCaptureService提供WGC/BitBlt帧与预览，不是4K60编码器或alpha导出器；OBS独立窗口捕获/多路同步须实测；WebSocket仅启动停止和状态。 性能/透明链路待采集验证。
+- **WGC/OBS**：WindowCaptureService提供WGC/BitBlt帧与预览，不是4K60编码器或alpha导出器。Phase 2.1已用FFmpeg WGC对单独HWND预览/录制验证透明窗口，DXGI用于不透明桌面UI；WGC Alpha素材保持窗口原生尺寸，在Remotion后期放进1920×1080母版。OBS独立多路同步未验证，WebSocket只承担启停和状态。
 
 参考已核对的接口说明：[FlaUI](https://github.com/FlaUI/FlaUI/blob/main/README.md)、[WPF自定义控件UIA](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/controls/ui-automation-of-a-wpf-custom-control)、[SendInput](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendinput)、[OBS WebSocket协议](https://raw.githubusercontent.com/obsproject/obs-websocket/master/docs/generated/protocol.md)、[Windows屏幕捕获](https://learn.microsoft.com/en-us/windows/apps/develop/media-authoring-processing/screen-capture)。这些说明工具能力，不证明本机已实现4K60、多路独立轨或透明编码。
 
@@ -582,4 +582,13 @@ BP角色禁选自动识别、显式自动应用；引导追赶可选。地图、
 
 两份队伍JSON、智慧BP录像和赛后截图均已定位。没有必需追加的比赛录像或游戏环境。社区插件镜头已选3DViewerIDV / paperwings（目录0.10.1，apiVersion 3.0.0.0）；无需用户另找插件。采集时核对目录版本，只拍真实条目和详情；3D输出不作为本片依赖。社区BPUI与历史赛事录像不再是当前方案依赖。
 
-到此停止，等待Review；不启动软件、不开发采集器、不初始化Remotion。
+Phase 1策划交付到此停止并等待Review；后续采集验证单独记录在Phase 2.1进度，不改变Phase 1范围。
+
+## Phase 2.1 补充：用户提供的布局包与作者
+
+切换采集可使用以下两份已检查并实际导入的v3布局包。署名以用户指定的文件名横杠后文字为准，在该包实际前台画面的中央留白区完整显示；录制时间戳同步记录包ID与署名。目录见[data/layout-packages.json](../data/layout-packages.json)，原始.bpui不提交Git。
+
+| 包 | 画面署名 | 包内Author（仅记录） |
+| --- | --- | --- |
+| acs2sp_ui_1.0 | 矢量工作室灯泡设计、林枫制作 | 矢量工作室 |
+| igal_3 | 安勒个德啊 | 4679Ender |
