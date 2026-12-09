@@ -1,131 +1,88 @@
-# neo-bpsys 宣传片：创意方向
+# neo-bpsys 宣传片：创意方向（Review 2）
 
-> Phase 1 / 人工 Review 稿 · 2026-12-09  
-> 推荐 **70.60 秒 / 48 镜 / 3840×2160 / 60 FPS / 16:9 / 无旁白**。原曲连续使用 **69.90–140.50 秒**。  
-> 本目录只有策划。没有修改产品代码、初始化 Remotion、开发采集工具、制作正式素材或渲染视频。
+> 2026-12-09 · 人工 Review 稿 · **70.60秒 / 50镜 / 3840×2160 / 60 FPS / 16:9 / 无旁白**。
+> 原曲继续连续使用69.90–140.50秒。此次重写功能编排，不进入采集或视频实现。
 
-## 创意主线
+## 核心方向
 
-**跟着一个角色选择，看到一场比赛怎样上屏。**
+这是一部功能宣传片。让观众记住具体的操作优势、可编辑的前台和真实识别能力：导入队伍就能配置上场，拼音检索迅速定位角色，按游戏里的方位选择天赋，操作落到赛事前台；前台的布局、绑定和动画可以编辑，布局包可以分享切换；智慧BP把真实游戏禁选写入软件。
 
-先给一眼真实比赛，随后沿着“前锋”这个可辨认的视觉对象穿过队伍、地图、游戏 BP、SmartBP 识别、后台状态和真实前台。观众先看到产品确实把操作变成赛事画面，再进入 Designer：移动同一个角色框、绑定队名、连接动画节点、修改进入时间，保存后回到实际输出。
+全片采用产品演示蒙太奇。操作特写、完整前台、编辑画布、节点图和真实游戏确认交叉出现，用输入→结果、同形构图、原生动画动作点衔接。没有固定角色视角，也不做贯穿全片的一镜到底。不同功能可以使用不同演示配置，场景切换要让观众看懂，不把不同比赛伪装成同一次操作。
 
-后段从游戏结算表进入真实 OCR 回填和赛后前台，再用两半场比分、下一局的全局禁选结束业务叙事。最后的短快闪回看已经出现的角色、地图、队徽和比分，回到完整前台，再落产品名。它是一场比赛的几个相互关联的时刻；不按软件侧边栏逐页介绍。
+开场直接给狼队/GR完整赛事前台，然后进入队伍导入、主题色、上下场和地图；节奏加密时留出拼音与天赋的真实操作空间。短暂音乐抽空给歌剧演员入场，第一次Drop落到完整指定阵容。之后以独立BO5录像证明智慧BP，再进入v3画布、绑定、事件、节点连线和实际输出。布局包接住编辑成果，比分、赛后数据、插件和经典模式补齐产品的使用面，最后回看熟悉元素并让完整前台停留。
 
-核心记忆是三件可被镜头证明的事：
+## 三组素材语境
 
-- 游戏里一次确认，成为后台角色状态和前台动画。识别过程有来源、有实际写入，也有条件。
-- 前台的布局和动画能在软件自己的设计器里编辑，并通过真实业务事件播放。
-- 比分、比赛进度、全局禁选围绕同一比赛数据继续工作，换边后历史比分仍属于正确队伍。
-
-## 产品研究结论
-
-以本地源码提交 `c96c04fd433a7abb2b880b353ae85dfaef732f93` 为准；用户文档提交 `fce4ccac47061750d3a88efe083d851a2461acad` 用于操作语境与视觉参照。研究开始时两仓库 `git status --short` 均为空。没有构建或启动软件，本稿的“已实现”来自源码核对，**不等于本机运行成功验证**。
-
-| 范围 | 已核对的实际实现 | 宣传片取舍 |
+| 语境 | 用途 | 固定数据 |
 | --- | --- | --- |
-| 队伍与选手 | 团队成员与上场 Player 分开；4 名求生者 / 1 名监管者；上场状态、换序、队徽、独立 GameId。见 R13–R14。 | 只拍队名确认、第四人上场；名单不做一整章，照片素材不是必要依赖。 |
-| 地图 BP | 手动选/禁、队伍归属与阵营结果；地图引导步骤带动真实呼吸行为，选定后停止。见 R06–R08。 | 两镜建立操作→前台；保留纸张地图条形态，不改造成科技地图栅格。 |
-| 当前 Ban / Pick / 天赋 | 统一角色选择服务提交业务状态、写暂存记录、入动画队列；天赋及闪现可人工设置。见 R01、R19。 | Ban 和相邻角色入场交叉出现；天赋只在完整前台里可见，不假装 OCR 识别。 |
-| 对局引导与全局禁选 | 本地 GameRule 工作流、槽位高亮、计时、步骤事件；启动引导更新暂存全局记录。见 R06–R07、R12。 | 开头引导一次，后段用 G2 全局行回收 G1 角色；不解释全部规则。 |
-| SmartBP | OCR Provider、场景/区域/固定槽位解析、候选操作、显式自动应用、引导逐步追赶；赛后另一条完整帧表格 OCR。见 R02–R05。 | 第一核心证据链；拍同次长 take 的游戏确认→OCR→后台→前台。赛后 OCR 再回扣一次。 |
-| ScoreV2 | CurrentGame.MatchScore 保存两半结果与记录时阵营映射；派生 Half/Game/Match 显示，标准与自由模式分离。见 R09–R11。 | 3:1 → 换边 → 2:2 → 整局5:3，主队 W1D0；只呈现可读结果。 |
-| Designer v3 | 独立窗口；画布、图层、属性、TextBinding、行为触发器、节点图、原生预览、保存校验与前台重载。见 R15–R20、R26。 | 第二核心证据链；给3秒真实拖动、约2.8秒连线与完整700ms进入结果。 |
-| 前台输出 | BP、地图条、BP总览、过场、赛后数据、局内比分、全局比分均有实际 v3 布局。 | BP 和赛后数据负责美术停留；条形窗口按原比例放入16:9，不拉伸。 |
-| BPUI 与插件 | 包管理可复制、激活、导出；ExamplePlugin实际注册窗口、控件、行为事件及DI。见 R24。 | 同一数据切 builtin / Promo-B；插件生态通过可运行的扩展输出体现，不快闪安装列表。 |
-| Web Renderer | 实验插件，sidecar与浏览器输出、共享状态、过渡桥接存在。见 R25。 | 仅1.4秒真实浏览器镜，保留“实验性”；若未通过实机检查，整镜换真实过场窗口。 |
+| MAIN | 队伍、手动BP、天赋、前台、布局包、比分、经典模式 | BO3模式第2局下半；狼队求生VS GR监管；月亮河公园 |
+| SMART | 智慧BP角色全流程识别演示 | 独立BO5第5局下半，示例蓝/红队；指定OBS录像实际阵容与里奥的回忆 |
+| POST | 赛后OCR与统计前台 | 指定截图中的蜘蛛、医生、入殓师、佣兵、木偶师；独立数据样本 |
 
-### 下一局的真实操作层级
+MAIN求生为**杂技演员、空军、大副、气象学家**；当前求生禁用**先知、古董商、幸运儿、病患**；全局求生禁用**咒术师、教授、逃脱大师、魔术师**。监管选择**歌剧演员**，禁用**跛脚羊**，全局禁用**喧嚣**。小比分**狼3 / GR1**；大比分**狼W0 D0 / GRW1 D0**。用户末行GG按已更正对阵记为GR。成员沿用主仓库Wolves/Gr JSON，不自行编造GG名单。
 
-服务与界面按钮分开看：ISharedDataService.NewGame保留当前进度和地图、克隆比分；顶部“下一局”确认选择“是”则会重置并推进到下一个半场，选择“仅重置”不推进，抑制确认后默认推进。换边仍须人工操作。S36/S39优先用界面推进一次，避免先改进度再误点默认下一局；G2未选图状态由地图页人工重置并设置已用永眠镇全局禁用，不归因于NewGame自动识图。见R11/R29。
+这些是展示快照，片子不承诺按比赛时间完整推进。MAIN比赛导入、地图准备与后半BP之间可作时间省略；SMART用完整窗口与示例队名建立换场边界；POST用“赛后数据识别”及新角色表格建立另一独立样本。不能把POST统计回填到MAIN，不能把SMART录像换字冒充狼队比赛。
 
-### 不能由镜头暗示的能力
+## 节奏曲线
 
-SmartBP 没有地图 BP 识别、天赋识别、自动画面切换或全流程自动导播。自动应用和同步引导须显式开启；未知不等于空槽；追赶不能越过最早未完成步骤。手动强制同步是另一条路径，本片主版本不用它冒充自动链路。
-
-赛后 OCR 写 PlayerData；没有证据表明它会从这份数据表自动判断三跑并写入 ScoreV2。因此 S34 明确是一次人工比分操作。插件通常需要重启，不拍“在线安装立即热加载”；不把行为枚举中的 Queue / AllowParallel / AutoReverse 当成已实现效果。
-
-Designer 固有预览是 HomeTeam/AwayTeam、幸运儿/厂长与 Player 1–5，还有自己的示例比分。它不是 MIST/REEF 的实时比赛镜像。节点图运行预览也不提供事件 payload；本片专门采用不读 Event 的五节点进入图，保留实际选角触发器和退出图，随后通过真实选角播放正式输出。
-
-## 叙事与节奏曲线
-
-| 成片位置 | 观众得到的信息 | 画面节奏与音乐关系 |
+| 成片秒 | 原曲秒 | 内容与节奏 |
 | --- | --- | --- |
-| 0–9.57s，S01–S07 | 真实赛事语境、队伍/选手、手动地图与规则引导 | 短镜开场，第一条操作→前台给约3.5秒；以实际瞬态和地图矩形连接。 |
-| 9.57–23.32s，S08–S14 | 游戏确认怎样经过SmartBP到前台 | 三个约2.8秒操作镜，最后给入场和抽空前的停留；不能全段快闪。 |
-| 23.32–26.15s，S15 | 第一次看清完整赛事输出 | 原曲约93.216s低频重新进入规律脉冲，完整16:9展开，停约2.8秒。 |
-| 26.15–45.75s，S16–S25 | 从输出回到可编辑布局，再回正式输出 | 先短建立设计器空间，再慢拖动/绑定/节点；700ms原生结果是这段的视觉回答。 |
-| 45.75–51.40s，S26–S30 | 同一比赛数据能进入不同布局/输出 | 相同脸部、队名、比分做匹配剪辑；不逐项打标题。 |
-| 51.40–64.80s，S31–S40 | 结算、比分与下一局仍相连 | 来源表→回填→数据前台留约5.3秒；比分用点击和数字连接，进度标签说明跨半场省略。 |
-| 64.80–68.50s，S41–S47 | 回看前面已经证明的产品元素 | 六个21帧快闪后让完整数据前台静止1.6秒；不是增加六个新功能。 |
-| 68.50–70.60s，S48 | 记住产品名与用途 | 原曲已自然回落，2.1秒平面尾板，最后0.8秒音乐渐隐。 |
+| 0–10.983 | 69.900–80.883 | 先输出，再导入/颜色/上下场/地图，约1–2秒操作与结果交替 |
+| 10.983–23.317 | 80.883–93.217 | 拼音检索与天赋各约2.8秒，穿插禁用、全局行和监管入场；roll不逼所有镜头加速 |
+| 23.317–26.150 | 93.217–96.050 | 第一次Drop完整前台停留，指定阵容清楚可辨 |
+| 26.150–34.550 | 96.050–104.450 | 独立智慧BP：游戏Ban/选人/监管确认，穿插后台自动应用和前台 |
+| 34.550–47.150 | 104.450–117.050 | v3编辑器、拖动、图层/绑定、事件、2.1秒连线、700ms预览与保存后输出 |
+| 47.150–56.950 | 117.050–126.850 | 包导出/导入/切换、比分、赛后识别；操作与数字变化交替 |
+| 56.950–63.950 | 126.850–133.850 | 内置插件→实际秒表→社区条目→重启后的经典平铺后台 |
+| 63.950–68.500 | 133.850–138.400 | 四个0.35秒熟悉对象回闪，完整前台停3.15秒形成反差 |
+| 68.500–70.600 | 138.400–140.500 | 音乐回落，产品名2.1秒；末0.8秒淡出 |
 
-S01 是同场比赛预示；S41–S47 是回看。中间业务段按因果顺序剪，但省略完整 BP 等待与整个下半场比赛。不能把这些省略剪成“所有步骤自动瞬间完成”的性能承诺。
+## 产品研究与镜头取舍
 
-```mermaid
-flowchart LR
-  G[真实游戏确认] --> O[SmartBP OCR]
-  O --> B[后台角色状态]
-  B --> F[原生前台动画]
-  F --> D[设计器画布与节点]
-  D --> S[保存并重载]
-  S --> F2[实际前台结果]
-  F2 --> P[结算表与赛后OCR]
-  P --> Q[人工半场比分]
-  Q --> N[下一局全局禁选]
-```
+以本地软件提交`c96c04fd433a7abb2b880b353ae85dfaef732f93`为准，文档提交`fce4ccac47061750d3a88efe083d851a2461acad`用于语境和参考。已读业务代码、XAML、布局、行为图、文档与内置资源；此次补核队伍导入/主题色、拼音控件、天赋方位、包管理、经典模式和内置插件。未启动软件验证采集效果。
 
-## 视觉语言
+| 特点 | 实际机制与画面决定 | 镜头 |
+| --- | --- | --- |
+| 队伍配置 | JSON读取Team并保留当前阵营；主题色有归一和防抖提交；IsOnField控制上场。拍导入→名单、色盘→真实队色、Gr两监管上下场后恢复。R13/R30 | S02–05 |
+| 地图与角色BP | 地图手动选禁，当前/全局禁选分离；CharacterSelection提交业务状态并排真实前台动画。第2局下半规则4Sur/1Hun禁用、4Sur/1Hun全局吻合用户指定。R01/R07/R08 | S06–10、S12–15 |
+| 拼音检索 | 支持角色名、全拼、首拼前缀；空格执行检索，Enter/Tab提交。用完整zajiyanyuan确保杂技匹配，不把实时过滤当既有行为。R31 | S09–10 |
+| 天赋方位 | 大天赋按游戏习惯排列：求生上飞轮、左膝跳、右回光、下化险。真实点击左→右显示肌肉记忆，不需要口号说明。只展示大天赋，不伪造整棵人格树。R32 | S11 |
+| 智慧BP | 选Provider、选择真实窗口、显式自动应用；OCR解析固定区域/槽位，业务服务提交；引导追赶不能跨越最早未完成步骤。指定录像用独立队名，逐段证明自动写入。R02–05 | S16–22、S38 |
+| v3编辑器 | 独立窗口；画布、图层、几何、TextBinding、保存重载。预览是固定HomeTeam/AwayTeam、幸运儿/厂长，不伪装直播比赛。R15/R16/R20/R26 | S23–26 |
+| 动画编辑器 | 现有Selection.CharacterPick触发器与过滤保留；副本EnterGraph五节点，不读取Event字段，支持真实连线、700ms播放与保存后触发。R17–19 | S27–31 |
+| 前台动画 | 选择/地图等原生进入、裁切和呼吸行为是视觉主体。编辑结果另触发空槽→杂技，不用同角色无效重选假装播放。R01/R19 | S01、S08、S10、S14–15、S22、S31、S49 |
+| 布局包 | 在前台管理中真实导出.bpui、隔离配置导入、切换激活。builtin/Promo-B用同一比赛数据比较；B包需后续做可辨排版差异。R33 | S32–35 |
+| 比分控制 | ScoreV2记录半场阵营映射，整局结果需两半齐。G1按GR胜准备，G2只记当前狼三跑，保留指定小比分与大比分；不通过旧Team.Score伪造。R09–11 | S36–37 |
+| 赛后数据 | 新截图独立准备角色匹配，完整帧表格OCR回填Player.Data，接GameData前台；快速过。不能从这张表推断并自动写3:1。R05 | S38–39 |
+| 插件生态 | 内置Game Stopwatch与TeamJsonMaker可明确命名；拍真实秒表工作，再展示真实社区作品详情。ExamplePlugin是开发示例，不冒充社区。已从真实目录选定3DViewerIDV / paperwings；采集时复核版本；安装通常重启。R24/R35/R36 | S40–42 |
+| 经典模式 | 是既有操作的平铺后台，设置变更需重启。开关→明确跳切→重启后窗口，使用相同MAIN数据；不演成实时换肤。R34 | S43–44 |
 
-色彩从已看过的实际 UI 和资源中取：后台的墨黑与深灰、白色正文和少量系统强调色；产品实际红色图标；角色原画的低饱和色；地图卡与名字条的纸张米色。比赛画面保留第五人格自身的场景、角色比例与阴影。队伍模拟色仅用于真实软件允许的队伍颜色，不把整个产品重染成统一科技风。
+“智慧BP全流程”在本片指该录像的角色Ban/Pick阶段贯穿展示。当前没有地图识别、天赋识别、出生点识别、自动切屏或无人值守导播。不能通过略去手动步骤来夸大引导自动完成。G5默认16Sur/4Hun历史全局槽位在录像中不可见，不补造历史。是否对该片段识别稳定，需要下一阶段实机检查；本稿没有提前承诺成功率或毫秒延迟。
 
-已观察的素材事实：
+## 视觉与镜头语言
 
-- `bp.png` 是1920×1080 RGBA，alpha范围0–255；中心是透明游戏区域，底部为角色/名字条。查看器呈现的白色不是软件白色背景。
-- `mapBpV2.png` 是1905×255地图横条；MapV2窗口默认1270×170，不能当作普通16:9页面。
-- 画布调整GIF为57帧/4.22秒，图层GIF为63帧/5.01秒，地图呼吸GIF为41帧/2.83秒。已抽样查看起/中/末帧；正式片不用其低帧率代替60FPS素材。
-- 设计器截图显示的预览人物与队名确实是占位状态。旧版局部比分截图存在自由模式旧入口；镜头以当前标准模式XAML/代码为准。
+沿用实际WPF后台的灰黑、产品图标红、前台纸张纹理和角色原画；主队色取两份JSON的青灰与粉色。大面积完整前台承担视觉质感，操作窗口保持正视。软件已有颜色、选中态和动画足以突出焦点，不添蓝紫光效、扫描线、粒子或虚构流动数据。
 
-参考：[Designer全窗](../../neo-bpsys-docs-next/src/user-guide/advanced/images/V3Designer-Overview.webp)、[真实节点图](../../neo-bpsys-docs-next/src/user-guide/advanced/images/V3Designer-AnimationGraph.webp)、[当前标准比分页](../../neo-bpsys-docs-next/src/user-guide/images/ScoreSystem-ScorePageStandard.webp)。
+转场以硬切为主：文件名→同一队名、色盘→队色、输入确认→卡入场、天赋方位→真实图标、Set端口→连接结果、500→700→真实播放、导出文件→导入列表、三跑按钮→比分输出。连续操作来自同一母带的全貌与局部，允许剪掉等待；鼠标在输入/拖拽/点击时出现，前台停留时隐藏。软件原生动画、节点连线与关键输入1倍速。
 
-### 镜头语法
+画布预览与实际前台可以构图匹配，但不做持续同角色穿越或假装共享预览数据。长条地图/比分窗口保留自身比例放在16:9画幅，不拉伸；原录像与结算截图都是1080p，输出4K不声称原素材原生4K。
 
-一个镜头只要求认出一个变化。窗口保持平视；横向小移、等比裁切和2%–6%的缓推负责引导视线，不做大角度旋转。角色画面完整保留入场终点；不用后期元素盖住软件自身的动画。
+字幕只留S16“智慧 BP”、S23“Designer v3”、S38“赛后数据识别”和产品尾板。插件类别、开关提示、队名和版本优先使用真实UI文字。不为每个功能加标题卡，不增加泛化口号。
 
-连接优先级：同一对象位置 → 同一框形/行线 → 同一动作方向 → 简单硬切。图标、地图、比分可以快速切，长路径和节点属性需要停留。连续操作从一次长母带拆出，不为每镜另外造一个鼠标动作。
+## 采集与后续条件
 
-外部相机可在12–24帧内轻缓起停，尽量单调收敛；不要所有元素使用弹簧。可见点击前后留约0.2–0.4秒认知余量；指针不绕圈、不点两次、不增加点击光环。前台和游戏动作镜默认无后期鼠标。
+共25项素材，15组软件采集母带；已提供两队JSON、智慧BP原片和独立结算截图，当前无需再补同场游戏录像。MAIN/SMART/POST用独立配置与真实导出快照，避免角色和数据污染。UIA可用于按钮/编辑框，画布与节点端口需要真实鼠标；ProductTour默认NoOp沙盒不能直接初始化比赛。WGC已有帧捕获不等于4K60编码器；透明与三源连续捕获要在采集阶段核实。
 
-700ms进入图是产品布局中的动画参数，片中1倍速播放；相机不“补演”这一效果。原版角色选择动画和地图呼吸照原行为录制，避免时间重映射损坏动作。
+仍待锁定：SMART录像“亡灵”与本地“博士”的名称解析、GameId准确拼写、自动应用在原片上的实际效果和引导阻塞点；3DViewerIDV目录条目的采集时版本复核；Promo-B可辨的排版差异；音乐听审。社区条目已从[默认目录](https://bpsys-plugin-index.plfjy.top/)锁定[3DViewerIDV / paperwings](https://github.com/jefcrb/3DViewerIDV)，目录0.10.1、apiVersion 3.0.0.0；采集时复核。只展示真实条目及详情，未安装验证3D输出。详细操作、素材参数与候选原片范围见另外两份Markdown及JSON。
 
-## 文案
+## 设计指导
 
-主版本只有“演示赛事”“SmartBP”“Designer v3”“Web Renderer · 实验性”和品牌尾板文字。前两项产品名出现一次即撤，不为每段补标题和描述。尾板为：
+继续使用UI Humanizer的真实任务、具体文案和少装饰原则；首版已读的Product Design与Remotion指导仅用于真实参考、画幅布局、整数帧与运动节奏，本阶段不建立项目。相关文件：
 
-> neo-bpsys  
-> 第五人格赛事导播系统
-
-没有下载地址、版本发布日期或CTA，因为这些尚未由用户指定。备用游戏结算截图才显示“游戏结算样本”，不能混充同一场实战。大部分时长完全无额外字幕，真实界面已有的功能名称、过滤器和比赛进度仍保留。
-
-## 制作约束与可替换镜头
-
-基础版使用 builtin 和后续通过真实设计器完成的 Promo-B 副本；不把尚未取得的社区BPUI放进必需条件。S29可被已验证的社区包替换；S01可被合适的历史赛事动作替换，其他镜头数据仍统一。
-
-主方案依赖一份有效的同场游戏来源（A23），可为原片或可访问游戏环境。若原片阵容不同，应在录前一次性调整全部模拟数据和关联镜头，而不是修改游戏像素。没有有效BP原片时，SmartBP主链不能假装完成；可退到明确标注的样本/手动选择版本，但须重新Review该叙事变化。
-
-后续采集先验证三件事：SmartBP对选定源的真实识别；五节点预览→保存→真实触发；4K60多窗记录与透明度。这里只标注可行性，不实施这些验证或采集。
-
-## 本次使用的设计指导
-
-已阅读并应用 UI Humanizer 的任务中心、少装饰、具体文案与 WPF核对原则；参考本地缓存 Product Design 的“先看真实参考、沿用既有产品语言”；Remotion 的视频布局和frame驱动时间原则用于安全区、可读性和整数帧分镜。
-
-相关路径：
-
-- `C:/Users/PLFJY/.codex/skills/ui-humanizer/SKILL.md` 与 `references/ui-design.md`、`text-design.md`、`presentation-copy.md`、`wpf.md`。
-- `C:/Users/PLFJY/.codex/.tmp/plugins/plugins/product-design/skills/ideate/SKILL.md`：只采用参考图/源码先行原则。本次不生成新UI设计图，也不进入其原型制作工作流。
-- `C:/Users/PLFJY/.codex/.tmp/plugins/plugins/remotion/skills/remotion-best-practices/SKILL.md` 与 `remotion-create/video-layout.md`、`remotion-markup/REFERENCE.md`：仅用于前期时间/排版设计，不执行scaffold或渲染。
-- 当前检索到的 Motion Design 相关专用条目是 `figma-use-motion/SKILL.md`，范围限Figma节点API；本任务无Figma画布，未调用这些API。没有找到可直接用于此宣传片的独立 Motion Design Skill。动效设计依据真实Behavior实现及上述Remotion指导，不虚构已使用的工具或Skill。
-- 文档语气沿用用户任务书的具体动作、明确边界与Review结构；用户原文已提供足够写作风格依据。
+- `C:/Users/PLFJY/.codex/skills/ui-humanizer/SKILL.md`、`references/text-design.md`、`presentation-copy.md`、`ui-design.md`、`wpf.md`。
+- `C:/Users/PLFJY/.codex/.tmp/plugins/plugins/product-design/skills/ideate/SKILL.md`。
+- `C:/Users/PLFJY/.codex/.tmp/plugins/plugins/remotion/skills/remotion-best-practices/SKILL.md`及视频布局/markup参考。
+- 未找到适用于本片的独立Motion Design Skill；Figma motion API条目不适用于本项目，没有调用或宣称使用。
 
 ## 源码证据索引
 
@@ -135,7 +92,7 @@ flowchart LR
 - **R04 [SmartBP逐步追赶](../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/Recognition/SmartBpReconciliationService.cs)**：对账后逐步NextStepAsync；最早未完成槽位会阻止继续。
 - **R05 [赛后OCR](../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/SmartBpService.cs)**：完整捕获帧坐标表解析、Data回填；求生者按角色匹配，未从表格自动结算比分。
 - **R06 [引导与实际规则](../../neo-bpsys-wpf/neo-bpsys-wpf/Services/GameGuidanceService.cs)**：StartGuidance设置Ban数并从记录更新生效列表；HandleStepChange提供事件与高亮。
-- **R07 [GameRule配置](../../neo-bpsys-wpf/neo-bpsys-wpf/GameRule.json)**：G1上半4Sur当前Ban/0Hun当前Ban；G2上半4Sur/1Hun全局Ban；它是本地配置，非官方赛规声明。
+- **R07 [GameRule配置](../../neo-bpsys-wpf/neo-bpsys-wpf/GameRule.json)**：本次G2下半4Sur/1Hun当前Ban、4Sur/1Hun全局Ban；G5下半4Sur/2Hun当前Ban、16Sur/4Hun全局Ban；它是本地配置，非官方赛规声明。
 - **R08 [地图联动](../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Pages/MapBpPageViewModel.cs)**：地图引导步骤联动呼吸，选择地图与OperationTeam写共享状态。
 - **R09 [ScoreV2写入](../../neo-bpsys-wpf/neo-bpsys-wpf/Services/MatchScoreService.cs)**：SetCurrentHalfResult保存记录时主客阵营映射，重算并刷新进度显示。
 - **R10 [Score后台实际入口](../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Pages/ScorePageViewModel.cs)**：标准模式Escape3/Tie等写当前半场；自由模式另走路径。
@@ -153,12 +110,25 @@ flowchart LR
 - **R22 [教程目标查找](../../neo-bpsys-wpf/neo-bpsys-wpf.ProductTour/TargetElementFinder.cs)**：可借鉴名字/Tag/VisualTree/BringIntoView找元素，但教程系统不是外部UIA驱动或录像器。
 - **R23 [已有窗口捕获](../../neo-bpsys-wpf/neo-bpsys-wpf/Services/WindowCaptureService.cs)**：WGC/BitBlt、窗口枚举、最新帧缓存与预览；GetCurrentFrame非视频编码/alpha导出接口。
 - **R24 [插件真实扩展点](../../neo-bpsys-wpf/neo-bpsys-wpf.ExamplePlugin/ExamplePlugin.cs)**：注册后台、XAML窗口、v3布局窗口、控件、行为事件和DI；不是运行时热加载。
-- **R25 [Web Renderer插件](../../neo-bpsys-wpf/Built-inPlugins/neo-bpsys-wpf.WebRenderer/WebRendererPlugin.cs)**：管理页、sidecar、状态发布与过渡装饰器；实验性，WPF仍持有业务提交。
 - **R26 [设计器交互与保存规范](../../neo-bpsys-wpf/docs/frontend/fronted-designer-editor.md)**：TextBinding、几何、保存后重载、独立预览；结合源码核对。
 - **R27 [实际能力边界](../../neo-bpsys-wpf/docs/known-limitations-and-roadmap.md)**：未实现地图/天赋识别与自动切屏；Queue/AllowParallel/AutoReverse不能仅凭枚举宣传。
 - **R28 [用户指南与视觉参考](../../neo-bpsys-docs-next/src/user-guide/advanced/v3-designer.md)**：真实布局、绑定与节点图参考；截图不当成当前运行验证。
 
 - **R29 [顶部下一局的UI分支](../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Windows/MainWindowViewModel.cs)**：NextGameAsync的确认主按钮调用StartNewGameAndAdvanceToNextGame；仅重置走StartNewGame，抑制确认时也默认推进；换边仍是独立Swap命令。
 
-完整逐镜操作见 [Storyboard.md](Storyboard.md)；时间与音乐证据见 [MusicAnalysis.md](MusicAnalysis.md)；演示数据、采集路线和外部依赖见 [AssetList.md](AssetList.md)。到此停在人工Review，未授权进入下一阶段。
 
+- **R30 [队伍JSON导入与主题色](../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Pages/TeamInfoViewModel.cs)**：ImportInfoFromJsonAsync读取现有Team；保留当前阵营；ColorHex归一与色盘防抖提交。
+
+- **R31 [拼音选择器](../../neo-bpsys-wpf/neo-bpsys-wpf/Controls/CharacterSelector.cs)**：全名/全拼/首拼前缀匹配；尾部空格执行FindIndex；Enter/Tab提交Command；排斥角色跳过。
+
+- **R32 [天赋方位控件](../../neo-bpsys-wpf/neo-bpsys-wpf/Controls/TalentPickerStyle.xaml)**：求生上飞轮、左膝跳、右回光、下化险；监管对应四方大天赋。ToggleButton直接绑定Player.Talent。
+
+- **R33 [布局包导入导出管理](../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Pages/FrontManagePageViewModel.Packages.cs)**：包管理有实际导入、导出、激活入口；相同包ID可能询问替换，演示应隔离配置。
+
+- **R34 [经典后台](../../neo-bpsys-wpf/neo-bpsys-wpf/Views/Windows/ClassicBackendWindow.xaml)**：平铺既有BP、天赋、比分与管理入口；与SettingPageViewModel切换需重启的设置契约合看。
+
+- **R35 [内置比赛秒表](../../neo-bpsys-wpf/Built-inPlugins/neo-bpsys-wpf.GameStopwatch/manifest.yml)**：可明确命名的内置插件；另有TeamJsonMaker和FocusKeeper，来源是内置，不冒充社区。
+
+- **R36 [社区插件市场](../../neo-bpsys-wpf/neo-bpsys-wpf/Views/Pages/Plugin/PluginMarketBrowseView.xaml)**：具备浏览和详情UI；2026-12-09读取默认目录，3DViewerIDV / paperwings / 0.10.1 / apiVersion 3.0.0.0；只锁定目录展示，未安装验证运行。
+
+完整执行见[Storyboard.md](Storyboard.md)、[AssetList.md](AssetList.md)和[MusicAnalysis.md](MusicAnalysis.md)。完成修订后提交本工作区，停止等待Review。

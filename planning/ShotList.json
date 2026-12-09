@@ -22,18 +22,21 @@
     "sourceCommits": {
       "software": "c96c04fd433a7abb2b880b353ae85dfaef732f93",
       "docs": "fce4ccac47061750d3a88efe083d851a2461acad"
-    }
+    },
+    "revision": "Review 2",
+    "shotCount": 50,
+    "reviewChanges": "功能宣传重排；狼队对GR、BO2下半；智慧BP独立BO5下半；取消角色视角与Web Renderer镜头"
   },
   "conventions": {
     "frameIntervals": "[startFrame,endFrameExclusive)，帧为最终权威；秒字段为可读近似",
     "paths": "相对planning目录",
     "musicSource": "所有sourceIn/out指原曲，不能当录屏源入出点",
-    "captureSource": "captureIn/Out待正式采集后填写；本阶段无正式录屏",
+    "captureSource": "正式母带尚未采集；captureIn/Out为null，原录像候选范围只作定位，不能冒充精确确认帧。",
     "stateDefinitions": "AssetList.json.stateDefinitions",
     "assetDefinitions": "AssetList.json.assets",
     "rate": "原生动画和关键操作1倍速",
-    "montage": "S01为同场预示；S41–S47是已见片段回看，不是线性比赛时间",
-    "stateFields": "stateId/stateOutId为结束状态，stateInId为开始状态，stateTransition保留人工可读转换；均引用AssetList.stateDefinitions",
+    "montage": "功能showreel，不承诺整片比赛时间连续；MAIN/SMART/POST为三组独立数据，场景边界明确；S45–48复用回闪。",
+    "stateFields": "stateInId/stateOutId引用AssetList.json.stateDefinitions；跨演示配置的硬切不是业务状态迁移。",
     "takeFields": "takeId为人工标签，takeIds为实际母带ID数组；素材源入出点待采集后填写"
   },
   "musicAnalysis": {
@@ -1594,84 +1597,83 @@
   "shots": [
     {
       "id": "S01",
-      "title": "先看到比赛",
+      "title": "先看完整前台",
       "startFrame": 0,
       "endFrameExclusive": 66,
-      "startSeconds": 0,
+      "startSeconds": 0.0,
       "endSeconds": 1.1,
       "durationFrames": 66,
       "music": {
         "sourceInSeconds": 69.9,
-        "sourceOutSeconds": 71,
-        "cueType": "实测瞬态附近",
+        "sourceOutSeconds": 71.0,
+        "cueType": "实测起音附近；实际操作完成优先",
         "nearestMeasuredTransientSeconds": 69.9077,
         "transientOffsetMilliseconds": 8,
         "transientRelativeStrength": 2.224
       },
-      "stateId": "D1-FULL",
-      "function": "真实游戏录像",
-      "composition": "16:9 游戏画面，前锋位于左下三分点；截取一次向右的实际动作，保留场景而非只看 UI。作为开场的同场比赛预示，不声称在地图BP之前已经开赛。",
-      "softwareAction": "使用 A23 同一演示对局中前锋的游戏片段；不开任何模拟软件操作。",
-      "cursor": "隐藏；使用无指针游戏源。",
-      "cameraAndContinuity": "平视；小幅跟随角色向右。以运动方向硬切到队伍信息，下一镜视觉焦点仍在左侧。",
+      "function": "前台动画",
+      "composition": "完整BP占画面，四求生与监管共同构成焦点；不选固定主角",
+      "softwareAction": "MAIN-FULL保存快照，取同次原生入场结束后的完整前台",
+      "cursor": "隐藏",
+      "cameraAndContinuity": "动画动作硬切JSON导入；开场预示，不代表时间顺序",
       "onScreenText": "",
+      "stateInId": "MAIN-FULL",
+      "stateOutId": "MAIN-FULL",
+      "stateId": "MAIN-FULL",
       "assetIds": [
-        "A23"
+        "A01",
+        "A12"
       ],
-      "takeId": "T-GAME",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-MAIN-FRONT",
+      "takeIds": [
+        "T-MAIN-FRONT"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-FULL",
-      "stateOutId": "D1-FULL",
-      "stateTransition": "D1-FULL",
-      "takeIds": [
-        "T-GAME"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S02",
-      "title": "这是谁的比赛",
+      "title": "JSON导入",
       "startFrame": 66,
       "endFrameExclusive": 129,
       "startSeconds": 1.1,
       "endSeconds": 2.15,
       "durationFrames": 63,
       "music": {
-        "sourceInSeconds": 71,
+        "sourceInSeconds": 71.0,
         "sourceOutSeconds": 72.05,
-        "cueType": "实测瞬态附近",
+        "cueType": "实测起音附近；实际操作完成优先",
         "nearestMeasuredTransientSeconds": 70.9952,
         "transientOffsetMilliseconds": -5,
         "transientRelativeStrength": 3.517
       },
-      "stateId": "D0",
-      "function": "队伍信息与队徽",
-      "composition": "后台队伍信息页局部，雾港 MIST 队名和 M 字标同时可读；队徽位置约 x=0.3,y=0.45。",
-      "softwareAction": "在主队队名输入框确认雾港 MIST；Logo 已从 A05 导入，不展示文件选择器。",
-      "cursor": "出现；短直线到确认按钮，单击后停止。",
-      "cameraAndContinuity": "接前镜右向运动，镜头在点击后停住；以同一左边线切到上场名单。",
-      "onScreenText": "演示赛事",
+      "function": "队伍配置",
+      "composition": "文件对话框贴近导入按钮，路径只露文件名",
+      "softwareAction": "打开Wolves JSON并确认；文件选择等待剪掉，按钮→实际名单连拍",
+      "cursor": "显示，单次确认后离开",
+      "cameraAndContinuity": "从文件名切到相同队名位置",
+      "onScreenText": "",
+      "stateInId": "MAIN-EMPTY",
+      "stateOutId": "MAIN-TEAM",
+      "stateId": "MAIN-TEAM",
       "assetIds": [
+        "A01",
         "A05",
         "A06",
-        "A07",
-        "A25"
+        "A08"
       ],
-      "takeId": "T-ROSTER",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-TEAM",
+      "takeIds": [
+        "T-TEAM"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D0",
-      "stateOutId": "D0",
-      "stateTransition": "D0",
-      "takeIds": [
-        "T-ROSTER"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S03",
-      "title": "四个位置",
+      "title": "名单进入",
       "startFrame": 129,
       "endFrameExclusive": 213,
       "startSeconds": 2.15,
@@ -1680,36 +1682,35 @@
       "music": {
         "sourceInSeconds": 72.05,
         "sourceOutSeconds": 73.45,
-        "cueType": "实测瞬态附近",
+        "cueType": "实测起音附近；实际操作完成优先",
         "nearestMeasuredTransientSeconds": 72.0528,
         "transientOffsetMilliseconds": 3,
         "transientRelativeStrength": 3.352
       },
-      "stateId": "D0",
-      "function": "选手上场管理",
-      "composition": "同页求生者名单四行；焦点是第四位上场状态改变及顶部当前阵容。",
-      "softwareAction": "前三位已上场；点击 MIST·汐 的上场按钮，形成固定四人顺序。",
-      "cursor": "出现；移动到第四行，单击，无绕圈或点击光环。",
-      "cameraAndContinuity": "从队名下移到四行名单；切出时保留列表列线，与地图卡列线对齐。",
+      "function": "队伍配置",
+      "composition": "四求生名单与队徽同框，保留Gr已导入结果",
+      "softwareAction": "同一T-TEAM导入后的名单变化；Gr导入过程保留母带，不重复放对话框",
+      "cursor": "显示，停在名单外",
+      "cameraAndContinuity": "同母带裁切，不重做进入动画",
       "onScreenText": "",
+      "stateInId": "MAIN-TEAM",
+      "stateOutId": "MAIN-TEAM",
+      "stateId": "MAIN-TEAM",
       "assetIds": [
-        "A06",
-        "A07"
+        "A01",
+        "A08"
       ],
-      "takeId": "T-ROSTER",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-TEAM",
+      "takeIds": [
+        "T-TEAM"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D0",
-      "stateOutId": "D0",
-      "stateTransition": "D0",
-      "takeIds": [
-        "T-ROSTER"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S04",
-      "title": "选定永眠镇",
+      "title": "主题色落到前台",
       "startFrame": 213,
       "endFrameExclusive": 341,
       "startSeconds": 3.55,
@@ -1718,36 +1719,36 @@
       "music": {
         "sourceInSeconds": 73.45,
         "sourceOutSeconds": 75.583333,
-        "cueType": "实测瞬态附近",
+        "cueType": "实测起音附近；实际操作完成优先",
         "nearestMeasuredTransientSeconds": 73.4496,
         "transientOffsetMilliseconds": 0,
         "transientRelativeStrength": 5.178
       },
-      "stateId": "D1-MAP",
-      "function": "地图 BP 手动操作",
-      "composition": "后台地图页只保留相关选择区和永眠镇；先给目标，后给结果。",
-      "softwareAction": "对局引导已进入 PickMap；赤岸禁用红教堂后，主队选择永眠镇，设置客队先监管；地图 BP 是人工操作。",
-      "cursor": "出现；到 PickMapCombobox，展开并选择永眠镇；操作前后各停约0.3秒。",
-      "cameraAndContinuity": "轻推近控件；点击结果处切到前台同一地图卡；不表现为 SmartBP 自动识图。",
+      "function": "主题色",
+      "composition": "色盘左、真实前台小区域右，颜色变化是视觉焦点",
+      "softwareAction": "把Wolves从临时中性色改为JSON原色#FF4892A1，等待实际提交；前台必须使用真实TeamColor绑定",
+      "cursor": "显示，色盘短拖后释放",
+      "cameraAndContinuity": "切到前台队色块，保留实际防抖耗时，不伪造成每像素同步",
       "onScreenText": "",
+      "stateInId": "MAIN-TEAM",
+      "stateOutId": "MAIN-TEAM",
+      "stateId": "MAIN-TEAM",
       "assetIds": [
-        "A06",
-        "A08"
+        "A01",
+        "A08",
+        "A12"
       ],
-      "takeId": "T-MAP",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-TEAM",
+      "takeIds": [
+        "T-TEAM"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D0",
-      "stateOutId": "D1-MAP",
-      "stateTransition": "D0→D1-MAP",
-      "takeIds": [
-        "T-MAP"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S05",
-      "title": "地图成为前台",
+      "title": "上下场",
       "startFrame": 341,
       "endFrameExclusive": 425,
       "startSeconds": 5.683333,
@@ -1756,36 +1757,35 @@
       "music": {
         "sourceInSeconds": 75.583333,
         "sourceOutSeconds": 76.983333,
-        "cueType": "实测瞬态附近",
+        "cueType": "实测起音附近；实际操作完成优先",
         "nearestMeasuredTransientSeconds": 75.5848,
         "transientOffsetMilliseconds": 1,
         "transientRelativeStrength": 2.99
       },
-      "stateId": "D1-MAP",
-      "function": "MapV2Window 与真实呼吸灯",
-      "composition": "永眠镇卡放大至中部，旁边保留一张被禁用的红教堂卡；队伍字标可辨。",
-      "softwareAction": "复用 T-MAP 前台轨：待选边框呼吸→选定→呼吸停止→队伍/阵营标记；不另做呼吸效果。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "以地图卡相同矩形匹配切入；约1.4秒内保留一次真实变化；最后沿卡片右缘切向后台高亮框。",
+      "function": "队伍配置",
+      "composition": "Gr两监管者与上场槽同框",
+      "softwareAction": "Gr_mlx下场→Gr_Jin上场作可见替换；母带随后恢复Gr_mlx；求生四人保持不变",
+      "cursor": "显示，两次短点击",
+      "cameraAndContinuity": "最后停在上场槽，切地图同方向横移",
       "onScreenText": "",
+      "stateInId": "MAIN-TEAM",
+      "stateOutId": "MAIN-TEAM",
+      "stateId": "MAIN-TEAM",
       "assetIds": [
-        "A05",
+        "A01",
         "A08"
       ],
-      "takeId": "T-MAP",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-TEAM",
+      "takeIds": [
+        "T-TEAM"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-MAP",
-      "stateOutId": "D1-MAP",
-      "stateTransition": "D1-MAP",
-      "takeIds": [
-        "T-MAP"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S06",
-      "title": "规则给出下一步",
+      "title": "禁用地图",
       "startFrame": 425,
       "endFrameExclusive": 510,
       "startSeconds": 7.083333,
@@ -1794,36 +1794,35 @@
       "music": {
         "sourceInSeconds": 76.983333,
         "sourceOutSeconds": 78.4,
-        "cueType": "实测瞬态附近",
+        "cueType": "实测起音附近；实际操作完成优先",
         "nearestMeasuredTransientSeconds": 76.9916,
         "transientOffsetMilliseconds": 8,
         "transientRelativeStrength": 2.365
       },
-      "stateId": "D1-BAN",
-      "function": "GameGuidance 引导",
-      "composition": "主窗口顶部当前步骤及禁用求生者页第一组高亮同框，不试图阅读整页。",
-      "softwareAction": "从 PickCamp 手动推进到 BanSur[0,1]；人工确认祭司、先知两个禁用，倒计时按实际规则启动。",
-      "cursor": "出现；一次下一步操作，随后离开焦点区。",
-      "cameraAndContinuity": "平视硬切，轻下移至高亮槽位；以第一格角色图标位置切前台。",
+      "function": "地图BP",
+      "composition": "真实地图列表与输出地图条保持同一纵向位置",
+      "softwareAction": "同局选图准备：先禁红教堂；此片段是下半前准备回顾，不声称G2下半重新引导选图",
+      "cursor": "显示，单击后移出",
+      "cameraAndContinuity": "禁用图块暗下硬切另一格",
       "onScreenText": "",
+      "stateInId": "MAIN-TEAM",
+      "stateOutId": "MAIN-MAP",
+      "stateId": "MAIN-MAP",
       "assetIds": [
-        "A06",
+        "A01",
         "A09"
       ],
-      "takeId": "T-BAN",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-MAP",
+      "takeIds": [
+        "T-MAP"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-BAN",
-      "stateOutId": "D1-BAN",
-      "stateTransition": "D1-BAN",
-      "takeIds": [
-        "T-BAN"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S07",
-      "title": "禁用落到画面",
+      "title": "选定月亮河",
       "startFrame": 510,
       "endFrameExclusive": 574,
       "startSeconds": 8.5,
@@ -1832,35 +1831,35 @@
       "music": {
         "sourceInSeconds": 78.4,
         "sourceOutSeconds": 79.466667,
-        "cueType": "实测瞬态附近",
+        "cueType": "实测起音附近；实际操作完成优先",
         "nearestMeasuredTransientSeconds": 78.4083,
         "transientOffsetMilliseconds": 8,
         "transientRelativeStrength": 3.154
       },
-      "stateId": "D1-BAN",
-      "function": "BpWindow 当前 Ban",
-      "composition": "前台左侧当前 Ban 行特写，祭司、先知占据相邻格；全局行暂不抢焦点。",
-      "softwareAction": "复用 T-BAN 前台轨的真实禁用更新；保持 G1 上半且全局禁用数量为0。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "图标原地匹配剪辑；不添加红色数字扫描或额外锁定动画。切到游戏同一角色区域。",
+      "function": "地图BP",
+      "composition": "月亮河缩略图居中，留队伍归属",
+      "softwareAction": "选图操作队Wolves，选择月亮河公园；无需构造游戏地图OCR",
+      "cursor": "显示，一次确认",
+      "cameraAndContinuity": "沿同一地图纹理切输出",
       "onScreenText": "",
+      "stateInId": "MAIN-MAP",
+      "stateOutId": "MAIN-MAP",
+      "stateId": "MAIN-MAP",
       "assetIds": [
+        "A01",
         "A09"
       ],
-      "takeId": "T-BAN",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-MAP",
+      "takeIds": [
+        "T-MAP"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-BAN",
-      "stateOutId": "D1-BAN",
-      "stateTransition": "D1-BAN",
-      "takeIds": [
-        "T-BAN"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S08",
-      "title": "回到游戏选择",
+      "title": "地图条",
       "startFrame": 574,
       "endFrameExclusive": 659,
       "startSeconds": 9.566667,
@@ -1869,35 +1868,35 @@
       "music": {
         "sourceInSeconds": 79.466667,
         "sourceOutSeconds": 80.883333,
-        "cueType": "实测瞬态附近",
+        "cueType": "实测起音附近；实际操作完成优先",
         "nearestMeasuredTransientSeconds": 79.4659,
         "transientOffsetMilliseconds": -1,
         "transientRelativeStrength": 3.646
       },
-      "stateId": "D1-PRE",
-      "function": "真实 BP 画面",
-      "composition": "完整游戏 BP 界面先出现，再推向尚未确认的前锋位置；保留倒计时/选手区作为来源证据。",
-      "softwareAction": "A23 BP 原片停在确认前；此时软件中前两位 Pick 仍为空。",
-      "cursor": "游戏原指针若存在则保留，不添加后期指针。",
-      "cameraAndContinuity": "从角色图标匹配到游戏头像；结尾切 SmartBP 页面。",
+      "function": "前台动画",
+      "composition": "MapV2条按1905:255原比例横贯画面，不拉伸满屏",
+      "softwareAction": "保留地图输出实际选定动画和队名；运行G2下半之前已准备地图",
+      "cursor": "隐藏",
+      "cameraAndContinuity": "地图条横向构图接角色选择器输入框",
       "onScreenText": "",
+      "stateInId": "MAIN-MAP",
+      "stateOutId": "MAIN-PRE",
+      "stateId": "MAIN-PRE",
       "assetIds": [
-        "A23"
+        "A01",
+        "A09"
       ],
-      "takeId": "T-GAME",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-MAP",
+      "takeIds": [
+        "T-MAP"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-PRE",
-      "stateOutId": "D1-PRE",
-      "stateTransition": "D1-PRE",
-      "takeIds": [
-        "T-GAME"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S09",
-      "title": "启用实际识别链",
+      "title": "拼音检索",
       "startFrame": 659,
       "endFrameExclusive": 828,
       "startSeconds": 10.983333,
@@ -1906,38 +1905,35 @@
       "music": {
         "sourceInSeconds": 80.883333,
         "sourceOutSeconds": 83.7,
-        "cueType": "实测瞬态附近",
+        "cueType": "实测起音附近；实际操作完成优先",
         "nearestMeasuredTransientSeconds": 80.8827,
         "transientOffsetMilliseconds": -1,
         "transientRelativeStrength": 2.788
       },
-      "stateId": "D1-PRE",
-      "function": "SmartBP 设置与启动",
-      "composition": "SmartBP 页面局部，自动应用、同步引导开关和启动按钮同框；捕获源名留一行。",
-      "softwareAction": "预先安装模块与 Paddle 模型、配置裁剪区域；开启自动应用和引导同步，关闭跟随页面导航；启动自动识别。",
-      "cursor": "出现；只点击启动，开关预设状态清楚可见。",
-      "cameraAndContinuity": "2.8秒稳定构图，音乐密集时画面不跟着抖。开头可显示 SmartBP 一次，随后撤去。",
-      "onScreenText": "SmartBP",
+      "function": "角色选择器",
+      "composition": "紧贴角色输入框，字母、结果名称和确认按钮均可辨",
+      "softwareAction": "在空求生0槽输入zajiyanyuan，按空格检索→出现杂技演员，停留后Enter确认；不是输入即过滤",
+      "cursor": "显示，进入框后固定；键盘输入不加虚构按键特效",
+      "cameraAndContinuity": "同一次输入录屏拆到下一镜，结果出现后再切",
+      "onScreenText": "",
+      "stateInId": "MAIN-PRE",
+      "stateOutId": "MAIN-PRE",
+      "stateId": "MAIN-PRE",
       "assetIds": [
-        "A06",
-        "A10",
-        "A23",
-        "A25"
+        "A01",
+        "A10"
       ],
-      "takeId": "T-SMART",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-MANUAL-BP",
+      "takeIds": [
+        "T-MANUAL-BP"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-PRE",
-      "stateOutId": "D1-PRE",
-      "stateTransition": "D1-PRE",
-      "takeIds": [
-        "T-SMART"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S10",
-      "title": "游戏确认，识别出现",
+      "title": "确认与前台落位",
       "startFrame": 828,
       "endFrameExclusive": 997,
       "startSeconds": 13.8,
@@ -1946,36 +1942,36 @@
       "music": {
         "sourceInSeconds": 83.7,
         "sourceOutSeconds": 86.516667,
-        "cueType": "实测瞬态附近",
+        "cueType": "实测起音附近；实际操作完成优先",
         "nearestMeasuredTransientSeconds": 83.6963,
         "transientOffsetMilliseconds": -4,
         "transientRelativeStrength": 2.517
       },
-      "stateId": "D1-PAIR",
-      "function": "SmartBP 捕获与 OCR 结果",
-      "composition": "先看实际游戏确认，随后以相同头像位置切到 SmartBP 捕获预览/识别结果；只读前锋和击球手两个名字。",
-      "softwareAction": "播放 A23 中真实确认前锋、击球手的连续画面；WGC 捕获该游戏窗口或无边框原片播放器，等待真实 OCR 输出。",
-      "cursor": "无后期指针；保留原游戏操作指针时须与 A23 一致。",
-      "cameraAndContinuity": "同一次 T-SMART 原始多源记录拆镜；仅删长等待，保留来源→识别顺序，不加虚构连线。",
+      "function": "角色BP与前台动画",
+      "composition": "上镜输入框相同高度对位前台杂技卡；再露空军卡",
+      "softwareAction": "接Enter真实提交→杂技原生入场；另拍空军确认，按动作衔接，不把一键改成选两人",
+      "cursor": "前半显示、输出隐藏",
+      "cameraAndContinuity": "后台与前台来自同次take，最多一次局部推近，保留完整入场",
       "onScreenText": "",
+      "stateInId": "MAIN-PRE",
+      "stateOutId": "MAIN-PRE",
+      "stateId": "MAIN-PRE",
       "assetIds": [
+        "A01",
         "A10",
-        "A23"
+        "A12"
       ],
-      "takeId": "T-SMART",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-MANUAL-BP",
+      "takeIds": [
+        "T-MANUAL-BP"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-PRE",
-      "stateOutId": "D1-PAIR",
-      "stateTransition": "D1-PRE→D1-PAIR",
-      "takeIds": [
-        "T-SMART"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S11",
-      "title": "后台跟上",
+      "title": "照着游戏的方位点",
       "startFrame": 997,
       "endFrameExclusive": 1166,
       "startSeconds": 16.616667,
@@ -1984,35 +1980,36 @@
       "music": {
         "sourceInSeconds": 86.516667,
         "sourceOutSeconds": 89.333333,
-        "cueType": "实测瞬态附近",
+        "cueType": "实测起音附近；实际操作完成优先",
         "nearestMeasuredTransientSeconds": 86.5199,
         "transientOffsetMilliseconds": 3,
         "transientRelativeStrength": 2.119
       },
-      "stateId": "D1-PAIR",
-      "function": "自动应用与引导追赶",
-      "composition": "后台 PickPage 前两格和顶部步骤同框；前锋、击球手填入，随后步骤到 BanSur[2]。",
-      "softwareAction": "保留实际自动写入；不点击角色选择器。引导仅在已有两个槽位完成后向下一步推进。",
-      "cursor": "隐藏或停在远离角色区的空白处；不得作出手动填入的动作。",
-      "cameraAndContinuity": "稳定停留约2.8秒；从后端前锋头像向下切到真实前台同一槽位。",
+      "function": "天赋选择",
+      "composition": "天赋十字方位放大但四方向全保留；选中态清晰",
+      "softwareAction": "杂技：左KneeJerkReflex→右BorrowedTime；初态均关，两个真实点击；其他角色天赋按MAIN预设",
+      "cursor": "显示，左→右直接短移，避免绕行",
+      "cameraAndContinuity": "最后选中图标匹配到真实前台天赋图标；不声称完整人格树",
       "onScreenText": "",
+      "stateInId": "MAIN-PRE",
+      "stateOutId": "MAIN-PRE",
+      "stateId": "MAIN-PRE",
       "assetIds": [
-        "A10"
+        "A01",
+        "A11",
+        "A12"
       ],
-      "takeId": "T-SMART",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-TALENT",
+      "takeIds": [
+        "T-TALENT"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-PAIR",
-      "stateOutId": "D1-PAIR",
-      "stateTransition": "D1-PAIR",
-      "takeIds": [
-        "T-SMART"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S12",
-      "title": "选择成为动画",
+      "title": "当前禁用",
       "startFrame": 1166,
       "endFrameExclusive": 1250,
       "startSeconds": 19.433333,
@@ -2021,35 +2018,36 @@
       "music": {
         "sourceInSeconds": 89.333333,
         "sourceOutSeconds": 90.733333,
-        "cueType": "实测瞬态附近",
+        "cueType": "实测起音附近；实际操作完成优先",
         "nearestMeasuredTransientSeconds": 89.3335,
         "transientOffsetMilliseconds": 0,
         "transientRelativeStrength": 0.581
       },
-      "stateId": "D1-PAIR",
-      "function": "BpWindow 内置角色入场动画",
-      "composition": "前锋立绘占左侧约40%，保留槽位边框与名字条，不裁掉运动终点。",
-      "softwareAction": "使用 T-SMART 前台轨真实 Selection.CharacterPick 动画；完整保留本次入场与落定。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "以头像位置匹配切入；仅裁切/平移录屏，动画保持1倍速；沿相邻槽位移向下一镜。",
+      "function": "角色BP",
+      "composition": "四求生Ban横排，切一次监管Ban跛脚羊",
+      "softwareAction": "从同段母带抽先知/古董商→幸运儿/病患；监管Ban跛脚羊单独确认；局部剪辑不是一次五选",
+      "cursor": "显示，输出部分隐藏",
+      "cameraAndContinuity": "用禁用标记位置对齐，不叠额外红叉",
       "onScreenText": "",
+      "stateInId": "MAIN-PRE",
+      "stateOutId": "MAIN-PRE",
+      "stateId": "MAIN-PRE",
       "assetIds": [
-        "A10"
+        "A01",
+        "A10",
+        "A12"
       ],
-      "takeId": "T-SMART",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-MANUAL-BP",
+      "takeIds": [
+        "T-MANUAL-BP"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-PAIR",
-      "stateOutId": "D1-PAIR",
-      "stateTransition": "D1-PAIR",
-      "takeIds": [
-        "T-SMART"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S13",
-      "title": "第二个位置",
+      "title": "全局禁用",
       "startFrame": 1250,
       "endFrameExclusive": 1292,
       "startSeconds": 20.833333,
@@ -2058,35 +2056,35 @@
       "music": {
         "sourceInSeconds": 90.733333,
         "sourceOutSeconds": 91.433333,
-        "cueType": "实测瞬态附近",
+        "cueType": "实测起音附近；实际操作完成优先",
         "nearestMeasuredTransientSeconds": 90.7403,
         "transientOffsetMilliseconds": 7,
         "transientRelativeStrength": 0.614
       },
-      "stateId": "D1-PAIR",
-      "function": "相邻角色动画",
-      "composition": "击球手槽位与上镜等大，第一位前锋仍留边缘作为空间参照。",
-      "softwareAction": "复用同一原录屏中第二槽位的入场末段，不重新制造孤立动画。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "小幅横向跟移，切到完成后的全阵容；后续 BP 等待和人工天赋步骤在此省略。",
+      "function": "全局禁选",
+      "composition": "咒术师、教授、逃脱大师、魔术师与喧嚣行可辨",
+      "softwareAction": "拍MAIN预设全局列表；不演示识别过去对局",
+      "cursor": "隐藏",
+      "cameraAndContinuity": "静态0.7秒作为熟悉角色纹理闪切",
       "onScreenText": "",
+      "stateInId": "MAIN-PRE",
+      "stateOutId": "MAIN-PRE",
+      "stateId": "MAIN-PRE",
       "assetIds": [
-        "A10"
+        "A01",
+        "A12"
       ],
-      "takeId": "T-SMART",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-MAIN-FRONT",
+      "takeIds": [
+        "T-MAIN-FRONT"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-PAIR",
-      "stateOutId": "D1-PAIR",
-      "stateTransition": "D1-PAIR",
-      "takeIds": [
-        "T-SMART"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S14",
-      "title": "留住落点前的空隙",
+      "title": "监管者落位",
       "startFrame": 1292,
       "endFrameExclusive": 1399,
       "startSeconds": 21.533333,
@@ -2095,36 +2093,36 @@
       "music": {
         "sourceInSeconds": 91.433333,
         "sourceOutSeconds": 93.216667,
-        "cueType": "动作/构图切点，不强贴瞬态",
+        "cueType": "动作/构图优先，最近已检测瞬态仅供参照",
         "nearestMeasuredTransientSeconds": 91.5485,
         "transientOffsetMilliseconds": 115,
         "transientRelativeStrength": 0.739
       },
-      "stateId": "D1-FULL",
-      "function": "完整 BP 输出的局部",
-      "composition": "从已经完成的四人角色行缓慢拉开，暂时不露全部赛事画面；保留原曲抽空。",
-      "softwareAction": "T-SMART 后段已依规则完成后续 Ban/Pick，天赋和特质经人工设置；此镜无操作。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "约1.8秒低运动量，停止缩放于93.216秒附近；下一镜直接展开完整16:9前台合成。",
+      "function": "角色BP与前台动画",
+      "composition": "歌剧演员入场保留空位→完整卡的变化",
+      "softwareAction": "大副、气象学家已补齐；监管槽空→歌剧演员，实际统一服务触发原生动画",
+      "cursor": "隐藏",
+      "cameraAndContinuity": "音乐抽空保留进入动作，落点打开完整前台",
       "onScreenText": "",
+      "stateInId": "MAIN-PRE",
+      "stateOutId": "MAIN-FULL",
+      "stateId": "MAIN-FULL",
       "assetIds": [
+        "A01",
         "A10",
-        "A23"
+        "A12"
       ],
-      "takeId": "T-SMART",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-MANUAL-BP",
+      "takeIds": [
+        "T-MANUAL-BP"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-FULL",
-      "stateOutId": "D1-FULL",
-      "stateTransition": "D1-FULL",
-      "takeIds": [
-        "T-SMART"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S15",
-      "title": "完整上屏",
+      "title": "前台完整停留",
       "startFrame": 1399,
       "endFrameExclusive": 1569,
       "startSeconds": 23.316667,
@@ -2133,1236 +2131,1315 @@
       "music": {
         "sourceInSeconds": 93.216667,
         "sourceOutSeconds": 96.05,
-        "cueType": "结构落点（93.216s候选下拍）",
+        "cueType": "结构落点，非最大瞬态",
         "nearestMeasuredTransientSeconds": 93.1648,
         "transientOffsetMilliseconds": -52,
         "transientRelativeStrength": 1.753
       },
-      "stateId": "D1-FULL",
-      "function": "真实游戏 + BP 主前台",
-      "composition": "完整16:9；游戏主体在透明中心，四求生者/蜘蛛/队伍/地图沿实际布局显示；别把透明区填成假UI。",
-      "softwareAction": "使用 T-SMART 完成态真实前台叠在 A23 相同对局游戏源上；倒计时应已停止或是实际最终值。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "在音乐稳定低频进入处硬切全景，保持约2.8秒；镜头仅2%缓推。末尾定位 SurPick0 边框。",
+      "function": "前台输出",
+      "composition": "指定阵容、月亮河、双方队名和Ban完整同框",
+      "softwareAction": "使用完整MAIN-FULL；保持原生输出，不用MG盖住角色",
+      "cursor": "隐藏",
+      "cameraAndContinuity": "F1399结构落点切全貌，2.83秒停留；下一镜切独立智慧BP场景",
       "onScreenText": "",
+      "stateInId": "MAIN-FULL",
+      "stateOutId": "MAIN-FULL",
+      "stateId": "MAIN-FULL",
       "assetIds": [
-        "A10",
-        "A23"
+        "A01",
+        "A12"
       ],
-      "takeId": "T-SMART",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-MAIN-FRONT",
+      "takeIds": [
+        "T-MAIN-FRONT"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-FULL",
-      "stateOutId": "D1-FULL",
-      "stateTransition": "D1-FULL",
-      "takeIds": [
-        "T-SMART"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S16",
-      "title": "找到它的画布",
+      "title": "智慧BP另起一场",
       "startFrame": 1569,
-      "endFrameExclusive": 1633,
+      "endFrameExclusive": 1653,
       "startSeconds": 26.15,
-      "endSeconds": 27.216667,
-      "durationFrames": 64,
+      "endSeconds": 27.55,
+      "durationFrames": 84,
       "music": {
         "sourceInSeconds": 96.05,
-        "sourceOutSeconds": 97.116667,
-        "cueType": "实测瞬态附近",
+        "sourceOutSeconds": 97.45,
+        "cueType": "实测起音附近；实际操作完成优先",
         "nearestMeasuredTransientSeconds": 96.0682,
         "transientOffsetMilliseconds": 18,
         "transientRelativeStrength": 0.952
       },
-      "stateId": "P0",
-      "function": "Designer v3 画布与图层",
-      "composition": "设计器全窗建立空间：左图层、中画布、右属性；SurPick0 与上镜前锋框处于相同屏幕位置。",
-      "softwareAction": "进入 BpWindow 的设计器，选中 SurPick0；预览仍是源码固有的幸运儿/厂长与 HomeTeam，不修改为假实时预览。",
-      "cursor": "出现；从选中框边缘进入，短暂停。",
-      "cameraAndContinuity": "按边框形状匹配切入，不让前锋变形为幸运儿；保留设计器预览语境，文字 Designer v3 出现一次。",
-      "onScreenText": "Designer v3",
+      "function": "智慧BP",
+      "composition": "自动应用开关、来源窗口、BO5下半可读；短标签智慧 BP",
+      "softwareAction": "已切SMART配置与示例蓝/红队，播放指定录像；显式启用自动应用，追赶仅在可运行配置开启",
+      "cursor": "显示，开关一次",
+      "cameraAndContinuity": "完整窗口/队名变化建立新演示边界；不与狼队选择匹配冒充同场",
+      "onScreenText": "智慧 BP",
+      "stateInId": "SMART-PRE",
+      "stateOutId": "SMART-PRE",
+      "stateId": "SMART-PRE",
       "assetIds": [
-        "A11",
+        "A01",
+        "A13",
+        "A14",
         "A25"
       ],
-      "takeId": "T-DESIGN",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-SMART",
+      "takeIds": [
+        "T-SMART"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "P0",
-      "stateOutId": "P0",
-      "stateTransition": "P0",
-      "takeIds": [
-        "T-DESIGN"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S17",
-      "title": "拖动后，属性也改变",
-      "startFrame": 1633,
-      "endFrameExclusive": 1813,
-      "startSeconds": 27.216667,
-      "endSeconds": 30.216667,
-      "durationFrames": 180,
+      "title": "游戏屏蔽",
+      "startFrame": 1653,
+      "endFrameExclusive": 1695,
+      "startSeconds": 27.55,
+      "endSeconds": 28.25,
+      "durationFrames": 42,
       "music": {
-        "sourceInSeconds": 97.116667,
-        "sourceOutSeconds": 100.116667,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 97.1557,
-        "transientOffsetMilliseconds": 39,
-        "transientRelativeStrength": 0.863
+        "sourceInSeconds": 97.45,
+        "sourceOutSeconds": 98.15,
+        "cueType": "实测起音附近；实际操作完成优先",
+        "nearestMeasuredTransientSeconds": 97.475,
+        "transientOffsetMilliseconds": 25,
+        "transientRelativeStrength": 1.222
       },
-      "stateId": "P1",
-      "function": "画布拖拽、缩放与属性",
-      "composition": "画布和右侧 Left/Top/Width 同框；只改 SurPick0 框的位置，焦点是拖动结果与数值。",
-      "softwareAction": "在用户副本中将 SurPick0 的 Left 增加4逻辑像素、Width 减少8，保持中心与原槽位内边界，不与相邻框重叠；拖动后在属性面板确认；不改数据绑定。",
-      "cursor": "出现；一次连续拖动，再短拖右边缩放柄；落定后停止。",
-      "cameraAndContinuity": "沿鼠标运动轻跟随，避免画布和摄影机同时大幅缩放；镜头末尾停稳。",
+      "function": "智慧BP游戏源",
+      "composition": "录像两监管Ban区域占主要宽度",
+      "softwareAction": "候选50–90秒段，取一个禁用实际确认前后的游戏帧；精确源入出点待逐帧",
+      "cursor": "保留源鼠标，不新增",
+      "cameraAndContinuity": "先游戏后后台，不能提前放已提交状态",
       "onScreenText": "",
+      "stateInId": "SMART-PRE",
+      "stateOutId": "SMART-PRE",
+      "stateId": "SMART-PRE",
       "assetIds": [
-        "A11"
+        "A01",
+        "A13",
+        "A14"
       ],
-      "takeId": "T-DESIGN",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-SMART",
+      "takeIds": [
+        "T-SMART"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "P0",
-      "stateOutId": "P1",
-      "stateTransition": "P0→P1",
-      "takeIds": [
-        "T-DESIGN"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureCandidateSourceRangeSeconds": [
+        50,
+        90
       ]
     },
     {
       "id": "S18",
-      "title": "层次确实可编辑",
-      "startFrame": 1813,
-      "endFrameExclusive": 1877,
-      "startSeconds": 30.216667,
-      "endSeconds": 31.283333,
-      "durationFrames": 64,
+      "title": "自动写入禁用",
+      "startFrame": 1695,
+      "endFrameExclusive": 1779,
+      "startSeconds": 28.25,
+      "endSeconds": 29.65,
+      "durationFrames": 84,
       "music": {
-        "sourceInSeconds": 100.116667,
-        "sourceOutSeconds": 101.183333,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 100.099,
-        "transientOffsetMilliseconds": -18,
-        "transientRelativeStrength": 0.719
+        "sourceInSeconds": 98.15,
+        "sourceOutSeconds": 99.55,
+        "cueType": "实测起音附近；实际操作完成优先",
+        "nearestMeasuredTransientSeconds": 98.1834,
+        "transientOffsetMilliseconds": 33,
+        "transientRelativeStrength": 1.15
       },
-      "stateId": "P1",
-      "function": "图层 / ZIndex",
-      "composition": "左侧 SurPick0 图层行与被选中控件边框同时可见；保留图层编号作为真实UI。",
-      "softwareAction": "把 SurPick0 移至预先建立的相邻安全层级后撤销复位；避免遮挡名字条或复制角色。",
-      "cursor": "出现；短垂直拖拽，使用真实鼠标路径。",
-      "cameraAndContinuity": "从画布左移到图层列；剪辑省略菜单等待，显示一次层级反馈。",
+      "function": "智慧BP自动应用",
+      "composition": "真实后台禁用槽与小预览同框，确认手远离控件",
+      "softwareAction": "与上镜同次回放，取OCR完成→角色服务自动应用，不手点补齐冒充自动",
+      "cursor": "后台鼠标静止在空白区",
+      "cameraAndContinuity": "允许跳掉等待；识别耗时以连续母带为证据",
       "onScreenText": "",
+      "stateInId": "SMART-PRE",
+      "stateOutId": "SMART-PRE",
+      "stateId": "SMART-PRE",
       "assetIds": [
-        "A11"
+        "A01",
+        "A14"
       ],
-      "takeId": "T-DESIGN",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-SMART",
+      "takeIds": [
+        "T-SMART"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "P1",
-      "stateOutId": "P1",
-      "stateTransition": "P1",
-      "takeIds": [
-        "T-DESIGN"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S19",
-      "title": "绑定的是队伍",
-      "startFrame": 1877,
-      "endFrameExclusive": 2004,
-      "startSeconds": 31.283333,
-      "endSeconds": 33.4,
-      "durationFrames": 127,
+      "title": "游戏选人",
+      "startFrame": 1779,
+      "endFrameExclusive": 1821,
+      "startSeconds": 29.65,
+      "endSeconds": 30.35,
+      "durationFrames": 42,
       "music": {
-        "sourceInSeconds": 101.183333,
-        "sourceOutSeconds": 103.3,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 101.1866,
-        "transientOffsetMilliseconds": 3,
-        "transientRelativeStrength": 1.352
+        "sourceInSeconds": 99.55,
+        "sourceOutSeconds": 100.25,
+        "cueType": "实测起音附近；实际操作完成优先",
+        "nearestMeasuredTransientSeconds": 99.5702,
+        "transientOffsetMilliseconds": 20,
+        "transientRelativeStrength": 0.446
       },
-      "stateId": "P1",
-      "function": "TextBinding 编辑",
-      "composition": "队名文本控件的 TextBinding 对话框局部；Sources[0] 路径与预览 HomeTeam 可辨。",
-      "softwareAction": "选择队名 Text 控件，在专用 TextBinding 对话框选 CurrentGame.SurTeam.Name，确认提交；不可把旧 BindingPath 当作 Text 内容来源。",
-      "cursor": "出现；在绑定浏览器选择路径后确认对话框；不高速打出长代码。",
-      "cameraAndContinuity": "对话框平视，停留约2秒；切到右侧行为区域的相近对齐线。",
+      "function": "智慧BP游戏源",
+      "composition": "心理学家/守墓人选择区域，保留原有名字",
+      "softwareAction": "约80–175秒选人段找一次可辨确认，不重绘游戏名字",
+      "cursor": "保留源鼠标",
+      "cameraAndContinuity": "选人动作直切后台实际变化",
       "onScreenText": "",
+      "stateInId": "SMART-PRE",
+      "stateOutId": "SMART-PRE",
+      "stateId": "SMART-PRE",
       "assetIds": [
-        "A12"
+        "A01",
+        "A13",
+        "A14"
       ],
-      "takeId": "T-BIND",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-SMART",
+      "takeIds": [
+        "T-SMART"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "P1",
-      "stateOutId": "P1",
-      "stateTransition": "P1",
-      "takeIds": [
-        "T-BIND"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureCandidateSourceRangeSeconds": [
+        80,
+        175
       ]
     },
     {
       "id": "S20",
-      "title": "动画何时发生",
-      "startFrame": 2004,
-      "endFrameExclusive": 2131,
-      "startSeconds": 33.4,
-      "endSeconds": 35.516667,
-      "durationFrames": 127,
+      "title": "四求生自动落位",
+      "startFrame": 1821,
+      "endFrameExclusive": 1947,
+      "startSeconds": 30.35,
+      "endSeconds": 32.45,
+      "durationFrames": 126,
       "music": {
-        "sourceInSeconds": 103.3,
-        "sourceOutSeconds": 105.416667,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 103.3018,
-        "transientOffsetMilliseconds": 2,
-        "transientRelativeStrength": 1.627
+        "sourceInSeconds": 100.25,
+        "sourceOutSeconds": 102.35,
+        "cueType": "实测起音附近；实际操作完成优先",
+        "nearestMeasuredTransientSeconds": 100.3086,
+        "transientOffsetMilliseconds": 59,
+        "transientRelativeStrength": 0.978
       },
-      "stateId": "P1",
-      "function": "行为触发器与过滤器",
-      "composition": "SurPick0 的 CharacterPickTransition 行为；TransitionTrigger 和 Camp=Sur、PlayerIndex=0 过滤器。",
-      "softwareAction": "选择现有过渡行为，展示 Selection.CharacterPick 及两个过滤器；本镜不新建额外事件、不将预览运行按钮冒充业务触发。",
-      "cursor": "出现；选择行为并打开动画编辑器。",
-      "cameraAndContinuity": "锁定触发器区域，沿按钮点击切到节点图；不覆盖真实字段。",
+      "function": "智慧BP与前台动画",
+      "composition": "后台槽位→前台对应卡，最后四人齐",
+      "softwareAction": "同次识别先后处理心理学家、守墓人、机械师、记者；可把等待分段剪去；GameId映射先核实",
+      "cursor": "后台鼠标不动，前台隐藏",
+      "cameraAndContinuity": "重复两次短动作对照后留完整输出；不把多个状态合成瞬间一键",
       "onScreenText": "",
+      "stateInId": "SMART-PRE",
+      "stateOutId": "SMART-PRE",
+      "stateId": "SMART-PRE",
       "assetIds": [
-        "A13"
+        "A01",
+        "A14"
       ],
-      "takeId": "T-GRAPH",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-SMART",
+      "takeIds": [
+        "T-SMART"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "P1",
-      "stateOutId": "P1",
-      "stateTransition": "P1",
-      "takeIds": [
-        "T-GRAPH"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S21",
-      "title": "连上一条真实的线",
-      "startFrame": 2131,
-      "endFrameExclusive": 2300,
-      "startSeconds": 35.516667,
-      "endSeconds": 38.333333,
-      "durationFrames": 169,
+      "title": "游戏确认监管",
+      "startFrame": 1947,
+      "endFrameExclusive": 1989,
+      "startSeconds": 32.45,
+      "endSeconds": 33.15,
+      "durationFrames": 42,
       "music": {
-        "sourceInSeconds": 105.416667,
-        "sourceOutSeconds": 108.233333,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 105.4269,
-        "transientOffsetMilliseconds": 10,
-        "transientRelativeStrength": 1.201
+        "sourceInSeconds": 102.35,
+        "sourceOutSeconds": 103.05,
+        "cueType": "实测起音附近；实际操作完成优先",
+        "nearestMeasuredTransientSeconds": 102.3839,
+        "transientOffsetMilliseconds": 34,
+        "transientRelativeStrength": 0.513
       },
-      "stateId": "P1",
-      "function": "动画节点图端口连接",
-      "composition": "进入动画 EnterGraph 的五节点短图：Start → Reset(Self/Content) → Set(ClipInsetLeft=100%) → Animate(100%→0%) → End；最后一条待连接线为焦点。",
-      "softwareAction": "在Promo-B副本中把SurPick0现有过渡行为的进入图设置为上述五节点；退出图和Selection.CharacterPick触发器保留。拍摄前已放好节点，仅断开Set→Animate；录制拖线恢复。图不读取Event字段，因此可在现有无事件payload的预览中执行。",
-      "cursor": "出现；可见从输出到输入的连续弧线拖拽，0.3秒起停余量。",
-      "cameraAndContinuity": "顺连接线向右平移；连线落定后切节点右侧属性，不能用后期画线代替。",
+      "function": "智慧BP游戏源",
+      "composition": "厂长从未选择变为已选择",
+      "softwareAction": "约210–230秒段逐帧找厂长确认；不能拿225秒静帧冒充已锁定变化",
+      "cursor": "保留源鼠标",
+      "cameraAndContinuity": "与下一镜同一次确认，硬切",
       "onScreenText": "",
+      "stateInId": "SMART-PRE",
+      "stateOutId": "SMART-PRE",
+      "stateId": "SMART-PRE",
       "assetIds": [
-        "A13"
+        "A01",
+        "A13",
+        "A14"
       ],
-      "takeId": "T-GRAPH",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-SMART",
+      "takeIds": [
+        "T-SMART"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "P1",
-      "stateOutId": "P1",
-      "stateTransition": "P1",
-      "takeIds": [
-        "T-GRAPH"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureCandidateSourceRangeSeconds": [
+        210,
+        230
       ]
     },
     {
       "id": "S22",
-      "title": "改的是入场时间",
-      "startFrame": 2300,
-      "endFrameExclusive": 2385,
-      "startSeconds": 38.333333,
-      "endSeconds": 39.75,
-      "durationFrames": 85,
+      "title": "识别完成的前台",
+      "startFrame": 1989,
+      "endFrameExclusive": 2073,
+      "startSeconds": 33.15,
+      "endSeconds": 34.55,
+      "durationFrames": 84,
       "music": {
-        "sourceInSeconds": 108.233333,
-        "sourceOutSeconds": 109.65,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 108.2405,
-        "transientOffsetMilliseconds": 7,
-        "transientRelativeStrength": 1.287
+        "sourceInSeconds": 103.05,
+        "sourceOutSeconds": 104.45,
+        "cueType": "实测起音附近；实际操作完成优先",
+        "nearestMeasuredTransientSeconds": 103.1222,
+        "transientOffsetMilliseconds": 72,
+        "transientRelativeStrength": 1.178
       },
-      "stateId": "P2",
-      "function": "动画节点参数",
-      "composition": "Self / Content / ClipInsetLeft / 100%→0% 与 DurationMs 字段同框。",
-      "softwareAction": "选中简化进入图的AnimateProperty，将DurationMs从500改为700并提交。先Reset(Self/Content/All)，再Set初值；避免旧退出图留下Opacity=0。",
-      "cursor": "出现；点数值、输入700、确认；不显示命令行。",
-      "cameraAndContinuity": "构图停住给数值变化约1.4秒；以同一角色框切预览区。",
+      "function": "智慧BP",
+      "composition": "厂长真实入场与四求生同框，画面不出现手动确认",
+      "softwareAction": "自动提交厂长，前台原生动画完成；天赋手工步骤不包装成OCR",
+      "cursor": "隐藏",
+      "cameraAndContinuity": "短完整停留，切设计器大窗口；示例队名保持可辨",
       "onScreenText": "",
+      "stateInId": "SMART-PRE",
+      "stateOutId": "SMART-FULL",
+      "stateId": "SMART-FULL",
       "assetIds": [
-        "A13"
+        "A01",
+        "A14"
       ],
-      "takeId": "T-GRAPH",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-SMART",
+      "takeIds": [
+        "T-SMART"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "P1",
-      "stateOutId": "P2",
-      "stateTransition": "P1→P2",
-      "takeIds": [
-        "T-GRAPH"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S23",
-      "title": "先看预览结果",
-      "startFrame": 2385,
-      "endFrameExclusive": 2512,
-      "startSeconds": 39.75,
-      "endSeconds": 41.866667,
-      "durationFrames": 127,
+      "title": "v3画布",
+      "startFrame": 2073,
+      "endFrameExclusive": 2157,
+      "startSeconds": 34.55,
+      "endSeconds": 35.95,
+      "durationFrames": 84,
       "music": {
-        "sourceInSeconds": 109.65,
-        "sourceOutSeconds": 111.766667,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 109.6473,
-        "transientOffsetMilliseconds": -3,
-        "transientRelativeStrength": 1.579
+        "sourceInSeconds": 104.45,
+        "sourceOutSeconds": 105.85,
+        "cueType": "实测起音附近；实际操作完成优先",
+        "nearestMeasuredTransientSeconds": 104.539,
+        "transientOffsetMilliseconds": 89,
+        "transientRelativeStrength": 1.392
       },
-      "stateId": "P2",
-      "function": "节点图运行预览",
-      "composition": "上方运行预览按钮短暂可见，随后下方预览框占画面70%；保留幸运儿的预览身份。",
-      "softwareAction": "运行不读取Event字段的五节点进入图；观察幸运儿700ms ClipInsetLeft展开；点击重置当前目标供重录。现有预览不提供HasNewCharacter等事件payload，不能直接假装内置条件图已被完整触发。",
-      "cursor": "出现于点击，播放时停在预览外。",
-      "cameraAndContinuity": "按一下→下移到预览→原生动画结束后停住。下一镜回到保存入口；不把此镜当正式输出。",
-      "onScreenText": "",
+      "function": "v3前台编辑器",
+      "composition": "完整编辑器，画布、图层、属性三者可辨",
+      "softwareAction": "复制builtin为Promo-B后进入编辑器；独立预览显示HomeTeam/AwayTeam、幸运儿/厂长",
+      "cursor": "显示，选中SurPick0",
+      "cameraAndContinuity": "由输出平切画布，不做伪一镜到底变成相同实时数据",
+      "onScreenText": "Designer v3",
+      "stateInId": "DESIGN-A",
+      "stateOutId": "DESIGN-A",
+      "stateId": "DESIGN-A",
       "assetIds": [
-        "A13"
+        "A01",
+        "A15",
+        "A25"
       ],
-      "takeId": "T-GRAPH",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-DESIGN",
+      "takeIds": [
+        "T-DESIGN"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "P2",
-      "stateOutId": "P2",
-      "stateTransition": "P2",
-      "takeIds": [
-        "T-GRAPH"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S24",
-      "title": "保存到布局",
-      "startFrame": 2512,
-      "endFrameExclusive": 2576,
-      "startSeconds": 41.866667,
-      "endSeconds": 42.933333,
-      "durationFrames": 64,
+      "title": "拖动并调整",
+      "startFrame": 2157,
+      "endFrameExclusive": 2325,
+      "startSeconds": 35.95,
+      "endSeconds": 38.75,
+      "durationFrames": 168,
       "music": {
-        "sourceInSeconds": 111.766667,
-        "sourceOutSeconds": 112.833333,
-        "cueType": "动作/构图切点，不强贴瞬态",
-        "nearestMeasuredTransientSeconds": 111.9122,
-        "transientOffsetMilliseconds": 146,
-        "transientRelativeStrength": 0.517
+        "sourceInSeconds": 105.85,
+        "sourceOutSeconds": 108.65,
+        "cueType": "动作/构图优先，最近已检测瞬态仅供参照",
+        "nearestMeasuredTransientSeconds": 105.9458,
+        "transientOffsetMilliseconds": 96,
+        "transientRelativeStrength": 1.044
       },
-      "stateId": "L-B",
-      "function": "保存图与布局",
-      "composition": "节点图保存、主设计器保存布局的真实按钮各出现一次，可用同take两个短切片。",
-      "softwareAction": "先保存图，再 Ctrl+S 保存主布局，等待验证通过和前台重载；录入时间可长于成片，剪掉等待。",
-      "cursor": "出现；点击保存后移开；Ctrl+S 时不添加键盘浮层。",
-      "cameraAndContinuity": "两个紧邻的平视短切，无假成功弹窗；用 SurPick0 外框进入实际输出。",
+      "function": "v3前台编辑器",
+      "composition": "幸运儿卡框与几何属性同框，保留邻卡间距",
+      "softwareAction": "拖SurPick0到Left4，再在属性设Width133、Top616、Height161；原始Left0/Width141，中心保持70.5，不挤邻卡",
+      "cursor": "显示，真实按住拖动、释放后输入宽度",
+      "cameraAndContinuity": "同take拆局部和全貌；关键拖动1倍速",
       "onScreenText": "",
+      "stateInId": "DESIGN-A",
+      "stateOutId": "DESIGN-B",
+      "stateId": "DESIGN-B",
       "assetIds": [
-        "A11",
-        "A13"
+        "A01",
+        "A15"
       ],
-      "takeId": "T-DESIGN+T-GRAPH",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-DESIGN",
+      "takeIds": [
+        "T-DESIGN"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "P2",
-      "stateOutId": "L-B",
-      "stateTransition": "P2→L-B",
-      "takeIds": [
-        "T-DESIGN",
-        "T-GRAPH"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S25",
-      "title": "同一修改，实际输出",
-      "startFrame": 2576,
-      "endFrameExclusive": 2745,
-      "startSeconds": 42.933333,
-      "endSeconds": 45.75,
-      "durationFrames": 169,
+      "title": "图层",
+      "startFrame": 2325,
+      "endFrameExclusive": 2367,
+      "startSeconds": 38.75,
+      "endSeconds": 39.45,
+      "durationFrames": 42,
       "music": {
-        "sourceInSeconds": 112.833333,
-        "sourceOutSeconds": 115.65,
-        "cueType": "动作/构图切点，不强贴瞬态",
-        "nearestMeasuredTransientSeconds": 112.7104,
-        "transientOffsetMilliseconds": -123,
-        "transientRelativeStrength": 0.756
+        "sourceInSeconds": 108.65,
+        "sourceOutSeconds": 109.35,
+        "cueType": "动作/构图优先，最近已检测瞬态仅供参照",
+        "nearestMeasuredTransientSeconds": 108.7693,
+        "transientOffsetMilliseconds": 119,
+        "transientRelativeStrength": 1.167
       },
-      "stateId": "D1-REPLAY",
-      "function": "保存后真实前台动画",
-      "composition": "真实 MIST·岚 / 前锋框与预览框同位；名字和角色随硬切明确变化为正式演示数据。",
-      "softwareAction": "在录制前恢复 D1 缺少第0位选择的快照；保存重载成功后通过真实角色选择服务或UI再次选择前锋，录下700ms入场和新几何。",
-      "cursor": "隐藏；触发操作位于独立后台窗口，不做假指针。",
-      "cameraAndContinuity": "按外框做匹配切换；保持完整原生动画及1秒落定。此为演示状态重放，不声称原比赛进行了第二次同名选择。",
+      "function": "v3前台编辑器",
+      "composition": "图层树选中SurTeamName，画布同步选框",
+      "softwareAction": "在树中选队名；可见性切一次后恢复，避免改坏输出",
+      "cursor": "显示，单击",
+      "cameraAndContinuity": "从图层选中直接接绑定属性",
       "onScreenText": "",
+      "stateInId": "DESIGN-B",
+      "stateOutId": "DESIGN-B",
+      "stateId": "DESIGN-B",
       "assetIds": [
-        "A06",
-        "A14"
+        "A01",
+        "A15"
       ],
-      "takeId": "T-REPLAY",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-DESIGN",
+      "takeIds": [
+        "T-DESIGN"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-REPLAY",
-      "stateOutId": "D1-REPLAY",
-      "stateTransition": "D1-REPLAY",
-      "takeIds": [
-        "T-REPLAY"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S26",
-      "title": "选一个布局方案",
+      "title": "数据绑定",
+      "startFrame": 2367,
+      "endFrameExclusive": 2430,
+      "startSeconds": 39.45,
+      "endSeconds": 40.5,
+      "durationFrames": 63,
+      "music": {
+        "sourceInSeconds": 109.35,
+        "sourceOutSeconds": 110.4,
+        "cueType": "动作/构图优先，最近已检测瞬态仅供参照",
+        "nearestMeasuredTransientSeconds": 109.4777,
+        "transientOffsetMilliseconds": 128,
+        "transientRelativeStrength": 1.236
+      },
+      "function": "v3前台编辑器",
+      "composition": "TextBinding来源路径与队名预览，保留路径文字可读",
+      "softwareAction": "显示SurTeamName的TextBinding.Sources[0].Path=CurrentGame.SurTeam.Name，不改成旧BindingPath",
+      "cursor": "显示，指向路径后停",
+      "cameraAndContinuity": "不宣称预览改字会写回真实比赛；切行为面板",
+      "onScreenText": "",
+      "stateInId": "DESIGN-B",
+      "stateOutId": "DESIGN-B",
+      "stateId": "DESIGN-B",
+      "assetIds": [
+        "A01",
+        "A15"
+      ],
+      "takeId": "T-DESIGN",
+      "takeIds": [
+        "T-DESIGN"
+      ],
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+    },
+    {
+      "id": "S27",
+      "title": "事件触发器",
+      "startFrame": 2430,
+      "endFrameExclusive": 2472,
+      "startSeconds": 40.5,
+      "endSeconds": 41.2,
+      "durationFrames": 42,
+      "music": {
+        "sourceInSeconds": 110.4,
+        "sourceOutSeconds": 111.1,
+        "cueType": "动作/构图优先，最近已检测瞬态仅供参照",
+        "nearestMeasuredTransientSeconds": 110.5054,
+        "transientOffsetMilliseconds": 105,
+        "transientRelativeStrength": 0.668
+      },
+      "function": "动画编辑器",
+      "composition": "SurPick0的Selection.CharacterPick和Sur/0过滤可见",
+      "softwareAction": "选现有CharacterPickTransition，保留事件及ExitGraph；只替换副本EnterGraph",
+      "cursor": "显示，一次选择",
+      "cameraAndContinuity": "向同一真实节点图裁切",
+      "onScreenText": "",
+      "stateInId": "DESIGN-B",
+      "stateOutId": "DESIGN-B",
+      "stateId": "DESIGN-B",
+      "assetIds": [
+        "A01",
+        "A16"
+      ],
+      "takeId": "T-ANIMATION",
+      "takeIds": [
+        "T-ANIMATION"
+      ],
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+    },
+    {
+      "id": "S28",
+      "title": "连一条真实的线",
+      "startFrame": 2472,
+      "endFrameExclusive": 2598,
+      "startSeconds": 41.2,
+      "endSeconds": 43.3,
+      "durationFrames": 126,
+      "music": {
+        "sourceInSeconds": 111.1,
+        "sourceOutSeconds": 113.2,
+        "cueType": "动作/构图优先，最近已检测瞬态仅供参照",
+        "nearestMeasuredTransientSeconds": 110.8646,
+        "transientOffsetMilliseconds": -235,
+        "transientRelativeStrength": 0.454
+      },
+      "function": "动画编辑器",
+      "composition": "Set输出口与Animate输入口、已存在Start/Reset/End全保留",
+      "softwareAction": "预置Start→Reset→Set及Animate→End，实际拖Set端口到Animate；五节点不读取Event字段，确保预览可运行",
+      "cursor": "显示，端口直线拖动，不吸附伪光效",
+      "cameraAndContinuity": "不中断完成连线；同take接属性修改",
+      "onScreenText": "",
+      "stateInId": "DESIGN-B",
+      "stateOutId": "DESIGN-B",
+      "stateId": "DESIGN-B",
+      "assetIds": [
+        "A01",
+        "A16"
+      ],
+      "takeId": "T-ANIMATION",
+      "takeIds": [
+        "T-ANIMATION"
+      ],
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+    },
+    {
+      "id": "S29",
+      "title": "修改进入时长",
+      "startFrame": 2598,
+      "endFrameExclusive": 2682,
+      "startSeconds": 43.3,
+      "endSeconds": 44.7,
+      "durationFrames": 84,
+      "music": {
+        "sourceInSeconds": 113.2,
+        "sourceOutSeconds": 114.6,
+        "cueType": "动作/构图优先，最近已检测瞬态仅供参照",
+        "nearestMeasuredTransientSeconds": 113.329,
+        "transientOffsetMilliseconds": 129,
+        "transientRelativeStrength": 0.632
+      },
+      "function": "动画编辑器",
+      "composition": "DurationMs从500变700，图仍在背景可辨",
+      "softwareAction": "Animate设Self/Content/ClipInsetLeft，100%→0%，WaitForCompletion=true，时长700ms；Reset范围All",
+      "cursor": "显示，输入700",
+      "cameraAndContinuity": "Enter后切真实预览播放，不用后期拉长500ms",
+      "onScreenText": "",
+      "stateInId": "DESIGN-B",
+      "stateOutId": "DESIGN-B",
+      "stateId": "DESIGN-B",
+      "assetIds": [
+        "A01",
+        "A16"
+      ],
+      "takeId": "T-ANIMATION",
+      "takeIds": [
+        "T-ANIMATION"
+      ],
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+    },
+    {
+      "id": "S30",
+      "title": "播放预览",
+      "startFrame": 2682,
+      "endFrameExclusive": 2745,
+      "startSeconds": 44.7,
+      "endSeconds": 45.75,
+      "durationFrames": 63,
+      "music": {
+        "sourceInSeconds": 114.6,
+        "sourceOutSeconds": 115.65,
+        "cueType": "动作/构图优先，最近已检测瞬态仅供参照",
+        "nearestMeasuredTransientSeconds": 114.4165,
+        "transientOffsetMilliseconds": -184,
+        "transientRelativeStrength": 1.115
+      },
+      "function": "动画编辑器",
+      "composition": "幸运儿700ms真实裁切进入",
+      "softwareAction": "运行五节点预览；无EventPayload条件；确认完整700ms+静止余量",
+      "cursor": "显示，只点播放后移开",
+      "cameraAndContinuity": "轮廓位置匹配下一镜真实输出，明确从预览到保存后结果",
+      "onScreenText": "",
+      "stateInId": "DESIGN-B",
+      "stateOutId": "DESIGN-B",
+      "stateId": "DESIGN-B",
+      "assetIds": [
+        "A01",
+        "A16"
+      ],
+      "takeId": "T-ANIMATION",
+      "takeIds": [
+        "T-ANIMATION"
+      ],
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+    },
+    {
+      "id": "S31",
+      "title": "保存后真实上屏",
       "startFrame": 2745,
-      "endFrameExclusive": 2809,
+      "endFrameExclusive": 2829,
       "startSeconds": 45.75,
-      "endSeconds": 46.816667,
-      "durationFrames": 64,
+      "endSeconds": 47.15,
+      "durationFrames": 84,
       "music": {
         "sourceInSeconds": 115.65,
-        "sourceOutSeconds": 116.716667,
-        "cueType": "节拍附近，视觉动作优先",
+        "sourceOutSeconds": 117.05,
+        "cueType": "实测起音附近；实际操作完成优先",
         "nearestMeasuredTransientSeconds": 115.5739,
         "transientOffsetMilliseconds": -76,
         "transientRelativeStrength": 0.699
       },
-      "stateId": "D1-FULL",
-      "function": "BPUI 布局包激活",
-      "composition": "前台管理的布局包列表；仅看到 builtin 与 Promo-B 两个实际包，侧边仍留同场队名。",
-      "softwareAction": "恢复 D1-FULL；激活 builtin 原版，下一步再激活设计器保存的 Promo-B 副本；等待各次加载结束。",
-      "cursor": "出现；一次选择和激活，避免拍文件导入路径。",
-      "cameraAndContinuity": "列表点击后切全屏输出；不把包切换等待伪装成产品变形动画。",
+      "function": "前台动画",
+      "composition": "MAIN杂技演员同位置700ms进入；窗体保持正视",
+      "softwareAction": "节点保存、布局保存后重载；MAIN只将Sur0恢复空再真实选杂技以触发；同角色重选可能无操作不能作演示",
+      "cursor": "输出隐藏",
+      "cameraAndContinuity": "剪去保存等待但保留母带证据；不混淆独立预览与直播数据",
       "onScreenText": "",
+      "stateInId": "DESIGN-B",
+      "stateOutId": "MAIN-FULL",
+      "stateId": "MAIN-FULL",
       "assetIds": [
-        "A06",
-        "A15"
+        "A01",
+        "A17"
       ],
-      "takeId": "T-BPUI",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-CUSTOM-FRONT",
+      "takeIds": [
+        "T-CUSTOM-FRONT"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-FULL",
-      "stateOutId": "D1-FULL",
-      "stateTransition": "D1-FULL",
-      "takeIds": [
-        "T-BPUI"
-      ]
-    },
-    {
-      "id": "S27",
-      "title": "同一数据，原版",
-      "startFrame": 2809,
-      "endFrameExclusive": 2871,
-      "startSeconds": 46.816667,
-      "endSeconds": 47.85,
-      "durationFrames": 62,
-      "music": {
-        "sourceInSeconds": 116.716667,
-        "sourceOutSeconds": 117.75,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 116.7213,
-        "transientOffsetMilliseconds": 5,
-        "transientRelativeStrength": 1.173
-      },
-      "stateId": "D1-FULL",
-      "function": "builtin BPUI 输出",
-      "composition": "完整或下半部放大，前锋面部锚点 x≈0.25,y≈0.65，队伍与比分可读。",
-      "softwareAction": "builtin 包完成重载后保持不操作。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "预先记录角色脸部、队名字条和中心比分三个锚点；无3D倾斜。",
-      "onScreenText": "",
-      "assetIds": [
-        "A15",
-        "A23"
-      ],
-      "takeId": "T-BPUI",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
-      "captureInSeconds": null,
-      "captureOutSeconds": null,
-      "stateInId": "D1-FULL",
-      "stateOutId": "D1-FULL",
-      "stateTransition": "D1-FULL",
-      "takeIds": [
-        "T-BPUI"
-      ]
-    },
-    {
-      "id": "S28",
-      "title": "同一数据，自己的布局",
-      "startFrame": 2871,
-      "endFrameExclusive": 2935,
-      "startSeconds": 47.85,
-      "endSeconds": 48.916667,
-      "durationFrames": 64,
-      "music": {
-        "sourceInSeconds": 117.75,
-        "sourceOutSeconds": 118.816667,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 117.7489,
-        "transientOffsetMilliseconds": -1,
-        "transientRelativeStrength": 1.09
-      },
-      "stateId": "D1-FULL",
-      "function": "Promo-B BPUI 输出",
-      "composition": "使用同一 D1 数据；用画布调整后的框、经过软件配置的墨黑/纸白字条形成差别，字符内容不变。",
-      "softwareAction": "激活 Promo-B，等待重载后录制；此布局在后续阶段通过设计器完成，不在当前策划阶段制作。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "以脸部锚点硬切，再用4–6帧微小平移对齐剩余构图；不让软件窗口变形。",
-      "onScreenText": "",
-      "assetIds": [
-        "A15",
-        "A23"
-      ],
-      "takeId": "T-BPUI",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
-      "captureInSeconds": null,
-      "captureOutSeconds": null,
-      "stateInId": "D1-FULL",
-      "stateOutId": "D1-FULL",
-      "stateTransition": "D1-FULL",
-      "takeIds": [
-        "T-BPUI"
-      ]
-    },
-    {
-      "id": "S29",
-      "title": "另一种前台视图",
-      "startFrame": 2935,
-      "endFrameExclusive": 2999,
-      "startSeconds": 48.916667,
-      "endSeconds": 49.983333,
-      "durationFrames": 64,
-      "music": {
-        "sourceInSeconds": 118.816667,
-        "sourceOutSeconds": 119.883333,
-        "cueType": "动作/构图切点，不强贴瞬态",
-        "nearestMeasuredTransientSeconds": 118.9662,
-        "transientOffsetMilliseconds": 150,
-        "transientRelativeStrength": 0.664
-      },
-      "stateId": "D1-FULL",
-      "function": "BpOverviewWindow",
-      "composition": "BP 总览窗口的真实角色/地图组合，不把它称为第三套BPUI。",
-      "softwareAction": "通过前台管理显示 BpOverviewWindow；内容仍取 D1。可选用已获提供的社区包替换本镜，字幕不得暗示内置。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "用四头像节奏承接上一镜四人行；直接切入，无新章节标题。",
-      "onScreenText": "",
-      "assetIds": [
-        "A16"
-      ],
-      "takeId": "T-OVERVIEW",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
-      "captureInSeconds": null,
-      "captureOutSeconds": null,
-      "stateInId": "D1-FULL",
-      "stateOutId": "D1-FULL",
-      "stateTransition": "D1-FULL",
-      "takeIds": [
-        "T-OVERVIEW"
-      ]
-    },
-    {
-      "id": "S30",
-      "title": "也能进入浏览器",
-      "startFrame": 2999,
-      "endFrameExclusive": 3084,
-      "startSeconds": 49.983333,
-      "endSeconds": 51.4,
-      "durationFrames": 85,
-      "music": {
-        "sourceInSeconds": 119.883333,
-        "sourceOutSeconds": 121.3,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 119.8541,
-        "transientOffsetMilliseconds": -29,
-        "transientRelativeStrength": 0.729
-      },
-      "stateId": "D1-FULL",
-      "function": "Web Renderer（实验性插件）",
-      "composition": "浏览器先留一小段地址栏/浏览器外框建立输出媒介，内容与 WPF 相同；不要展示手机或远程设备。",
-      "softwareAction": "插件预先安装重启、sidecar已运行；打开本机 BpWindow render URL；无 unsupported 控件才采用本镜。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "同一中心比分位置匹配到浏览器输出；仅停留1.4秒，实验性标签不能省略。",
-      "onScreenText": "Web Renderer · 实验性",
-      "assetIds": [
-        "A17",
-        "A23",
-        "A25"
-      ],
-      "takeId": "T-WEB",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
-      "captureInSeconds": null,
-      "captureOutSeconds": null,
-      "stateInId": "D1-FULL",
-      "stateOutId": "D1-FULL",
-      "stateTransition": "D1-FULL",
-      "takeIds": [
-        "T-WEB"
-      ]
-    },
-    {
-      "id": "S31",
-      "title": "赛后的原始表格",
-      "startFrame": 3084,
-      "endFrameExclusive": 3148,
-      "startSeconds": 51.4,
-      "endSeconds": 52.466667,
-      "durationFrames": 64,
-      "music": {
-        "sourceInSeconds": 121.3,
-        "sourceOutSeconds": 122.366667,
-        "cueType": "节拍附近，视觉动作优先",
-        "nearestMeasuredTransientSeconds": 121.221,
-        "transientOffsetMilliseconds": -79,
-        "transientRelativeStrength": 0.731
-      },
-      "stateId": "D1-POST",
-      "function": "真实游戏结算数据",
-      "composition": "游戏结算表，前锋143%、击球手252%、调香师7%、魔术师111%为固定参考列；主版本取 A23 实际值。",
-      "softwareAction": "使用同一游戏原片结算页；若用仓库样本回放则显式显示游戏结算样本，不能声称与前段同一次实战。",
-      "cursor": "隐藏；使用原片。",
-      "cameraAndContinuity": "角色列与下镜软件表格角色列对齐；先看到来源再看到回填。",
-      "onScreenText": "",
-      "assetIds": [
-        "A18",
-        "A23"
-      ],
-      "takeId": "T-POST",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
-      "captureInSeconds": null,
-      "captureOutSeconds": null,
-      "stateInId": "D1-POST",
-      "stateOutId": "D1-POST",
-      "stateTransition": "D1-POST",
-      "takeIds": [
-        "T-POST"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S32",
-      "title": "数据回填",
-      "startFrame": 3148,
-      "endFrameExclusive": 3275,
-      "startSeconds": 52.466667,
-      "endSeconds": 54.583333,
-      "durationFrames": 127,
+      "title": "导出布局包",
+      "startFrame": 2829,
+      "endFrameExclusive": 2913,
+      "startSeconds": 47.15,
+      "endSeconds": 48.55,
+      "durationFrames": 84,
       "music": {
-        "sourceInSeconds": 122.366667,
-        "sourceOutSeconds": 124.483333,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 122.3684,
-        "transientOffsetMilliseconds": 2,
-        "transientRelativeStrength": 1.136
+        "sourceInSeconds": 117.05,
+        "sourceOutSeconds": 118.45,
+        "cueType": "动作/构图优先，最近已检测瞬态仅供参照",
+        "nearestMeasuredTransientSeconds": 117.2501,
+        "transientOffsetMilliseconds": 200,
+        "transientRelativeStrength": 1.07
       },
-      "stateId": "D1-POST",
-      "function": "SmartBP 赛后 OCR",
-      "composition": "赛后数据页的识别按钮和四行数据；裁切在目标列，保留角色名。",
-      "softwareAction": "捕获实际结算帧，点击赛后数据识别，等待解析并写入 CurrentGame 玩家Data；只剪等待，不手工填数冒充识别。",
-      "cursor": "出现；只点击识别，结果出现时停在表外。",
-      "cameraAndContinuity": "从原表行线匹配到软件行线，约2秒保留开始和结果；原始take须完整覆盖等待。",
+      "function": "前台布局包管理",
+      "composition": "包列表与导出窗口，文件名Promo-B.bpui清楚",
+      "softwareAction": "在前台管理导出Promo-B；导出设置确认，保存为.bpui；不在旧设置页找入口",
+      "cursor": "显示，确认",
+      "cameraAndContinuity": "文件名匹配下一镜导入的同一文件",
       "onScreenText": "",
+      "stateInId": "MAIN-FULL",
+      "stateOutId": "MAIN-FULL",
+      "stateId": "MAIN-FULL",
       "assetIds": [
-        "A18",
-        "A19"
+        "A01",
+        "A18"
       ],
-      "takeId": "T-POST",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-PACKAGE",
+      "takeIds": [
+        "T-PACKAGE"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-POST",
-      "stateOutId": "D1-POST",
-      "stateTransition": "D1-POST",
-      "takeIds": [
-        "T-POST"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S33",
-      "title": "数据成为赛事画面",
-      "startFrame": 3275,
-      "endFrameExclusive": 3402,
-      "startSeconds": 54.583333,
-      "endSeconds": 56.7,
-      "durationFrames": 127,
+      "title": "导入布局包",
+      "startFrame": 2913,
+      "endFrameExclusive": 2976,
+      "startSeconds": 48.55,
+      "endSeconds": 49.6,
+      "durationFrames": 63,
       "music": {
-        "sourceInSeconds": 124.483333,
-        "sourceOutSeconds": 126.6,
-        "cueType": "动作/构图切点，不强贴瞬态",
-        "nearestMeasuredTransientSeconds": 124.6233,
-        "transientOffsetMilliseconds": 140,
-        "transientRelativeStrength": 0.629
+        "sourceInSeconds": 118.45,
+        "sourceOutSeconds": 119.5,
+        "cueType": "动作/构图优先，最近已检测瞬态仅供参照",
+        "nearestMeasuredTransientSeconds": 118.3476,
+        "transientOffsetMilliseconds": -102,
+        "transientRelativeStrength": 0.932
       },
-      "stateId": "D1-POST",
-      "function": "GameDataWindow",
-      "composition": "真实赛后数据前台完整呈现，角色名字、队名、实际数据留足阅读时间。",
-      "softwareAction": "通过前台管理人工显示 GameDataWindow，叠合真实比赛背景；显示的是回填Data，比分仍待人工结算。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "从数值特写拉到完整数据窗口，约2.1秒稳定停留；以同一数字对齐到比分按钮附近。",
+      "function": "前台布局包管理",
+      "composition": "真实导入按钮与成功后的列表",
+      "softwareAction": "使用隔离用户配置导入刚导出的包，避免主工作配置同ID覆盖；保留真实成功状态",
+      "cursor": "显示，单击确认",
+      "cameraAndContinuity": "等待剪去，导入成功后才接激活",
       "onScreenText": "",
+      "stateInId": "MAIN-FULL",
+      "stateOutId": "MAIN-FULL",
+      "stateId": "MAIN-FULL",
       "assetIds": [
-        "A20",
-        "A23"
+        "A01",
+        "A18"
       ],
-      "takeId": "T-POST",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-PACKAGE",
+      "takeIds": [
+        "T-PACKAGE"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-POST",
-      "stateOutId": "D1-POST",
-      "stateTransition": "D1-POST",
-      "takeIds": [
-        "T-POST"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S34",
-      "title": "第一半场，三跑",
-      "startFrame": 3402,
-      "endFrameExclusive": 3465,
-      "startSeconds": 56.7,
-      "endSeconds": 57.75,
-      "durationFrames": 63,
+      "title": "切换布局包",
+      "startFrame": 2976,
+      "endFrameExclusive": 3018,
+      "startSeconds": 49.6,
+      "endSeconds": 50.3,
+      "durationFrames": 42,
       "music": {
-        "sourceInSeconds": 126.6,
-        "sourceOutSeconds": 127.65,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 126.5988,
-        "transientOffsetMilliseconds": -1,
-        "transientRelativeStrength": 1.464
+        "sourceInSeconds": 119.5,
+        "sourceOutSeconds": 120.2,
+        "cueType": "动作/构图优先，最近已检测瞬态仅供参照",
+        "nearestMeasuredTransientSeconds": 119.3353,
+        "transientOffsetMilliseconds": -165,
+        "transientRelativeStrength": 0.484
       },
-      "stateId": "D2",
-      "function": "ScoreV2 半场结果",
-      "composition": "比分控制标准模式，当前进度第1局上半与3跑按钮同框。",
-      "softwareAction": "手动点击3跑（GameResult.Escape3），写入当前半场：MIST 3、REEF 1。OCR不负责推断这一步。",
-      "cursor": "出现；一次单击。",
-      "cameraAndContinuity": "以按钮行线硬切；让3跑文字与结果更新可见，不出现自由模式的大比分结算按钮。",
+      "function": "前台布局包管理",
+      "composition": "列表选中builtin→Promo-B，激活状态变化",
+      "softwareAction": "MAIN同一数据，切激活包，不改队伍和比分",
+      "cursor": "显示，短点击",
+      "cameraAndContinuity": "按激活确认时点硬切输出",
       "onScreenText": "",
+      "stateInId": "MAIN-FULL",
+      "stateOutId": "MAIN-FULL",
+      "stateId": "MAIN-FULL",
       "assetIds": [
-        "A21"
+        "A01",
+        "A18"
       ],
-      "takeId": "T-SCORE",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-PACKAGE",
+      "takeIds": [
+        "T-PACKAGE"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D2",
-      "stateOutId": "D2",
-      "stateTransition": "D2",
-      "takeIds": [
-        "T-SCORE"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S35",
-      "title": "小比分先更新",
-      "startFrame": 3465,
-      "endFrameExclusive": 3528,
-      "startSeconds": 57.75,
-      "endSeconds": 58.8,
-      "durationFrames": 63,
+      "title": "同数据换呈现",
+      "startFrame": 3018,
+      "endFrameExclusive": 3102,
+      "startSeconds": 50.3,
+      "endSeconds": 51.7,
+      "durationFrames": 84,
       "music": {
-        "sourceInSeconds": 127.65,
-        "sourceOutSeconds": 128.7,
-        "cueType": "节拍附近，视觉动作优先",
-        "nearestMeasuredTransientSeconds": 127.7362,
-        "transientOffsetMilliseconds": 86,
-        "transientRelativeStrength": 0.642
+        "sourceInSeconds": 120.2,
+        "sourceOutSeconds": 121.6,
+        "cueType": "动作/构图优先，最近已检测瞬态仅供参照",
+        "nearestMeasuredTransientSeconds": 120.0737,
+        "transientOffsetMilliseconds": -126,
+        "transientRelativeStrength": 1.092
       },
-      "stateId": "D2",
-      "function": "半场 / Game 小比分",
-      "composition": "ScoreGlobalWindow 上半格3/1及局内比分输出；大比分仍W0D0。",
-      "softwareAction": "复用同一次 T-SCORE 更新；展示半场3:1，尚不结算整局大比分。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "数字3的位置匹配；约1秒后沿进度标签切后台。",
+      "function": "布局包与前台动画",
+      "composition": "同样Wolves/Gr与阵容，A/B两次正视匹配剪辑",
+      "softwareAction": "builtin与Promo-B对比；Promo-B除几何/700ms外后续需设计可辨队色与排版差异，不能只靠旁白说换皮；未完成前保持待制作",
+      "cursor": "隐藏",
+      "cameraAndContinuity": "以地图与卡中心做锚点；包之间重载等待不伪装无缝实时",
       "onScreenText": "",
+      "stateInId": "MAIN-FULL",
+      "stateOutId": "MAIN-FULL",
+      "stateId": "MAIN-FULL",
       "assetIds": [
-        "A21"
+        "A01",
+        "A18",
+        "A12"
       ],
-      "takeId": "T-SCORE",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-PACKAGE",
+      "takeIds": [
+        "T-PACKAGE"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D2",
-      "stateOutId": "D2",
-      "stateTransition": "D2",
-      "takeIds": [
-        "T-SCORE"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S36",
-      "title": "换边，下半场",
-      "startFrame": 3528,
-      "endFrameExclusive": 3592,
-      "startSeconds": 58.8,
-      "endSeconds": 59.866667,
-      "durationFrames": 64,
+      "title": "比分控制",
+      "startFrame": 3102,
+      "endFrameExclusive": 3207,
+      "startSeconds": 51.7,
+      "endSeconds": 53.45,
+      "durationFrames": 105,
       "music": {
-        "sourceInSeconds": 128.7,
-        "sourceOutSeconds": 129.766667,
-        "cueType": "动作/构图切点，不强贴瞬态",
-        "nearestMeasuredTransientSeconds": 128.8537,
-        "transientOffsetMilliseconds": 154,
-        "transientRelativeStrength": 0.666
+        "sourceInSeconds": 121.6,
+        "sourceOutSeconds": 123.35,
+        "cueType": "动作/构图优先，最近已检测瞬态仅供参照",
+        "nearestMeasuredTransientSeconds": 121.4805,
+        "transientOffsetMilliseconds": -120,
+        "transientRelativeStrength": 1.352
       },
-      "stateId": "D3-PRE",
-      "function": "比赛进度与阵营交换",
-      "composition": "顶部进度第1局下半、当前求生者REEF/监管者MIST同框，避免只拍一个换边图标。",
-      "softwareAction": "保持D2仍在第1局上半，停止引导并保存；点击顶部下一局，在确认框选择“是”（重置并推进到第1局下半），随后手动换边为REEF求生/MIST监管。不要先选下半再点默认下一局，否则会再次推进；若直接调用服务，则显式设进度后调用NewGame。",
-      "cursor": "出现；快速片段来自同一连续操作录屏，中间等待可剪。",
-      "cameraAndContinuity": "沿进度下拉框展开方向下切；接下镜同位置显示下半标签。",
+      "function": "比分",
+      "composition": "当前半场三跑按钮、小比分及大比分可同框",
+      "softwareAction": "初始化G1狼3:5负；G2上半未记录。当前下半狼求生，点三跑得到狼3:1；大比分狼W0D0/GRW1D0保持",
+      "cursor": "显示，一次点击",
+      "cameraAndContinuity": "手动比分操作清楚，不能接成赛后OCR自动结算",
       "onScreenText": "",
+      "stateInId": "MAIN-SCORE-PRE",
+      "stateOutId": "MAIN-SCORE",
+      "stateId": "MAIN-SCORE",
       "assetIds": [
-        "A06",
-        "A21"
+        "A01",
+        "A19"
       ],
       "takeId": "T-SCORE",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
-      "captureInSeconds": null,
-      "captureOutSeconds": null,
-      "stateInId": "D2",
-      "stateOutId": "D3-PRE",
-      "stateTransition": "D2→D3-PRE",
       "takeIds": [
         "T-SCORE"
-      ]
+      ],
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S37",
-      "title": "下半场，平局",
-      "startFrame": 3592,
-      "endFrameExclusive": 3655,
-      "startSeconds": 59.866667,
-      "endSeconds": 60.916667,
+      "title": "比分上屏",
+      "startFrame": 3207,
+      "endFrameExclusive": 3270,
+      "startSeconds": 53.45,
+      "endSeconds": 54.5,
       "durationFrames": 63,
       "music": {
-        "sourceInSeconds": 129.766667,
-        "sourceOutSeconds": 130.816667,
-        "cueType": "动作/构图切点，不强贴瞬态",
-        "nearestMeasuredTransientSeconds": 129.6419,
-        "transientOffsetMilliseconds": -125,
-        "transientRelativeStrength": 0.934
+        "sourceInSeconds": 123.35,
+        "sourceOutSeconds": 124.4,
+        "cueType": "动作/构图优先，最近已检测瞬态仅供参照",
+        "nearestMeasuredTransientSeconds": 123.2065,
+        "transientOffsetMilliseconds": -144,
+        "transientRelativeStrength": 0.714
       },
-      "stateId": "D3",
-      "function": "ScoreV2 当前半场结果",
-      "composition": "第1局下半 + 平局按钮；用实际顶部队伍方向说明当前REEF是求生者。",
-      "softwareAction": "在已导入/配置的下半演示状态点击平局；此段省略了一整个下半场比赛，不声称一秒打完比赛。",
-      "cursor": "出现；一次单击平局。",
-      "cameraAndContinuity": "硬切至新半场的同一比分面板；以结果数字切出。",
+      "function": "比分前台",
+      "composition": "BpWindow队名旁当前局小比分与W/D局部，3:1与双方大比分可读；不拍跨局总分充当3:1",
+      "softwareAction": "拍MAIN-SCORE；只填当前半场，第二局未整局结算",
+      "cursor": "隐藏",
+      "cameraAndContinuity": "数字落点硬切另一独立赛后样本",
       "onScreenText": "",
+      "stateInId": "MAIN-SCORE",
+      "stateOutId": "MAIN-SCORE",
+      "stateId": "MAIN-SCORE",
       "assetIds": [
-        "A06",
-        "A21"
+        "A01",
+        "A19"
       ],
       "takeId": "T-SCORE",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
-      "captureInSeconds": null,
-      "captureOutSeconds": null,
-      "stateInId": "D3",
-      "stateOutId": "D3",
-      "stateTransition": "D3",
       "takeIds": [
         "T-SCORE"
-      ]
+      ],
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S38",
-      "title": "整局比分归属队伍",
-      "startFrame": 3655,
-      "endFrameExclusive": 3740,
-      "startSeconds": 60.916667,
-      "endSeconds": 62.333333,
-      "durationFrames": 85,
+      "title": "赛后自动识别",
+      "startFrame": 3270,
+      "endFrameExclusive": 3354,
+      "startSeconds": 54.5,
+      "endSeconds": 55.9,
+      "durationFrames": 84,
       "music": {
-        "sourceInSeconds": 130.816667,
-        "sourceOutSeconds": 132.233333,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 130.8292,
-        "transientOffsetMilliseconds": 13,
-        "transientRelativeStrength": 1.187
+        "sourceInSeconds": 124.4,
+        "sourceOutSeconds": 125.8,
+        "cueType": "动作/构图优先，最近已检测瞬态仅供参照",
+        "nearestMeasuredTransientSeconds": 124.304,
+        "transientOffsetMilliseconds": -96,
+        "transientRelativeStrength": 1.034
       },
-      "stateId": "D3",
-      "function": "ScoreGlobalWindow 与大比分联动",
-      "composition": "上下半两格和整局5:3一起可读；MIST W1D0 / REEF W0D0。",
-      "softwareAction": "复用T-SCORE；上半主队3客队1，下半主队2客队2，合计5:3；不以当前Sur/Hun位置直取历史分。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "约1.4秒稳定构图；切出以Game1行头像进入下一局记录。",
-      "onScreenText": "",
+      "function": "智慧BP赛后数据",
+      "composition": "短看原截图上方蜘蛛33次命中→后台数据填入，标签赛后数据识别",
+      "softwareAction": "POST独立四角色和蜘蛛已准备；图片在无缩放/无遮挡独立窗口显示，SmartBP捕获该窗口识别；后台自动回填不手写",
+      "cursor": "后台静止；点击识别可显示",
+      "cameraAndContinuity": "完整OCR等待剪掉并留母带，不标同场结果；截图与回填用33/14匹配",
+      "onScreenText": "赛后数据识别",
+      "stateInId": "POST-PRE",
+      "stateOutId": "POST-FILLED",
+      "stateId": "POST-FILLED",
       "assetIds": [
-        "A21"
+        "A01",
+        "A20",
+        "A21",
+        "A25"
       ],
-      "takeId": "T-SCORE",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-POST",
+      "takeIds": [
+        "T-POST"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D3",
-      "stateOutId": "D3",
-      "stateTransition": "D3",
-      "takeIds": [
-        "T-SCORE"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S39",
-      "title": "下一局继续",
-      "startFrame": 3740,
-      "endFrameExclusive": 3804,
-      "startSeconds": 62.333333,
-      "endSeconds": 63.4,
-      "durationFrames": 64,
+      "title": "赛后数据输出",
+      "startFrame": 3354,
+      "endFrameExclusive": 3417,
+      "startSeconds": 55.9,
+      "endSeconds": 56.95,
+      "durationFrames": 63,
       "music": {
-        "sourceInSeconds": 132.233333,
-        "sourceOutSeconds": 133.3,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 132.236,
-        "transientOffsetMilliseconds": 3,
-        "transientRelativeStrength": 1.654
+        "sourceInSeconds": 125.8,
+        "sourceOutSeconds": 126.85,
+        "cueType": "实测起音附近；实际操作完成优先",
+        "nearestMeasuredTransientSeconds": 125.7208,
+        "transientOffsetMilliseconds": -79,
+        "transientRelativeStrength": 1.1
       },
-      "stateId": "D4",
-      "function": "比赛进度、全局禁选记录",
-      "composition": "后台进度改第2局上半，当前MIST求生者/REEF监管者；全局自动记录开关可见。",
-      "softwareAction": "从D3第1局下半停止引导，点击下一局确认“是”推进第2局上半；手动换回MIST求生/REEF监管。录前在地图页执行重置地图BP，再将已用永眠镇设全局禁用，保持本局未选图；再启动引导让G1记录生效。NewGame服务本身不会清图、换边或推进。",
-      "cursor": "出现；选进度/启动引导的短切，完整操作在母带保留。",
-      "cameraAndContinuity": "以进度标签连贯切入；下一镜直接显示已生效记录。",
+      "function": "赛后数据",
+      "composition": "GameDataWindow真实前台，医生154%与蜘蛛33突出但不额外装饰",
+      "softwareAction": "实际识别结果驱动输出；若有错先记录并处理，不能叠字伪造成功",
+      "cursor": "隐藏",
+      "cameraAndContinuity": "快速过，向插件页面同一横向列表结构切",
       "onScreenText": "",
+      "stateInId": "POST-FILLED",
+      "stateOutId": "POST-FILLED",
+      "stateId": "POST-FILLED",
       "assetIds": [
-        "A06",
-        "A22"
+        "A01",
+        "A21"
       ],
-      "takeId": "T-NEXT",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-POST",
+      "takeIds": [
+        "T-POST"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D3",
-      "stateOutId": "D4",
-      "stateTransition": "D3→D4",
-      "takeIds": [
-        "T-NEXT"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S40",
-      "title": "上一局留下记录",
-      "startFrame": 3804,
-      "endFrameExclusive": 3888,
-      "startSeconds": 63.4,
-      "endSeconds": 64.8,
-      "durationFrames": 84,
+      "title": "内置插件",
+      "startFrame": 3417,
+      "endFrameExclusive": 3480,
+      "startSeconds": 56.95,
+      "endSeconds": 58.0,
+      "durationFrames": 63,
       "music": {
-        "sourceInSeconds": 133.3,
-        "sourceOutSeconds": 134.7,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 133.2737,
-        "transientOffsetMilliseconds": -26,
-        "transientRelativeStrength": 0.855
+        "sourceInSeconds": 126.85,
+        "sourceOutSeconds": 127.9,
+        "cueType": "实测起音附近；实际操作完成优先",
+        "nearestMeasuredTransientSeconds": 126.8283,
+        "transientOffsetMilliseconds": -22,
+        "transientRelativeStrength": 0.921
       },
-      "stateId": "D4",
-      "function": "全局禁选联动的真实前台",
-      "composition": "BpWindow Game1全局行：MIST四个已用求生者、REEF蜘蛛；未启用行的锁状态保留。",
-      "softwareAction": "复用T-NEXT真实输出；G2规则SurGlobalBan=4、HunGlobalBan=1；新一局当前Pick为空，不能重用已禁角色。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "沿四图标横向轻移；到此完成主叙事，后六个快闪明确作为前面同场片段回看。",
+      "function": "插件生态",
+      "composition": "已安装列表露Game Stopwatch和TeamJsonMaker；裁切避开Web Renderer",
+      "softwareAction": "隔离配置预装并重启；真实列表标明内置，不把ExamplePlugin叫社区作品",
+      "cursor": "显示，选Game Stopwatch",
+      "cameraAndContinuity": "选中条接其真实页面",
       "onScreenText": "",
+      "stateInId": "PLUGINS",
+      "stateOutId": "PLUGINS",
+      "stateId": "PLUGINS",
       "assetIds": [
+        "A01",
         "A22"
       ],
-      "takeId": "T-NEXT",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-PLUGIN",
+      "takeIds": [
+        "T-PLUGIN"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D4",
-      "stateOutId": "D4",
-      "stateTransition": "D4",
-      "takeIds": [
-        "T-NEXT"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S41",
-      "title": "回看：前锋",
-      "startFrame": 3888,
-      "endFrameExclusive": 3909,
-      "startSeconds": 64.8,
-      "endSeconds": 65.15,
-      "durationFrames": 21,
+      "title": "插件实际工作",
+      "startFrame": 3480,
+      "endFrameExclusive": 3564,
+      "startSeconds": 58.0,
+      "endSeconds": 59.4,
+      "durationFrames": 84,
       "music": {
-        "sourceInSeconds": 134.7,
-        "sourceOutSeconds": 135.05,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 134.6805,
-        "transientOffsetMilliseconds": -19,
-        "transientRelativeStrength": 0.911
+        "sourceInSeconds": 127.9,
+        "sourceOutSeconds": 129.3,
+        "cueType": "动作/构图优先，最近已检测瞬态仅供参照",
+        "nearestMeasuredTransientSeconds": 127.7362,
+        "transientOffsetMilliseconds": -164,
+        "transientRelativeStrength": 0.642
       },
-      "stateId": "D1-FULL",
-      "function": "真实产品角色立绘",
-      "composition": "只取前锋立绘与既有框边；主体位置承接上一镜第一个全局头像。",
-      "softwareAction": "复用A10完成态特写；无新操作。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "21帧原地硬切；不重新生成角色。",
+      "function": "插件生态",
+      "composition": "Game Stopwatch的数字/操作区占视觉焦点",
+      "softwareAction": "打开比赛秒表，真实开始→数字走动；不为FocusKeeper不可见行为造动画",
+      "cursor": "显示，点开始后离开",
+      "cameraAndContinuity": "数字位置衔接社区条目图标/详情；不暗示安装即热加载",
       "onScreenText": "",
+      "stateInId": "PLUGINS",
+      "stateOutId": "PLUGINS",
+      "stateId": "PLUGINS",
       "assetIds": [
-        "A10"
+        "A01",
+        "A22"
       ],
-      "takeId": "T-SMART",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-PLUGIN",
+      "takeIds": [
+        "T-PLUGIN"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-FULL",
-      "stateOutId": "D1-FULL",
-      "stateTransition": "D1-FULL",
-      "takeIds": [
-        "T-SMART"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S42",
-      "title": "回看：蜘蛛",
-      "startFrame": 3909,
-      "endFrameExclusive": 3930,
-      "startSeconds": 65.15,
-      "endSeconds": 65.5,
-      "durationFrames": 21,
+      "title": "社区插件",
+      "startFrame": 3564,
+      "endFrameExclusive": 3669,
+      "startSeconds": 59.4,
+      "endSeconds": 61.15,
+      "durationFrames": 105,
       "music": {
-        "sourceInSeconds": 135.05,
-        "sourceOutSeconds": 135.4,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 135.0696,
-        "transientOffsetMilliseconds": 20,
-        "transientRelativeStrength": 1.377
+        "sourceInSeconds": 129.3,
+        "sourceOutSeconds": 131.05,
+        "cueType": "实测起音附近；实际操作完成优先",
+        "nearestMeasuredTransientSeconds": 129.2129,
+        "transientOffsetMilliseconds": -87,
+        "transientRelativeStrength": 0.496
       },
-      "stateId": "D1-FULL",
-      "function": "真实产品监管者立绘",
-      "composition": "蜘蛛立绘眼部/身体重心接前镜角色头部；保留原画比例。",
-      "softwareAction": "复用A10右侧监管者完成态。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "21帧硬切，不做脸部变形。",
+      "function": "插件生态",
+      "composition": "真实市场3DViewerIDV条目及作者paperwings、版本0.10.1、apiVersion 3.0.0.0与详情",
+      "softwareAction": "访问现有插件市场，选3DViewerIDV（paperwings）打开详情；目录于2026-12-09已读取，采集时再核对版本；本阶段不安装、不生成3D输出",
+      "cursor": "显示，列表点击详情",
+      "cameraAndContinuity": "与内置列表对应但保留来源差别；不虚构插件名或用内置替代社区",
       "onScreenText": "",
+      "stateInId": "PLUGINS",
+      "stateOutId": "PLUGINS",
+      "stateId": "PLUGINS",
       "assetIds": [
-        "A10"
+        "A01",
+        "A23"
       ],
-      "takeId": "T-SMART",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-COMMUNITY",
+      "takeIds": [
+        "T-COMMUNITY"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-FULL",
-      "stateOutId": "D1-FULL",
-      "stateTransition": "D1-FULL",
-      "takeIds": [
-        "T-SMART"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S43",
-      "title": "回看：永眠镇",
-      "startFrame": 3930,
-      "endFrameExclusive": 3951,
-      "startSeconds": 65.5,
-      "endSeconds": 65.85,
-      "durationFrames": 21,
+      "title": "经典模式开关",
+      "startFrame": 3669,
+      "endFrameExclusive": 3711,
+      "startSeconds": 61.15,
+      "endSeconds": 61.85,
+      "durationFrames": 42,
       "music": {
-        "sourceInSeconds": 135.4,
-        "sourceOutSeconds": 135.75,
-        "cueType": "动作/构图切点，不强贴瞬态",
-        "nearestMeasuredTransientSeconds": 135.299,
-        "transientOffsetMilliseconds": -101,
-        "transientRelativeStrength": 0.943
+        "sourceInSeconds": 131.05,
+        "sourceOutSeconds": 131.75,
+        "cueType": "动作/构图优先，最近已检测瞬态仅供参照",
+        "nearestMeasuredTransientSeconds": 130.8292,
+        "transientOffsetMilliseconds": -221,
+        "transientRelativeStrength": 1.187
       },
-      "stateId": "D1-MAP",
-      "function": "地图卡",
-      "composition": "永眠镇真实卡片的外框等大承接立绘框。",
-      "softwareAction": "复用A08已选卡片。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "21帧硬切，保留真实纸张纹理，不加新纹理。",
+      "function": "经典模式",
+      "composition": "设置中经典模式开关及需要重启的原生提示",
+      "softwareAction": "开关一次；实际重启过程母带保留，不表演热切",
+      "cursor": "显示，短点",
+      "cameraAndContinuity": "明确跳切经过重启，不做窗口瞬变",
       "onScreenText": "",
+      "stateInId": "MAIN-SCORE",
+      "stateOutId": "CLASSIC",
+      "stateId": "CLASSIC",
       "assetIds": [
-        "A08"
+        "A01",
+        "A24"
       ],
-      "takeId": "T-MAP",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-CLASSIC",
+      "takeIds": [
+        "T-CLASSIC"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-MAP",
-      "stateOutId": "D1-MAP",
-      "stateTransition": "D1-MAP",
-      "takeIds": [
-        "T-MAP"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S44",
-      "title": "回看：5比3",
-      "startFrame": 3951,
-      "endFrameExclusive": 3972,
-      "startSeconds": 65.85,
-      "endSeconds": 66.2,
-      "durationFrames": 21,
+      "title": "经典后台",
+      "startFrame": 3711,
+      "endFrameExclusive": 3837,
+      "startSeconds": 61.85,
+      "endSeconds": 63.95,
+      "durationFrames": 126,
       "music": {
-        "sourceInSeconds": 135.75,
-        "sourceOutSeconds": 136.1,
-        "cueType": "动作/构图切点，不强贴瞬态",
-        "nearestMeasuredTransientSeconds": 135.5984,
-        "transientOffsetMilliseconds": -152,
-        "transientRelativeStrength": 1.024
+        "sourceInSeconds": 131.75,
+        "sourceOutSeconds": 133.85,
+        "cueType": "实测起音附近；实际操作完成优先",
+        "nearestMeasuredTransientSeconds": 131.7671,
+        "transientOffsetMilliseconds": 17,
+        "transientRelativeStrength": 0.989
       },
-      "stateId": "D3",
-      "function": "真实比分数字",
-      "composition": "5:3占中心，仍带两队名字；不能裁成无归属的孤立数字。",
-      "softwareAction": "复用A21整局结算态。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "21帧硬切，数字不做额外计数动画。",
+      "function": "经典模式",
+      "composition": "平铺BP、天赋、地图和比分，先全貌再轻推中央",
+      "softwareAction": "重启经典模式后恢复MAIN-SCORE，拍一次真实禁选控件焦点/天赋选中；前台仍同一产品输出",
+      "cursor": "显示一次点击后停在空白",
+      "cameraAndContinuity": "平铺整体留足识别，接熟悉素材快闪",
       "onScreenText": "",
+      "stateInId": "CLASSIC",
+      "stateOutId": "CLASSIC",
+      "stateId": "CLASSIC",
       "assetIds": [
-        "A21"
+        "A01",
+        "A24"
       ],
-      "takeId": "T-SCORE",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-CLASSIC",
+      "takeIds": [
+        "T-CLASSIC"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D3",
-      "stateOutId": "D3",
-      "stateTransition": "D3",
-      "takeIds": [
-        "T-SCORE"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S45",
-      "title": "回看：队伍",
-      "startFrame": 3972,
-      "endFrameExclusive": 3993,
-      "startSeconds": 66.2,
-      "endSeconds": 66.55,
+      "title": "角色回闪",
+      "startFrame": 3837,
+      "endFrameExclusive": 3858,
+      "startSeconds": 63.95,
+      "endSeconds": 64.3,
       "durationFrames": 21,
       "music": {
-        "sourceInSeconds": 136.1,
-        "sourceOutSeconds": 136.45,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 136.0972,
-        "transientOffsetMilliseconds": -3,
-        "transientRelativeStrength": 0.86
+        "sourceInSeconds": 133.85,
+        "sourceOutSeconds": 134.2,
+        "cueType": "实测起音附近；实际操作完成优先",
+        "nearestMeasuredTransientSeconds": 133.8723,
+        "transientOffsetMilliseconds": 22,
+        "transientRelativeStrength": 0.774
       },
-      "stateId": "D1-FULL",
-      "function": "真实前台队徽",
-      "composition": "软件前台中M与R字标相对，保持左右队伍顺序。",
-      "softwareAction": "复用A15两个队徽区域。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "21帧硬切，用Logo基线衔接下一镜名字条。",
+      "function": "前台动画",
+      "composition": "杂技/空军两卡局部",
+      "softwareAction": "复用已见MAIN输出，不追加新阵容",
+      "cursor": "隐藏",
+      "cameraAndContinuity": "硬切，不加转场",
       "onScreenText": "",
+      "stateInId": "MAIN-FULL",
+      "stateOutId": "MAIN-FULL",
+      "stateId": "MAIN-FULL",
       "assetIds": [
-        "A15"
+        "A01",
+        "A12"
       ],
-      "takeId": "T-BPUI",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-MAIN-FRONT",
+      "takeIds": [
+        "T-MAIN-FRONT"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-FULL",
-      "stateOutId": "D1-FULL",
-      "stateTransition": "D1-FULL",
-      "takeIds": [
-        "T-BPUI"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S46",
-      "title": "回看：四个人",
-      "startFrame": 3993,
-      "endFrameExclusive": 4014,
-      "startSeconds": 66.55,
-      "endSeconds": 66.9,
+      "title": "地图回闪",
+      "startFrame": 3858,
+      "endFrameExclusive": 3879,
+      "startSeconds": 64.3,
+      "endSeconds": 64.65,
       "durationFrames": 21,
       "music": {
-        "sourceInSeconds": 136.45,
-        "sourceOutSeconds": 136.8,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 136.4863,
-        "transientOffsetMilliseconds": 36,
-        "transientRelativeStrength": 1.178
+        "sourceInSeconds": 134.2,
+        "sourceOutSeconds": 134.55,
+        "cueType": "实测起音附近；实际操作完成优先",
+        "nearestMeasuredTransientSeconds": 134.1916,
+        "transientOffsetMilliseconds": -8,
+        "transientRelativeStrength": 1.026
       },
-      "stateId": "D1-FULL",
-      "function": "真实BP四求生者行",
-      "composition": "四人整行缩至可见完整名字条的位置，视线从单点回到组合。",
-      "softwareAction": "复用A10完整阵容下栏。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "21帧硬切，末帧四人行位置与下镜GameData角色列建立节奏衔接。",
+      "function": "地图BP",
+      "composition": "月亮河原图条",
+      "softwareAction": "复用T-MAP",
+      "cursor": "隐藏",
+      "cameraAndContinuity": "同宽横向形状对位",
       "onScreenText": "",
+      "stateInId": "MAIN-MAP",
+      "stateOutId": "MAIN-MAP",
+      "stateId": "MAIN-MAP",
       "assetIds": [
-        "A10"
+        "A01",
+        "A09"
       ],
-      "takeId": "T-SMART",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-MAP",
+      "takeIds": [
+        "T-MAP"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-FULL",
-      "stateOutId": "D1-FULL",
-      "stateTransition": "D1-FULL",
-      "takeIds": [
-        "T-SMART"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S47",
-      "title": "让前台停留",
-      "startFrame": 4014,
-      "endFrameExclusive": 4110,
-      "startSeconds": 66.9,
-      "endSeconds": 68.5,
-      "durationFrames": 96,
+      "title": "天赋回闪",
+      "startFrame": 3879,
+      "endFrameExclusive": 3900,
+      "startSeconds": 64.65,
+      "endSeconds": 65.0,
+      "durationFrames": 21,
       "music": {
-        "sourceInSeconds": 136.8,
-        "sourceOutSeconds": 138.4,
-        "cueType": "实测瞬态附近",
-        "nearestMeasuredTransientSeconds": 136.7857,
-        "transientOffsetMilliseconds": -14,
-        "transientRelativeStrength": 0.673
+        "sourceInSeconds": 134.55,
+        "sourceOutSeconds": 134.9,
+        "cueType": "实测起音附近；实际操作完成优先",
+        "nearestMeasuredTransientSeconds": 134.5009,
+        "transientOffsetMilliseconds": -49,
+        "transientRelativeStrength": 0.556
       },
-      "stateId": "D1-POST",
-      "function": "完整赛后数据前台",
-      "composition": "完整GameDataWindow与比赛背景；不再出现鼠标、工具栏或新卖点。",
-      "softwareAction": "复用A20已录干净输出；这是同场片段回看，不是从G2倒退修改比赛。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "1.6秒几乎静止，允许观众看到作品；原曲开始回落时切品牌。",
+      "function": "天赋选择",
+      "composition": "已见十字选择器选中态",
+      "softwareAction": "复用T-TALENT，不显示新点击",
+      "cursor": "隐藏",
+      "cameraAndContinuity": "静态回看，不承担讲解",
       "onScreenText": "",
+      "stateInId": "MAIN-FULL",
+      "stateOutId": "MAIN-FULL",
+      "stateId": "MAIN-FULL",
       "assetIds": [
-        "A20",
-        "A23"
+        "A01",
+        "A11"
       ],
-      "takeId": "T-POST",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-TALENT",
+      "takeIds": [
+        "T-TALENT"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "D1-POST",
-      "stateOutId": "D1-POST",
-      "stateTransition": "D1-POST",
-      "takeIds": [
-        "T-POST"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
       "id": "S48",
-      "title": "产品名收束",
+      "title": "比分回闪",
+      "startFrame": 3900,
+      "endFrameExclusive": 3921,
+      "startSeconds": 65.0,
+      "endSeconds": 65.35,
+      "durationFrames": 21,
+      "music": {
+        "sourceInSeconds": 134.9,
+        "sourceOutSeconds": 135.25,
+        "cueType": "实测起音附近；实际操作完成优先",
+        "nearestMeasuredTransientSeconds": 134.86,
+        "transientOffsetMilliseconds": -40,
+        "transientRelativeStrength": 0.522
+      },
+      "function": "比分",
+      "composition": "狼3:1 GR，原生数字",
+      "softwareAction": "复用T-SCORE；保持正确阵营",
+      "cursor": "隐藏",
+      "cameraAndContinuity": "数字切完整前台中心，不缩成装饰卡",
+      "onScreenText": "",
+      "stateInId": "MAIN-SCORE",
+      "stateOutId": "MAIN-SCORE",
+      "stateId": "MAIN-SCORE",
+      "assetIds": [
+        "A01",
+        "A19"
+      ],
+      "takeId": "T-SCORE",
+      "takeIds": [
+        "T-SCORE"
+      ],
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+    },
+    {
+      "id": "S49",
+      "title": "完整前台收束",
+      "startFrame": 3921,
+      "endFrameExclusive": 4110,
+      "startSeconds": 65.35,
+      "endSeconds": 68.5,
+      "durationFrames": 189,
+      "music": {
+        "sourceInSeconds": 135.25,
+        "sourceOutSeconds": 138.4,
+        "cueType": "实测起音附近；实际操作完成优先",
+        "nearestMeasuredTransientSeconds": 135.299,
+        "transientOffsetMilliseconds": 49,
+        "transientRelativeStrength": 0.943
+      },
+      "function": "前台输出",
+      "composition": "MAIN指定阵容完整全貌，队名、地图、禁用都能读到",
+      "softwareAction": "Promo-B实际输出完整停留；无新信息、无额外口号",
+      "cursor": "隐藏",
+      "cameraAndContinuity": "音乐138.123秒附近退出强段时保持静止，68.5秒切产品名",
+      "onScreenText": "",
+      "stateInId": "MAIN-FULL",
+      "stateOutId": "MAIN-FULL",
+      "stateId": "MAIN-FULL",
+      "assetIds": [
+        "A01",
+        "A12",
+        "A18"
+      ],
+      "takeId": "T-MAIN-FRONT",
+      "takeIds": [
+        "T-MAIN-FRONT"
+      ],
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+    },
+    {
+      "id": "S50",
+      "title": "产品名",
       "startFrame": 4110,
       "endFrameExclusive": 4236,
       "startSeconds": 68.5,
@@ -3371,32 +3448,32 @@
       "music": {
         "sourceInSeconds": 138.4,
         "sourceOutSeconds": 140.5,
-        "cueType": "结构回落后的品牌收束",
+        "cueType": "实测起音附近；实际操作完成优先",
         "nearestMeasuredTransientSeconds": 138.3421,
         "transientOffsetMilliseconds": -58,
         "transientRelativeStrength": 0.518
       },
+      "function": "品牌",
+      "composition": "真实产品图标和neo-bpsys，平静底色",
+      "softwareAction": "后续Remotion只排产品名与第五人格赛事导播系统；末0.8秒音频淡出",
+      "cursor": "无",
+      "cameraAndContinuity": "干净硬切，保持到70.6秒",
+      "onScreenText": "neo-bpsys / 第五人格赛事导播系统",
+      "stateInId": "BRAND",
+      "stateOutId": "BRAND",
       "stateId": "BRAND",
-      "function": "品牌尾板",
-      "composition": "墨黑底、实际neo-bpsys图标与产品名；说明用途只一行，不加功能卡片、CTA或假下载地址。",
-      "softwareAction": "后续由Remotion排版静态字与真实图标。最后约0.45秒画面、0.8秒音乐渐隐。",
-      "cursor": "隐藏。",
-      "cameraAndContinuity": "12帧以内淡入或直接切入；保持平面。尾板至少1.3秒稳定可读。",
-      "onScreenText": "neo-bpsys\n第五人格赛事导播系统",
       "assetIds": [
+        "A01",
         "A02",
         "A25"
       ],
-      "takeId": "T-BRAND",
-      "playbackPolicy": "原生动画与关键点击保持1倍速；仅按分镜裁切等待，回看快闪不改变状态",
+      "takeId": "T-TITLE",
+      "takeIds": [
+        "T-TITLE"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "stateInId": "BRAND",
-      "stateOutId": "BRAND",
-      "stateTransition": "BRAND",
-      "takeIds": [
-        "T-BRAND"
-      ]
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     }
   ]
 }
