@@ -1485,6 +1485,56 @@
       },
       "captureEvidence": "captures/validation/T-SMART-WGC-13-GAME.mkv; captures/validation/T-SMART-WGC-13-GAME.mkv.events.json; captures/validation/T-SMART-WGC-13-GAME.cursor.json; captures/validation/T-SMART-WGC-13-BACKEND.mkv; captures/validation/T-SMART-WGC-13-BACKEND.mkv.events.json; captures/validation/T-SMART-WGC-13-BACKEND.cursor.json; captures/validation/T-SMART-WGC-13-FRONT.mkv; captures/validation/T-SMART-WGC-13-FRONT.mkv.events.json; captures/validation/T-SMART-WGC-13-FRONT.cursor.json; captures/validation/T-SMART-WGC-16-GAME.mkv; captures/validation/T-SMART-WGC-16-GAME.mkv.events.json; captures/validation/T-SMART-WGC-16-GAME.cursor.json; captures/validation/T-SMART-WGC-16-BACKEND.mkv; captures/validation/T-SMART-WGC-16-BACKEND.mkv.events.json; captures/validation/T-SMART-WGC-16-BACKEND.cursor.json; captures/validation/T-SMART-WGC-16-FRONT.mkv; captures/validation/T-SMART-WGC-16-FRONT.mkv.events.json; captures/validation/T-SMART-WGC-16-FRONT.cursor.json",
       "captureNote": "当前最佳SmartBP链路候选T-SMART-WGC-13从源录像100秒播放150秒：GAME 1920×1080 H.264，236.650秒/11771帧/49.740fps；BACKEND原生1010×800 FFV1/BGRA，236.550秒/13016帧/55.024fps；FRONT原生1440×810 FFV1/BGRA，233.017秒/12045帧/51.692fps。三轨全片解码通过、独立WGC首帧侧车，识别实际推进至Game2SecondHalf/PickHunTalent并识别厂长，但玩家名单仍显示心理学家×2、守墓人、机械师，与原画面对应和指定阵容不符。T-SMART-WGC-16从源50秒连续录至230秒，三轨也全解码；补入视频内可见GameId后角色错位仍在，最终停PickHun。两次均无光标/覆盖层；动态帧率低于60。只作链路部分验证，不能声称目标阵容、全388.95秒覆盖或识别无误。",
+      "diagnosticTakes": [
+        {
+          "takeId": "T-SMART-WGC-17",
+          "status": "diagnostic_full_source_interval",
+          "sourceIntervalSeconds": [
+            0,
+            388
+          ],
+          "tracks": [
+            {
+              "file": "captures/validation/T-SMART-WGC-17-GAME.mkv",
+              "capture": "WGC HWND",
+              "resolution": "1920x1080",
+              "codec": "H.264",
+              "durationSeconds": 466.417,
+              "decodedFrames": 23662,
+              "observedFps": 50.731,
+              "cursorSidecar": "captures/validation/T-SMART-WGC-17-GAME.cursor.json",
+              "eventsSidecar": "captures/validation/T-SMART-WGC-17-GAME.mkv.events.json"
+            },
+            {
+              "file": "captures/validation/T-SMART-WGC-17-BACKEND.mkv",
+              "capture": "WGC HWND",
+              "resolution": "1010x800",
+              "codec": "FFV1/BGRA",
+              "durationSeconds": 466.4,
+              "decodedFrames": 25520,
+              "observedFps": 54.717,
+              "cursorSidecar": "captures/validation/T-SMART-WGC-17-BACKEND.cursor.json",
+              "eventsSidecar": "captures/validation/T-SMART-WGC-17-BACKEND.mkv.events.json"
+            },
+            {
+              "file": "captures/validation/T-SMART-WGC-17-FRONT.mkv",
+              "capture": "WGC HWND",
+              "resolution": "1440x810",
+              "codec": "FFV1/BGRA",
+              "durationSeconds": 463.617,
+              "decodedFrames": 24335,
+              "observedFps": 52.489,
+              "alphaSampleRange": [
+                0,
+                255
+              ],
+              "cursorSidecar": "captures/validation/T-SMART-WGC-17-FRONT.cursor.json",
+              "eventsSidecar": "captures/validation/T-SMART-WGC-17-FRONT.mkv.events.json"
+            }
+          ],
+          "result": "识别推进至Game2SecondHalf/PickHunTalent，队员映射出现心理学家重复及错配，猎手为厂长；不作为无误识别或目标阵容的正式素材。抽帧未见鼠标或其他覆盖层，三轨全片解码成功。"
+        }
+      ],
       "takeId": "T-SMART-WGC-13"
     },
     {

@@ -75,7 +75,16 @@ internal sealed class Recording : IDisposable
         foreach(var arg in new[]{"-an","-c:v",encoder})info.ArgumentList.Add(arg);
         if(encoder=="h264_nvenc") { info.ArgumentList.Add("-preset");info.ArgumentList.Add("p5");info.ArgumentList.Add("-cq");info.ArgumentList.Add("18"); }
         else if(encoder=="libx264") { info.ArgumentList.Add("-preset");info.ArgumentList.Add("veryfast");info.ArgumentList.Add("-crf");info.ArgumentList.Add("18"); }
-        else if(encoder=="ffv1") { info.ArgumentList.Add("-level");info.ArgumentList.Add("3");info.ArgumentList.Add("-threads");info.ArgumentList.Add("16");info.ArgumentList.Add("-coder");info.ArgumentList.Add("0");info.ArgumentList.Add("-context");info.ArgumentList.Add("0");info.ArgumentList.Add("-pix_fmt");info.ArgumentList.Add("bgra"); }
+        else if(encoder=="ffv1")
+        {
+            info.ArgumentList.Add("-level");info.ArgumentList.Add("3");
+            info.ArgumentList.Add("-threads");info.ArgumentList.Add("16");
+            // FFV1 frame threads parallelize across slices. The former 16-thread
+            // setting still encoded a single slice, leaving CPU headroom unused
+            // during simultaneous transparent WGC tracks.
+            info.ArgumentList.Add("-slices");info.ArgumentList.Add("16");
+            info.ArgumentList.Add("-coder");info.ArgumentList.Add("0");info.ArgumentList.Add("-context");info.ArgumentList.Add("0");info.ArgumentList.Add("-pix_fmt");info.ArgumentList.Add("bgra");
+        }
         else throw new ArgumentException("Encoder must be h264_nvenc, libx264 or ffv1");
         info.ArgumentList.Add(this.output);
         process=Process.Start(info) ?? throw new InvalidOperationException("FFmpeg did not start");

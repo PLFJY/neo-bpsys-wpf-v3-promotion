@@ -42,6 +42,23 @@ internal static class SmartBpVideoSourceWindow
             Content=media
         };
         var control=Path.GetFullPath(marker)+".control";
+        var statePath=Path.GetFullPath(marker)+".state";
+        var isPlaying=false;
+        DateTimeOffset? playbackStartedAtUtc=null;
+        void PublishState()
+        {
+            var temporaryPath=statePath+".tmp";
+            var duration=media.NaturalDuration.HasTimeSpan?(double?)media.NaturalDuration.TimeSpan.TotalSeconds:null;
+            File.WriteAllText(temporaryPath,System.Text.Json.JsonSerializer.Serialize(new
+            {
+                state=isPlaying?"playing":"paused",
+                playbackStartedAtUtc,
+                observedAtUtc=DateTimeOffset.UtcNow,
+                positionSeconds=media.Position.TotalSeconds,
+                durationSeconds=duration
+            }));
+            File.Move(temporaryPath,statePath,true);
+        }
         var playTimer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(50)};
         playTimer.Tick+=(_,_)=>
         {
@@ -51,20 +68,32 @@ internal static class SmartBpVideoSourceWindow
             {
                 File.Delete(control);
                 media.Play();
-                File.WriteAllText(marker+".state",System.Text.Json.JsonSerializer.Serialize(new{state="playing",startedAt=DateTimeOffset.UtcNow,positionSeconds=media.Position.TotalSeconds}));
+                isPlaying=true;
+                playbackStartedAtUtc=DateTimeOffset.UtcNow;
+                PublishState();
             }
-            else if(command=="pause")media.Pause();
+            else if(command=="pause"){media.Pause();isPlaying=false;PublishState();}
         };
+        var stateTimer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(250)};
+        stateTimer.Tick+=(_,_)=>PublishState();
         playTimer.Start();
         media.MediaOpened+=(_,_)=>
         {
             media.Position=start;
             media.Pause();
+            isPlaying=false;
             File.WriteAllText(marker,System.Text.Json.JsonSerializer.Serialize(new{opened=true,duration=media.NaturalDuration.HasTimeSpan?(double?)media.NaturalDuration.TimeSpan.TotalSeconds:null,seek=start.TotalSeconds}));
+            PublishState();
+            stateTimer.Start();
         };
         media.MediaFailed+=(_,eventArgs)=>File.WriteAllText(marker,System.Text.Json.JsonSerializer.Serialize(new{opened=false,error=eventArgs.ErrorException?.ToString()}));
         window.Loaded+=(_,_)=>media.Play();
-        window.Closed+=(_,_)=>media.Stop();
+        media.MediaEnded+=(_,_)=>
+        {
+            isPlaying=false;
+            PublishState();
+        };
+        window.Closed+=(_,_)=>{playTimer.Stop();stateTimer.Stop();media.Stop();};
         app.Run(window);
         return 0;
     }

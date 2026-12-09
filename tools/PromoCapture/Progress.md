@@ -249,3 +249,10 @@
 - 新增早段和显式身份诊断`T-SMART-WGC-16`：GAME 1920×1080 H.264，257.317秒/12034帧/46.767FPS；BACKEND 1010×800 FFV1/BGRA，257.234秒/13801帧/53.652FPS；FRONT 1440×810 FFV1/BGRA，253.850秒/12557帧/49.466FPS。试录在PromoCapture隔离演示夹具给样例选手配置源视频身份ID，未修改主程序；重录后仍有角色重复及猎手映射问题，因此该take仅为诊断，身份假设已随Sidecar/业务状态快照保留。
 - `T-SMART-WGC-14/15`为更早区间尝试，保留诊断；15的FRONT长文件探测被主动终止，不作为完整解码素材。已有WGC录制均关闭系统鼠标绘制，抽帧未见系统鼠标、Codex Computer Use光标、点击提示或调试标记；游戏源画面本身已有内容不做修饰。真实操作轨迹在各自`.cursor.json`，业务触发记录在`.events.json`。
 - ShotList/Storyboard将S19–S24的来源更新至新take，但SmartBP镜头精确剪辑入出点仍标为待逐帧挑选。A14依然`partial_capture`；没有将T13/16当成完整目标阵容或整场识别素材。动态帧率实测46.8–55.0FPS，低于60FPS目标，保留VFR原始时戳，不插帧、不补重复帧。已同步根README、工具README、AssetList与结构化ShotList；媒体仍在Git忽略目录。
+
+## 全源区间 WGC 采集诊断（2026-12-10）
+
+- 依用户要求确认正式录屏全走WGC：已创建的产品窗口按HWND单窗捕获，透明赛事前台保留BGRA；启动动画因Splash出现前还没有HWND，先开WGC显示器源，再启动真实产品。未建立虚拟显示器，也未用临时WPF Demo仿制或拼贴启动画面。所有正式视频禁用系统光标绘制，真实操作由PromoCapture SendInput/UIA执行，轨迹另存`.cursor.json`。普通窗口捕获方式与OBS的窗口捕获类似，可单独指定HWND，不会把其它窗口压进素材。
+- 新增`T-SMART-WGC-17`从用户给定真实比赛录像源0秒连续播放到388秒结束的三轨诊断。完整解码：GAME WGC HWND 1920×1080 H.264，466.417秒/23662帧/50.731FPS；BACKEND WGC HWND原生1010×800 FFV1/BGRA，466.400秒/25520帧/54.717FPS；builtin FRONT WGC HWND原生1440×810 FFV1/BGRA，463.617秒/24335帧/52.489FPS。每轨均有`.events.json`和`.cursor.json`，用各轨WGC首帧时钟对齐；后台含78条5秒间隔的游戏状态快照及真实视频源时钟。抽查130、175、275秒三轨画面；front抽样Alpha最小0、最大255。画面未见鼠标或Computer Use覆盖。
+- 该完整源区间实际自动识别推进至Game2SecondHalf / PickHunTalent，但结束时求生者阵容为心理学家、守墓人、心理学家、记者，猎手厂长；存在重复/错配，且未推进到后续实战/赛后数据。T17仅证明全区间三轨能采到和对齐，不是无误识别母带；A14继续为`partial_capture`，既有52镜镜头与时间码不更改。
+- 新take文件都在忽略目录`captures/validation/T-SMART-WGC-17-{GAME,BACKEND,FRONT}.mkv`；抽帧在`.capture/frames/`，不纳入Git。索引已在`planning/AssetList.md/.json`标为诊断素材。静止区间可以少帧，但动态采集实测约50.7–54.7个解码帧/秒，低于60FPS成片规格；保持实际PTS，不插帧或用重复帧掩盖。

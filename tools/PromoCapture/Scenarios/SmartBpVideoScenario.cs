@@ -149,13 +149,35 @@ internal static class SmartBpVideoScenario
             recording.Mark("full-flow-auto-recognition-started");
             gameRecording.Mark("full-flow-auto-recognition-started");
             frontRecording.Mark("full-flow-auto-recognition-started");
+            var playbackClock=Stopwatch.StartNew();
             File.WriteAllText(playerMarker+".control","play");
             recording.Mark("game-video-playback-released",new{sourceMarker=playerMarker+".state",requestedOffsetSeconds=startSeconds});
             gameRecording.Mark("game-video-playback-released",new{sourceMarker=playerMarker+".state",requestedOffsetSeconds=startSeconds});
             frontRecording.Mark("game-video-playback-released",new{sourceMarker=playerMarker+".state",requestedOffsetSeconds=startSeconds});
             NativeInput.Activate(mainHwnd);
             NativeInput.Move(new Point(450,980),180);
-            Thread.Sleep(durationSeconds*1000);
+            var nextProgressSnapshot=TimeSpan.FromSeconds(5);
+            while(playbackClock.Elapsed<TimeSpan.FromSeconds(durationSeconds))
+            {
+                var untilNext=Math.Min(nextProgressSnapshot.TotalMilliseconds-playbackClock.Elapsed.TotalMilliseconds,TimeSpan.FromSeconds(durationSeconds).TotalMilliseconds-playbackClock.Elapsed.TotalMilliseconds);
+                Thread.Sleep((int)Math.Clamp(Math.Ceiling(untilNext),50,1000));
+                if(playbackClock.Elapsed<nextProgressSnapshot&&playbackClock.Elapsed<TimeSpan.FromSeconds(durationSeconds))continue;
+
+                JsonElement? sourcePosition=null;
+                try
+                {
+                    using var sourceState=JsonDocument.Parse(File.ReadAllText(playerMarker+".state"));
+                    sourcePosition=sourceState.RootElement.Clone();
+                }
+                catch(IOException) { }
+                catch(JsonException) { }
+                var liveState=JsonDocument.Parse(BridgeClient.Call(bridgeContext,"snapshot")).RootElement.GetProperty("result").Clone();
+                var progressSnapshot=new{elapsedSincePlaybackReleaseSeconds=playbackClock.Elapsed.TotalSeconds,sourcePosition,game=liveState};
+                recording.Mark("smartbp-progress-snapshot",progressSnapshot);
+                gameRecording.Mark("smartbp-progress-snapshot",progressSnapshot);
+                frontRecording.Mark("smartbp-progress-snapshot",progressSnapshot);
+                nextProgressSnapshot+=TimeSpan.FromSeconds(5);
+            }
             var finalState=JsonDocument.Parse(BridgeClient.Call(bridgeContext,"snapshot")).RootElement.Clone();
             var smartBpState=JsonDocument.Parse(BridgeClient.Call(bridgeContext,"smartbp-status")).RootElement.Clone();
             recording.Mark("smartbp-state-after-playback",new{match=finalState,recognition=smartBpState});

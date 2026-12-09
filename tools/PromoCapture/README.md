@@ -146,3 +146,9 @@ pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-POS
 ### 时间基准
 
 视频、输入轨迹与业务事件统一记录单调时钟，并用FFmpeg `showinfo`捕获第一帧真实WGC主机时钟，设置该帧为媒体0秒。`firstProgressHostTicks`只作诊断，不再用于媒体零点。双轨/三轨素材分别有自己的WGC首帧时间；对齐时以`firstVideoFrameHostTicks`与事件UTC/单调时钟映射，不直接比较各文件的同名媒体秒。采集刚启动、首帧到达前发生的事件/轨迹可能具有负媒体秒数，表示它发生在文件首帧之前。`hostSecondsSinceFfmpegStart`用于诊断延迟；光标`mediaSeconds`按首帧时间换算，可与同轨媒体直接对应。
+
+## WGC 窗口采集说明及 SmartBP 全源诊断
+
+WGC可以像OBS窗口捕获一样针对单个已创建的HWND录制；PromoCapture通过FFmpeg `gfxcapture=hwnd`独立采集后台、Designer、动画编辑器、游戏源和赛事前台，透明前台输出BGRA/Alpha。没有为这些窗口统一改尺寸，也不需要虚拟显示器。软件启动动画开始时窗口尚未创建，`startup-capture`因此先录WGC显示器源，再启动真实程序，并以黑底隔离无关桌面；本轮没有制作或拼贴临时WPF启动动画Demo。独立Popup可能需要另一个WGC HWND或一次WGC显示器补录。
+
+`T-SMART-WGC-17`从真实录像源0秒播放至388秒，三路独立WGC素材全部解码：GAME 1920×1080 H.264、466.417秒/23662帧/50.731FPS；BACKEND原生1010×800 FFV1/BGRA、466.400秒/25520帧/54.717FPS；builtin FRONT原生1440×810 FFV1/BGRA、463.617秒/24335帧/52.489FPS，抽样Alpha为0–255。每轨有WGC首帧时钟、`.events.json`、`.cursor.json`；后台事件侧车另有78个识别状态快照。三轨抽帧检查未见光标或Computer Use覆盖层。实际自动识别结束于Game2SecondHalf / PickHunTalent，存在求生者角色重复/错配；这条完整区间take属于诊断素材，不是无误识别母带，也不改动52镜时间轴。详情见`tools/PromoCapture/Progress.md`和`planning/AssetList.md`。
