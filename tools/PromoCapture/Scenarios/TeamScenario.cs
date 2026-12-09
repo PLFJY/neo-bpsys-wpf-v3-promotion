@@ -23,8 +23,8 @@ internal static class TeamScenario
         var front=UiSession.Wait(()=>NativeInput.Windows(pid).SingleOrDefault(window=>window.Title=="BP 主窗口"),"BP front window",10000);
         var frontHandle=new IntPtr(front.Handle);
         using var stage=new CaptureStage(backendHandle,frontHandle);
-        using var record=new Recording(output+"-BASE.mkv",true,"h264_nvenc","ddagrab");
-        using var frontRecord=new Recording(output+"-FRONT.mkv",true,"ffv1","gfxcapture",[frontHandle.ToInt64()]);
+        using var record=new Recording(output+"-BASE.mkv");
+        using var frontRecord=new Recording(output+"-FRONT.mkv","ffv1","gfxcapture",[frontHandle.ToInt64()]);
         record.Mark("scenario",new{takeId="T-TEAM",assetIds=new[]{"A05","A08"},shotIds=new[]{"S02","S03","S04","S05"},workflow="JSON import, imported theme colors, field on/off"});
         frontRecord.Mark("scenario",new{takeId="T-TEAM",window="BP 主窗口"});
         Thread.Sleep(1200);
@@ -117,7 +117,10 @@ internal static class TeamScenario
 
         void ScrollPage(int delta)
         {
-            NativeInput.Activate(backendHandle);NativeInput.Move(new Point(1000,900),120);NativeInput.Scroll(delta);Thread.Sleep(250);
+            NativeInput.Activate(backendHandle);
+            var viewport=ui.Find(ui.Root,"RootNavigation").BoundingRectangle;
+            var scrollPoint=new Point(viewport.Left+viewport.Width/2,viewport.Top+viewport.Height/2);
+            NativeInput.Move(scrollPoint,120);NativeInput.Scroll(delta);Thread.Sleep(250);
         }
 
         JsonElement Snapshot(string root)

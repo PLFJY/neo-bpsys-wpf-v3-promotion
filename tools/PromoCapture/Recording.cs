@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace PromoCapture;
 
-/// <summary>Uses FFmpeg WGC for isolated alpha windows and DXGI for opaque desktop captures.</summary>
+/// <summary>Uses FFmpeg Windows Graphics Capture for window and monitor video sources.</summary>
 internal sealed class Recording : IDisposable
 {
     private readonly Process? process;
@@ -13,15 +13,24 @@ internal sealed class Recording : IDisposable
     private readonly string output;
     private readonly DateTimeOffset started=DateTimeOffset.Now;
     private readonly Stopwatch clock=Stopwatch.StartNew();
-    private readonly List<object> events=[];
+    private readonly long clockStartTicks=Stopwatch.GetTimestamp();
+    private readonly List<CaptureEvent> events=[];
     private readonly bool windowCapture;
+    private readonly string captureSource;
     private readonly bool traceOnly;
+    private Task progressTask;
+    private CursorTimeline? cursorTimeline;
+    private long ffmpegStartTicks;
+    private DateTimeOffset ffmpegStartedUtc;
+    private long firstFrameTicks;
+    private long firstFrameMediaMicroseconds;
     private CancellationTokenSource? refreshCancellation;
     private Task? refreshTask;
     private bool stopped;
-    public Recording(string output,bool mouse=true,string encoder="h264_nvenc",string backend="ddagrab",long[]? windows=null,bool preserveAlpha=true,Rectangle? desktopCrop=null)
+    public Recording(string output,string encoder="h264_nvenc",string backend="gfxmonitor",long[]? windows=null,bool preserveAlpha=true,Rectangle? desktopCrop=null)
     {
         windowCapture=windows is {Length:1};
+        captureSource=windowCapture?"wgc-window":backend=="gfxmonitor"?"wgc-monitor":backend;
         traceOnly=Environment.GetEnvironmentVariable("PROMOCAPTURE_TRACE_ONLY")=="1";
         this.output=Path.GetFullPath(output);
         if(File.Exists(this.output)) throw new IOException("Recording output already exists: "+this.output);
@@ -30,32 +39,31 @@ internal sealed class Recording : IDisposable
         if(traceOnly)
         {
             Mark("recording-disabled");
-            process=null;logTask=Task.CompletedTask;log=TextWriter.Null;
+            process=null;logTask=Task.CompletedTask;progressTask=Task.CompletedTask;log=TextWriter.Null;
             return;
         }
         log=new StreamWriter(this.output+".ffmpeg.log");
-        var info=new ProcessStartInfo("ffmpeg") { UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardError=true };
-        foreach(var arg in new[]{"-hide_banner","-nostats"})info.ArgumentList.Add(arg);
+        var info=new ProcessStartInfo("ffmpeg") { UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardError=true,RedirectStandardOutput=true };
+        foreach(var arg in new[]{"-hide_banner","-nostats","-progress","pipe:1","-stats_period","0.05"})info.ArgumentList.Add(arg);
         if(windows is {Length:1})
         {
             // WGC isolates a window from other desktop content. Preserve BGRA
             // losslessly for transparent front windows; opaque backend captures
             // may use H.264 to avoid very large intermediate files.
-            foreach(var arg in new[]{"-f","lavfi","-i",$"gfxcapture=hwnd={windows[0]}:max_framerate=60:capture_cursor={(mouse?1:0)}:output_fmt=bgra"})info.ArgumentList.Add(arg);
+            foreach(var arg in new[]{"-f","lavfi","-i",$"gfxcapture=hwnd={windows[0]}:max_framerate=60:capture_cursor=0:output_fmt=bgra"})info.ArgumentList.Add(arg);
             info.ArgumentList.Add("-vf");info.ArgumentList.Add(preserveAlpha
                 ?"hwdownload,format=bgra,tpad=stop_mode=clone:stop_duration=2"
                 :"hwdownload,format=bgra,format=yuv420p");
             if(preserveAlpha)encoder="ffv1";
         }
-        else if(backend=="ddagrab")
+        else if(backend=="gfxmonitor")
         {
-            foreach(var arg in new[]{"-f","lavfi","-i",$"ddagrab=output_idx=0:framerate=60:draw_mouse={(mouse?1:0)}:video_size=1920x1080"})info.ArgumentList.Add(arg);
-            if(desktopCrop is { } crop) { info.ArgumentList.Add("-vf");info.ArgumentList.Add($"crop={crop.Width}:{crop.Height}:{crop.X}:{crop.Y}"); }
-            else if(encoder=="libx264")foreach(var arg in new[]{"-vf","hwdownload,format=bgra,format=yuv420p"})info.ArgumentList.Add(arg);
+            foreach(var arg in new[]{"-f","lavfi","-i","gfxcapture=monitor_idx=0:max_framerate=60:capture_cursor=0:output_fmt=bgra"})info.ArgumentList.Add(arg);
+            info.ArgumentList.Add("-vf");info.ArgumentList.Add(desktopCrop is { } crop
+                ?$"hwdownload,format=bgra,crop={crop.Width}:{crop.Height}:{crop.X}:{crop.Y},format=yuv420p"
+                :"hwdownload,format=bgra,format=yuv420p");
         }
-        else if(backend=="gdigrab")foreach(var arg in new[]{"-f","gdigrab","-framerate","60","-draw_mouse",mouse?"1":"0","-offset_x","0","-offset_y","0","-video_size","1920x1080","-i","desktop"})info.ArgumentList.Add(arg);
-        else throw new ArgumentException("Backend must be ddagrab or gdigrab");
-        if(windows is {Length:1})foreach(var arg in new[]{"-r","60","-fps_mode","cfr"})info.ArgumentList.Add(arg);
+        else throw new ArgumentException("Video capture must use a WGC window handle or gfxmonitor backend");
         foreach(var arg in new[]{"-an","-c:v",encoder})info.ArgumentList.Add(arg);
         if(encoder=="h264_nvenc") { info.ArgumentList.Add("-preset");info.ArgumentList.Add("p5");info.ArgumentList.Add("-cq");info.ArgumentList.Add("18"); }
         else if(encoder=="libx264") { info.ArgumentList.Add("-preset");info.ArgumentList.Add("veryfast");info.ArgumentList.Add("-crf");info.ArgumentList.Add("18"); }
@@ -63,7 +71,10 @@ internal sealed class Recording : IDisposable
         else throw new ArgumentException("Encoder must be h264_nvenc, libx264 or ffv1");
         info.ArgumentList.Add(this.output);
         process=Process.Start(info) ?? throw new InvalidOperationException("FFmpeg did not start");
+        ffmpegStartTicks=Stopwatch.GetTimestamp();ffmpegStartedUtc=DateTimeOffset.UtcNow;
         logTask=Task.Run(async()=> { while(await process.StandardError.ReadLineAsync() is { } line) await log.WriteLineAsync(line); });
+        progressTask=Task.Run(ReadProgress);
+        cursorTimeline=new CursorTimeline(this.output,ffmpegStartedUtc,ffmpegStartTicks,windowCapture?new IntPtr(windows![0]):IntPtr.Zero);
         Mark("recording-process-started");
         if(windows is {Length:1})
         {
@@ -83,7 +94,7 @@ internal sealed class Recording : IDisposable
         if(process.HasExited) { Dispose();throw new InvalidOperationException("FFmpeg exited early; inspect "+this.output+".ffmpeg.log"); }
     }
 
-    public void Mark(string action,object? detail=null) => events.Add(new { seconds=clock.Elapsed.TotalSeconds,at=DateTimeOffset.Now,action,detail });
+    public void Mark(string action,object? detail=null) => events.Add(new(Stopwatch.GetTimestamp(),DateTimeOffset.UtcNow,action,detail));
     public void Dispose()
     {
         if(stopped)return;
@@ -99,9 +110,43 @@ internal sealed class Recording : IDisposable
             try { refreshTask?.GetAwaiter().GetResult(); } catch(OperationCanceledException) { }
             refreshCancellation.Dispose();
         }
-        logTask.GetAwaiter().GetResult();log.Dispose();
-        object capture=traceOnly?new{backend=(string?)null,nativeWindowSize=(bool?)null,mode="trace-only"}:new{backend=(string?)(windowCapture?"WGC":"desktop"),nativeWindowSize=(bool?)windowCapture,mode="video"};
-        File.WriteAllText(output+".events.json",JsonSerializer.Serialize(new { started,ended=DateTimeOffset.Now,output=traceOnly?null:output,exitCode=traceOnly?null:process?.ExitCode,masterCanvas=new {width=1920,height=1080,fps=60},capture,events },new JsonSerializerOptions{WriteIndented=true}));
+        logTask.GetAwaiter().GetResult();progressTask.GetAwaiter().GetResult();log.Dispose();
+        cursorTimeline?.Dispose(firstFrameTicks==0?null:firstFrameTicks,firstFrameTicks==0?null:firstFrameMediaMicroseconds);
+        var zeroTicks=firstFrameTicks==0?ffmpegStartTicks:firstFrameTicks;
+        if(firstFrameTicks!=0&&firstFrameMediaMicroseconds>0)zeroTicks-=firstFrameMediaMicroseconds*Stopwatch.Frequency/1_000_000;
+        object capture=traceOnly?new{backend=(string?)null,nativeWindowSize=(bool?)null,cursorIncluded=false,mode="trace-only"}:new{backend=(string?)captureSource,nativeWindowSize=(bool?)windowCapture,cursorIncluded=false,mode="video"};
+        var eventRows=events.Select(item=>new
+        {
+            seconds=(item.Ticks-clockStartTicks)/(double)Stopwatch.Frequency,
+            mediaSeconds=(item.Ticks-zeroTicks)/(double)Stopwatch.Frequency,
+            at=item.AtUtc,
+            action=item.Action,
+            detail=item.Detail
+        }).ToArray();
+        File.WriteAllText(output+".events.json",JsonSerializer.Serialize(new
+        {
+            started,ended=DateTimeOffset.Now,output=traceOnly?null:output,exitCode=traceOnly?null:process?.ExitCode,
+            masterCanvas=new{width=1920,height=1080,fps=60},capture,
+            timebase=new{kind="ffmpeg-process-monotonic-clock",ffmpegStartedUtc,firstVideoFrameHostTicks=firstFrameTicks==0?null:(long?)firstFrameTicks,firstVideoFrameMediaTimeMicroseconds=firstFrameTicks==0?null:(long?)firstFrameMediaMicroseconds,mediaZeroHostTicks=zeroTicks},events=eventRows
+        },new JsonSerializerOptions{WriteIndented=true}));
         if(!traceOnly)process?.Dispose();
     }
+
+    private async Task ReadProgress()
+    {
+        if(process is null)return;
+        long pendingFrame=0,pendingTime=0;
+        while(await process.StandardOutput.ReadLineAsync() is { } line)
+        {
+            if(line.StartsWith("frame=",StringComparison.Ordinal)&&long.TryParse(line.AsSpan(6).Trim(),out var frame))pendingFrame=frame;
+            else if(line.StartsWith("out_time_us=",StringComparison.Ordinal)&&long.TryParse(line.AsSpan(12).Trim(),out var time))pendingTime=time;
+            else if(line.StartsWith("progress=",StringComparison.Ordinal)&&pendingFrame>0&&firstFrameTicks==0)
+            {
+                firstFrameMediaMicroseconds=pendingTime>0?pendingTime:0;
+                Interlocked.CompareExchange(ref firstFrameTicks,Stopwatch.GetTimestamp(),0);
+            }
+        }
+    }
+
+    private sealed record CaptureEvent(long Ticks,DateTimeOffset AtUtc,string Action,object? Detail);
 }

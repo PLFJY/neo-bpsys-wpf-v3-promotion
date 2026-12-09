@@ -21,7 +21,7 @@ internal static class Program
         try
         {
             NativeInput.EnablePhysicalPixels();
-            if (args.Length == 0) throw new ArgumentException("Commands: environment | launch <exe> <dataRoot> | restart <pid> <exe> <dataRoot> | inspect <pid> | close <pid>");
+            if (args.Length == 0) throw new ArgumentException("Commands: environment | launch <exe> <dataRoot> | startup-capture <exe> <dataRoot> <output.mkv> <seconds> | restart <pid> <exe> <dataRoot> | inspect <pid> | close <pid>");
             switch (args[0])
             {
                 case "environment":
@@ -31,6 +31,9 @@ internal static class Program
                     var exe = Path.GetFullPath(args[1]);
                     var root = Path.GetFullPath(args[2]);
                     Print(StartIsolated(exe,root));
+                    break;
+                case "startup-capture":
+                    Print(CaptureStartup(Path.GetFullPath(args[1]),Path.GetFullPath(args[2]),Path.GetFullPath(args[3]),int.Parse(args[4])));
                     break;
                 case "inspect":
                     using (var automation = new UIA3Automation())
@@ -149,7 +152,8 @@ internal static class Program
                     using(var ui=new UiSession(int.Parse(args[1])))ui.PickSurvivor(int.Parse(args[2]),args[3],args[4]);
                     break;
                 case "scenario":
-                    if(args[1]=="T-TEAM")Scenarios.TeamScenario.Run(int.Parse(args[2]),Path.GetFullPath(args[3]),args[4]);
+                    if(args[1]=="T-STARTUP")Print(CaptureStartup(Path.GetFullPath(args[2]),Path.GetFullPath(args[3]),Path.GetFullPath(args[4]),int.Parse(args[5])));
+                    else if(args[1]=="T-TEAM")Scenarios.TeamScenario.Run(int.Parse(args[2]),Path.GetFullPath(args[3]),args[4]);
                     else if(args[1]=="T-MANUAL-BP")Scenarios.PickScenario.Run(int.Parse(args[2]),args[3]);
                     else if(args[1]=="T-GUIDANCE")Scenarios.GuidanceScenario.Run(int.Parse(args[2]),args[3],args.Length>4?args[4]:".capture/environments/MAIN");
                     else if(args[1]=="T-DESIGN")Scenarios.DesignerScenario.Run(int.Parse(args[2]),long.Parse(args[3]),args[4]);
@@ -201,7 +205,7 @@ internal static class Program
                         NativeInput.Activate(targetWindow.Properties.NativeWindowHandle.Value);
                         var target=WaitElement(targetWindow,args[3],args[4]);
                         if(!target.Patterns.Invoke.IsSupported)throw new NotSupportedException("Target does not expose UIA InvokePattern");
-                        target.Patterns.Invoke.Pattern.Invoke();
+                        UiSession.Invoke(target);
                     }
                     break;
                 case "select-combo":
@@ -268,9 +272,9 @@ internal static class Program
                     {
                         var w=Window(automation,int.Parse(args[1]));
                         var hwnd=w.Properties.NativeWindowHandle.Value;
-                        NativeInput.Activate(hwnd);NativeInput.Place(hwnd,new Rectangle(0,0,1920,1080));
+                        NativeInput.Activate(hwnd);
                         Thread.Sleep(500);
-                        using(var recording=new Recording(args[3],true,args.Length>4?args[4]:"h264_nvenc"))
+                        using(var recording=new Recording(args[3],args.Length>4?args[4]:"h264_nvenc"))
                         {
                             recording.Mark("capture-check-window",new {pid=int.Parse(args[1]),title=w.Name});
                             NativeInput.Move(new Point(1100,700),700);
@@ -281,8 +285,7 @@ internal static class Program
                 case "capture-window":
                     NativeInput.Activate(new IntPtr(long.Parse(args[2])));
                     Thread.Sleep(300);
-                    var captureWindowMouse=args.Length<6||bool.Parse(args[5]);
-                    using(var rec=new Recording(args[4],captureWindowMouse,"ffv1","gfxcapture",[long.Parse(args[2])]))
+                    using(var rec=new Recording(args[4],"ffv1","gfxcapture",[long.Parse(args[2])]))
                     {
                         rec.Mark("wgc-window",new{pid=int.Parse(args[1]),hwnd=long.Parse(args[2]),durationSeconds=int.Parse(args[3])});
                         Thread.Sleep(int.Parse(args[3])*1000);
@@ -292,26 +295,15 @@ internal static class Program
                     using(var automation=new UIA3Automation())
                     {
                         var w=Window(automation,int.Parse(args[1]));
-                        NativeInput.Activate(w.Properties.NativeWindowHandle.Value);Thread.Sleep(250);
-                        var rect=w.BoundingRectangle;
-                        using var bitmap=new Bitmap(rect.Width,rect.Height);
-                        using var graphics=Graphics.FromImage(bitmap);
-                        graphics.CopyFromScreen(rect.Location,Point.Empty,rect.Size);
-                        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(args[2]))!);
-                        bitmap.Save(args[2],System.Drawing.Imaging.ImageFormat.Png);
+                        var hwnd=w.Properties.NativeWindowHandle.Value;
+                        NativeInput.Activate(hwnd);
+                        NativeInput.SaveWgcScreenshot(hwnd,args[2]);
                     }
                     break;
                 case "screenshot-window":
                     var screenshotHwnd=new IntPtr(long.Parse(args[2]));
-                    NativeInput.Activate(screenshotHwnd);Thread.Sleep(250);
-                    var screenshotBounds=NativeInput.WindowBounds(screenshotHwnd);
-                    using(var screenshotBitmap=new Bitmap(screenshotBounds.Width,screenshotBounds.Height))
-                    using(var screenshotGraphics=Graphics.FromImage(screenshotBitmap))
-                    {
-                        screenshotGraphics.CopyFromScreen(screenshotBounds.Location,Point.Empty,screenshotBounds.Size);
-                        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(args[3]))!);
-                        screenshotBitmap.Save(args[3],System.Drawing.Imaging.ImageFormat.Png);
-                    }
+                    NativeInput.Activate(screenshotHwnd);
+                    NativeInput.SaveWgcScreenshot(screenshotHwnd,args[3]);
                     break;
                 case "close":
                     CloseSoftware(int.Parse(args[1]));
@@ -331,6 +323,45 @@ internal static class Program
     }
 
     private static object StartIsolated(string exe,string root)
+    {
+        var process=StartIsolatedProcess(exe,root);
+        return new{process.Id,exe,dataRoot=root};
+    }
+
+    private static object CaptureStartup(string exe,string root,string output,int seconds)
+    {
+        if(seconds<1||seconds>90)throw new ArgumentOutOfRangeException(nameof(seconds),"Startup capture duration must be 1–90 seconds");
+        using var matte=new StartupMatte();
+        using var recording=new Recording(output);
+        recording.Mark("startup-matte-ready",new{bounds=matte.Bounds,capture="FFmpeg Windows Graphics Capture monitor source",cursorIncluded=false});
+        var clock=Stopwatch.StartNew();
+        var process=StartIsolatedProcess(exe,root);
+        recording.Mark("scenario",new{takeId="T-STARTUP",pid=process.Id,exe,dataRoot=root,action="launch original software with its default window size and native startup animation",cursorIncluded=false});
+        NativeInput.WindowInfo? mainWindow=null;
+        var originalTopmost=false;
+        while(clock.ElapsedMilliseconds<20000&&!process.HasExited)
+        {
+            mainWindow=NativeInput.Windows(process.Id).FirstOrDefault(window=>window.Title is "后台管理" or "Backend" or "Classic Backend Shell");
+            if(mainWindow is not null)
+            {
+                var hwnd=new IntPtr(mainWindow.Handle);
+                originalTopmost=NativeInput.IsTopmost(hwnd);
+                NativeInput.Topmost(hwnd,true);
+                NativeInput.Activate(hwnd);
+                break;
+            }
+            Thread.Sleep(100);
+        }
+        if(mainWindow is not null)
+            recording.Mark("default-startup-window-visible",new{mainWindow.Title,mainWindow.Handle,bounds=NativeInput.WindowBounds(new IntPtr(mainWindow.Handle)),originalTopmost,temporaryTopmost=true});
+        else recording.Mark("main-window-not-observed-before-timeout",new{pid=process.Id,processExited=process.HasExited});
+        var remaining=seconds*1000-(int)clock.ElapsedMilliseconds;
+        if(remaining>0)Thread.Sleep(remaining);
+        if(mainWindow is not null)NativeInput.Topmost(new IntPtr(mainWindow.Handle),originalTopmost);
+        return new{process.Id,exe,dataRoot=root,output,durationSeconds=seconds,defaultWindowSizePreserved=true,cursorIncluded=false,capture="WGC monitor with black matte until HWND exists, then original app HWND raised without resizing"};
+    }
+
+    private static Process StartIsolatedProcess(string exe,string root)
     {
         if (!File.Exists(exe)) throw new FileNotFoundException("Capture build missing", exe);
         var runtimeDirectory=Path.GetDirectoryName(exe)!;
@@ -353,7 +384,7 @@ internal static class Program
         var info=new ProcessStartInfo(exe){UseShellExecute=false,WorkingDirectory=runtimeDirectory};
         info.Environment["NEO_PROMO_DATA_ROOT"]=root;
         var process=Process.Start(info)??throw new InvalidOperationException("Launch returned no process");
-        return new{process.Id,exe,dataRoot=root};
+        return process;
     }
 
     private static void CloseSoftware(int pid)

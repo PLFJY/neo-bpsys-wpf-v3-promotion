@@ -11,12 +11,12 @@ internal static class AnimationScenario
     {
         using(var ui=new UiSession(pid))ui.RequireBuiltInLayoutActive();
         var target = new IntPtr(hwnd);
-        NativeInput.Place(target, new Rectangle(0, 0, 1920, 1080));
+        NativeInput.MovePreservingSize(target,Point.Empty);
         NativeInput.Activate(target);
 
         try
         {
-        using var recording = new Recording(output, true, "h264_nvenc", "ddagrab", [hwnd]);
+        using var recording = new Recording(output,"h264_nvenc",windows:[hwnd]);
         recording.Mark("scenario", new { takeId = "T-ANIMATION", shotIds = new[] { "S29", "S30", "S31", "S32" }, window = "FrontedBehaviorAnimationEditorWindow", action = "show the built-in graph, drag a Delay node onto the canvas, connect a real flow port, then run the native animation preview" });
         Thread.Sleep(1200);
 
@@ -64,7 +64,7 @@ internal static class AnimationScenario
             var root=automation.FromHandle(hwnd);
             var close=root.FindFirstDescendant(cf=>cf.ByAutomationId("ExitButton").And(cf.ByControlType(ControlType.Button)))
                 ??throw new InvalidOperationException("Animation editor close button is inaccessible");
-            if(close.Patterns.Invoke.IsSupported)close.Patterns.Invoke.Pattern.Invoke();
+            if(close.Patterns.Invoke.IsSupported)UiSession.Invoke(close);
             else
             {
                 var bounds=close.BoundingRectangle;NativeInput.Activate(hwnd);
@@ -77,7 +77,7 @@ internal static class AnimationScenario
             var root=automation.FromHandle(new IntPtr(prompt.Handle));
             var discard=root.FindFirstDescendant(cf=>cf.ByName("放弃修改").And(cf.ByControlType(ControlType.Button)))
                 ??throw new InvalidOperationException("Animation editor discard button is inaccessible");
-            if(discard.Patterns.Invoke.IsSupported)discard.Patterns.Invoke.Pattern.Invoke();
+            if(discard.Patterns.Invoke.IsSupported)UiSession.Invoke(discard);
             else
             {
                 var bounds=discard.BoundingRectangle;NativeInput.Activate(new IntPtr(prompt.Handle));

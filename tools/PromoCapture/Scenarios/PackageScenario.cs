@@ -28,7 +28,7 @@ internal static class PackageScenario
             var packageTab=FindText("布局包","Layout Packages");ui.Click(packageTab);Thread.Sleep(500);ui.RefreshRoot();
         }
         var backend=ui.Root.Properties.NativeWindowHandle.Value;
-        NativeInput.Place(backend,new Rectangle(48,0,1280,720));
+        NativeInput.MovePreservingSize(backend,new Point(48,0));
         Thread.Sleep(300);ui.RefreshRoot();
 
         var builtinRow=FindBuiltinRow();
@@ -46,7 +46,7 @@ internal static class PackageScenario
 
         var outputPath=Path.GetFullPath(Path.ChangeExtension(output,".bpui"));
         if(File.Exists(outputPath))throw new IOException("Refusing to overwrite package export: "+outputPath);
-        using var record=new Recording(Path.GetFullPath(output),true,"ffv1","gfxcapture",[backend.ToInt64()]);
+        using var record=new Recording(Path.GetFullPath(output),"ffv1","gfxcapture",[backend.ToInt64()]);
         record.Mark("scenario",new{takeId="T-PACKAGE",workflow="duplicate builtin, export and re-import the builtin-derived package, cancel activation, and finish with builtin active",excludedPackages=new[]{"acs2sp_ui_1.0","igal_3_bpui"}});
         record.Mark("builtin-active-confirmed",new{activeText=ActivePackageText()});
 
@@ -175,7 +175,7 @@ internal static class PackageScenario
         var root=automation.FromHandle(new IntPtr(dialog.Handle));
         var labels=confirm?new[]{"确认","确定","Confirm","Yes"}:new[]{"取消","Cancel","No"};
         var button=UiSession.Wait(()=>root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Button)).SingleOrDefault(item=>labels.Contains(item.Name,StringComparer.OrdinalIgnoreCase)),"dialog button "+string.Join("/",labels),10000);
-        if(button.Patterns.Invoke.IsSupported)button.Patterns.Invoke.Pattern.Invoke();
+        if(button.Patterns.Invoke.IsSupported)UiSession.Invoke(button);
         else
         {
             var rect=button.BoundingRectangle;NativeInput.Activate(new IntPtr(dialog.Handle));
@@ -190,7 +190,7 @@ internal static class PackageScenario
         var root=automation.FromHandle(new IntPtr(hwnd));
         var labels=confirm?new[]{"确认","确定","Confirm","Yes"}:new[]{"取消","Cancel","No"};
         var button=UiSession.Wait(()=>root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Button)).SingleOrDefault(item=>labels.Contains(item.Name,StringComparer.OrdinalIgnoreCase)),"window button "+string.Join("/",labels),10000);
-        if(button.Patterns.Invoke.IsSupported)button.Patterns.Invoke.Pattern.Invoke();
+        if(button.Patterns.Invoke.IsSupported)UiSession.Invoke(button);
         else
         {
             var bounds=button.BoundingRectangle;NativeInput.Activate(new IntPtr(hwnd));

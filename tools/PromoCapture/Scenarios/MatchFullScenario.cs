@@ -25,12 +25,12 @@ internal static class MatchFullScenario
         NativeInput.Activate(backendHandle);
 
         using var recording=new Recording(baseOutput);
-        using var frontRecording=new Recording(frontOutput,true,"ffv1","gfxcapture",[frontHandle.ToInt64()]);
+        using var frontRecording=new Recording(frontOutput,"ffv1","gfxcapture",[frontHandle.ToInt64()]);
         var initial=JsonDocument.Parse(BridgeClient.Call(contextRoot,"snapshot"));
         try
         {
             Validate(initial.RootElement.GetProperty("result"));
-            var setup=new{takeId="T-MATCH-FULL",shotIds=new[]{"S14","S15","S24"},state=initial.RootElement.Clone(),baseCapture="1920x1080 DXGI with black matte",frontCapture="720x405 WGC with alpha"};
+            var setup=new{takeId="T-MATCH-FULL",shotIds=new[]{"S14","S15","S24"},state=initial.RootElement.Clone(),baseCapture="WGC monitor with full-screen black matte",frontCapture="native-size WGC with alpha"};
             recording.Mark("match-state-verified",setup);
             frontRecording.Mark("match-state-verified",setup);
             Thread.Sleep(1800);

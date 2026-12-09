@@ -13,6 +13,9 @@ internal static class NativeInput
     [StructLayout(LayoutKind.Sequential)] private struct Input { public uint Type; public InputData Data; }
     [DllImport("user32.dll", SetLastError=true)] private static extern uint SendInput(uint count, Input[] inputs, int size);
     [DllImport("user32.dll")] private static extern bool GetCursorPos(out Point point);
+    [DllImport("user32.dll")] private static extern short GetAsyncKeyState(int key);
+    [StructLayout(LayoutKind.Sequential)] private struct CursorInfo { public int Size,Flags; public IntPtr Cursor; public Point Position; }
+    [DllImport("user32.dll",SetLastError=true)] private static extern bool GetCursorInfo(ref CursorInfo info);
     [DllImport("user32.dll")] private static extern bool SetCursorPos(int x, int y);
     [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr hwnd);
     [DllImport("user32.dll")] private static extern bool MoveWindow(IntPtr hwnd, int x, int y, int width, int height, bool repaint);
@@ -29,6 +32,10 @@ internal static class NativeInput
     [DllImport("user32.dll")] private static extern bool AttachThreadInput(uint from,uint to,bool attach);
     [StructLayout(LayoutKind.Sequential)] private struct NativeRect { public int Left,Top,Right,Bottom; }
     [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hwnd,out NativeRect rect);
+    [DllImport("user32.dll")] private static extern bool GetClientRect(IntPtr hwnd,out NativeRect rect);
+    [DllImport("user32.dll")] private static extern bool ClientToScreen(IntPtr hwnd,ref Point point);
+    [DllImport("user32.dll")] private static extern uint GetDpiForWindow(IntPtr hwnd);
+    [DllImport("user32.dll")] private static extern uint GetDpiForSystem();
     [DllImport("user32.dll")] private static extern bool SetWindowPos(IntPtr hwnd,IntPtr insertAfter,int x,int y,int width,int height,uint flags);
     [DllImport("user32.dll")] private static extern IntPtr WindowFromPoint(Point point);
     [DllImport("user32.dll")] private static extern bool RedrawWindow(IntPtr hwnd,IntPtr updateRect,IntPtr updateRegion,uint flags);
@@ -102,6 +109,12 @@ internal static class NativeInput
         if(GetForegroundWindow()!=hwnd)throw new InvalidOperationException("Could not activate target window; input target was not acquired");
     }
     public static void Place(IntPtr hwnd, Rectangle bounds) { ShowWindow(hwnd,9);if (!MoveWindow(hwnd,bounds.X,bounds.Y,bounds.Width,bounds.Height,true)) throw new InvalidOperationException("MoveWindow failed"); }
+    public static void MovePreservingSize(IntPtr hwnd,Point location)
+    {
+        ShowWindow(hwnd,9);
+        if(!SetWindowPos(hwnd,IntPtr.Zero,location.X,location.Y,0,0,0x0001|0x0004|0x0010|0x0040))
+            throw new InvalidOperationException("Could not move window without resizing it");
+    }
     public static void RefreshWindow(IntPtr hwnd)
     {
         RedrawWindow(hwnd,IntPtr.Zero,IntPtr.Zero,0x0001|0x0080|0x0100);
@@ -111,6 +124,56 @@ internal static class NativeInput
     {
         if(!GetWindowRect(hwnd,out var rect))throw new InvalidOperationException("GetWindowRect failed");
         return Rectangle.FromLTRB(rect.Left,rect.Top,rect.Right,rect.Bottom);
+    }
+    public static void SaveWgcScreenshot(IntPtr hwnd,string output)
+    {
+        output=Path.GetFullPath(output);
+        if(File.Exists(output))throw new IOException("Screenshot output already exists: "+output);
+        Directory.CreateDirectory(Path.GetDirectoryName(output)!);
+        var start=new ProcessStartInfo("ffmpeg"){UseShellExecute=false,CreateNoWindow=true,RedirectStandardError=true};
+        foreach(var arg in new[]{"-hide_banner","-loglevel","error","-f","lavfi","-i",$"gfxcapture=hwnd={hwnd.ToInt64()}:max_framerate=60:capture_cursor=0:output_fmt=bgra","-frames:v","1","-y",output})start.ArgumentList.Add(arg);
+        using var process=Process.Start(start)??throw new InvalidOperationException("FFmpeg WGC screenshot did not start");
+        var logTask=process.StandardError.ReadToEndAsync();
+        using var cancellation=new CancellationTokenSource();
+        var refresh=Task.Run(()=>{while(!cancellation.IsCancellationRequested)RefreshWindow(hwnd);},cancellation.Token);
+        try
+        {
+            if(!process.WaitForExit(15000)){process.Kill();throw new TimeoutException("WGC screenshot did not receive a frame; HWND="+hwnd);}
+            var log=logTask.GetAwaiter().GetResult();
+            if(process.ExitCode!=0||!File.Exists(output)||new FileInfo(output).Length==0)throw new InvalidOperationException("WGC screenshot failed: "+log);
+        }
+        finally
+        {
+            cancellation.Cancel();
+            try{refresh.GetAwaiter().GetResult();}catch(OperationCanceledException){}
+        }
+    }
+    public static Rectangle ClientBoundsOnScreen(IntPtr hwnd)
+    {
+        if(!GetClientRect(hwnd,out var client))throw new InvalidOperationException("GetClientRect failed");
+        var origin=new Point(client.Left,client.Top);
+        if(!ClientToScreen(hwnd,ref origin))throw new InvalidOperationException("ClientToScreen failed");
+        return new Rectangle(origin.X,origin.Y,client.Right-client.Left,client.Bottom-client.Top);
+    }
+    public static CursorSample ReadCursorSample(IntPtr targetWindow)
+    {
+        GetCursorPos(out var position);
+        var info=new CursorInfo{Size=Marshal.SizeOf<CursorInfo>()};
+        var cursor=GetCursorInfo(ref info)?info.Cursor:IntPtr.Zero;
+        var buttons=(GetAsyncKeyState(0x01)<0?1:0)|(GetAsyncKeyState(0x02)<0?2:0)|(GetAsyncKeyState(0x04)<0?4:0);
+        var bounds=targetWindow==IntPtr.Zero?Screen.AllScreens.FirstOrDefault()?.Bounds??Rectangle.Empty:ClientBoundsOnScreen(targetWindow);
+        var foreground=GetForegroundWindow();
+        var inside=bounds.Contains(position);
+        return new(position.X,position.Y,buttons,cursor.ToInt64(),bounds.X,bounds.Y,bounds.Width,bounds.Height,inside,foreground.ToInt64());
+    }
+    public static uint DpiForWindow(IntPtr hwnd)=>hwnd==IntPtr.Zero?GetDpiForSystem():GetDpiForWindow(hwnd);
+    public static event Action<PointerAction>? PointerActionRecorded;
+    public static void ReportUiAction(string action,IntPtr targetWindow,AutomationTarget? target=null)=>ReportPointerAction(action,null,null,targetWindow,target);
+    private static void ReportPointerAction(string action,string? button,int? delta,IntPtr? targetWindow=null,AutomationTarget? target=null)
+    {
+        GetCursorPos(out var position);
+        var eventWindow=targetWindow??new IntPtr(Foreground().Handle);
+        PointerActionRecorded?.Invoke(new(Stopwatch.GetTimestamp(),action,button,delta,position.X,position.Y,eventWindow.ToInt64(),target));
     }
 
     public static void Move(Point target, int milliseconds=500, string easing="smooth")
@@ -133,6 +196,7 @@ internal static class NativeInput
     {
         Move(point,travelMs); Thread.Sleep(beforeMs); Mouse(0x2); Thread.Sleep(65); Mouse(0x4);
         if(twice) { Thread.Sleep(90); Mouse(0x2); Thread.Sleep(65); Mouse(0x4); }
+        ReportPointerAction(twice?"double-click":"click","left",null);
         Thread.Sleep(afterMs);
     }
 
@@ -140,19 +204,35 @@ internal static class NativeInput
     {
         if(path.Count<2) throw new ArgumentException("Drag needs at least two points");
         Move(path[0]); Thread.Sleep(180); Mouse(0x2);
+        ReportPointerAction("drag-start","left",null);
         try { for(var i=1;i<path.Count;i++) Move(path[i], durationMs/(path.Count-1), "linear"); Thread.Sleep(120); }
-        finally { Mouse(0x4); }
+        finally { Mouse(0x4);ReportPointerAction("drag-end","left",null); }
         Thread.Sleep(220);
     }
 
-    public static void Scroll(int delta) => Mouse(0x800,unchecked((uint)delta));
+    public static void Scroll(int delta) { Mouse(0x800,unchecked((uint)delta));ReportPointerAction("wheel",null,delta); }
     public static void Text(string text) { foreach(var c in text) { Key(0,c,4); Key(0,c,6); Thread.Sleep(25); } }
     public static void Chord(params ushort[] keys)
     {
         try { foreach(var key in keys) Key(key,0,0); Thread.Sleep(70); }
         finally { foreach(var key in keys.Reverse()) Key(key,0,2); }
     }
-    private static void Mouse(uint flags,uint data=0) => Send(new Input { Type=0,Data=new InputData { Mouse=new MouseData { Flags=flags,Data=data } } });
+    private static void Mouse(uint flags,uint data=0)
+    {
+        Send(new Input { Type=0,Data=new InputData { Mouse=new MouseData { Flags=flags,Data=data } } });
+        var (action,button)=flags switch
+        {
+            0x2=>("button-down","left"),0x4=>("button-up","left"),
+            0x8=>("button-down","right"),0x10=>("button-up","right"),
+            0x20=>("button-down","middle"),0x40=>("button-up","middle"),
+            _=>(string.Empty,(string?)null)
+        };
+        if(action.Length>0)ReportPointerAction(action,button,null);
+    }
     private static void Key(ushort key,ushort scan,uint flags) => Send(new Input { Type=1,Data=new InputData { Key=new KeyData { Key=key,Scan=scan,Flags=flags } } });
     private static void Send(Input input) { if(SendInput(1,[input],Marshal.SizeOf<Input>())!=1) throw new InvalidOperationException("SendInput failed: "+Marshal.GetLastWin32Error()); }
 }
+
+internal sealed record CursorSample(int ScreenX,int ScreenY,int Buttons,long CursorHandle,int CaptureX,int CaptureY,int CaptureWidth,int CaptureHeight,bool InsideTarget,long ForegroundWindowHandle);
+internal sealed record AutomationTarget(string? AutomationId,string? Name,string ControlType,string Bounds,int? Value);
+internal sealed record PointerAction(long TimestampTicks,string Action,string? Button,int? Delta,int ScreenX,int ScreenY,long? TargetWindowHandle,AutomationTarget? Target);

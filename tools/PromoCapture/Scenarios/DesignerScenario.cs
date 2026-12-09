@@ -28,8 +28,8 @@ internal static class DesignerScenario
 
     public static void Run(int pid,long hwnd,string output)
     {
-        var target=new IntPtr(hwnd);NativeInput.Place(target,new Rectangle(0,0,1280,720));NativeInput.Activate(target);
-        using var recording=new Recording(output,true,"h264_nvenc","ddagrab",[hwnd]);
+        var target=new IntPtr(hwnd);NativeInput.MovePreservingSize(target,Point.Empty);NativeInput.Activate(target);
+        using var recording=new Recording(output,"h264_nvenc",windows:[hwnd]);
         recording.Mark("scenario",new{takeId="T-DESIGN",shotIds=new[]{"S26","S28","S31","S32"},window="FrontedDesignerWindow",action="drag a real survivor layer, then apply its matching player-image binding"});
         Thread.Sleep(1500);
         NativeInput.Move(new Point(315,505),500);Thread.Sleep(500);
@@ -124,7 +124,7 @@ internal static class DesignerScenario
         using var automation=new UIA3Automation();
         var root=automation.FromHandle(new IntPtr(prompt.Handle));
         var discard=root.FindAllDescendants(cf=>cf.ByName("放弃修改").And(cf.ByControlType(ControlType.Button))).Single();
-        if(discard.Patterns.Invoke.IsSupported)discard.Patterns.Invoke.Pattern.Invoke();
+        if(discard.Patterns.Invoke.IsSupported)UiSession.Invoke(discard);
         else
         {
             var button=discard.BoundingRectangle;

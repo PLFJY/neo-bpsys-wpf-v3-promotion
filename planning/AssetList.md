@@ -248,19 +248,18 @@ BP角色禁选自动识别、显式自动应用；引导追赶可选。地图、
 - 独立窗口/后期：色盘真实拖动；有防抖提交，不承诺无延迟；不改用户数据
 - 获取：标准UIA定位+鼠标/键盘。
 - 现有来源：[TeamInfoViewModel.cs](../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Pages/TeamInfoViewModel.cs)
-- 实机证据：`captures/validation/T-TEAM-04-BASE.mkv` / `T-TEAM-04-FRONT.mkv`。真实导入Wolves与Gr JSON、输入主题色、执行Wolves名单上下场及Gr_mlx下→Gr_Jin上→恢复Gr_mlx；事件快照确认最终阵容。后台1920×1080、51.6秒、3036帧，观察约58.8fps；builtin透明前台WGC原生720×405、51.534秒、3092帧、60fps CFR，含225重复帧。画面抽帧可见Wolves队色和三名上场选手、Gr_mlx回场。帧率接近目标但仍需剪辑插帧/必要时重录，状态保留partial_capture。
+- 实机证据：正式候选更新为`captures/validation/T-TEAM-WGC-07-BASE.mkv` / `T-TEAM-WGC-07-FRONT.mkv`。真实UI导入Wolves与Gr JSON、输入主题色、执行Wolves名单上下场及Gr_mlx下→Gr_Jin上→恢复Gr_mlx；共享快照确认最终阵容，事件文件记录61项输入/动作。两轨同次WGC完整解码：黑底显示器轨1920×1080 H.264、76.267秒、4345帧（平均56.971帧/秒）；内置builtin透明前台独立WGC HWND、1440×810 FFV1/BGRA、75.917秒、4343帧，抽样Alpha为0–255。文件选择对话框抽帧确认显示在纯黑底上，没有桌面背景；视频无光标，另外记录4932个坐标采样。WGC限制在60fps且不伪造重复帧，统计均值仍略低于60，素材保持partial_capture。
 - 依赖：A05, A06。
 - 用户提供：无需用户额外提供。
 
 ### A09 · 地图 BP 选图、禁用与前台联动母带
 
 - 镜头：S06、S08、S48。
-- 类别/状态：操作录屏与前台输出 / 已采集并验证。
+- 类别/状态：操作录屏与前台输出 / partial_capture（旧DXGI底片不符合当前全WGC母带要求）。
 - 页面/窗口：地图禁选页与 MapV2Window。
 - 初始状态：隔离 MAIN-PRE，Game 2 下半、Wolves vs Gr；地图 BP 已重置。
 - 实际操作：真实下拉框选月亮河公园；以客队Gr为禁用方点击军工厂与圣心医院。每步共享状态确认选图、禁用状态和操作队伍。
-- 录制：后台 DXGI参考画面1920×1080、19.6秒、约58.827FPS；前台WGC窗口1270×170、12.317秒、约59.998FPS。按产品原生宽屏画布录制，不拉伸成16:9。前台背景不透明（抽帧Alpha全255），无需透明合成。
-- 有效素材：`captures/validation/T-MAP-03-BASE.mkv` 与 `T-MAP-03-FRONT.mkv`，均完整解码；前台抽帧确认月亮河公园由Wolves选择，军工厂和圣心医院由Gr禁用。后期可用作横向地图条或放大裁切。
+- 旧诊断素材：`captures/validation/T-MAP-03-BASE.mkv`为DXGI、`T-MAP-03-FRONT.mkv`为WGC；业务内容完整解码，地图前台原始1270×170、背景不透明。它们可核对地图状态，但BASE不符合当前全WGC母带要求，需按新采集链路重采并重新匹配。
 - `T-MAP-02`将MapV2输出强行缩放成16:9，地图卡片受压变形，作为失败诊断不使用；修正后的T-MAP-03保留1270×170原生比例。
 - 获取：PromoCapture `T-MAP` 场景真实点击地图页，业务桥接仅初始化并核验。源码：`tools/PromoCapture/Scenarios/MapBpScenario.cs`。
 - 用户额外提供：否。
@@ -268,13 +267,13 @@ BP角色禁选自动识别、显式自动应用；引导追赶可选。地图、
 ### A10 · 指定禁选、角色 BP 与拼音检索母带
 
 - 镜头：S09–S12、S14、S16。
-- 类别/状态：操作录屏与前台输出 / 已采集并验证。
+- 类别/状态：操作录屏与前台输出 / partial_capture（正式全WGC母带待重采）。
 - 页面/窗口：BP 后台主窗口与透明 BP 前台。
 - 初始状态：隔离 MAIN-PRE，Wolves vs Gr、Game 2 下半、月亮河公园、4个全局求生者禁选及喧嚣全局禁选已就绪；当前禁选和角色槽位为空。
 - 实际操作：真实界面提交先知、古董商、幸运儿、病患四个求生者禁选；提交跛脚羊监管者禁选；以拼音检索并提交杂技演员、空军、大副、气象学家，最后提交歌剧演员。每步由共享比赛状态验证。
-- 录制：后台 DXGI 参考画面1920×1080，53.134秒、58.23FPS；前台WGC单窗口FFV1/BGRA，720×405、52.284秒、59.999FPS、保留Alpha。两路事件时间同步，后台素材帧率略低于目标60FPS。S09 InfoBar另外由T-GUIDANCE-INFOBAR-08补录。
+- 历史取证：T-BP-02的BASE使用DXGI，不能作为当前全WGC正式母带；T-BP-03已改为WGC monitor与独立WGC HWND并验证真实禁选/拼音选角，但尚未使用新版整屏黑底底板，只作诊断候选。正式全WGC母带需重新采集。S09 InfoBar由T-GUIDANCE-INFOBAR-08另行承担。
 - 鼠标：后台可见；前台无鼠标。
-- 已验证素材：`captures/validation/T-BP-02-BASE.mkv` 与 `T-BP-02-FRONT.mkv`，均完整解码；同名 `.events.json` 记录操作和业务状态快照。正式剪辑只使用透明前台作为前台画面；后台操作特写来自BASE。需对后台轨道插帧或重采以满足成片60FPS。
+- T-BP-02旧素材完整解码且有业务状态快照，但后台为DXGI，不能作为当前全WGC母带。T-BP-03两条WGC素材留作诊断，不因全屏黑底遮罩后启用才做过而视为正式镜头。
 - 引导操作另由T-GUIDANCE-INFOBAR-08承担；引导母带按真实BanSur→BanHun→PickSur推进，不把指定阵容录屏误称为引导流程。
 - 获取：PromoCapture T-BP 场景驱动真实UI；真实业务状态仅用于初始化与逐项验收。路径：`tools/PromoCapture/Scenarios/RosterBpScenario.cs`。
 - 用户额外提供：否。
@@ -457,6 +456,20 @@ BP角色禁选自动识别、显式自动应用；引导追赶可选。地图、
 - 实机证据：`captures/validation/T-GUIDANCE-INFOBAR-08-BASE.mkv` 与 `T-GUIDANCE-INFOBAR-08-FRONT.mkv`。真实InfoBar入场、停留约1.2秒、鼠标移至CloseButton、UIA关闭及退场；随后真实推进BanSur→BanHun→PickSur。后台WGC 1200×1080 H.264、60FPS；前台WGC 720×405 FFV1/BGRA、60FPS；两轨完整解码且已抽帧确认。全阵容引导与更长前台停留仍待补。
 - 依赖：A06, A10, A12。
 - 用户提供：复用指定队伍、阵容和现有软件；无需额外提供。
+
+### A27 · 软件原生启动动画候选素材
+
+- 镜头：额外候选素材，不改现有52镜时间轴。
+- 类型/状态：WGC显示器启动录屏 / capture_pending。
+- 页面/窗口：neo-bpsys-wpf主窗口创建与加载动画。
+- 初态：隔离STARTUP配置；先启动WGC显示器采集；全屏黑底遮住Codex和桌面其它应用。
+- 操作：再启动真实隔离软件，使用软件默认窗口尺寸，拍完整启动动画、展开、结束及短暂停留。
+- 录制：显示器WGC原生分辨率，建议18秒，前2后4秒余量；后期置入1920×1080母版，不拉伸窗口。
+- 鼠标：视频中排除系统/Codex光标；逐帧轨迹另存。
+- 独立窗口/后期：WGC监视器源仅用于窗口创建前的启动阶段；显示器全屏纯黑底遮住其它桌面内容，软件窗口出现后临时置顶且不改尺寸。
+- 获取：`dotnet run --project tools/PromoCapture -- scenario T-STARTUP .capture/runtime/neo-bpsys-wpf.exe .capture/environments/STARTUP captures/validation/T-STARTUP-XX.mkv 18`。
+- 状态：`T-STARTUP-04.mkv`已全解码、抽帧检查：1920×1080 H.264、15.7秒、86帧；启动Splash约在素材3.05秒出现，窗口出现事件约在素材0.05秒，默认主窗口实测1010×800；无烘焙光标，旁路有1131点轨迹。视频全段均值5.48帧/秒，稳定尾段出现“Loading Failed”，所以仅启动段待逐帧复核，仍不作为已验收的正式母带。旧 `T-STARTUP-01.mkv`含Codex桌面背景，仅作诊断。
+- 用户提供：无需额外提供。
 
 ## 3. 现有业务服务/DI/插件入口初始化或触发
 ### A06 · 三组独立数据及演示快照

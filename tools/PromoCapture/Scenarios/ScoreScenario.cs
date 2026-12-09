@@ -21,13 +21,13 @@ internal static class ScoreScenario
         var backendHandle=ui.Root.Properties.NativeWindowHandle.Value;
         var frontHandle=new IntPtr(front.Handle);
         using var stage=new CaptureStage(backendHandle,frontHandle);
-        using var recording=new Recording(baseOutput,true,"h264_nvenc","ddagrab");
-        using var frontRecording=new Recording(frontOutput,true,"ffv1","gfxcapture",[frontHandle.ToInt64()]);
+        using var recording=new Recording(baseOutput);
+        using var frontRecording=new Recording(frontOutput,"ffv1","gfxcapture",[frontHandle.ToInt64()]);
         var state=JsonDocument.Parse(BridgeClient.Call(contextRoot,"snapshot"));
         try
         {
             VerifyPre(state.RootElement.GetProperty("result"));
-            var setup=new{takeId="T-SCORE-01",shotIds=new[]{"S38","S39","S50"},state=state.RootElement.Clone(),capture="DXGI reference plus alpha-preserving WGC front"};
+            var setup=new{takeId="T-SCORE-01",shotIds=new[]{"S38","S39","S50"},state=state.RootElement.Clone(),capture="WGC monitor base with full-screen black matte plus alpha-preserving WGC front"};
             recording.Mark("score-v2-pre-state-verified",setup);
             frontRecording.Mark("score-v2-pre-state-verified",new{teams="Wolves vs Gr",progress="Game 2 second half"});
             Thread.Sleep(1600);

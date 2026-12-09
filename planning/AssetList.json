@@ -1120,15 +1120,15 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "captureEvidence": "captures/validation/T-TEAM-04-BASE.mkv; captures/validation/T-TEAM-04-FRONT.mkv",
-      "captureNote": "真实UI导入Wolves/Gr JSON、修改主队色值为#FF337FB9；Wolves三人上场/一人下场；Gr_mlx下场、Gr_Jin上场后恢复Gr_mlx。事件快照确认状态。后台1920×1080 H.264、51.6秒、3036帧、观察约58.8fps；builtin透明前台WGC 720×405 FFV1/BGRA、51.534秒、3092帧、60fps CFR（225重复帧）。画面已抽帧检查；剪辑前后台匹配以事件时间戳校准，后台轨有少量帧率差。"
+      "captureEvidence": "captures/validation/T-TEAM-WGC-07-BASE.mkv; captures/validation/T-TEAM-WGC-07-FRONT.mkv",
+      "captureNote": "真实UI导入Wolves/Gr JSON、修改主队色值为#FF337FB9；Wolves三人上场/一人下场；Gr_mlx下场、Gr_Jin上场后恢复Gr_mlx。共享业务快照核验，事件文件记61项操作；同一次双轨WGC完整解码。BASE为全屏纯黑底WGC monitor 1920×1080 H.264，76.267秒、4345帧、平均56.971帧/秒；文件选择对话框抽帧确认完整显示且桌面未露出。FRONT为WGC HWND原生1440×810 FFV1/BGRA，75.917秒、4343帧、Alpha抽样范围0–255。光标未录入画面，独立轨迹4932点。采集采用最大60fps且不补重复帧，平均值不能表述为独立60fps；保留partial_capture供剪辑/必要时补采。"
     },
     {
       "id": "A09",
       "name": "地图 BP 选图、禁用与前台联动母带",
       "category": 2,
       "type": "操作录屏/前台动画",
-      "status": "captured_verified",
+      "status": "partial_capture",
       "shotIds": [
         "S06",
         "S08",
@@ -1159,16 +1159,16 @@
         },
         "cursor": "后台操作可见；前台无鼠标"
       },
-      "postConditions": "captures/validation/T-MAP-03-BASE.mkv 与 T-MAP-03-FRONT.mkv 完整解码。BASE 1920×1080、19.6秒、约58.827FPS；FRONT经WGC捕获MapV2Window原始1270×170、约60FPS。所用布局为不透明背景（Alpha全255），无需透明合成；保持其宽屏比例，剪辑时可作为1920画面中的横向地图条或放大裁切，禁止压成16:9。T-MAP-02固定16:9导致地图条变形，不用。业务状态及事件记录在同名.events.json。",
+      "postConditions": "旧T-MAP-03业务状态与MapV2画面已完整验证：BASE 1920×1080为DXGI，FRONT经WGC捕获MapV2Window原始1270×170；布局背景不透明（Alpha全255）。因当前正式采集要求全链路WGC，BASE不能作为正式母带，需用更新后的WGC显示器/窗口场景重采。MapV2保持宽屏比例，禁止压成16:9；T-MAP-02已变形弃用。",
       "acquisition": {
-        "primary": "真实UI点击地图下拉和地图禁用卡片；桥接服务仅用于隔离初始化、MapV2Window启动及业务结果核验；后台DXGI参考、前台WGC窗口捕获",
+        "primary": "真实UI点击地图下拉和地图禁用卡片；桥接服务仅用于隔离初始化、MapV2Window启动及业务结果核验；正式母带需后台WGC显示器/窗口源及前台WGC HWND分轨",
         "sourcePaths": [
           "captures/validation/T-MAP-03-BASE.mkv",
           "captures/validation/T-MAP-03-FRONT.mkv",
           "captures/validation/T-MAP-03-BASE.mkv.events.json",
           "tools/PromoCapture/Scenarios/MapBpScenario.cs"
         ],
-        "feasibility": "选图、两张地图卡片禁用和指定阵营归属均已通过实机操作与共享状态核验。WGC前台以原生宽屏尺寸录制，避免扭曲。"
+        "feasibility": "选图、两张地图卡片禁用和指定阵营归属均已通过实机操作与共享状态核验。旧DXGI参考保留为业务诊断，正式WGC重采待完成；MapV2前台WGC原生宽屏尺寸可复用。"
       },
       "dependencyAssetIds": [
         "A06",
@@ -1185,7 +1185,7 @@
       "name": "指定禁选、角色 BP 与拼音检索母带",
       "category": 2,
       "type": "操作录屏/前台动画",
-      "status": "captured_verified",
+      "status": "partial_capture",
       "shotIds": [
         "S09",
         "S10",
@@ -1220,7 +1220,7 @@
         },
         "cursor": "操作可见；片尾移至画面外"
       },
-      "postConditions": "captures/validation/T-BP-02-BASE.mkv 与 T-BP-02-FRONT.mkv 已完整解码；后台录屏为 DXGI 参考画面，透明前台单窗由 WGC 捕获且 Alpha 0–255。事件时间戳及完整状态快照位于同名 .events.json。覆盖S11、S12、S14、S16的角色/禁选操作；对局引导另用T-GUIDANCE-INFOBAR-08。后台实测约58.23FPS，最终剪辑素材须做60FPS补帧或重采。",
+      "postConditions": "T-BP-02是DXGI参考画面加WGC透明前台的历史验证，不能作为全WGC正式母带。T-BP-03已用WGC显示器源和独立WGC前台重演角色/禁选操作，业务状态与前台画面均已核验；它在整屏黑底遮罩更新前采集，只保留为诊断候选。需用当前全屏黑底WGC流程重采BASE与FRONT后进入正式时间轴。对局引导另用T-GUIDANCE-INFOBAR-08。",
       "acquisition": {
         "primary": "PromoCapture T-BP 场景驱动真实UI拼音选择器；真实业务共享状态用于结果核验；透明前台使用FFmpeg WGC窗口捕获",
         "sourcePaths": [
@@ -1229,7 +1229,7 @@
           "captures/validation/T-BP-02-BASE.mkv.events.json",
           "tools/PromoCapture/Scenarios/RosterBpScenario.cs"
         ],
-        "feasibility": "已实机采集并逐项核验指定阵容与禁选；后台帧率略低于60FPS，前台WGC已达60FPS。"
+        "feasibility": "指定阵容与禁选已实机采集并逐项核验；T-BP-02含DXGI参考，T-BP-03为WGC但不含新版整屏黑底，正式母带重采待完成。"
       },
       "dependencyAssetIds": [
         "A06",
@@ -2142,6 +2142,46 @@
       },
       "captureEvidence": "captures/validation/T-GUIDANCE-INFOBAR-08-BASE.mkv; captures/validation/T-GUIDANCE-INFOBAR-08-FRONT.mkv",
       "captureNote": "实录T-GUIDANCE-INFOBAR-08：录制中真实NewGame，InfoBar入场后可读停留约1.2秒，指针移至CloseButton后UIA InvokePattern关闭并保留完整退场；随后真实推进BanSur→BanHun→PickSur。后台采用WGC单窗原生1200×1080 H.264、27.767秒、60FPS；前台WGC 720×405 FFV1/BGRA、60FPS；两轨均完整解码。抽帧已确认InfoBar和求生者禁用页清晰，前台轨保留透明通道。流程可复用；全阵容引导和更长前台停留仍待正式母带补镜。"
+    },
+    {
+      "id": "A27",
+      "name": "软件原生启动动画候选素材",
+      "category": 2,
+      "type": "WGC显示器启动录屏",
+      "status": "capture_pending",
+      "shotIds": [],
+      "windowOrPage": "neo-bpsys-wpf主窗口创建与加载动画",
+      "initialState": "隔离STARTUP配置；WGC显示器录制已启动；全屏纯黑采集底板遮挡其它桌面内容",
+      "operations": [
+        "开始Windows Graphics Capture显示器采集",
+        "再启动隔离的软件进程，不跳过或修改原生启动动画",
+        "等待默认尺寸后台窗口出现、动画完整结束并稳定停留"
+      ],
+      "recording": {
+        "resolution": "显示器WGC原生分辨率；软件窗口保持启动默认尺寸",
+        "fps": 60,
+        "recommendedRawSeconds": 18,
+        "handlesSeconds": {
+          "before": 2,
+          "after": 4
+        },
+        "cursor": "视频中禁用系统/Codex光标，另存每帧轨迹"
+      },
+      "postConditions": "启动窗口不改尺寸，背景仅黑底而不含Codex/桌面应用；完整解码并关联真实帧时间后方可进入时间轴。此候选素材不调整现有52镜时间轴。",
+      "acquisition": {
+        "primary": "PromoCapture T-STARTUP；FFmpeg gfxcapture monitor_idx=0；软件创建窗口前预录WGC显示器",
+        "sourcePaths": [
+          "tools/PromoCapture/Program.cs",
+          "tools/PromoCapture/StartupMatte.cs",
+          "tools/PromoCapture/Recording.cs"
+        ],
+        "feasibility": "T-STARTUP-04已用全屏黑底+WGC显示器源采集并完成解码/抽帧检查：1920×1080 H.264，15.7秒、86帧；真实启动Splash约在素材3.05秒出现，默认主窗口实测1010×800并于素材0.05秒进入。视频不含光标，旁路轨迹1131点。文件整体平均5.48帧/秒且后段静态出现Loading Failed，因此只作为启动片段候选，需逐帧核对动态段后再接受；旧T-STARTUP-01含桌面背景，仅诊断。"
+      },
+      "dependencyAssetIds": [],
+      "userProvision": {
+        "required": false,
+        "description": "使用产品现有启动动画，无需外部资源。"
+      }
     }
   ],
   "communityPluginSelection": {

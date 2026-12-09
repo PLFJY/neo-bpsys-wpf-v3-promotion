@@ -170,3 +170,19 @@
 - 定位到单窗WGC在静态透明窗口停止提交新合成帧后会卡住的原因。采集器对目标HWND周期调用`RedrawWindow`并同步`DwmFlush`，只请求重新绘制现有UI，不改业务状态。静态builtin BP窗口实测`WGC-REFRESH-DWM-CHECK.mkv`为720×405 FFV1/BGRA、8.2秒、492帧、60FPS CFR；FFmpeg只报告4个重复帧，录制按时封口。集成到`Recording`后也以相同规格实测`WGC-REFRESH-60-CHECK.mkv`，后续T-TEAM-04无超时且前台文件封口。
 - `T-TEAM-04`真实UI连续母带完成Wolves与Gr JSON导入，主队色输入`#FF337FB9`，Wolves名单上/下场，并按规划操作Gr_mlx下场→Gr_Jin上场→Gr_mlx回场。事件日志确认业务快照，抽帧看到Wolves三名上场角色和Gr_mlx。后台1920×1080 H.264、51.6秒、3036帧、约58.8fps；builtin前台WGC原生720×405、FFV1/BGRA、51.534秒、3092帧、60FPS CFR，FFmpeg有225个重复帧。帧率接近但未完全达到60个独立帧/秒，A08仍标partial_capture。
 - 自动化工具增加`restart <PID> <exe> <dataRoot>`，仅重开带隔离标记且Core哈希匹配的capture runtime；自动关闭只会点击产品文本精确为“是否确认退出”的确认按钮，碰到别的对话框会停止。以真实MAIN进程执行launch PID 47400→restart PID 18324，确认旧进程退出且新PID有“后台管理”窗口；Profile保持`.capture/environments/MAIN`。补充`double-click`与坐标双击命令，普通click、拖拽、组合键和窗口位置命令在代码与实机记录中可用。
+
+## 采集画面尺寸与指针策略更新（2026-12-10）
+
+- 按最新Review，常规Scenario现在保留软件各窗口创建时的实际尺寸，只移动窗口位置；不再把后台强制改成1200×1080，也不缩放Designer、动画编辑器或GameDataWindow。素材后期再按构图放入1920×1080母版。SmartBP虚拟视频源仍按真实素材尺寸打开，作为业务输入窗口。
+- 新增`startup-capture <exe> <dataRoot> <output.mkv> <seconds>`：先启动桌面录制，再启动隔离软件进程；窗口使用产品默认尺寸，录制覆盖软件启动动画。旧录制文件不会自动修改，需要复录时使用新命令或更新后的Scenario。
+- 桌面DDA、GDI与WGC的FFmpeg输入全部硬性禁用指针绘制/捕获；事件日志写`cursorIncluded=false`。后期再独立合成设计好的鼠标动作。
+- 构建通过后会对`startup-capture`做一次隔离运行验证；旧素材的尺寸/鼠标状态仍以各自原始母带为准，不能用新设置追溯性地声称已经清除指针。
+
+## 全链路改为WGC及启动窗口实录（2026-12-10）
+
+- 当前`Recording`不再提供DXGI/DDA或GDI视频输入分支。产品单窗使用FFmpeg `gfxcapture=hwnd=...`（WGC窗口捕获）；启动前采集和需要多窗口/文件对话框上下文的参考轨使用`gfxcapture=monitor_idx=0`（WGC显示器捕获）；两者都显式设置`capture_cursor=0`。透明前台单独保存FFV1/BGRA，保留Alpha。FFmpeg窗口捕获要求HWND已存在，因此启动动画必须走先开录的显示器WGC；本轮没有建立虚拟显示器，也没有仿制启动动画的临时WPF Demo，直接实录产品自己的启动过程。
+- 将双轨Scenario的黑色采集底板从仅覆盖前台后方改成铺满采集显示器，再把原尺寸产品窗口置于黑底之上，屏蔽窗口下方/旁侧的Codex、桌面与通知。正式UI操作由PromoCapture的SendInput和产品UIA完成；不会使用Codex Computer Use鼠标录入。独立记录的`.cursor.json`供后期重制指针，不把鼠标光标烧进视频。
+- `T-STARTUP-04.mkv`是本轮真实应用启动候选：黑底WGC显示器轨，1920×1080 H.264，文件15.7秒、完整解码86帧；采集前景窗口保持创建时默认大小，事件记录的首次窗口出现时间约为首个视频帧后0.05秒，录制中无系统/Codex指针。`.cursor.json`保存1131个轨迹采样点与独立单调时钟。抽帧见真实neo-bpsys启动Splash（约3.05秒素材点出现）转入后台UI；稳定段出现网络内容`Loading Failed`，所以只将启动区间作为候选，不把长静态尾段列为正式母带。平均帧数/时长是5.48帧/秒，不能将该静态主导文件描述为60个独立帧/秒；动态启动片段需进一步按逐帧时间确认后再入时间轴。`
+- `T-BP-03-FRONT.mkv`已目视抽检为真实builtin前台画面，WGC HWND、1440×810、FFV1/BGRA并保留透明通道；对应后台和前台都有`.events.json`与`.cursor.json`，角色/禁选业务操作由UIA状态快照核验。此前DXGI录制如`T-BP-02`、`T-MAP-03`等只保留作历史验证，不因代码切换而追溯改称WGC，也不作为“全WGC”正式镜头素材；重采后另起take编号。
+- 真实双轨集成验证`T-TEAM-WGC-07`：完整执行Wolves/Gr JSON导入、主题色与场上轮换；`-BASE.mkv`为全屏黑底WGC monitor 1920×1080 H.264、76.267秒、4345帧，`-FRONT.mkv`为builtin独立WGC HWND 1440×810 FFV1/BGRA、75.917秒、4343帧，均完整解码。文件框抽帧确认在黑底上显示，Codex/桌面内容未露出；透明Alpha抽样0–255；两轨`cursorIncluded=false`，对应轨迹文件记录61项操作/事件和4932个点。平均56.97/57.21帧/秒，不宣称独立60FPS，后期按60FPS母版处理真实可变帧时间。
+- 首次黑底双轨尝试`T-TEAM-WGC-06`因旧脚本把鼠标移到默认窗口外侧，无法滚动到客队导入按钮，流程在文件框前中止，文件只作诊断；已将滚轮位置改为目标客户区可见视口中心，并在07完整复采。窗口尺寸保持软件创建时的原值，UI滚动按当前窗口范围定位。

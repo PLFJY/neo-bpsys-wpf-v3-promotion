@@ -42,9 +42,9 @@ internal static class SmartBpVideoScenario
             var mainHwnd=new IntPtr(main.Handle);
             // Keep each visual source as an independent WGC layer. The original
             // game video is reused by timecode, avoiding a desktop flatten pass.
-            NativeInput.Place(mainHwnd,new Rectangle(0,0,960,1080));
+            NativeInput.MovePreservingSize(mainHwnd,Point.Empty);
             var sourceHwnd=new IntPtr(source.Handle);
-            NativeInput.Place(sourceHwnd,new Rectangle(0,0,1920,1080));
+            NativeInput.MovePreservingSize(sourceHwnd,Point.Empty);
 
             var bridgeContext=Path.GetFullPath(contextRoot);
             var prepared=BridgeClient.Call(bridgeContext,"prepare-smartbp");
@@ -55,11 +55,11 @@ internal static class SmartBpVideoScenario
                 BridgeClient.Call(bridgeContext,"show-bp");
                 front=UiSession.Wait(()=>NativeInput.Windows(pid).SingleOrDefault(w=>w.Title=="BP 主窗口"),"BP front window",10000);
             }
-            NativeInput.Place(new IntPtr(front.Handle),new Rectangle(960,540,960,540));
+            NativeInput.MovePreservingSize(new IntPtr(front.Handle),new Point(1200,0));
             NativeInput.Activate(mainHwnd);
 
-            using var recording=new Recording(backendOutput,true,"ffv1","gfxcapture",[main.Handle]);
-            using var frontRecording=new Recording(frontOutput,true,"ffv1","gfxcapture",[front.Handle]);
+            using var recording=new Recording(backendOutput,"ffv1","gfxcapture",[main.Handle]);
+            using var frontRecording=new Recording(frontOutput,"ffv1","gfxcapture",[front.Handle]);
             var setup=new
             {
                 takeId="T-SMART",

@@ -24,8 +24,8 @@ internal static class MapBpScenario
         // MapV2Window's shipped canvas is 1905x255 with a 1270x170 window;
         // preserve that ultra-wide ratio instead of forcing the generic 16:9 BP bounds.
         using var stage=new CaptureStage(backendHandle,frontHandle,new Rectangle(650,0,1270,170));
-        using var recording=new Recording(output+"-BASE.mkv",true,"h264_nvenc","ddagrab");
-        using var frontRecording=new Recording(output+"-FRONT.mkv",true,"ffv1","gfxcapture",[frontHandle.ToInt64()]);
+        using var recording=new Recording(output+"-BASE.mkv");
+        using var frontRecording=new Recording(output+"-FRONT.mkv","ffv1","gfxcapture",[frontHandle.ToInt64()]);
         using var initial=JsonDocument.Parse(BridgeClient.Call(contextRoot,"snapshot"));
         recording.Mark("scenario-start",new{takeId="T-MAP-01",shotIds=new[]{"S06","S07","S08","S15","S17"},state=initial.RootElement.Clone()});
         frontRecording.Mark("scenario-start",new{map="none",layout="MapV2Window"});

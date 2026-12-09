@@ -1,6 +1,6 @@
 namespace PromoCapture;
 
-/// <summary>Opaque capture backing behind the transparent output, scoped to a take.</summary>
+/// <summary>Black WGC monitor underlay that hides unrelated desktop content; source windows remain native-sized.</summary>
 internal sealed class CaptureStage : IDisposable
 {
     private readonly IntPtr backend,front;
@@ -15,13 +15,14 @@ internal sealed class CaptureStage : IDisposable
         if(Environment.GetEnvironmentVariable("PROMOCAPTURE_TRACE_ONLY")=="1")return;
         backendTopmost=NativeInput.IsTopmost(backend);frontTopmost=NativeInput.IsTopmost(front);
         thread=new Thread(()=> {
-            matte=new Form{Text="PromoCapture opaque backing",FormBorderStyle=FormBorderStyle.None,BackColor=Color.Black,ShowInTaskbar=false,TopMost=true,StartPosition=FormStartPosition.Manual,Bounds=new Rectangle(1200,0,720,1080)};
+            matte=new Form{Text="PromoCapture WGC matte",FormBorderStyle=FormBorderStyle.None,BackColor=Color.Black,ShowInTaskbar=false,TopMost=true,StartPosition=FormStartPosition.Manual,Bounds=Screen.AllScreens.First().Bounds};
             matte.Shown+=(_,_)=>ready.Set();
             System.Windows.Forms.Application.Run(matte);
         }){IsBackground=true};
         thread.SetApartmentState(ApartmentState.STA);thread.Start();
         if(!ready.Wait(5000))throw new TimeoutException("Capture backing did not appear");
-        NativeInput.Place(backend,new Rectangle(0,0,1200,1080));NativeInput.Place(front,frontBounds??new Rectangle(1200,0,720,405));
+        NativeInput.MovePreservingSize(backend,Point.Empty);
+        NativeInput.MovePreservingSize(front,frontBounds?.Location??new Point(1200,0));
         NativeInput.Topmost(front,true);NativeInput.Topmost(backend,true);
         NativeInput.Activate(backend);
         staged=true;

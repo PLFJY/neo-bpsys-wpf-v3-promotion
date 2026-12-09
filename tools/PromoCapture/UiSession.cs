@@ -45,6 +45,19 @@ internal sealed class UiSession(int pid) : IDisposable
         },"UIA control "+id);
     }
 
+    public static void Invoke(AutomationElement target,string action="uia-invoke")
+    {
+        var bounds=target.BoundingRectangle;
+        var descriptor=new AutomationTarget(
+            target.Properties.AutomationId.ValueOrDefault,
+            target.Properties.Name.ValueOrDefault,
+            target.Properties.ControlType.ValueOrDefault.ToString(),
+            $"{bounds.Left},{bounds.Top},{bounds.Width},{bounds.Height}",
+            null);
+        NativeInput.ReportUiAction(action,new IntPtr(NativeInput.Foreground().Handle),descriptor);
+        target.Patterns.Invoke.Pattern.Invoke();
+    }
+
     public static T Wait<T>(Func<T?> read,string description,int timeoutMs=15000) where T:class
     {
         var clock=Stopwatch.StartNew();
@@ -208,7 +221,7 @@ internal sealed class UiSession(int pid) : IDisposable
             NativeInput.Activate(root.Properties.NativeWindowHandle.Value);
             var bounds=close.BoundingRectangle;
             NativeInput.Move(new Point(bounds.Left+bounds.Width/2,bounds.Top+bounds.Height/2),100);
-            if(close.Patterns.Invoke.IsSupported)close.Patterns.Invoke.Pattern.Invoke();
+            if(close.Patterns.Invoke.IsSupported)Invoke(close,"uia-invoke-infobar-close");
             else Click(close);
             Wait(() =>
             {

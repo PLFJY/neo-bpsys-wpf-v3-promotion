@@ -32,13 +32,13 @@ internal static class RosterBpScenario
         var backendHandle=ui.Root.Properties.NativeWindowHandle.Value;
         var frontHandle=new IntPtr(front.Handle);
         using var stage=new CaptureStage(backendHandle,frontHandle);
-        using var recording=new Recording(baseOutput,true,"h264_nvenc","ddagrab");
-        using var frontRecording=new Recording(frontOutput,true,"ffv1","gfxcapture",[frontHandle.ToInt64()]);
+        using var recording=new Recording(baseOutput);
+        using var frontRecording=new Recording(frontOutput,"ffv1","gfxcapture",[frontHandle.ToInt64()]);
         var initial=JsonDocument.Parse(BridgeClient.Call(contextRoot,"snapshot"));
         try
         {
             VerifyInitial(initial.RootElement.GetProperty("result"));
-            var setup=new{takeId="T-BP-01",shotIds=new[]{"S09","S10","S11","S12","S14","S16"},state=initial.RootElement.Clone(),capture="DXGI reference plus alpha-preserving WGC front"};
+            var setup=new{takeId="T-BP-01",shotIds=new[]{"S09","S10","S11","S12","S14","S16"},state=initial.RootElement.Clone(),capture="WGC monitor base with full-screen black matte plus alpha-preserving WGC front"};
             recording.Mark("main-pre-state-verified",setup);frontRecording.Mark("main-pre-state-verified",new{home="Wolves",away="Gr",map="MoonlitRiverPark"});
             Thread.Sleep(1800);
 

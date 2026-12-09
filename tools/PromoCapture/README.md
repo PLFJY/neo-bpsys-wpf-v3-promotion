@@ -10,6 +10,7 @@ Phase 2.1 开发中。实际采集规格按用户更新为 **1920×1080、60 FPS
 pwsh -File tools/PromoCapture/BuildIsolated.ps1
 dotnet run --project tools/PromoCapture -- environment
 dotnet run --project tools/PromoCapture -- launch .capture/runtime/neo-bpsys-wpf.exe .capture/environments/MAIN
+dotnet run --project tools/PromoCapture -- scenario T-STARTUP .capture/runtime/neo-bpsys-wpf.exe .capture/environments/STARTUP captures/validation/T-STARTUP-02.mkv 14
 ```
 
 构建脚本只在本工程忽略目录生成 `AppConstants.cs` 副本及 MSBuild overlay，将 AppData、Documents、Temp 三个路径改到 `NEO_PROMO_DATA_ROOT`。不修改相邻仓库源码。采集构建没有设置根目录会拒绝初始化路径。自动更新在 Preview 配置下不启动；内置插件稍后按场景显式准备。
@@ -22,7 +23,7 @@ dotnet run --project tools/PromoCapture -- close <PID>
 dotnet run --project tools/PromoCapture -- restart <PID> .capture/runtime/neo-bpsys-wpf.exe .capture/environments/MAIN
 ```
 
-`inspect` 输出实际 UIA3 控件树、AutomationId、名称和屏幕坐标；不要从 XAML 名字猜定位。`launch`会校验采集runtime隔离标记和Core哈希；`restart`先正常关闭旧进程，再用同一隔离数据根重开。`close`和`restart`只会自动确认产品明确标为“是否确认退出”的对话框；遇到其他保存或模态对话框会报告并停止，不强制杀进程。
+`inspect` 输出实际 UIA3 控件树、AutomationId、名称和屏幕坐标；不要从 XAML 名字猜定位。`launch`会校验采集runtime隔离标记和Core哈希；`restart`先正常关闭旧进程，再用同一隔离数据根重开。`T-STARTUP`先启动黑底WGC显示器录制，再启动隔离软件进程；窗口使用产品默认尺寸并收录原生启动动画。录制持续时间从启动进程时计算，启动窗口出现后只临时置顶，录制结束恢复原置顶状态。`close`和`restart`只会自动确认产品明确标为“是否确认退出”的对话框；遇到其他保存或模态对话框会报告并停止，不强制杀进程。
 
 `click <PID> id|button|content|name <value> [double]` 采用精确查找；`click-window <PID> <HWND> <selector> <value> [double]`用于多窗口应用；`button` 避免同名Button/Text歧义，`content`用于导航条内无独立AutomationId的文字，重复匹配会拒绝点击。`pointer X Y durationMs [smooth|linear|easeInOutCubic]`、`click-point X Y`、`double-click-point X Y`、`drag durationMs X,Y X,Y [...]`、`key <virtual-key> [...]`、`text <literal>` 和 `scroll <delta>`提供物理鼠标与键盘操作。窗口可用`place`/`place-window`调整；`activate-window`激活指定HWND。
 
@@ -33,9 +34,15 @@ dotnet run --project tools/PromoCapture -- capture-check <PID> 6 captures/valida
 dotnet run --project tools/PromoCapture -- screenshot <PID> captures/screenshots/backend.png
 ```
 
-`capture-check`用于不透明界面的桌面链路验证，会激活目标并占满1920×1080桌面。它使用DXGI桌面抓取，适合队伍管理、设计器等不透明窗口；不要拿它抓透明前台，因为透明区会透出桌面上的其他窗口。
+`capture-check`用于显示器WGC链路验证，窗口保留原尺寸。视频采集统一使用FFmpeg Windows Graphics Capture（WGC）：独立窗口传HWND，启动底片和多窗口操作参考轨传`monitor_idx`显示器源。没有DXGI/DDA或GDI视频录制分支。
 
-`capture-window`和带目标HWND的Scenario走FFmpeg `gfxcapture` / Windows Graphics Capture（WGC），单独捕获窗口并以FFV1/BGRA保留Alpha。透明前台必须用窗口WGC采集；DXGI桌面抓取会把透明区域与其背后的窗口合成，所以背景可能意外透出。WGC录制期间采集器请求窗口重绘并等待DWM合成帧，避免静态透明窗口停止通知新帧；录屏写出MKV、FFmpeg日志和动作时间戳，文件已存在时拒绝覆盖。
+`capture-window`和带目标HWND的Scenario走FFmpeg `gfxcapture` / Windows Graphics Capture（WGC），单独捕获窗口并以FFV1/BGRA保留Alpha；startup及需要同时看见后台操作/独立前台的BASE轨走WGC显示器源。显示器轨先铺满纯黑WPF底板，再将产品窗口置于其上，桌面、Codex界面与通知不会进入画面。窗口和显示器WGC均禁用系统光标；正式操作只使用PromoCapture自身的SendInput或产品UIA。实际鼠标动作单独写入`.cursor.json`，后期可重新设计并合成，不会烘焙到视频。
+
+WGC窗口捕获与OBS窗口捕获一样指定一个已经创建的窗口HWND，能够独立录制透明前台；它不要求额外虚拟显示器。启动动画发生在目标窗口创建之前，所以`T-STARTUP`用显示器WGC先开录，再启动隔离的真实neo-bpsys进程；全屏黑底遮住其它桌面内容，产品使用原生默认窗口大小，保留实际启动动画。本阶段没有制作临时WPF仿制启动Demo，也没有把动画手工贴进视频。多窗口操作场景用黑底WGC显示器轨记录操作上下文，同时分别录制后台和透明前台HWND轨，后期按事件时间轴组合；只有需要捕获独立系统文件框等窗口时才保留显示器参考轨。
+
+每段视频写入同名`.cursor.json`。轨迹采样目标间隔约8ms，Windows调度下实测约60–65次/秒；记录系统鼠标屏幕坐标、目标窗口客户区坐标、按钮位、光标句柄、当前前台HWND与目标范围。鼠标按下/抬起、点击/双击、滚轮/拖拽以及UIA InvokePattern操作另作事件记录。时钟使用FFmpeg单调时钟，旁路报告首帧时间并保存媒体零点估计、目标HWND边界与DPI；每个视频轨有自己的时间基准，不能假设独立WGC进程的首帧时间相同。WGC录制期间仍对静态窗口请求DWM刷新，动画场景需要按实际动态帧时间与画面质量复核。
+
+常规Scenario只将产品窗口移动到采集画布位置，不再把后台、设计器和前台窗口强制改成统一尺寸。所有来源保留产品窗口原始大小和比例，之后再放入1920×1080母版；虚拟游戏视频源按SmartBP输入要求保持其素材原生分辨率。WGC单窗不产生CFR补帧，输出按采集到的帧时间戳编码；保留动态交互真实帧率，不用重复帧冒充60FPS。
 
 智慧BP自动识别采用真实比赛录像，通过PromoCapture启动独立的无边框WPF视频源窗口；视频按原生1920×1080尺寸播放，SmartBP用WGC选择该窗口作为游戏画面来源。后台与透明前台另存为对齐时间的WGC图层，不做DXGI桌面合成。命令形式：
 
@@ -47,7 +54,7 @@ dotnet run --project tools/PromoCapture -- scenario T-SMART <PID> .capture/envir
 
 演示与采集中的所有赛事BPUI输出均使用内置builtin布局。工作区提供的社区示例BPUI不激活、不录制、不用于署名镜头；包管理镜头如需演示导入导出，只使用从builtin派生的隔离包，并在赛事输出录制前恢复及核验builtin。
 
-首次桌面验证文件 `captures/validation/CAPTURE-CHECK-01.mkv`：8.284秒、1920×1080、H.264，实际402帧（约48.5帧/秒）；容器报告60FPS不代表采集已达到60帧/秒。后续DDA录制实测约59.6帧/秒。 WGC验收以解码帧率与Alpha抽帧共同检查，不以容器标签代替实际帧率。
+历史开发验证 `captures/validation/CAPTURE-CHECK-01.mkv` 使用旧DXGI链路，仅作诊断并含系统桌面画面；新录制必须用更新后的WGC链路重新采集。WGC帧率以解码帧和动态画面复核，不以容器名义FPS代替实际采集性能。
 
 采集构建还通过overlay跳过 `.bpui` 文件关联操作，并将SmartBP模块注册表键改为 `Software\neo-bpsys-wpf-PromoCapture\SmartBpModule`、模块默认目录改到隔离AppData下。初次隔离试启动曾改写 `.bpui` 打开命令；已改回主仓库现有 `build/neo-bpsys-wpf/neo-bpsys-wpf.exe` 和对应图标。无法追溯试启动前的注册表值，因此不宣称逐字恢复了原关联。第二次启动后已核对关联不再指向采集副本。
 
@@ -59,7 +66,7 @@ pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-TEA
 pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-TEAM-XX-FRONT.mkv
 ```
 
-从宣传片仓库根目录执行。T-TEAM实际操作中文界面中的队伍页、两个导入按钮及文件框，导入Wolves和Gr，应用主题色，并真实切换Wolves上场名单及Gr监管者上/下场。操作状态以业务快照核验。BASE为DXGI桌面参考，FRONT为独立WGC/BGRA窗口轨；录像结束前会请求目标窗口重绘并同步DWM合成，避免静止透明窗口不再产帧导致录制超时。文件已存在时拒绝覆盖。当前默认采用FFmpeg内置ddagrab/DXGI + NVENC，尚未改动OBS配置。
+从宣传片仓库根目录执行。T-TEAM实际操作中文界面中的队伍页、两个导入按钮及文件框，导入Wolves和Gr，应用主题色，并真实切换Wolves上场名单及Gr监管者上/下场。操作状态以业务快照核验。BASE使用全屏黑底WGC显示器源作为操作/弹窗参考，FRONT为独立WGC/BGRA窗口轨；产品窗口移动至采集位置但不改自身尺寸，录制结束后可恢复窗口层级。文件已存在时拒绝覆盖。
 
 `windows <PID>`列出可见Win32窗口；`inspect-window <PID> <HWND>`读取指定窗口UIA；`open-file <PID> <path>`仅完成已存在且属于该进程的文件框。`prepare-roster <PID>`通过真实UI上场本片指定选手。`select-progress`已改为真实点击展开后的列表项。
 
@@ -129,7 +136,7 @@ dotnet run --project tools/PromoCapture -- scenario T-ANIMATION <PID> <GRAPH-HWN
 ```powershell
 dotnet run --project tools/PromoCapture --no-build -- scenario T-POST <PID> .capture/environments/POST "../Screenshot OBS-2026-10-10 21-09-53.png" captures/validation/T-POST-RECORD-XX-BASE.mkv captures/validation/T-POST-RECORD-XX-FRONT.mkv
 dotnet run --project tools/PromoCapture --no-build -- windows <PID>
-dotnet run --project tools/PromoCapture --no-build -- capture-window <PID> <GameDataWindow-HWND> 6 captures/validation/T-POST-RECORD-XX-FRONT.mkv false
+dotnet run --project tools/PromoCapture --no-build -- capture-window <PID> <GameDataWindow-HWND> 6 captures/validation/T-POST-RECORD-XX-FRONT.mkv
 pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-POST-RECORD-XX-BASE.mkv
 pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-POST-RECORD-XX-FRONT.mkv
 ```
