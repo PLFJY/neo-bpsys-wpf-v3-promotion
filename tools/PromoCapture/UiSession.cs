@@ -10,7 +10,31 @@ internal sealed class UiSession(int pid) : IDisposable
 {
     public int ProcessId { get; }=pid;
     public UIA3Automation Automation { get; }=new();
-    public AutomationElement Root => Automation.FromHandle(new IntPtr(NativeInput.Windows(ProcessId).Single(x=>x.Title is "后台管理" or "Backend").Handle));
+    private AutomationElement? _root;
+    private long _rootHandle;
+    public AutomationElement Root
+    {
+        get
+        {
+            var window=NativeInput.Windows(ProcessId).SingleOrDefault(x=>x.Title is "后台管理" or "Backend" or "Classic Backend Shell");
+            if(window is null)return Wait<AutomationElement>(()=>null,"backend window",15000);
+            if(_root is not null&&_rootHandle==window.Handle)return _root;
+            _root=Wait(() =>
+            {
+                try { return Automation.FromHandle(new IntPtr(window.Handle)); }
+                catch(Exception) { return null; }
+            },"backend UIA root",15000);
+            _rootHandle=window.Handle;
+            return _root;
+        }
+    }
+
+    public void RefreshRoot()
+    {
+        _root=null;
+        _rootHandle=0;
+        _=Root;
+    }
 
     public AutomationElement Find(AutomationElement root,string id,ControlType? type=null)
     {
@@ -35,15 +59,41 @@ internal sealed class UiSession(int pid) : IDisposable
     public void Click(AutomationElement element)
     {
         var rect=element.BoundingRectangle;
-        if((element.Properties.IsEnabled.IsSupported && !element.IsEnabled) || element.Properties.IsOffscreen.ValueOrDefault || rect.Width<=0 || !SystemInformation.VirtualScreen.IntersectsWith(rect))throw new InvalidOperationException("Control not clickable");
+        var screenBounds=Screen.AllScreens.Select(screen=>screen.Bounds).Aggregate(Rectangle.Union);
+        var backend=NativeInput.Windows(ProcessId).Single(window=>window.Title is "后台管理" or "Backend" or "Classic Backend Shell");
+        var windowBounds=NativeInput.WindowBounds(new IntPtr(backend.Handle));
+        var center=new Point(rect.Left+rect.Width/2,rect.Top+rect.Height/2);
+        var centerPixel=new System.Drawing.Point((int)center.X,(int)center.Y);
+        if((element.Properties.IsEnabled.IsSupported && !element.IsEnabled) || element.Properties.IsOffscreen.ValueOrDefault || rect.Width<=0 || !screenBounds.Contains(centerPixel) || !windowBounds.Contains(centerPixel))throw new InvalidOperationException($"Control not clickable: name={element.Name}; enabled={element.IsEnabled}; offscreen={element.Properties.IsOffscreen.ValueOrDefault}; bounds={rect}; screens={screenBounds}; window={windowBounds}");
         NativeInput.RequireForeground(ProcessId);
         NativeInput.Click(new Point(rect.Left+rect.Width/2,rect.Top+rect.Height/2));
     }
 
     public void Navigate(string text)
     {
-        var root=Root;NativeInput.Activate(root.Properties.NativeWindowHandle.Value);
-        var target=Wait(()=>root.FindAllDescendants(cf=>cf.ByName(text).And(cf.ByControlType(ControlType.Text))).SingleOrDefault(),"navigation "+text);
+        var current=Root;
+        var handle=current.Properties.NativeWindowHandle.Value;
+        var root=Wait(() =>
+        {
+            try { return Automation.FromHandle(handle); }
+            catch(Exception) { return null; }
+        },"fresh navigation root");
+        _root=root;_rootHandle=handle.ToInt64();
+        NativeInput.Activate(handle);
+        var target=Wait(()=>root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
+            .Where(element=>element.Name.Trim().Contains(text.Trim(),StringComparison.Ordinal))
+            .Where(element=>element.BoundingRectangle.Width>0&&element.BoundingRectangle.Height>0&&!element.IsOffscreen)
+            .Where(element=>element.BoundingRectangle.Left<Find(root,"MenuItemsScrollViewer").BoundingRectangle.Right)
+            .OrderBy(element=>element.BoundingRectangle.Left).FirstOrDefault(),"navigation "+text);
+        var viewport=Find(root,"MenuItemsScrollViewer").BoundingRectangle;
+        for(var attempt=0;attempt<40;attempt++)
+        {
+            var bounds=target.BoundingRectangle;
+            var center=new Point(bounds.Left+bounds.Width/2,bounds.Top+bounds.Height/2);
+            if(center.Y>=viewport.Top&&center.Y<viewport.Bottom)break;
+            NativeInput.Move(new Point(viewport.Right-24,viewport.Bottom-24),80);
+            NativeInput.Scroll(center.Y<viewport.Top?720:-720);Thread.Sleep(100);
+        }
         Click(target);
     }
 
@@ -81,8 +131,11 @@ internal sealed class UiSession(int pid) : IDisposable
     public void OpenFront(string label)
     {
         Navigate("前台管理");
-        var row=Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.DataItem))
-            .Single(x=>x.Properties.Name.ValueOrDefault?.EndsWith("FrontedWindowManageItem")==true && x.FindFirstDescendant(cf=>cf.ByName(label).And(cf.ByControlType(ControlType.Text))) is not null);
+        var frontTab=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
+            .SingleOrDefault(element=>element.Name.Trim()=="前台窗口"),"frontend windows tab");
+        Click(frontTab);
+        var row=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.DataItem))
+            .SingleOrDefault(x=>x.Properties.Name.ValueOrDefault?.EndsWith("FrontedWindowManageItem")==true && x.FindFirstDescendant(cf=>cf.ByName(label).And(cf.ByControlType(ControlType.Text))) is not null),"front window card "+label);
         var button=row.FindAllDescendants(cf=>cf.ByName("启动").And(cf.ByControlType(ControlType.Button))).Single();
         Click(button);
     }
@@ -105,20 +158,120 @@ internal sealed class UiSession(int pid) : IDisposable
     }
     public void FormatBo3()
     {
+        CloseInfoBarIfOpen();
+        DismissNotifications();
         NativeInput.Activate(Root.Properties.NativeWindowHandle.Value);
         var later=Root.FindAllDescendants(cf=>cf.ByName("稍后阅读").And(cf.ByControlType(ControlType.Button)));
-        if(later.Length==1)Click(later[0]);
-        Click(Root.FindAllDescendants(cf=>cf.ByName("BO3").And(cf.ByControlType(ControlType.RadioButton))).Single());
+        if(later.Length==1){Click(later[0]);_root=null;NativeInput.Activate(Root.Properties.NativeWindowHandle.Value);}
+        var bo3=Wait(()=>Root.FindAllDescendants(cf=>cf.ByName("BO3").And(cf.ByControlType(ControlType.RadioButton))).SingleOrDefault(),"BO3 format control");
+        Click(bo3);
+    }
+
+    /// <summary>Require the built-in BPUI before any demonstration output is recorded.</summary>
+    public string RequireBuiltInLayoutActive()
+    {
+        Navigate("前台管理");
+        var frontTab=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
+            .SingleOrDefault(element=>element.Name.Trim()=="前台窗口"),"frontend windows tab");
+        Click(frontTab);
+        var packageTab=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
+            .SingleOrDefault(element=>element.Name.Trim()=="布局包"),"layout packages tab");
+        Click(packageTab);
+        var active=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
+            .SingleOrDefault(element=>element.Name.StartsWith("活动包 :",StringComparison.Ordinal)),"active layout package label");
+        if(!active.Name.Contains("(builtin)",StringComparison.Ordinal))
+            throw new InvalidOperationException("Demo capture requires the built-in BPUI; active layout is: "+active.Name);
+        return active.Name;
+    }
+
+    public AutomationElement WaitForInfoBarCloseButton(int timeoutMs=5000)
+    {
+        return Wait(() =>
+        {
+            var window=NativeInput.Windows(ProcessId).Single(x=>x.Title is "后台管理" or "Backend" or "Classic Backend Shell");
+            var client=NativeInput.WindowBounds(new IntPtr(window.Handle));
+            return VisibleInfoBarCloseButtons(Root,client).FirstOrDefault();
+        },"InfoBar close button",timeoutMs);
+    }
+
+    public bool CloseInfoBarIfOpen()
+    {
+        var closedAny=false;
+        while(true)
+        {
+            var root=Root;
+            var window=NativeInput.Windows(ProcessId).Single(x=>x.Title is "后台管理" or "Backend" or "Classic Backend Shell");
+            var client=NativeInput.WindowBounds(new IntPtr(window.Handle));
+            var matches=VisibleInfoBarCloseButtons(root,client);
+            if(matches.Length==0)return closedAny;
+            var close=matches[0];
+            NativeInput.Activate(root.Properties.NativeWindowHandle.Value);
+            var bounds=close.BoundingRectangle;
+            NativeInput.Move(new Point(bounds.Left+bounds.Width/2,bounds.Top+bounds.Height/2),100);
+            if(close.Patterns.Invoke.IsSupported)close.Patterns.Invoke.Pattern.Invoke();
+            else Click(close);
+            Wait(() =>
+            {
+                try { return VisibleInfoBarCloseButtons(Root,client).Length<matches.Length?new object():null; }
+                catch(InvalidOperationException) { return new object(); }
+            },"InfoBar close animation",3000);
+            closedAny=true;
+        }
+    }
+
+    private static AutomationElement[] VisibleInfoBarCloseButtons(AutomationElement root,Rectangle client)
+    {
+        return root.FindAllDescendants(cf=>cf.ByAutomationId("CloseButton").And(cf.ByControlType(ControlType.Button)))
+            .Where(button=>
+            {
+                var bounds=button.BoundingRectangle;
+                return bounds.Width>0&&bounds.Height>0&&client.Contains(new System.Drawing.Point((int)(bounds.Left+bounds.Width/2),(int)(bounds.Top+bounds.Height/2)));
+            }).ToArray();
+    }
+    private void DismissNotifications()
+    {
+        foreach(var notification in NativeInput.Windows(ProcessId).Where(window=>window.Title=="Notification"))
+        {
+            var handle=new IntPtr(notification.Handle);
+            var root=Automation.FromHandle(handle);
+            var cancel=root.FindAllDescendants(cf=>cf.ByName("Cancel").And(cf.ByControlType(ControlType.Button))).SingleOrDefault();
+            if(cancel is null)continue;
+            var bounds=cancel.BoundingRectangle;
+            NativeInput.Activate(handle);
+            NativeInput.Click(new Point(bounds.Left+bounds.Width/2,bounds.Top+bounds.Height/2),180,100,220);
+            Wait(()=>NativeInput.Windows(ProcessId).All(window=>window.Handle!=notification.Handle)?new object():null,"notification closed",5000);
+        }
     }
     public void ChooseCharacter(string hostId,int index,string pinyin,string character)
     {
         var host=Find(Root,hostId);
         var combos=host.FindAllDescendants(cf=>cf.ByControlType(ControlType.ComboBox));
         if(index<0 || index>=combos.Length)throw new InvalidOperationException("Selector index is not present");
-        var edit=Find(combos[index],"PART_EditableTextBox",ControlType.Edit);
-        Click(edit);NativeInput.Chord(0x11,0x41);NativeInput.Text(pinyin);NativeInput.Chord(0x20);
+        ChooseCharacter(combos[index],pinyin,character);
+    }
+    public void ChooseCharacter(AutomationElement combo,string pinyin,string character)
+    {
+        var edit=combo.FindFirstDescendant(cf=>cf.ByAutomationId("PART_EditableTextBox").And(cf.ByControlType(ControlType.Edit)))
+            ??combo.FindFirstDescendant(cf=>cf.ByControlType(ControlType.Edit))
+            ??throw new InvalidOperationException("Character selector has no editable search box");
+        EnsureInContentViewport(edit);
+        Click(edit);edit.Focus();Thread.Sleep(120);NativeInput.Chord(0x11,0x41);NativeInput.Text(pinyin);NativeInput.Chord(0x20);
         Wait(()=>edit.AsTextBox().Text==character?new object():null,"resolved "+character);
         Thread.Sleep(400);NativeInput.RequireForeground(ProcessId);NativeInput.Chord(0x09);Thread.Sleep(700);
+    }
+    public void EnsureInContentViewport(AutomationElement element)
+    {
+        var viewport=Find(Root,"RootNavigation").BoundingRectangle;
+        for(var attempt=0;attempt<40;attempt++)
+        {
+            var bounds=element.BoundingRectangle;
+            var center=new Point(bounds.Left+bounds.Width/2,bounds.Top+bounds.Height/2);
+            if(center.X>=viewport.Left&&center.X<viewport.Right&&center.Y>=viewport.Top&&center.Y<viewport.Bottom)return;
+            NativeInput.Activate(Root.Properties.NativeWindowHandle.Value);
+            NativeInput.Move(new Point(viewport.Right-100,viewport.Bottom-40),80);
+            NativeInput.Scroll(center.Y<viewport.Top?720:-720);Thread.Sleep(100);
+        }
+        throw new TimeoutException("Character selector remained outside the content viewport: "+element.BoundingRectangle);
     }
 
     public void Dispose()=>Automation.Dispose();

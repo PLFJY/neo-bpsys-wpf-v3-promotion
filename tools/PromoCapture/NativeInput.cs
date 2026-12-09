@@ -35,6 +35,12 @@ internal static class NativeInput
     [DllImport("user32.dll",EntryPoint="GetWindowLongPtrW")] private static extern IntPtr GetWindowLongPtr(IntPtr hwnd,int index);
     public static bool IsTopmost(IntPtr hwnd)=>(GetWindowLongPtr(hwnd,-20).ToInt64()&8)!=0;
     public static void Topmost(IntPtr hwnd,bool value)=>SetWindowPos(hwnd,new IntPtr(value?-1:-2),0,0,0,0,0x1|0x2|0x10);
+    public static object CaptureWindowStatus(long hwnd)
+    {
+        var handle=new IntPtr(hwnd);var style=(uint)GetWindowLongPtr(handle,-16).ToInt64();var exStyle=(uint)GetWindowLongPtr(handle,-20).ToInt64();
+        GetWindowThreadProcessId(handle,out var owner);var title=new StringBuilder(1024);var cls=new StringBuilder(256);GetWindowText(handle,title,title.Capacity);GetClassName(handle,cls,cls.Capacity);
+        return new{hwnd,title=title.ToString(),className=cls.ToString(),ownerPid=owner,visible=IsWindowVisible(handle),root=GetAncestor(handle,2).ToInt64(),style=$"0x{style:X8}",extendedStyle=$"0x{exStyle:X8}",disabled=(style&0x08000000)!=0,toolWindow=(exStyle&0x00000080)!=0};
+    }
 
     public record WindowInfo(long Handle,int ProcessId,string Title,string ClassName);
     public static IReadOnlyList<WindowInfo> Windows(int pid)
@@ -93,7 +99,12 @@ internal static class NativeInput
         }
         if(GetForegroundWindow()!=hwnd)throw new InvalidOperationException("Could not activate target window; input target was not acquired");
     }
-    public static void Place(IntPtr hwnd, Rectangle bounds) { if (!MoveWindow(hwnd,bounds.X,bounds.Y,bounds.Width,bounds.Height,true)) throw new InvalidOperationException("MoveWindow failed"); }
+    public static void Place(IntPtr hwnd, Rectangle bounds) { ShowWindow(hwnd,9);if (!MoveWindow(hwnd,bounds.X,bounds.Y,bounds.Width,bounds.Height,true)) throw new InvalidOperationException("MoveWindow failed"); }
+    public static Rectangle WindowBounds(IntPtr hwnd)
+    {
+        if(!GetWindowRect(hwnd,out var rect))throw new InvalidOperationException("GetWindowRect failed");
+        return Rectangle.FromLTRB(rect.Left,rect.Top,rect.Right,rect.Bottom);
+    }
 
     public static void Move(Point target, int milliseconds=500, string easing="smooth")
     {

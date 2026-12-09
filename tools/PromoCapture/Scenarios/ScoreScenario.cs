@@ -1,0 +1,96 @@
+using System.Diagnostics;
+using System.Text.Json;
+using FlaUI.Core.Definitions;
+
+namespace PromoCapture.Scenarios;
+
+/// <summary>Records a real ScoreV2 half-result selection and verifies its derived scores.</summary>
+internal static class ScoreScenario
+{
+    public static void Run(int pid,string contextRoot,string output)
+    {
+        output=Path.GetFullPath(output);
+        var baseOutput=output+"-BASE.mkv";
+        var frontOutput=output+"-FRONT.mkv";
+        BridgeClient.Call(contextRoot,"prepare","MAIN-SCORE-PRE");
+        using var ui=new UiSession(pid);
+        if(!NativeInput.Windows(pid).Any(window=>window.Title=="BP 主窗口"))BridgeClient.Call(contextRoot,"show-bp");
+        ui.FormatBo3();
+        ui.RequireBuiltInLayoutActive();
+        var front=UiSession.Wait(()=>NativeInput.Windows(pid).SingleOrDefault(window=>window.Title=="BP 主窗口"),"BP front window",10000);
+        var backendHandle=ui.Root.Properties.NativeWindowHandle.Value;
+        var frontHandle=new IntPtr(front.Handle);
+        using var stage=new CaptureStage(backendHandle,frontHandle);
+        using var recording=new Recording(baseOutput,true,"h264_nvenc","ddagrab");
+        using var frontRecording=new Recording(frontOutput,true,"ffv1","gfxcapture",[frontHandle.ToInt64()]);
+        var state=JsonDocument.Parse(BridgeClient.Call(contextRoot,"snapshot"));
+        try
+        {
+            VerifyPre(state.RootElement.GetProperty("result"));
+            var setup=new{takeId="T-SCORE-01",shotIds=new[]{"S38","S39","S50"},state=state.RootElement.Clone(),capture="DXGI reference plus alpha-preserving WGC front"};
+            recording.Mark("score-v2-pre-state-verified",setup);
+            frontRecording.Mark("score-v2-pre-state-verified",new{teams="Wolves vs Gr",progress="Game 2 second half"});
+            Thread.Sleep(1600);
+            NativeInput.Activate(backendHandle);
+            ui.Navigate("比分控制");
+            var backendBounds=NativeInput.WindowBounds(backendHandle);
+            var resultRadios=ui.Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.RadioButton))
+                .Where(element=>string.IsNullOrWhiteSpace(element.Name)&&element.BoundingRectangle.Left>backendBounds.Left+150).ToArray();
+            if(resultRadios.Length<5)throw new InvalidOperationException("Expected the five ScoreV2 result controls; found "+resultRadios.Length);
+            var firstColumn=resultRadios.Min(element=>element.BoundingRectangle.Left);
+            var threeEscapes=resultRadios.Where(element=>Math.Abs(element.BoundingRectangle.Left-firstColumn)<2)
+                .OrderBy(element=>element.BoundingRectangle.Top).Skip(1).First();
+            ui.Click(threeEscapes);
+            using(var updated=UiSession.Wait(()=>
+            {
+                var current=JsonDocument.Parse(BridgeClient.Call(contextRoot,"snapshot"));
+                if(current.RootElement.GetProperty("result").GetProperty("score").GetProperty("currentHalf").GetString()=="Escape3")return current;
+                current.Dispose();return null;
+            },"ScoreV2 three-escape result",5000))
+            {
+                VerifyFinal(updated.RootElement.GetProperty("result"));
+                recording.Mark("score-v2-result-selected",updated.RootElement.Clone());
+                frontRecording.Mark("score-v2-result-selected",new{home="3",away="1",homeMajor="W0 D0",awayMajor="W1 D0"});
+            }
+            var timer=ui.Root.FindAllDescendants(cf=>cf.ByName("开始").And(cf.ByControlType(ControlType.Button))).Single();
+            ui.Click(timer);
+            var clock=Stopwatch.StartNew();string? remaining=null;
+            while(clock.Elapsed<TimeSpan.FromSeconds(3))
+            {
+                using var current=JsonDocument.Parse(BridgeClient.Call(contextRoot,"snapshot"));
+                remaining=current.RootElement.GetProperty("result").GetProperty("remaining").GetString();
+                if(int.TryParse(remaining,out var seconds)&&seconds is >0 and <30)break;
+                Thread.Sleep(100);
+            }
+            if(!int.TryParse(remaining,out var value)||value is <=0 or >=30)throw new InvalidOperationException("Score shot timer did not start");
+            recording.Mark("score-front-animation-started",new{seconds=value});frontRecording.Mark("score-front-animation-started",new{seconds=value});
+            NativeInput.Move(new Point(1160,1000),350);
+            Thread.Sleep(7000);
+            recording.Mark("scenario-complete");frontRecording.Mark("scenario-complete");
+        }
+        finally{state.Dispose();}
+    }
+
+    private static void VerifyPre(JsonElement state)
+    {
+        var score=state.GetProperty("score");
+        Require(state.GetProperty("home").GetString()=="Wolves"&&state.GetProperty("away").GetString()=="Gr","Wolves vs Gr");
+        Require(state.GetProperty("progress").GetString()=="Game2SecondHalf","Game 2 second half");
+        Require(score.GetProperty("currentHalf").ValueKind==JsonValueKind.Null,"current half is not recorded yet");
+        Require(score.GetProperty("homeMajor").GetString()=="W0  D0"&&score.GetProperty("awayMajor").GetString()=="W1  D0","major score 0–1");
+        Require(score.GetProperty("homeCurrentMinor").GetString()=="0"&&score.GetProperty("awayCurrentMinor").GetString()=="0","current half begins at 0–0");
+    }
+
+    private static void VerifyFinal(JsonElement state)
+    {
+        var score=state.GetProperty("score");
+        Require(score.GetProperty("currentHalf").GetString()=="Escape3","result is 3 escapes");
+        Require(score.GetProperty("homeCurrentMinor").GetString()=="3"&&score.GetProperty("awayCurrentMinor").GetString()=="1","minor score Wolves 3–1 Gr");
+        Require(score.GetProperty("homeMajor").GetString()=="W0  D0"&&score.GetProperty("awayMajor").GetString()=="W1  D0","major score remains Wolves 0–1 Gr");
+    }
+
+    private static void Require(bool condition,string expected)
+    {
+        if(!condition)throw new InvalidOperationException("ScoreV2 state mismatch: "+expected);
+    }
+}

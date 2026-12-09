@@ -2,9 +2,9 @@
   "project": {
     "name": "neo-bpsys 宣传片 / Phase 1",
     "date": "2026-12-09",
-    "status": "planning_for_human_review",
-    "width": 3840,
-    "height": 2160,
+    "status": "phase2.1_capture_validation_in_progress",
+    "width": 1920,
+    "height": 1080,
     "fps": 60,
     "durationFrames": 4236,
     "durationSeconds": 70.6,
@@ -25,7 +25,7 @@
     },
     "revision": "Review 3",
     "shotCount": 52,
-    "reviewChanges": "加入对局引导启动、人工下一步、计时/高亮与前台呼吸响应；保持MAIN阵容比分、SMART/POST语境及原曲连续区间。"
+    "reviewChanges": "加入对局引导启动、人工下一步、计时/高亮与前台呼吸响应；保持MAIN阵容比分、SMART/POST语境及原曲连续区间。；主画幅按用户确认调整为1920×1080。"
   },
   "conventions": {
     "paths": "相对planning目录",
@@ -323,6 +323,11 @@
       "description": "G2下半；全局禁用齐、当前Ban和Pick按镜头分步准备"
     },
     {
+      "id": "MAIN-TALENT-PRE",
+      "context": "MAIN",
+      "description": "指定阵容、Ban、地图和比分已齐；仅杂技演员左膝跳/右回光初始关闭，其余玩家天赋按演示预设启用"
+    },
+    {
       "id": "MAIN-FULL",
       "context": "MAIN",
       "description": "指定4求生与歌剧齐；当前Ban、全局Ban、天赋齐；前台默认显示指定小比分狼3:1GR、大比分狼W0D0/GRW1D0"
@@ -348,9 +353,9 @@
       "description": "Designer独立HomeTeam/AwayTeam幸运儿/厂长预览"
     },
     {
-      "id": "DESIGN-B",
+      "id": "DESIGN-EDIT",
       "context": "DESIGN",
-      "description": "Promo-B副本几何/动画编辑已保存"
+      "description": "builtin BpWindow Designer的临时编辑会话，关闭时放弃，不写入活动布局"
     },
     {
       "id": "POST-PRE",
@@ -399,7 +404,7 @@
     }
   ],
   "capturePolicy": {
-    "resolution": "目标4K60；原录像/截图1080p按原样标注，不能声称原生4K。软件窗口需在采集阶段验证高DPI与高分辨率。",
+    "resolution": "目标1080p60；原录像/截图1080p按原样标注，不能声称原生1080p。软件窗口需在采集阶段验证高DPI与高分辨率。",
     "handles": "操作母带默认前3秒后5秒；动画完整1倍速；未锁定母带的源入出点不预编。",
     "alpha": "独立WPF窗优先；普通OBS视频不保证alpha。RGBA/PNG序列链路实测后再用，否则按既定底色录制，不做抠像假透明。",
     "synchronization": "智慧BP游戏/后台/前台先留同次连续三源证据母带。OBS WebSocket只控制录制，不自动提供独立窗口视频轨；记录方案在下一阶段实测。",
@@ -437,7 +442,7 @@
     },
     {
       "area": "WGC/OBS",
-      "approach": "WindowCaptureService提供WGC/BitBlt帧与预览，不是4K60编码器或alpha导出器；OBS独立窗口捕获/多路同步须实测；WebSocket仅启动停止和状态。",
+      "approach": "WindowCaptureService提供WGC/BitBlt帧与预览，不是1080p60编码器或alpha导出器；OBS独立窗口捕获/多路同步须实测；WebSocket仅启动停止和状态。",
       "status": "性能/透明链路待采集验证"
     }
   ],
@@ -766,7 +771,7 @@
         "提取产品图标"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
         "fps": null,
         "recommendedRawSeconds": 0,
         "handlesSeconds": null,
@@ -823,7 +828,7 @@
         "核对MoonlitRiverPark地图资源和使用字体"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
         "fps": null,
         "recommendedRawSeconds": 0,
         "handlesSeconds": null,
@@ -893,13 +898,13 @@
         "参考Designer、天赋、经典模式构图；不冒充本机采集"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
         "fps": null,
         "recommendedRawSeconds": 0,
         "handlesSeconds": null,
         "cursor": "无"
       },
-      "postConditions": "分辨率不足的GIF不作为4K正片主素材",
+      "postConditions": "分辨率不足的GIF不作为1080p正片主素材",
       "acquisition": {
         "primary": "读取文档资源",
         "sourcePaths": [
@@ -933,7 +938,7 @@
         "后续导入后选MAIN中的四求生/Gr_mlx；其余先下场"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
         "fps": null,
         "recommendedRawSeconds": 0,
         "handlesSeconds": null,
@@ -1010,17 +1015,16 @@
       "operations": [
         "通过现有UI导入队伍",
         "保存MAIN-PRE/FULL/SCORE、SMART-PRE、POST-PRE独立实际导出",
-        "复制builtin为Promo-B",
         "不得读写主用户比赛配置"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
         "fps": null,
         "recommendedRawSeconds": 0,
         "handlesSeconds": null,
         "cursor": "无"
       },
-      "postConditions": "检查阵营、全局Ban与ScoreV2；导入快照清暂存记录，恢复后复核；Designer预览仍独立",
+      "postConditions": "MAIN、SMART、POST状态彼此隔离；所有BP前台演示和采集前均核验活动包为builtin；Designer及节点图修改退出时放弃；不得读写主用户比赛配置。",
       "acquisition": {
         "primary": "后续通过已有UI/服务/插件DI准备；本阶段不编写初始化脚本",
         "sourcePaths": [],
@@ -1050,7 +1054,7 @@
         "比分按独立MAIN-SCORE准备"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
         "fps": null,
         "recommendedRawSeconds": 0,
         "handlesSeconds": null,
@@ -1091,7 +1095,7 @@
         "保留真实名单和前台变化"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
         "fps": 60,
         "recommendedRawSeconds": 80,
         "handlesSeconds": {
@@ -1119,40 +1123,50 @@
     },
     {
       "id": "A09",
-      "name": "地图后台与前台母带",
+      "name": "地图 BP 选图、禁用与前台联动母带",
       "category": 2,
       "type": "操作录屏/前台动画",
-      "status": "capture_pending",
+      "status": "captured_verified",
       "shotIds": [
         "S06",
-        "S07",
         "S08",
         "S48"
       ],
-      "windowOrPage": "MapBpPage、MapV2Window",
-      "initialState": "MAIN-TEAM，地图未选",
+      "windowOrPage": "地图禁选页与 MapV2Window 前台",
+      "initialState": "隔离 MAIN-PRE：Game 2 下半、Wolves vs Gr、全局Ban和角色数据已就绪；重置地图 BP，尚无选图或地图禁用。",
       "operations": [
-        "禁红教堂",
-        "选月亮河",
-        "保留输出动画及完整条"
+        "在地图禁选页真实下拉选中月亮河公园，作为指定对局地图。",
+        "通过地图禁用卡片把军工厂与圣心医院禁用方设为客队Gr并点击提交；共享状态快照确认MapV2对象IsBanned和OperationTeam。",
+        "MapV2前台同步显示Wolves选中月亮河公园、Gr禁用军工厂与圣心医院。"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "后台1920×1080；MapV2Window原生1270×170（宽屏设计比例，不强制16:9拉伸）",
         "fps": 60,
-        "recommendedRawSeconds": 50,
+        "observedFps": {
+          "backend": 58.827,
+          "front": 59.998
+        },
+        "recordedSeconds": {
+          "backend": 19.6,
+          "front": 12.317
+        },
+        "recommendedRawSeconds": 20,
         "handlesSeconds": {
           "before": 3,
           "after": 5
         },
-        "cursor": "后台有，前台无"
+        "cursor": "后台操作可见；前台无鼠标"
       },
-      "postConditions": "MapV2原比例1905:255，不能拉伸成16:9；作为下半前选图准备蒙太奇",
+      "postConditions": "captures/validation/T-MAP-03-BASE.mkv 与 T-MAP-03-FRONT.mkv 完整解码。BASE 1920×1080、19.6秒、约58.827FPS；FRONT经WGC捕获MapV2Window原始1270×170、约60FPS。所用布局为不透明背景（Alpha全255），无需透明合成；保持其宽屏比例，剪辑时可作为1920画面中的横向地图条或放大裁切，禁止压成16:9。T-MAP-02固定16:9导致地图条变形，不用。业务状态及事件记录在同名.events.json。",
       "acquisition": {
-        "primary": "UIA/鼠标；独立窗口捕获",
+        "primary": "真实UI点击地图下拉和地图禁用卡片；桥接服务仅用于隔离初始化、MapV2Window启动及业务结果核验；后台DXGI参考、前台WGC窗口捕获",
         "sourcePaths": [
-          "../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Pages/MapBpPageViewModel.cs"
+          "captures/validation/T-MAP-03-BASE.mkv",
+          "captures/validation/T-MAP-03-FRONT.mkv",
+          "captures/validation/T-MAP-03-BASE.mkv.events.json",
+          "tools/PromoCapture/Scenarios/MapBpScenario.cs"
         ],
-        "feasibility": "现有资源已读/已抽帧；运行效果与UIA可访问性待采集阶段实机验证"
+        "feasibility": "选图、两张地图卡片禁用和指定阵营归属均已通过实机操作与共享状态核验。WGC前台以原生宽屏尺寸录制，避免扭曲。"
       },
       "dependencyAssetIds": [
         "A06",
@@ -1161,14 +1175,15 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
-      }
+      },
+      "takeId": "T-MAP-03"
     },
     {
       "id": "A10",
-      "name": "对局引导、角色BP与拼音检索母带",
+      "name": "指定禁选、角色 BP 与拼音检索母带",
       "category": 2,
       "type": "操作录屏/前台动画",
-      "status": "capture_pending",
+      "status": "captured_verified",
       "shotIds": [
         "S09",
         "S10",
@@ -1177,32 +1192,42 @@
         "S14",
         "S16"
       ],
-      "windowOrPage": "BpPage与角色选择器",
-      "initialState": "MAIN-PRE；当前Ban和Pick按每段留空，4/1全局已设",
+      "windowOrPage": "BP 主窗口（后台）与透明 BP 前台",
+      "initialState": "隔离 MAIN-PRE：Wolves vs Gr、Game 2 下半、月亮河公园、四个全局求生者禁选及一个全局监管者禁选已就绪；当前禁选和角色槽位为空。",
       "operations": [
-        "从MAIN地图已选、当前BP空开始，显式关闭智慧BP自动识别",
-        "开始G2下半对局引导并录完整首步",
-        "选择先知/古董商→下一步到监管Ban；选择跛脚羊→下一步到PickSur[0,1]",
-        "真实输入zajiyanyuan+空格→Enter，选空军；保留前台待选框响应",
-        "按实际引导顺序继续Ban/Pick/角色分配/天赋/监管，完整录制；S13天赋与S14禁用是蒙太奇重排，不是跳步完成流程"
+        "进入真实禁用求生者页，依次输入 xianzhi、gudongshang、xingyuner、binghuan 并提交先知、古董商、幸运儿、病患。",
+        "进入真实禁用监管者页，输入 bojiaoyang 并提交跛脚羊。",
+        "进入真实选择角色页，依次用拼音检索并提交杂技演员、空军、大副、气象学家；再检索并提交歌剧演员。",
+        "每个提交步骤由共享比赛状态快照确认；启动前台倒计时并同时录后台参考画面与 WGC 透明前台。"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "后台参考画面1920×1080；前台WGC 720×405透明原分辨率，后期合入1920×1080画布",
         "fps": 60,
-        "recommendedRawSeconds": 210,
+        "observedFps": {
+          "backend": 58.23,
+          "front": 59.999
+        },
+        "recordedSeconds": {
+          "backend": 53.134,
+          "front": 52.284
+        },
+        "recommendedRawSeconds": 60,
         "handlesSeconds": {
           "before": 3,
           "after": 5
         },
-        "cursor": "后台需要；前台不需要"
+        "cursor": "操作可见；片尾移至画面外"
       },
-      "postConditions": "禁止把输入即筛选或鼠标补齐说成自动；同母带可拆多镜；开始前复核暂存全局记录，避免StartGuidance覆盖指定列表；每次下一步只推进一项规则。",
+      "postConditions": "captures/validation/T-BP-02-BASE.mkv 与 T-BP-02-FRONT.mkv 已完整解码；后台录屏为 DXGI 参考画面，透明前台单窗由 WGC 捕获且 Alpha 0–255。事件时间戳及完整状态快照位于同名 .events.json。覆盖S11、S12、S14、S16的角色/禁选操作；对局引导另用T-GUIDANCE-INFOBAR-08。后台实测约58.23FPS，最终剪辑素材须做60FPS补帧或重采。",
       "acquisition": {
-        "primary": "UIA聚焦编辑框+真实键盘；选择通过UI统一业务服务",
+        "primary": "PromoCapture T-BP 场景驱动真实UI拼音选择器；真实业务共享状态用于结果核验；透明前台使用FFmpeg WGC窗口捕获",
         "sourcePaths": [
-          "../../neo-bpsys-wpf/neo-bpsys-wpf/Controls/CharacterSelector.cs"
+          "captures/validation/T-BP-02-BASE.mkv",
+          "captures/validation/T-BP-02-FRONT.mkv",
+          "captures/validation/T-BP-02-BASE.mkv.events.json",
+          "tools/PromoCapture/Scenarios/RosterBpScenario.cs"
         ],
-        "feasibility": "现有资源已读/已抽帧；运行效果与UIA可访问性待采集阶段实机验证"
+        "feasibility": "已实机采集并逐项核验指定阵容与禁选；后台帧率略低于60FPS，前台WGC已达60FPS。"
       },
       "dependencyAssetIds": [
         "A06",
@@ -1211,42 +1236,51 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
-      }
+      },
+      "takeId": "T-BP-02"
     },
     {
       "id": "A11",
       "name": "天赋十字方位母带",
       "category": 2,
       "type": "操作录屏",
-      "status": "capture_pending",
+      "status": "captured_verified",
       "shotIds": [
         "S13",
         "S49"
       ],
       "windowOrPage": "TalentPage/TalentPicker",
-      "initialState": "MAIN四求生已选；杂技大天赋未选",
+      "initialState": "MAIN-TALENT-PRE；指定阵容与比分已齐，除杂技的膝跳反射/回光返照外其他天赋按演示预设启用",
       "operations": [
-        "杂技左膝跳反射→右回光返照",
-        "其余天赋按MAIN准备",
-        "拍前台对应图标"
+        "真实鼠标依次点击杂技天赋十字的左膝跳反射、右回光返照；两项初始关闭",
+        "其余三名求生者及歌剧演员的天赋按演示预设初始化并核对",
+        "采集后台天赋页；前台不显示天赋图标，不伪造前台联动"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
         "fps": 60,
         "recommendedRawSeconds": 40,
         "handlesSeconds": {
           "before": 3,
           "after": 5
         },
-        "cursor": "需要"
+        "cursor": "需要",
+        "verifiedTake": "captures/validation/T-TALENT-05-BASE.mkv",
+        "observed": {
+          "width": 1920,
+          "height": 1080,
+          "durationSeconds": 10.867,
+          "decodedFrames": 640,
+          "observedFps": 58.894
+        }
       },
-      "postConditions": "只展示四大天赋空间排列；不制造完整游戏人格树或自动识别天赋",
+      "postConditions": "仅两次真实鼠标点击由UI提交；其他选手天赋来自隔离演示状态初始化；不制造完整游戏人格树或前台天赋图标。",
       "acquisition": {
         "primary": "UIA定位ToggleButton/真实鼠标",
         "sourcePaths": [
           "../../neo-bpsys-wpf/neo-bpsys-wpf/Controls/TalentPickerStyle.xaml"
         ],
-        "feasibility": "现有资源已读/已抽帧；运行效果与UIA可访问性待采集阶段实机验证"
+        "feasibility": "已验证天赋页真实鼠标点选及业务状态；当前母带约58.9实测FPS，最终拍摄仍需60FPS验收。"
       },
       "dependencyAssetIds": [
         "A06",
@@ -1262,7 +1296,7 @@
       "name": "MAIN前台动画与完整输出",
       "category": 2,
       "type": "前台动画/静态停留",
-      "status": "capture_pending",
+      "status": "partial_capture",
       "shotIds": [
         "S01",
         "S04",
@@ -1289,7 +1323,7 @@
         "另录全局Ban局部与队色联动"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
         "fps": 60,
         "recommendedRawSeconds": 65,
         "handlesSeconds": {
@@ -1298,7 +1332,7 @@
         },
         "cursor": "隐藏"
       },
-      "postConditions": "原始BP1440×810布局，优先高DPI/高质量输出，4K60实测后定；有alpha仅在验证RGBA链路后使用",
+      "postConditions": "原始BP1440×810布局，优先高DPI/高质量输出，1080p60实测后定；有alpha仅在验证RGBA链路后使用",
       "acquisition": {
         "primary": "真实输出独立捕获",
         "sourcePaths": [
@@ -1314,7 +1348,9 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
-      }
+      },
+      "captureEvidence": "captures/validation/T-MATCH-FULL-02-FRONT.mkv; captures/validation/T-BP-02-FRONT.mkv",
+      "captureNote": "WGC前台自然更新与Alpha保留已验证，覆盖指定阵容和比分输出；部分镜头、完整UI联动仍待采集。"
     },
     {
       "id": "A13",
@@ -1382,7 +1418,7 @@
         },
         "cursor": "保留源鼠标"
       },
-      "postConditions": "1080p60，保持比例；不冒充原生4K；末尾投降片段不采用；无赛后表格",
+      "postConditions": "1080p60，保持比例；不冒充原生1080p；末尾投降片段不采用；无赛后表格",
       "acquisition": {
         "primary": "用户已提供本地文件",
         "sourcePaths": [
@@ -1401,7 +1437,7 @@
       "name": "智慧BP三来源连续母带",
       "category": 2,
       "type": "操作录屏/前台动画",
-      "status": "capture_pending",
+      "status": "partial_capture",
       "shotIds": [
         "S18",
         "S19",
@@ -1420,7 +1456,7 @@
         "如引导停在天赋/分配步骤，单独记录必要手动介入，不能隐藏成无人值守全流程"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
         "fps": 60,
         "recommendedRawSeconds": 420,
         "handlesSeconds": {
@@ -1444,14 +1480,16 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
-      }
+      },
+      "captureEvidence": "captures/validation/T-SMART-17-BACKEND.mkv; captures/validation/T-SMART-17-FRONT.mkv",
+      "captureNote": "虚拟WPF窗口播放真实游戏视频并由SmartBP WGC识别，自动应用推进了共享状态；该源视频阵容不等于MAIN指定阵容。"
     },
     {
       "id": "A15",
       "name": "v3画布图层绑定母带",
       "category": 2,
       "type": "操作录屏",
-      "status": "capture_pending",
+      "status": "captured_verified",
       "shotIds": [
         "S25",
         "S26",
@@ -1463,16 +1501,16 @@
         "S32"
       ],
       "windowOrPage": "FrontedDesignerWindow",
-      "initialState": "builtin复制为Promo-B；独立DESIGN-A预览",
+      "initialState": "隔离MAIN-FULL；活动包builtin；内置BpWindow Designer临时编辑会话",
       "operations": [
-        "选SurPick0",
-        "Left0→4、Width141→133",
-        "选SurTeamName图层",
-        "显示TextBinding路径",
-        "保存"
+        "打开内置BpWindow的Designer副本预览",
+        "选中SurPick0并真实拖拽，观察选中框与吸附",
+        "在图层树选中SurPick0",
+        "展示内置SurPick0真实数据绑定路径CurrentGame.SurPlayerList[0].PictureShown",
+        "完成后关闭Designer并放弃未保存修改"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "WGC原生窗口1280×720；视频输出时保持UI宽高比并放入1920×1080画布",
         "fps": 60,
         "recommendedRawSeconds": 100,
         "handlesSeconds": {
@@ -1481,14 +1519,14 @@
         },
         "cursor": "需要"
       },
-      "postConditions": "幸运儿/厂长是独立预览，不能后期替换成主阵容假装联动；几何不越界",
+      "postConditions": "只编辑builtin的临时Designer副本；不保存活动布局；不把Designer固定示例预览冒充MAIN比赛实时画面。",
       "acquisition": {
         "primary": "UIA菜单/属性+SendInput画布拖拽",
         "sourcePaths": [
           "../../neo-bpsys-wpf/neo-bpsys-wpf/Views/Windows/FrontedDesignerWindow.xaml",
           "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/FrontedDesigner/DesignerPreviewSharedDataService.cs"
         ],
-        "feasibility": "现有资源已读/已抽帧；运行效果与UIA可访问性待采集阶段实机验证"
+        "feasibility": "已完成实机自动采集：真实拖动内置SurPick0、拓宽属性栏、应用并显示完整CurrentGame.SurPlayerList[0].PictureShown绑定路径；关闭时放弃未保存修改。"
       },
       "dependencyAssetIds": [
         "A06",
@@ -1497,14 +1535,16 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
-      }
+      },
+      "captureEvidence": "captures/validation/T-DESIGN-BUILTIN-03.mkv",
+      "captureNote": "builtin Designer WGC单窗口FFV1/BGRA，1280×720，22.634秒，60FPS，完整解码。抽帧确认真实控件拖动选中态、吸附反馈、图层选中及完整绑定路径CurrentGame.SurPlayerList[0].PictureShown；真实拖宽属性面板后路径清晰可读。关闭时放弃临时修改，未保存布局。"
     },
     {
       "id": "A16",
       "name": "动画触发器节点母带",
       "category": 2,
       "type": "操作录屏/动画预览",
-      "status": "capture_pending",
+      "status": "captured_verified",
       "shotIds": [
         "S29",
         "S30",
@@ -1513,15 +1553,16 @@
         "S33"
       ],
       "windowOrPage": "行为编辑器/节点图",
-      "initialState": "DESIGN-B；SurPick0原事件与ExitGraph保留",
+      "initialState": "隔离MAIN-FULL；活动包builtin；内置BpWindow的CharacterSwapAsSource真实行为编辑会话",
       "operations": [
-        "副本EnterGraph预置Start→Reset→Set；Animate→End",
-        "真实连接Set→Animate",
-        "Self/Content裁切左100%→0%、700ms、等待完成",
-        "RunGraphPreview播放并保存节点+布局"
+        "查看现有CharacterSwapAsSource事件与来源索引过滤",
+        "真实拖入Delay节点并连接Parallel.Branch2→Delay.In",
+        "查看Delay实际属性",
+        "运行节点预览并观察日志",
+        "关闭编辑器并放弃修改"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
         "fps": 60,
         "recommendedRawSeconds": 150,
         "handlesSeconds": {
@@ -1530,14 +1571,14 @@
         },
         "cursor": "需要"
       },
-      "postConditions": "不读取Event字段，预览无EventPayload也可运行；节点未保存之前不能声称实机结果已生效",
+      "postConditions": "只演示内置行为编辑会话，不保存节点或布局修改到活动builtin；动画结果仅作为Designer预览。",
       "acquisition": {
         "primary": "UIA属性+真实端口拖拽；非代码生成动画",
         "sourcePaths": [
           "../../neo-bpsys-wpf/neo-bpsys-wpf/Views/FrontedDesigner/GraphEditor/FrontedNodeGraphEditorView.xaml.cs",
           "../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/FrontedDesigner/GraphEditor/FrontedNodeGraphEditorViewModel.Preview.cs"
         ],
-        "feasibility": "现有资源已读/已抽帧；运行效果与UIA可访问性待采集阶段实机验证"
+        "feasibility": "已实录验证内置CharacterSwapAsSource节点图；真实拖入Delay、连线和原生动画预览。图卡名称与动画编辑按钮未完整暴露UIA，需人工打开图编辑器后由采集工具执行真实鼠标操作。"
       },
       "dependencyAssetIds": [
         "A15"
@@ -1545,11 +1586,13 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
-      }
+      },
+      "captureEvidence": "captures/validation/T-ANIMATION-BUILTIN-03.mkv",
+      "captureNote": "内置BpWindow真实CharacterSwapAsSource行为编辑器，WGC FFV1/BGRA 1920×1080，20.667秒、60FPS，完整解码。抽帧确认真实Delay节点拖入、Parallel.Branch2→Delay.In连线、原生动画预览日志；关闭时放弃修改，未保存builtin布局。"
     },
     {
       "id": "A17",
-      "name": "修改后真实进入动画",
+      "name": "内置BPUI原生前台动画",
       "category": 3,
       "type": "前台动画",
       "status": "capture_pending",
@@ -1561,15 +1604,15 @@
         "S37",
         "S51"
       ],
-      "windowOrPage": "Promo-B BpWindow",
-      "initialState": "布局/行为已保存，MAIN恢复且Sur0空",
+      "windowOrPage": "经核验活动包为builtin的BpWindow",
+      "initialState": "MAIN-FULL，builtin活动状态已核验",
       "operations": [
-        "重载真实输出",
-        "通过UI/角色选择服务选杂技",
-        "留700ms完整进入与前后余量"
+        "通过真实产品UI/业务事件改变槽位或比赛状态",
+        "录制内置BpWindow原生进入或更新动画",
+        "记录操作事件时间戳"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
         "fps": 60,
         "recommendedRawSeconds": 25,
         "handlesSeconds": {
@@ -1578,7 +1621,7 @@
         },
         "cursor": "输出隐藏"
       },
-      "postConditions": "同角色重复提交可能被跳过，必须空→杂技；不动真实比赛配置",
+      "postConditions": "赛事前台画面只使用builtin，不应用未保存Designer修改。",
       "acquisition": {
         "primary": "复用现有业务事件触发，非自建动画播放器",
         "sourcePaths": [],
@@ -1591,14 +1634,15 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
-      }
+      },
+      "captureNote": "T-MATCH-FULL现有输出验证了builtin前台原生展示和WGC Alpha；需按此资产确认当时布局包并补原生变化动画的正式母带。"
     },
     {
       "id": "A18",
       "name": "布局包导出导入切换母带",
       "category": 2,
       "type": "操作录屏/前台输出",
-      "status": "capture_pending",
+      "status": "captured_verified",
       "shotIds": [
         "S34",
         "S35",
@@ -1607,15 +1651,15 @@
         "S51"
       ],
       "windowOrPage": "FrontManagePage包管理",
-      "initialState": "builtin与Promo-B；隔离导入配置",
+      "initialState": "隔离环境；仅builtin派生包用于真实管理器操作，前台输出采集前恢复builtin",
       "operations": [
-        "导出Promo-B.bpui",
-        "另隔离配置导入成功",
-        "同MAIN切builtin/Promo-B",
-        "各留8秒完整输出"
+        "通过真实UI导出builtin派生包",
+        "隔离导入并取消激活导入包",
+        "展示一次布局切换并切回builtin",
+        "录制任何赛事输出前确认活动标签为builtin"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
         "fps": 60,
         "recommendedRawSeconds": 100,
         "handlesSeconds": {
@@ -1624,7 +1668,7 @@
         },
         "cursor": "操作有，输出无"
       },
-      "postConditions": "导入导出均需实际成功；不暗示重载无等待；B包还需可见排版/队色差异设计，不以社区包作为必要前提",
+      "postConditions": "不启用或录制两个用户提供的社区示例BPUI；所有赛事BP前台输出均为builtin。",
       "acquisition": {
         "primary": "真实包管理UI",
         "sourcePaths": [
@@ -1640,42 +1684,38 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "availableLayoutPackages": [
+      "excludedUserProvidedPackages": [
         {
           "id": "acs2sp_ui_1.0",
           "file": "../acs2sp_ui_1.0-矢量工作室灯泡设计、林枫制作.bpui",
           "sha256": "cfd245850eed471081c89500afbc2c3d35db51b7318c83036661730a1908f30e",
           "name": "ACSIISP布局包 1.0（无动画）",
-          "filenameLabel": "acs2sp_ui_1.0",
-          "screenCredit": "矢量工作室灯泡设计、林枫制作",
           "manifestAuthor": "矢量工作室",
           "formatVersion": 3,
           "layoutModel": "WindowCentric",
-          "creditSource": "用户明确规定文件名最后一个横杠后为画面署名；包内Author仅作来源记录",
-          "validationStatus": "archive_inspected_not_yet_imported"
+          "validationStatus": "excluded_from_promo_demo"
         },
         {
           "id": "igal_3_bpui",
           "file": "../igal_3-安勒个德啊.bpui",
           "sha256": "1d38a54a2ce9bbfac894e0a05976b1c3c3d7dcc0ad00ebc6468950d812dfa16a",
           "name": "igal_3_bpui",
-          "filenameLabel": "igal_3",
-          "screenCredit": "安勒个德啊",
           "manifestAuthor": "4679Ender",
           "formatVersion": 3,
           "layoutModel": "WindowCentric",
-          "creditSource": "用户明确规定文件名最后一个横杠后为画面署名；包内Author仅作来源记录",
-          "validationStatus": "archive_inspected_not_yet_imported"
+          "validationStatus": "excluded_from_promo_demo"
         }
       ],
-      "creditPolicy": "社区包实际入画时在中央留白区完整显示data/layout-packages.json的screenCredit；署名按用户提供文件名，不按manifestAuthor替换。"
+      "creditPolicy": "用户提供的两个社区BPUI仅作为切换示例资源，不在本片演示或录制中使用；所有赛事BP前台画面均使用builtin。",
+      "captureEvidence": "captures/validation/T-PACKAGE-BUILTIN-09.mkv",
+      "captureNote": "真实包管理UI完成builtin复制、导出、覆盖导入、取消导入激活、切回builtin；全程未使用用户提供的示例包，任何比赛前台输出只用builtin。录屏为WGC 1280×720 FFV1，21.5秒，实测60FPS，完整解码并人工抽帧核对。"
     },
     {
       "id": "A19",
       "name": "比分操作与输出母带",
       "category": 2,
       "type": "操作录屏/前台",
-      "status": "capture_pending",
+      "status": "partial_capture",
       "shotIds": [
         "S38",
         "S39",
@@ -1691,14 +1731,38 @@
         "留完整输出"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
         "fps": 60,
         "recommendedRawSeconds": 65,
         "handlesSeconds": {
           "before": 3,
           "after": 5
         },
-        "cursor": "后台有，输出无"
+        "cursor": "后台有，输出无",
+        "verifiedTakes": [
+          "captures/validation/T-SCORE-03-BASE.mkv",
+          "captures/validation/T-SCORE-03-FRONT.mkv"
+        ],
+        "observed": {
+          "base": {
+            "width": 1920,
+            "height": 1080,
+            "durationSeconds": 17.034,
+            "decodedFrames": 991,
+            "observedFps": 58.178
+          },
+          "front": {
+            "width": 720,
+            "height": 405,
+            "durationSeconds": 16.017,
+            "decodedFrames": 961,
+            "observedFps": 59.999,
+            "alphaRange": [
+              0,
+              255
+            ]
+          }
+        }
       },
       "postConditions": "记录当前半场，不补G2上半；若选定前台不展示所需小比分字段，应选实际绑定控件，不用后期假数字",
       "acquisition": {
@@ -1707,7 +1771,7 @@
           "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/MatchScoreService.cs",
           "../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Pages/ScorePageViewModel.cs"
         ],
-        "feasibility": "现有资源已读/已抽帧；运行效果与UIA可访问性待采集阶段实机验证"
+        "feasibility": "已验证真实ScoreV2三跑点击、局内3:1与系列0:1派生及前台联动；局分前台WGC为60FPS并保留Alpha。Classic模式镜头仍待拍。"
       },
       "dependencyAssetIds": [
         "A06"
@@ -1715,7 +1779,9 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
-      }
+      },
+      "captureEvidence": "captures/validation/T-SCORE-03-BASE.mkv; captures/validation/T-SCORE-03-FRONT.mkv",
+      "captureNote": "ScoreV2局内三跑操作与前台3–1/W-D联动实录；经典模式镜头仍待采集。"
     },
     {
       "id": "A20",
@@ -1798,7 +1864,7 @@
       "name": "赛后OCR与数据前台母带",
       "category": 2,
       "type": "操作录屏/前台",
-      "status": "capture_pending",
+        "status": "partial",
       "shotIds": [
         "S40",
         "S41"
@@ -1812,7 +1878,7 @@
         "留GameData完整输出10秒"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
         "fps": 60,
         "recommendedRawSeconds": 70,
         "handlesSeconds": {
@@ -1837,7 +1903,11 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
-      }
+      },
+        "captureEvidence": "captures/validation/T-POST-RECORD-08-BASE.mkv; captures/validation/T-POST-WGC-FRONT-OVER-SOURCE.mkv",
+        "captureNote": "后台母带实录SmartBP真实识别按钮及OCR结果：48行文本、5行重建。真实GameDataWindow前台WGC素材已独立实录并目视抽帧；因静态窗口再次捕获未可靠出帧，两条素材不是同一连续录制。识别值存在姓名/字符误识和空统计，作为真实过程镜头需剪辑避开误读；不声称自动填表零误差。前台1440×810 FFV1/BGRA，60fps、199帧、3.317秒。",
+        "plannedTakeId": "T-POST-RECORD-08",
+        "takeId": "T-POST-RECORD-08"
     },
     {
       "id": "A22",
@@ -1858,7 +1928,7 @@
         "截图裁掉Web Renderer条目"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
         "fps": 60,
         "recommendedRawSeconds": 55,
         "handlesSeconds": {
@@ -1901,7 +1971,7 @@
         "采集时复核目录版本；仅拍详情，不安装、不采集3D模型或输出"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
         "fps": 60,
         "recommendedRawSeconds": 45,
         "handlesSeconds": {
@@ -1950,7 +2020,7 @@
         "拍平铺操作和全貌"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
         "fps": 60,
         "recommendedRawSeconds": 70,
         "handlesSeconds": {
@@ -1997,7 +2067,7 @@
         "窗口裁切与匹配剪辑；不重造产品动画"
       ],
       "recording": {
-        "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
         "fps": null,
         "recommendedRawSeconds": 0,
         "handlesSeconds": null,
@@ -2022,7 +2092,7 @@
       "name": "对局引导启动与步骤响应（复用BP母带）",
       "category": 2,
       "type": "操作录屏/前台原生呼吸动画",
-      "status": "capture_pending",
+      "status": "partial_capture",
       "shotIds": [
         "S09",
         "S10",
@@ -2032,22 +2102,23 @@
       "windowOrPage": "MainWindow上方对局引导控制/BP页面/BpWindow",
       "initialState": "MAIN-MAP；Game2SecondHalf，智慧BP自动识别关闭；当前Ban/Pick空，指定全局4/1齐，旧暂存记录清理后复核",
       "operations": [
-        "点击StartGameGuidanceButton，进入BanSur[0,1]并录60秒计时和后台高亮",
+        "录制开始后真实调用NewGame，拍“新对局已创建”InfoBar原生入场动画；短暂停留后将指针移到专属CloseButton并调用UIA InvokePattern关闭，确认退场",
+        "InfoBar退场后点击StartGameGuidanceButton，进入BanSur[0,1]并录60秒计时和后台高亮",
         "选择先知/古董商→NextGuidanceStepButton→BanHun[0]，选跛脚羊",
         "再次点击NextGuidanceStepButton→PickSur[0,1]，同步录计时、后台高亮和前台两个待选框呼吸",
         "继续同一母带进行S11拼音检索与S12选人；无需另造演示赛事或额外游戏素材"
       ],
       "recording": {
-        "resolution": "3840×2160优先；后台和前台分别保持完整窗口，必要时同次同步记录",
+        "resolution": "后台WGC窗口原生1200×1080；前台WGC窗口原生720×405；后期置入1920×1080画布并保持各自比例",
         "fps": 60,
-        "recommendedRawSeconds": 210,
+        "recommendedRawSeconds": 45,
         "handlesSeconds": {
           "before": 3,
           "after": 5
         },
-        "cursor": "后台需要；点下一步后离开控件，前台隐藏"
+        "cursor": "提示出现时隐藏；关闭前移到X并调用关闭操作；点下一步后离开控件，前台隐藏"
       },
-      "postConditions": "复用A10/T-MANUAL-BP，不新增独立采集工具；记录首步与下一步的完整因果，250ms内部等待及实际计时/动画按原速；Ban阶段只拍真实后台高亮，呼吸动画只拍PickSur[0,1]；不声称引导自动识别游戏。",
+      "postConditions": "复用A10/T-MANUAL-BP，不新增独立采集工具；拍摄真实NewGame InfoBar原生进场动画，短暂停留后指针移至CloseButton并调用UIA InvokePattern确认退场，再记录引导首步与下一步完整因果；250ms内部等待及实际计时/动画按原速；Ban阶段只拍真实后台高亮，呼吸动画只拍PickSur[0,1]；不声称引导自动识别游戏。其他场景遇残留提示先关闭。",
       "acquisition": {
         "primary": "现有WPF引导按钮、业务服务与原生前台；UIA定位后真实鼠标点击",
         "sourcePaths": [
@@ -2056,7 +2127,7 @@
           "../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Windows/MainWindowViewModel.cs",
           "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/FrontedBehaviors/BpWindow.behaviors.json"
         ],
-        "feasibility": "已核对源码；未实机录制或验证UIA树"
+        "feasibility": "已实录验证InfoBar原生入场、约1.2秒可读停留、鼠标移动至CloseButton、UIA关闭及原生退场；随后真实推进引导步骤。后台WGC 1200×1080 60FPS、前台WGC 720×405 60FPS并保留Alpha。"
       },
       "dependencyAssetIds": [
         "A06",
@@ -2066,7 +2137,9 @@
       "userProvision": {
         "required": false,
         "description": "复用指定队伍、阵容和现有软件；无需额外提供。"
-      }
+      },
+      "captureEvidence": "captures/validation/T-GUIDANCE-INFOBAR-08-BASE.mkv; captures/validation/T-GUIDANCE-INFOBAR-08-FRONT.mkv",
+      "captureNote": "实录T-GUIDANCE-INFOBAR-08：录制中真实NewGame，InfoBar入场后可读停留约1.2秒，指针移至CloseButton后UIA InvokePattern关闭并保留完整退场；随后真实推进BanSur→BanHun→PickSur。后台采用WGC单窗原生1200×1080 H.264、27.767秒、60FPS；前台WGC 720×405 FFV1/BGRA、60FPS；两轨均完整解码。抽帧已确认InfoBar和求生者禁用页清晰，前台轨保留透明通道。流程可复用；全阵容引导和更长前台停留仍待正式母带补镜。"
     }
   ],
   "communityPluginSelection": {

@@ -11,6 +11,13 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
+        if(args.Contains("--no-capture"))
+        {
+            Environment.SetEnvironmentVariable("PROMOCAPTURE_TRACE_ONLY","1");
+            args=args.Where(argument=>argument!="--no-capture").ToArray();
+        }
+        if(args.Length>0 && args[0]=="video-source")return SmartBpVideoSourceWindow.Run(Path.GetFullPath(args[1]),args[2],args[3],args[4]);
+        if(args.Length>0 && args[0]=="image-source")return SmartBpImageSourceWindow.Run(Path.GetFullPath(args[1]),args[2]);
         try
         {
             NativeInput.EnablePhysicalPixels();
@@ -46,13 +53,81 @@ internal static class Program
                     using (var automation = new UIA3Automation())
                     {
                         var pid = int.Parse(args[1]);
-                        var handle = new IntPtr(NativeInput.Windows(pid).Single(x=>x.Title is "后台管理" or "Backend").Handle);
+                        var handle = new IntPtr(NativeInput.Windows(pid).Single(x=>x.Title is "后台管理" or "Backend" or "Classic Backend Shell").Handle);
                         Print(Inspect(automation.FromHandle(handle),0));
+                    }
+                    break;
+                case "nav-texts":
+                    using(var navUi=new UiSession(int.Parse(args[1])))
+                    {
+                        if(args.Length>3)navUi.Navigate(args[3]);
+                        File.WriteAllText(Path.GetFullPath(args[2]),System.Text.Json.JsonSerializer.Serialize(navUi.Root.FindAllDescendants(cf=>cf.ByControlType(FlaUI.Core.Definitions.ControlType.Text))
+                            .Where(element=>!string.IsNullOrWhiteSpace(element.Name)&&element.BoundingRectangle.Left<180)
+                            .Select(element=>new{name=element.Name,bounds=element.BoundingRectangle}).ToArray()));
+                    }
+                    break;
+                case "navigate":
+                    using(var navigationUi=new UiSession(int.Parse(args[1])))navigationUi.Navigate(args[2]);
+                    break;
+                case "read-edits":
+                    using(var automation=new UIA3Automation())
+                    {
+                        var editRoot=Window(automation,int.Parse(args[1]));
+                        Print(editRoot.FindAllDescendants(cf=>cf.ByControlType(FlaUI.Core.Definitions.ControlType.Edit)).Select(element=>new
+                        {
+                            id=element.Properties.AutomationId.ValueOrDefault,
+                            name=element.Name,
+                            value=element.Patterns.Value.IsSupported?element.Patterns.Value.Pattern.Value.Value:null,
+                            bounds=element.BoundingRectangle,
+                            enabled=element.IsEnabled
+                        }).ToArray());
+                    }
+                    break;
+                case "read-edits-window":
+                    using(var editWindowAutomation=new UIA3Automation())
+                    {
+                        var editWindow=editWindowAutomation.FromHandle(new IntPtr(long.Parse(args[2])));
+                        Print(editWindow.FindAllDescendants(cf=>cf.ByControlType(FlaUI.Core.Definitions.ControlType.Edit)).Select(element=>new
+                        {
+                            id=element.Properties.AutomationId.ValueOrDefault,
+                            name=element.Name,
+                            value=element.Patterns.Value.IsSupported?element.Patterns.Value.Pattern.Value.Value:null,
+                            bounds=element.BoundingRectangle,
+                            enabled=element.IsEnabled
+                        }).ToArray());
+                    }
+                    break;
+                case "find-text":
+                    using(var automation=new UIA3Automation())
+                    {
+                        var textRoot=Window(automation,int.Parse(args[1]));
+                        Print(textRoot.FindAllDescendants(cf=>cf.ByControlType(FlaUI.Core.Definitions.ControlType.Text))
+                            .Where(element=>element.Name.Contains(args[2],StringComparison.Ordinal))
+                            .Select(element=>new{name=element.Name,bounds=element.BoundingRectangle,offscreen=element.Properties.IsOffscreen.ValueOrDefault}).ToArray());
+                    }
+                    break;
+                case "radios":
+                    using(var automation=new UIA3Automation())
+                    {
+                        var radioRoot=Window(automation,int.Parse(args[1]));
+                        Print(radioRoot.FindAllDescendants(cf=>cf.ByControlType(FlaUI.Core.Definitions.ControlType.RadioButton)).Select(element=>new{id=element.Properties.AutomationId.ValueOrDefault,name=element.Name,bounds=element.BoundingRectangle,selected=element.Patterns.SelectionItem.IsSupported?element.Patterns.SelectionItem.Pattern.IsSelected:false}).ToArray());
+                    }
+                    break;
+                case "control-info":
+                    using(var controlUi=new UiSession(int.Parse(args[1])))
+                    {
+                        var control=controlUi.Find(controlUi.Root,args[2]);
+                        File.WriteAllText(Path.GetFullPath(args[3]),System.Text.Json.JsonSerializer.Serialize(new{id=control.Properties.AutomationId.ValueOrDefault,name=control.Name,bounds=control.BoundingRectangle,enabled=control.IsEnabled,offscreenSupported=control.Properties.IsOffscreen.IsSupported,offscreen=control.Properties.IsOffscreen.ValueOrDefault}));
                     }
                     break;
                 case "windows": Print(NativeInput.Windows(int.Parse(args[1])));break;
                 case "foreground": Print(NativeInput.Foreground());break;
-                case "layout-packages": Print(LayoutCatalog.Read(args.Length>1?args[1]:"data/layout-packages.json"));break;
+                case "activate":
+                    NativeInput.Activate(new IntPtr(NativeInput.Windows(int.Parse(args[1])).Single(window=>window.Title is "后台管理" or "Backend" or "Classic Backend Shell").Handle));
+                    break;
+                case "activate-window":
+                    NativeInput.Activate(new IntPtr(long.Parse(args[1])));
+                    break;
                 case "bridge": Console.WriteLine(BridgeClient.Call(args[1],args[2],args.Length>3?args[3]:null));break;
                 case "open-file":
                     using(var ui=new UiSession(int.Parse(args[1])))ui.CompleteOpenFile(args[2]);
@@ -95,7 +170,16 @@ internal static class Program
                     else if(args[1]=="T-MANUAL-BP")Scenarios.PickScenario.Run(int.Parse(args[2]),args[3]);
                     else if(args[1]=="T-GUIDANCE")Scenarios.GuidanceScenario.Run(int.Parse(args[2]),args[3],args.Length>4?args[4]:".capture/environments/MAIN");
                     else if(args[1]=="T-DESIGN")Scenarios.DesignerScenario.Run(int.Parse(args[2]),long.Parse(args[3]),args[4]);
+                    else if(args[1]=="T-DESIGN-AUTO")Scenarios.DesignerScenario.RunFromUi(int.Parse(args[2]),Path.GetFullPath(args[3]),args[4]);
                     else if(args[1]=="T-ANIMATION")Scenarios.AnimationScenario.Run(int.Parse(args[2]),long.Parse(args[3]),args[4]);
+                    else if(args[1]=="T-SMART")Scenarios.SmartBpVideoScenario.Run(int.Parse(args[2]),args[3],Path.GetFullPath(args[4]),double.Parse(args[5],System.Globalization.CultureInfo.InvariantCulture),int.Parse(args[6]),args[7]);
+                    else if(args[1]=="T-MATCH-FULL")Scenarios.MatchFullScenario.Run(int.Parse(args[2]),args[3],args[4]);
+                    else if(args[1]=="T-TALENT")Scenarios.TalentScenario.Run(int.Parse(args[2]),args[3],args[4]);
+                    else if(args[1]=="T-SCORE")Scenarios.ScoreScenario.Run(int.Parse(args[2]),args[3],args[4]);
+                    else if(args[1]=="T-BP")Scenarios.RosterBpScenario.Run(int.Parse(args[2]),args[3],args[4]);
+                    else if(args[1]=="T-MAP")Scenarios.MapBpScenario.Run(int.Parse(args[2]),args[3],args[4]);
+                    else if(args[1]=="T-PACKAGE")Scenarios.PackageScenario.Run(int.Parse(args[2]),args[3],args[4]);
+                    else if(args[1]=="T-POST")Scenarios.PostgameScenario.Run(int.Parse(args[2]),args[3],Path.GetFullPath(args[4]),args[5],args[6]);
                     else throw new ArgumentException("Scenario not implemented: "+args[1]);
                     break;
                 case "inspect-window":
@@ -161,6 +245,15 @@ internal static class Program
                         Print(new{selected=combo.SelectedItem?.Name,items=combo.Items.Select(x=>new{name=x.Name,type=x.Properties.ControlType.ValueOrDefault.ToString(),bounds=x.BoundingRectangle}).ToArray()});
                     }
                     break;
+                case "combo-items-index":
+                    using(var automation=new UIA3Automation())
+                    {
+                        var targetWindow=automation.FromHandle(new IntPtr(long.Parse(args[2])));
+                        var combos=targetWindow.FindAllDescendants(cf=>cf.ByControlType(FlaUI.Core.Definitions.ControlType.ComboBox));
+                        var combo=combos[int.Parse(args[3])].AsComboBox();
+                        Print(new{selected=combo.SelectedItem?.Name,items=combo.Items.Select(x=>new{name=x.Name,type=x.Properties.ControlType.ValueOrDefault.ToString(),bounds=x.BoundingRectangle}).ToArray()});
+                    }
+                    break;
                 case "scroll-window":
                     using(var automation=new UIA3Automation())
                     {
@@ -204,7 +297,8 @@ internal static class Program
                 case "capture-window":
                     NativeInput.Activate(new IntPtr(long.Parse(args[2])));
                     Thread.Sleep(300);
-                    using(var rec=new Recording(args[4],true,"ffv1","gfxcapture",[long.Parse(args[2])]))
+                    var captureWindowMouse=args.Length<6||bool.Parse(args[5]);
+                    using(var rec=new Recording(args[4],captureWindowMouse,"ffv1","gfxcapture",[long.Parse(args[2])]))
                     {
                         rec.Mark("wgc-window",new{pid=int.Parse(args[1]),hwnd=long.Parse(args[2]),durationSeconds=int.Parse(args[3])});
                         Thread.Sleep(int.Parse(args[3])*1000);
@@ -221,6 +315,18 @@ internal static class Program
                         graphics.CopyFromScreen(rect.Location,Point.Empty,rect.Size);
                         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(args[2]))!);
                         bitmap.Save(args[2],System.Drawing.Imaging.ImageFormat.Png);
+                    }
+                    break;
+                case "screenshot-window":
+                    var screenshotHwnd=new IntPtr(long.Parse(args[2]));
+                    NativeInput.Activate(screenshotHwnd);Thread.Sleep(250);
+                    var screenshotBounds=NativeInput.WindowBounds(screenshotHwnd);
+                    using(var screenshotBitmap=new Bitmap(screenshotBounds.Width,screenshotBounds.Height))
+                    using(var screenshotGraphics=Graphics.FromImage(screenshotBitmap))
+                    {
+                        screenshotGraphics.CopyFromScreen(screenshotBounds.Location,Point.Empty,screenshotBounds.Size);
+                        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(args[3]))!);
+                        screenshotBitmap.Save(args[3],System.Drawing.Imaging.ImageFormat.Png);
                     }
                     break;
                 case "close":
@@ -248,7 +354,7 @@ internal static class Program
 
     private static AutomationElement Window(UIA3Automation automation,int pid)
     {
-        var handle=new IntPtr(NativeInput.Windows(pid).Single(x=>x.Title is "后台管理" or "Backend").Handle);
+        var handle=new IntPtr(NativeInput.Windows(pid).Single(x=>x.Title is "后台管理" or "Backend" or "Classic Backend Shell").Handle);
         return automation.FromHandle(handle);
     }
 

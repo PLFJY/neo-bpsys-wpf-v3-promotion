@@ -40,9 +40,9 @@
 以下内容为最新状态，覆盖前文中“尚未实现/仍待执行”的相应旧结论：
 
 - 已新增隔离桥接插件 `promo.capture.bridge`：使用随机令牌和当前用户命名管道，仅在采集构建环境运行。可复用实际业务服务恢复 MAIN、读取比赛快照、导入并激活 BPUI、重载前台、显示 BpWindow。地图初始化现同时更新地图V2选择状态和 `PickedMap`。
-- BPUI `acs2sp_ui_1.0` 与 `igal_3_bpui` 均通过软件内置导入器安装进 `.capture/environments/MAIN`，未写入正式 AppData。两套包各8个布局；资源数分别11与9。社区署名依文件名横杠后的文本，后期居中放在画面留白区。
+- 早期测试曾把用户提供的 `acs2sp_ui_1.0` 与 `igal_3_bpui` 导入隔离 MAIN，并分别录过前台画面；这些测试与署名录像现明确列为废弃诊断素材，禁止用于宣传片演示、剪辑或作者署名。后续赛事输出和Designer均强制使用 builtin。
 - WGC 单窗口录制已接入 `Recording`：`gfxcapture` 捕获指定 HWND、下载 BGRA、FFV1无损保存Alpha、CFR 60FPS并在结束时补2秒静止尾帧。后期离线加作者文字，不让字体滤镜拖慢实时捕获。社区包当前原生输出尺寸为1440×810（按各包布局设置），Alpha抽帧范围0–255。
-- `T-PACKAGE-ACS-CREDIT.mkv` 与 `T-PACKAGE-IGAL-FINAL.mkv` 完整解码。两段约60FPS且带Alpha，居中署名与实际激活包对应。社区布局内容大多静止，CFR会重复保持帧；动态动画帧率尚未证明。
+- 早期社区包输出 `T-PACKAGE-ACS-CREDIT.mkv` 与 `T-PACKAGE-IGAL-FINAL.mkv` 仅供追溯，不是有效交付素材；根据用户最新要求不得播放、合成或交付。
 - 修复通用 UIA `inspect/click` 错误使用 `Process.MainWindowHandle` 的问题；进程显示多个WPF窗口后，MainWindowHandle指向BP前台。现在按窗口标题选择“后台管理”。
 - Designer v3 已通过真实 `OpenFrontedDesignerButton` 打开。`T-DESIGN-BASE.mkv` 为基线；`T-DESIGN-02.mkv` 在真实预览画布拖动底部求生者卡片，完整解码1280×720、8.767秒、526帧、约56.9FPS。最后画面显示 `SurPick0` 实际属性 L=83、T=580.5、W=130.5、H=145.5 与选中框、未保存标志。未保存此布局，避免改写活动包。
 - Designer拖拽Scenario使用物理屏幕坐标并按窗口录制；在其他显示缩放或布局窗口尺寸下需先重新取坐标。动画节点连线/预览、SmartBP真实视频OCR自动应用、POST识别仍未完成。
@@ -53,5 +53,114 @@
 - 使用运行中的隔离版本、FFmpeg播放器和SmartBP的WGC预览器验证了源窗口选择。WGC预览中清楚显示用户提供的赛后统计屏幕；画面没有叠入桌面或其他窗口，证明透明窗口应该走WGC，不能用DXGI桌面捕获代替。
 - 有效证据：`captures/validation/T-SMARTBP-REAL-01.mkv`（早先成功录制）为FFV1/BGRA、约1010×800、59.998FPS、17.934秒、1076帧，完整解码。WGC预览也重新显示了`Screenshot OBS-2026-10-10 21-09-53.png`的真实赛后表格。采集来源为用户提供的真实比赛截图/视频，不是模拟UI。
 - 重新启动独立图片播放器后，通过SmartBP刷新并选择`PROMO_POSTGAME_SOURCE`，WGC预览显示的是用户指定的完整赛后统计图。点击SmartBP“识别赛后数据”后，UIA确认整表识别结束并生成46行OCR文本、5行玩家/角色重建结果。蜘蛛、医生、入殓师、佣兵、木偶师等角色识别正确；部分空指标列正确留空，玩家名“愚鸮”误识为“愚雞”。因此这是可用的赛后整表识别展示证据，但数值列与玩家名仍需人工复核，不宣称零误差或已可靠写入ScoreV2。
-- 为配合用户最新意见，社区包署名从采集链路移除；仅保留包切换和作者元数据，后期按实际切换区间在1920×1080合成画面的中央留白位置署名。移除了未成功取得有效帧的双窗口WGC拼接命令。WGC单窗文件保留原生尺寸和Alpha，在后期放入1920×1080母版。
+- 已移除社区BPUI署名采集流程和对应前台录制；这些示例包不参与后续镜头。WGC单窗文件保留原生尺寸和Alpha，在后期放入1920×1080母版。
 - 修改后 `PromoCapture.csproj` 构建成功：0警告、0错误。Phase 2.1剩余：指定BP列表的完整真实UI联动录像、游戏画面全流程SmartBP自动操作/比赛状态自动应用、赛后识别结果的最终人工核对、动画/前台场景稳定母带及采集状态初始化复位。不要把当前阶段标为素材采集全部完成。
+
+## 虚拟游戏窗口与 SmartBP 全流程验证（2026-12-09）
+
+- 增加 `T-SMART` 场景：PromoCapture启动独立、无边框WPF `MediaElement` 窗口，把真实游戏录像按原生1920×1080播放；SmartBP以WGC选择此窗口作为输入。这样无需游戏进程或虚构OCR输入，也能重放真实禁选/选角画面并让真实识别流程工作。
+- 输入录像为 `E:\_PersonalStuff\ASG\bpsys\OBS-2026-02-28 22-30-48.mp4`，本次从100秒开始播放。后台和透明BP前台分开以FFV1/BGRA、WGC、CFR 60录制，两个文件写独立时间戳与SmartBP识别日志，后期用事件文件里的绝对开始时间校准。没有使用DXGI桌面合成。
+- 验收素材为被Git忽略的 `captures/validation/T-SMART-17-BACKEND.mkv` 与 `T-SMART-17-FRONT.mkv`，均完整解码。后台960×1080、80.134秒、4808帧；前台960×540、76.867秒、4612帧，观察帧率均60FPS。另抽取前台帧验证Alpha范围0–255，透明留白像素Alpha为0；白色Game标签是绘制内容，大片留白是透明区域，最终底色取决于后期合成背景。
+- `smartbp-status`及识别日志确认：正确选择 `[PromoCapture.exe]: PROMO_SMARTBP_GAME_SOURCE`、WGC方式、自动应用开启。Paddle实际识别游戏内禁选与求生者选角（日志含逐区原文、角色映射及置信度），并把隔离比赛状态从 `PickSur` 推进至 `DistributeChara`；识别结果写入共享比赛数据。当前输入画面没有与隔离名单完全相同的角色/选手，因此成员ID无法可靠映射；自动流程按产品保护规则没有猜填玩家归属。此片段适合展现“游戏画面→SmartBP识别→后台状态更新”，但不应伪称为最终指定阵容的素材。
+- 两次诊断失败分别由错误桥接目录和状态对象含不可JSON序列化的 `IntPtr` 引起；修正命令路径与仅记录可序列化摘要后，T-SMART-17场景正常退出、状态日志完整、双路文件均完整解码。Build成功；Bridge构建仍有SDK内 `System.Diagnostics.EventLog` 10/11引用冲突警告，与运行时无关，后续可在采集环境整理。
+- SmartBP视频输入与透明前台分轨已验证。仍需另录用户指定角色禁选阵容的完整真实操作、赛后图识别操作镜头与设计器动画/事件触发器素材，再完成场景清理复位与整阶段验收。
+
+## 对局引导双路录制（2026-12-09）
+
+- `T-GUIDANCE`已从一次性状态断言改为UI点击后的轮询确认。实际流程完成Game 2下半引导的 `BanSur/0 → BanHun/1 → PickSur/2`，共享状态确认先知、古董商、跛脚羊已写入；动作节点间隔在本次母带中保留，后续可拆镜头卡节奏。
+- 组合素材 `captures/validation/T-GUIDANCE-03-BASE.mkv` 与 `T-GUIDANCE-03-FRONT.mkv` 均完整解码。BASE为1920×1080、26.317秒、1521帧，实测约57.8FPS；FRONT为720×405、26.25秒、1575帧、60FPS且Alpha范围0–255。BASE用黑色底遮住屏幕外部窗口，仅作为时间同步参考；后期使用FRONT透明图层覆盖其中已压平的前台区域。
+- 单独WGC录制静态后台窗口会超时不出帧；将其作为透明窗口唯一采集方式并不稳妥。此处使用DXGI制作隔离的参考底片，同时把透明BP窗口交给独立WGC录制，透明前台最终仍以Alpha素材为准。这避免先前桌面底色透过窗口造成的白色异常。
+- T-GUIDANCE-01/02为失败诊断，不用作素材：前者未等待异步步骤状态；第二次暴露静态后台WGC无可解码帧。T-GUIDANCE-03才是该流程的有效录制。
+
+## 指定阵容与比分素材（2026-12-09）
+
+- 新增可重复的 `T-MATCH-FULL` 场景。隔离桥接按真实业务服务初始化队伍和对局，采集前从共享数据逐项核对阵容：Game 2下半、Wolves vs Gr、杂技演员/空军/大副/气象学家 vs 歌剧演员；当前求生者禁选先知/古董商/幸运儿/病患、监管者禁选跛脚羊；全局禁选咒术师/教授/逃脱大师/魔术师与喧嚣；地图月亮河公园。
+- 同一快照核对ScoreV2显示：当前小比分Wolves 3–1 Gr；大比分Wolves W0 D0、Gr W1 D0。主队总小分6、客队6是历史记录累计，不替代前台当前局3–1。场景启动原生产品倒计时，让真实前台自然播放并产生可捕获帧。
+- 有效素材 `captures/validation/T-MATCH-FULL-02-BASE.mkv` 与 `T-MATCH-FULL-02-FRONT.mkv` 完整解码。BASE为1920×1080、15.484秒、实测58.8FPS；FRONT为720×405、14.9秒、60FPS、Alpha为0–255。帧截图 `T-MATCH-FULL-02-FRONT-08s.png` 可见完整比分和队伍阵容，透明通道已核对。前台画面的Game标签是白色绘字，留白Alpha为0；后期垫底素材决定透明区域的显示颜色。
+- 独立单帧WGC对完全静态前台会因没有新合成帧而产生空文件；此场景由产品倒计时带动自然刷新后录制，验证了完整角色与比分画面。失败尝试 `T-MATCH-FULL-01` 与 `T-MATCH-FULL-FRONT.mkv` 不作为素材。
+
+## 动画节点编辑器素材复核（2026-12-09）
+
+- 忽略目录中已有 `captures/validation/T-ANIMATION-02.mkv`，本次已复核操作时间戳、执行日志和抽帧。它展示真实 `CharacterSwapAsSource` 动画图，拖入Delay节点并连接 `Parallel.Branch2 → Delay.In`，再运行原生预览；右下执行日志出现 `flow.start`、`flow.parallel`、`action.setProperty`。
+- 完整解码记录为1920×1080 FFV1、20.584秒、1235帧、59.998FPS；预览节点于12.46秒开始，17.72秒停止。该文件是有效动画编辑器操作证据，无需重录；本次指定阵容和引导采集未保存或改动该动画布局。
+
+## 天赋选择真实点选（2026-12-09）
+
+- 初版`T-TALENT-04-BASE.mkv`和`T-TALENT-03-FRONT.mkv`均不作有效素材：前者多点了两枚非目标天赋，后者WGC收尾超时导致容器未封口。
+- 修正后`T-TALENT-05-BASE.mkv`通过产品“天赋特质”页，以真实鼠标依次点杂技演员左膝跳反射、右回光返照。隔离演示状态按用户统一天赋预设准备其余三名求生者与歌剧演员；前后台快照确认值正确，目标的两次点击真实写入业务状态。
+- 母带1920×1080、10.867秒、640个解码帧、实测约58.9FPS，完整解码且结束码0。两次点击事件和最终比赛快照记录于被Git忽略的同名`.events.json`。FPS低于60目标，做策划复核和剪辑源可用，最终正片素材仍需达到60FPS验收。
+- 天赋页与前台角色卡之间不声称有原生天赋图标联动；S13只在后台十字选中态与真实前台角色卡间匹配剪辑，S49复用静态选中态。对局引导另由T-GUIDANCE实录承担。
+
+## ScoreV2局内比分操作与前台联动（2026-12-09）
+
+- 新增 `T-SCORE` 场景。以隔离桥接构造MAIN-SCORE-PRE：Game 1 狼队3:5负，G2上半未记录，当前G2下半为空；通过UIA定位真实ScorePage三跑RadioButton并物理点击。
+- 点击后共享状态确认本半场结果`Escape3`、Wolves当前局3 / Gr当前局1；已录入的系列结果仍为Wolves W0 D0、Gr W1 D0，没有把G2另一半虚构为已结束，也没有结算G2系列胜场。
+- 有效素材 `captures/validation/T-SCORE-03-BASE.mkv` 及 `-FRONT.mkv` 均完整解码。BASE 1920×1080、17.034秒、991帧、约58.18FPS；FRONT 720×405、16.017秒、961帧、59.999FPS，WGC保留BGRA且Alpha范围0–255，透明留白Alpha为0。前台抽帧显示当前比分3–1、两队W/D和倒计时。
+- S38使用BASE的操作区，S39使用FRONT已更新前台，S50复用FRONT收尾；素材和分轨在`ShotList.json`标注。S45/S46的经典模式镜头仍待采集。
+- 两个失败尝试 `T-SCORE-01/02` 仅为诊断，不复用：第一次通用导航文字与标题重复；第二次发现分数RadioButton没有可用名称，已改按实测控件边界选取并在第三次成功。
+
+
+## 指定阵容禁选与拼音选角（2026-12-09）
+
+- `T-BP-02`已完成真实界面采集：Ban页依次提交先知、古董商、幸运儿、病患及监管者跛脚羊；角色页以拼音检索提交杂技演员、空军、大副、气象学家和歌剧演员。事件日志中的业务快照逐项确认选择结果，队伍为Wolves vs Gr、Game 2下半、月亮河公园，并核对四个求生者全局禁选与喧嚣全局禁选。
+- 后台参考录屏 `captures/validation/T-BP-02-BASE.mkv`：1920×1080、53.134秒、3094帧、约58.23FPS，完整解码。透明前台 `T-BP-02-FRONT.mkv`：WGC、FFV1/BGRA、720×405、52.284秒、3137帧、59.999FPS，完整解码；后期在1920×1080主画幅合成，作者署名继续后期添加。
+- 同次采集的DXGI轨只用于后台操作参考；透明前台始终独立用WGC捕获，避免桌面背景透入。后台实测帧率未达60FPS，正式剪辑应插帧或重采。素材关联已写入AssetList、ShotList和Storyboard：`T-GUIDANCE-03`承担引导步骤，`T-BP-02`承担阵容禁选与拼音选角，两个场景以剪辑匹配衔接。
+- 规划主画幅统一修正为用户确认的1920×1080。
+
+## 仍未完成
+
+- 完整队伍JSON导入、主题色与上下场控制的可剪母带复核；地图BP的真实操作母带。
+- Designer v3数据绑定操作；动画节点素材已有初步实录，仍需按画面可读性复核。
+- 前台布局包切换、插件生态、经典模式完整展示的母带复核。
+- SmartBP源视频全流程自动识别结果与后续自动选择、赛后数据识别素材的可用性复核。
+- 所有前台透明素材按WGC单独捕获并核对Alpha；所有候选镜头完成视觉抽帧检查、场景复位与阶段汇总。
+
+
+## 地图 BP 实际选图与禁用（2026-12-09）
+
+- `T-MAP-03`完成真实地图BP页操作：选中月亮河公园；以Gr为操作队伍禁用军工厂、圣心医院。Bridge只把隔离比赛初始化为空地图BP并提供MapV2前台入口；UI通过实际下拉项与地图卡片完成选图/禁用，MapV2状态快照确认Picked、IsBanned及OperationTeam。
+- 后台参考轨 `captures/validation/T-MAP-03-BASE.mkv`：1920×1080、19.6秒、约58.827FPS，完整解码。MapV2前台 `T-MAP-03-FRONT.mkv`：WGC、FFV1/BGRA、原生1270×170、12.317秒、739帧、约59.998FPS，完整解码。抽帧确认被禁用的两张地图呈红色状态、月亮河公园标示Wolves。
+- MapV2包的WindowSettings原始1270×170且Canvas 1905×255。T-MAP-02强制720×405时内容变形，弃用；`CaptureStage`现在接受单次捕获的前台目标矩形，T-MAP-03按7.47:1原始比例摆放。此布局背景完整不透明，alpha为255，不走透明合成。
+- A09已标为captured_verified，S06/S08/S48已关联T-MAP-03前台轨。正片将地图输出处理为横向地图条/局部放大，不能把该窄幅拉伸至16:9。
+
+## InfoBar镜头与关闭（2026-12-09）
+
+- 产品源码确认 `SharedDataService.NewGame()` 会显示成功InfoBar；MainWindow以BannerPresenter播放原生顶部揭示动画，InfoBar本身提供 `CloseButton`。实机截图确认提示位于主窗口右上方，UIA可识别关闭按钮。
+- `UiSession`现会在常规BO3场景操作前清理残留InfoBar；对局引导场景在录制开始后再次创建演示对局，捕捉原生入场动画，短暂停留后调用关闭按钮的UIA InvokePattern，再等到退场完成才点“开始对局引导”。避免提示盖住后续操作。
+- `T-GUIDANCE-INFOBAR-TRACE-05`已trace-only完整跑通。事件顺序：InfoBar出现0.43秒、关闭完成1.33秒、Game2SecondHalf状态确认1.34秒、引导步骤依次确认2.54/11.16/16.68秒、流程完成23.21秒；前后台两份事件日志均确认出现→关闭→引导顺序。S09调整为1.8秒以纳入完整退场动画；S10压至1.7秒，后续镜头总时间保持不变。Trace-only没有视频媒体，旧T-GUIDANCE录屏仍需按新版动作重录。
+- 实机操作先将指针移至关闭X，再调用该按钮UIA InvokePattern；直接SendInput点击未能关闭浮层，UIA调用后确认原生BannerPresenter在约167ms内完成退场。其他准备流程会在进入页面前清理残留InfoBar。
+- 当前隔离MAIN布局包已重新激活 `builtin`；两套用户提供的切换示例BPUI不用于任何演示或正式画面。
+
+
+## 内置BPUI包管理操作与实录（2026-12-09）
+
+- 为包管理准备独立 `.capture/environments/PACKAGE`，避免MAIN隔离配置中用户提供的示例包进入列表；真实页面确认只存在builtin及由builtin新建的演示副本。
+- `T-PACKAGE` 现在真实执行：从builtin创建临时副本、在管理器内切回builtin、导出副本、将文件导入并确认覆盖、取消“激活导入包”，最终再核对活动包标签为`(builtin)`。不录制临时副本的赛事前台；所有前台输出Scenario均增加活动builtin UI核验。
+- 有效管理器母带：`captures/validation/T-PACKAGE-BUILTIN-09.mkv`。WGC单窗1280×720 FFV1、21.5秒、1290帧、60.0FPS；FFmpeg完整解码通过。抽帧确认界面干净，能看到真实包名称、导出成功、导入状态和builtin活动标签；本Profile未导入或使用`acs2sp_ui_1.0`、`igal_3_bpui`。
+- `T-PACKAGE-BUILTIN-01`、`-02`、`-04`、`-05`、`-06`、`-08`均为诊断/失败尝试，禁止作为母带。其中01/02/04/06有未封口视频轨，05/08曾因虚拟化列表定位或待处理导入对话框中断。`-07`虽完整解码，但是桌面全屏画面，含操作系统界面与360安全提示，不作为素材。最终仅采用09。
+- 包管理导出验证使用软件真实UI，生成文件位于Git忽略的`captures/validation/`；profile内留下若干builtin派生副本用于重复操作，不涉及任何用户数据目录或相邻仓库。
+
+## 录屏内容抽检补充（2026-12-09）
+
+- `T-DESIGN-BUILTIN-01.mkv`已确认来自builtin Designer，展示真实拖拽/选中态，WGC 1280×720、约17.1秒、59.998FPS，完整解码。数据绑定输入发生在真实属性编辑器，但文本框较窄且焦点停在字符串末尾，完整路径目前不能清晰读出；A15维持partial，需调整焦点和构图后重录绑定镜头。
+- InfoBar新版`T-GUIDANCE-INFOBAR-TRACE-05`仅验证操作顺序，没有产生媒体；完整可用录屏仍需重录并保留“新对局已创建”入场、停留及关闭退场动画。
+
+
+## InfoBar与Designer可读性实录更新（2026-12-09）
+
+- InfoBar有效母带为T-GUIDANCE-INFOBAR-08，替代06/07迭代。S09/S10素材源时间戳修正到BASE轨3.60–7.07秒、15.22–19.74秒；ShotList同步指向INFOBAR-08。流程实录和事件状态确认均通过。
+- InfoBar拍摄时移至真实求生者禁用页，避免布局包管理器中出现示例包列表；后台WGC单窗排除了桌面通知。提示完整展开后可读停留约1.2秒，移动到关闭X并UIA关闭，保存原生退场。
+- Designer重录T-DESIGN-BUILTIN-03.mkv：1280×720 WGC、FFV1/BGRA、22.634秒、60FPS并完整解码。抽帧确认SurPick0真实拖拽、选中框和吸附反馈；实际拖动PropertyPanelSplitter拓宽右侧属性区，完整CurrentGame.SurPlayerList[0].PictureShown路径在录屏中清晰可读。退出放弃编辑，未保存活动布局。A15已从partial改为captured_verified。
+
+## builtin BPUI约束与动画编辑器采集检查（2026-12-09）
+
+- 按用户最新要求复核所有会输出赛事前台的Scenario：`Team`、`Map BP`、`Manual BP`、`Guidance`、`Match Full`、`Talent`、`Score`、`Designer`、`Animation`、`SmartBP`、`Postgame`均在开录前通过真实UI核验活动包为`(builtin)`；非builtin会直接中止。包管理场景只从builtin建立隔离副本用于文件导入/导出操作，绝不捕获该副本的赛事输出，结束前再次确认builtin。
+- 用户提供的`acs2sp_ui_1.0`和`igal_3_bpui`不进入演示前台、不作为录制内容，也不用于署名镜头。可保留在工作区作为用户的切换参考文件；采集流程不加载、不激活、不选择它们。
+- 动画节点真实操作有效母带为`captures/validation/T-ANIMATION-BUILTIN-03.mkv`。自动打开动画编辑器的尝试失败，原因是WPF行为卡与编辑按钮的UIA树不完整；尝试导致的临时新行为已通过真实“放弃修改”流程撤销，未保存到builtin。从内置Designer手动打开`CharacterSwapAsSource`后，运行`T-ANIMATION <pid> <graph-hwnd> <output>`即可自动录制并完成鼠标拖节点、端口连线和原生预览；命令退出时自动关闭动画编辑器及Designer并放弃修改。
+
+## InfoBar成片动作确认、POST OCR实录（2026-12-09）
+
+- 用户明确要求将“新对局已创建”作为实际动画镜头：最终可用素材为`T-GUIDANCE-INFOBAR-08-BASE.mkv`与`T-GUIDANCE-INFOBAR-08-FRONT.mkv`。不是只做trace或让提示残留在页面；提示入场后完整停留约1.2秒，真实指针移到关闭X，再由UIA InvokePattern关闭，录入原生退场动画，然后才进入引导。后台1200×1080 H.264、27.767秒、1666帧；前台720×405 FFV1/BGRA、26.784秒、1607帧；两轨均完整解码，观察帧率约60FPS。结束时无InfoBar残留。
+- POST在隔离profile中通过真实SmartBP UI选择WGC赛后截图源，点击“自动识别并填充赛后数据”，等待实际引擎完成。有效后台录屏`T-POST-RECORD-08-BASE.mkv`为1920×1080 H.264、16.017秒、961帧，完整解码、约60FPS；`.events.json`包含真实OCR结果与诊断。识别48行文本、构建5行数据；本轮名称/映射仍有错误，部分值为空，不声称准确写回ScoreV2。
+- GameDataWindow使用builtin布局。有效独立前台素材`T-POST-WGC-FRONT-OVER-SOURCE.mkv`为1440×810 FFV1/BGRA、3.317秒、199帧，完整解码并抽帧目视确认；能看到Game2下半、Wolves/Gr及实际猎人统计。它与RECORD-08后台不是同时录制，后期不可伪作逐帧同步。RECORD-08尝试对静态前台再做WGC录制时产出零帧，已停止并删除空视频；持续有效的前台录制仍需窗口保持重绘或在动态阶段捕获。
+- POST识别Scenario现在使用输出文件名推导takeId，避免事件日志中的编号与母带文件名不一致。隔离POST中的GameDataWindow已通过桥接命令隐藏；只枚举到后台管理窗口，没有留下前台窗口遮挡画面。

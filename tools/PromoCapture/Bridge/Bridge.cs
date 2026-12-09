@@ -23,7 +23,7 @@ public sealed class Entry : PluginBase
     }
 }
 
-internal sealed class BridgeWorker(ISharedDataService shared,IGameGuidanceService guidance,ICharacterSelectionService selection,IMatchScoreService score,IFrontedLayoutPackageImporter packageImporter,IFrontedLayoutPackageManager packageManager,IFrontedWindowService frontedWindows,SmartBpModuleManager smartBp) : BackgroundService
+internal sealed class BridgeWorker(ISharedDataService shared,IGameGuidanceService guidance,ICharacterSelectionService selection,IMatchScoreService score,IFrontedLayoutPackageImporter packageImporter,IFrontedLayoutPackageManager packageManager,IFrontedWindowService frontedWindows,IWindowCaptureService windowCapture,SmartBpModuleManager smartBp) : BackgroundService
 {
     private static readonly JsonSerializerOptions Json=new(){WriteIndented=false};
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -59,8 +59,40 @@ internal sealed class BridgeWorker(ISharedDataService shared,IGameGuidanceServic
         {
             case "snapshot":
                 var runtime=guidance.GetRuntimeSnapshot();
-                return new { progress=shared.CurrentGame.GameProgress.ToString(), shared.IsBo3Mode, home=shared.HomeTeam.Name,away=shared.AwayTeam.Name,survivors=shared.CurrentGame.SurPlayerList.Select(x=>new{member=x.Member?.Name,character=x.Character?.Name}).ToArray(),hunter=shared.CurrentGame.HunPlayer.Character?.Name,surBans=shared.CurrentGame.CurrentSurBannedList.Select(x=>x?.Name).ToArray(),hunBans=shared.CurrentGame.CurrentHunBannedList.Select(x=>x?.Name).ToArray(),map=shared.CurrentGame.PickedMap?.ToString(),guidance=guidance.IsGuidanceStarted,stepIndex=runtime.CurrentStepIndex,action=runtime.CurrentAction?.ToString(),remaining=shared.RemainingSeconds };
+                var matchScore=shared.CurrentGame.MatchScore;
+                var talentVm=Application.Current.Windows.Cast<Window>().SelectMany(window=>new DependencyObject[]{window}.Concat(Descendants(window))).OfType<FrameworkElement>().Select(element=>element.DataContext).FirstOrDefault(dataContext=>dataContext?.GetType().Name=="TalentPageViewModel");
+                var selectedTrait=talentVm?.GetType().GetProperty("SelectedTrait")?.GetValue(talentVm)?.ToString();
+                return new { progress=shared.CurrentGame.GameProgress.ToString(), shared.IsBo3Mode, home=shared.HomeTeam.Name,away=shared.AwayTeam.Name,homeColor=shared.HomeTeam.ColorHex,awayColor=shared.AwayTeam.ColorHex,homeSurOnField=shared.HomeTeam.SurMemberList.Where(member=>member.IsOnField).Select(member=>member.Name).ToArray(),awaySurOnField=shared.AwayTeam.SurMemberList.Where(member=>member.IsOnField).Select(member=>member.Name).ToArray(),homeHunOnField=shared.HomeTeam.HunMemberList.Where(member=>member.IsOnField).Select(member=>member.Name).ToArray(),awayHunOnField=shared.AwayTeam.HunMemberList.Where(member=>member.IsOnField).Select(member=>member.Name).ToArray(),survivors=shared.CurrentGame.SurPlayerList.Select(x=>new{member=x.Member?.Name,character=x.Character?.Name,talent=new{ x.Talent.FlywheelEffect,x.Talent.KneeJerkReflex,x.Talent.BorrowedTime,x.Talent.TideTurner }}).ToArray(),hunter=new{character=shared.CurrentGame.HunPlayer.Character?.Name,talent=new{shared.CurrentGame.HunPlayer.Talent.ConfinedSpace,shared.CurrentGame.HunPlayer.Talent.Insolence,shared.CurrentGame.HunPlayer.Talent.TrumpCard,shared.CurrentGame.HunPlayer.Talent.Detention}},selectedTrait,surBans=shared.CurrentGame.CurrentSurBannedList.Select(x=>x?.Name).ToArray(),hunBans=shared.CurrentGame.CurrentHunBannedList.Select(x=>x?.Name).ToArray(),surGlobalBans=shared.HomeTeam.GlobalBannedSurList.Select(x=>x?.Name).ToArray(),hunGlobalBans=shared.AwayTeam.GlobalBannedHunList.Select(x=>x?.Name).ToArray(),map=shared.CurrentGame.PickedMap?.ToString(),mapV2=shared.CurrentGame.MapV2Dictionary.Select(pair=>new{map=pair.Key,picked=pair.Value.IsPicked,banned=pair.Value.IsBanned,globallyDisabled=pair.Value.IsGloballyDisabled,operationTeam=pair.Value.OperationTeam?.Name}).ToArray(),score=new{homeMajor=matchScore.HomeMajorText,awayMajor=matchScore.AwayMajorText,homeCurrentMinor=matchScore.HomeCurrentMinorScoreText,awayCurrentMinor=matchScore.AwayCurrentMinorScoreText,homeMinorTotal=matchScore.HomeTotalMinorScore,awayMinorTotal=matchScore.AwayTotalMinorScore,currentHalf=score.CurrentHalf?.Result?.ToString()},guidance=guidance.IsGuidanceStarted,stepIndex=runtime.CurrentStepIndex,action=runtime.CurrentAction?.ToString(),remaining=shared.RemainingSeconds };
             case "prepare": await MainPreparation.Prepare(arg!,shared,guidance,selection,score);return new{prepared=arg};
+            case "prepare-postgame-demo":
+                await MainPreparation.Prepare("MAIN-TEAM",shared,guidance,selection,score);
+                // Runtime dictionaries are keyed by the software's canonical IDs
+                // (English), independent of the currently displayed locale.
+                var postSurvivorNames=new[]{"Doctor","Embalmer","Mercenary","Puppeteer"};
+                var assignedSurvivors=new List<string>();
+                for(var i=0;i<postSurvivorNames.Length;i++)
+                    if(shared.SurCharaDict.TryGetValue(postSurvivorNames[i],out var character)){shared.CurrentGame.SurPlayerList[i].Character=character;assignedSurvivors.Add(postSurvivorNames[i]);}
+                var assignedHunter=shared.HunCharaDict.TryGetValue("Soul Weaver",out var hunter);if(assignedHunter)shared.CurrentGame.HunPlayer.Character=hunter;
+                return new{prepared="independent postgame OCR sample",assignedSurvivors,assignedHunter};
+            case "character-catalog":
+                return new{survivors=shared.SurCharaDict.Keys.ToArray(),hunters=shared.HunCharaDict.Keys.ToArray()};
+            case "show-game-data":
+                frontedWindows.ShowWindow("GameDataWindow");return new{window="GameDataWindow",visible=true};
+            case "hide-game-data":
+                frontedWindows.HideWindow("GameDataWindow");return new{window="GameDataWindow",visible=false};
+            case "prepare-map-demo":
+                await MainPreparation.Prepare("MAIN-PRE",shared,guidance,selection,score);
+                shared.CurrentGame.ResetMapBp();shared.CurrentGame.PickedMap=null;
+                return new{prepared="MAIN-PRE with empty map BP"};
+            case "prepare-talent-demo":
+                await MainPreparation.Prepare("MAIN-FULL",shared,guidance,selection,score);
+                var talentPlayers=shared.CurrentGame.SurPlayerList;
+                talentPlayers[0].Talent.KneeJerkReflex=false;talentPlayers[0].Talent.BorrowedTime=false;
+                talentPlayers[1].Talent.TideTurner=true;talentPlayers[1].Talent.BorrowedTime=true;
+                talentPlayers[2].Talent.TideTurner=true;talentPlayers[2].Talent.BorrowedTime=true;
+                talentPlayers[3].Talent.KneeJerkReflex=true;talentPlayers[3].Talent.BorrowedTime=true;
+                shared.CurrentGame.HunPlayer.Talent.Detention=true;shared.CurrentGame.HunPlayer.Talent.TrumpCard=true;
+                return new{prepared="MAIN-FULL with demo talents"};
             case "prepare-smartbp":
                 await MainPreparation.Prepare("MAIN-PRE",shared,guidance,selection,score);
                 shared.IsBo3Mode=false;
@@ -68,6 +100,22 @@ internal sealed class BridgeWorker(ISharedDataService shared,IGameGuidanceServic
             case "ui":
                 return Application.Current.Windows.Cast<Window>().Select(w=>new {title=w.Title,controls=Descendants(w).OfType<ComboBox>().Select(c=>new {c.Name,c.Text,selectedItem=Describe(c.SelectedItem),selectedValue=Describe(c.SelectedValue),dataContext=c.DataContext?.GetType().FullName,vmSelected=Describe(c.DataContext?.GetType().GetProperty("SelectedChara")?.GetValue(c.DataContext))}).ToArray()}).ToArray();
             case "windows":return Application.Current.Windows.Cast<Window>().Select(w=>new {w.Title,w.IsVisible,w.Visibility,w.Opacity,w.IsEnabled,w.WindowState,w.Left,w.Top,w.ActualWidth,w.ActualHeight}).ToArray();
+            case "capture-windows":return windowCapture.ListActiveWindows().Select(w=>new{hwnd=w.Hwnd.ToInt64(),w.Title,w.ProcessName,w.ProcessId}).ToArray();
+            case "capture-status":return new{isCapturing=windowCapture.IsCapturing,windows=windowCapture.ListActiveWindows().Select(w=>new{hwnd=w.Hwnd.ToInt64(),w.Title,w.ProcessName,w.ProcessId}).ToArray()};
+            case "smartbp-status":
+                var smartVm=Application.Current.Windows.Cast<Window>().SelectMany(window=>new DependencyObject[]{window}.Concat(Descendants(window))).OfType<FrameworkElement>()
+                    .Select(element=>element.DataContext).FirstOrDefault(dataContext=>dataContext?.GetType().Name=="SmartBpModuleContentViewModel");
+                if(smartVm is null)return new{viewModelFound=false,isCapturing=windowCapture.IsCapturing};
+                object? Read(string property)=>smartVm.GetType().GetProperty(property)?.GetValue(smartVm);
+                return new{viewModelFound=true,isCapturing=windowCapture.IsCapturing,isPreviewLoopRunning=Read("IsPreviewLoopRunning"),isRecognizing=Read("IsRecognizing"),isDebugLogEnabled=Read("IsDebugLogEnabled"),enableAutoApply=Read("EnableAutoApplyRecognition"),enableGuidanceSync=Read("EnableAutoGuidanceSync"),lastError=Read("LastError"),debugLog=Read("DebugLogText"),recognitionLog=Read("RecognitionDebugLogText"),selectedWindow=Read("SelectedWindow")?.ToString(),captureMethod=Read("SelectedCaptureMethod")?.ToString()};
+            case "postgame-status":
+                var postVm=Application.Current.Windows.Cast<Window>().SelectMany(window=>new DependencyObject[]{window}.Concat(Descendants(window))).OfType<FrameworkElement>()
+                    .Select(element=>element.DataContext).FirstOrDefault(dataContext=>dataContext?.GetType().Name=="SmartBpModuleContentViewModel");
+                if(postVm is null)return new{viewModelFound=false};
+                object? PostRead(string property)=>postVm.GetType().GetProperty(property)?.GetValue(postVm);
+                var rows=PostRead("GameDataRecognitionDebugRows") as System.Collections.IEnumerable;
+                var rowValues=rows?.Cast<object>().ToArray();
+                return new{viewModelFound=true,lineCount=PostRead("GameDataRecognitionOcrLineCountText")?.ToString(),rowCount=rowValues?.Length,rows=rowValues,diagnostics=PostRead("GameDataRecognitionDiagnosticsText")?.ToString()};
             case "ui-buttons":return Application.Current.Windows.Cast<Window>().Select(w=>new{w.Title,buttons=Descendants(w).OfType<Button>().Where(b=>b.Name=="button").Select(b=>new{b.Name,b.IsEnabled,b.IsHitTestVisible,command=b.Command?.GetType().FullName,canExecute=b.Command?.CanExecute(b.CommandParameter),position=b.PointToScreen(new Point(0,0)),b.ActualWidth,b.ActualHeight,dataContext=b.DataContext?.GetType().FullName}).ToArray()}).ToArray();
             case "import": await shared.ImportGameAsync(Path.GetFullPath(arg!));return new{imported=arg};
             case "import-layout":
@@ -82,6 +130,8 @@ internal sealed class BridgeWorker(ISharedDataService shared,IGameGuidanceServic
                 return new{loaded,smartBp.IsModuleLoaded,moduleRoot=smartBp.ModuleRoot};
             case "show-bp":
                 frontedWindows.ShowWindow(neo_bpsys_wpf.Core.Enums.FrontedWindowType.BpWindow);return new{window="BpWindow",frontedCount=frontedWindows.FrontedWindows.Count};
+            case "show-mapv2":
+                frontedWindows.ShowWindow(neo_bpsys_wpf.Core.Enums.FrontedWindowType.MapV2Window);return new{window="MapV2Window",frontedCount=frontedWindows.FrontedWindows.Count};
             case "shutdown": _=Application.Current.Dispatcher.BeginInvoke(new Action(()=>Application.Current.Shutdown()));return new{shuttingDown=true};
             default:throw new ArgumentException("Unsupported bridge operation: "+operation);
         }

@@ -8,6 +8,5 @@
   "environmentRoot": "../../.capture/environments",
   "captureRoot": "../../captures",
   "layoutPackagePath": null,
-  "layoutCatalogPath": "../../data/layout-packages.json",
-  "layoutPolicy": "社区布局切换时以FFV1/BGRA录制WGC窗口，离线在中央留白叠加文件名署名；保留原生分辨率和Alpha"
+  "layoutPolicy": "所有赛事BP前台均使用并核验builtin；用户提供的acs2sp_ui_1.0与igal_3_bpui不用于演示或录制。布局包管理操作只展示builtin派生包，并在输出录制前恢复builtin。透明前台用WGC保留原生Alpha。"
 }
