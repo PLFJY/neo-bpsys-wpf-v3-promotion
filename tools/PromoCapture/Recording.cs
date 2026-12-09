@@ -13,9 +13,11 @@ internal sealed class Recording : IDisposable
     private readonly DateTimeOffset started=DateTimeOffset.Now;
     private readonly Stopwatch clock=Stopwatch.StartNew();
     private readonly List<object> events=[];
+    private readonly bool windowCapture;
     private bool stopped;
     public Recording(string output,bool mouse=true,string encoder="h264_nvenc",string backend="ddagrab",long[]? windows=null)
     {
+        windowCapture=windows is {Length:1};
         this.output=Path.GetFullPath(output);
         if(File.Exists(this.output)) throw new IOException("Recording output already exists: "+this.output);
         Directory.CreateDirectory(Path.GetDirectoryName(this.output)!);
@@ -64,7 +66,7 @@ internal sealed class Recording : IDisposable
             if(!process.WaitForExit(15000)) { process.Kill();process.WaitForExit(); }
         }
         logTask.GetAwaiter().GetResult();log.Dispose();
-        File.WriteAllText(output+".events.json",JsonSerializer.Serialize(new { started,ended=DateTimeOffset.Now,output,exitCode=process.ExitCode,masterCanvas=new {width=1920,height=1080,fps=60},capture=new {backend=windows is {Length:1}?"WGC":"desktop",nativeWindowSize=windows is {Length:1}},events },new JsonSerializerOptions{WriteIndented=true}));
+        File.WriteAllText(output+".events.json",JsonSerializer.Serialize(new { started,ended=DateTimeOffset.Now,output,exitCode=process.ExitCode,masterCanvas=new {width=1920,height=1080,fps=60},capture=new {backend=windowCapture?"WGC":"desktop",nativeWindowSize=windowCapture},events },new JsonSerializerOptions{WriteIndented=true}));
         process.Dispose();
     }
 }
