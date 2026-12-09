@@ -23,9 +23,9 @@
       "software": "c96c04fd433a7abb2b880b353ae85dfaef732f93",
       "docs": "fce4ccac47061750d3a88efe083d851a2461acad"
     },
-    "revision": "Review 2",
-    "shotCount": 50,
-    "reviewChanges": "功能宣传重排；狼队对GR、BO2下半；智慧BP独立BO5下半；取消角色视角与Web Renderer镜头"
+    "revision": "Review 3",
+    "shotCount": 52,
+    "reviewChanges": "加入对局引导启动、人工下一步、计时/高亮与前台呼吸响应；保持MAIN阵容比分、SMART/POST语境及原曲连续区间。"
   },
   "conventions": {
     "frameIntervals": "[startFrame,endFrameExclusive)，帧为最终权威；秒字段为可读近似",
@@ -35,7 +35,7 @@
     "stateDefinitions": "AssetList.json.stateDefinitions",
     "assetDefinitions": "AssetList.json.assets",
     "rate": "原生动画和关键操作1倍速",
-    "montage": "功能showreel，不承诺整片比赛时间连续；MAIN/SMART/POST为三组独立数据，场景边界明确；S45–48复用回闪。",
+    "montage": "功能showreel，不承诺整片比赛时间连续；MAIN/SMART/POST为三组独立数据，场景边界明确；S47–50复用回闪。 对局引导S09/S10连续母带中可省略已完成操作，镜头不连续代表比赛时间省略；单次下一步只前进一个实际步骤。",
     "stateFields": "stateInId/stateOutId引用AssetList.json.stateDefinitions；跨演示配置的硬切不是业务状态迁移。",
     "takeFields": "takeId为人工标签，takeIds为实际母带ID数组；素材源入出点待采集后填写"
   },
@@ -1712,13 +1712,13 @@
       "id": "S04",
       "title": "主题色落到前台",
       "startFrame": 213,
-      "endFrameExclusive": 341,
+      "endFrameExclusive": 299,
       "startSeconds": 3.55,
-      "endSeconds": 5.683333,
-      "durationFrames": 128,
+      "endSeconds": 4.983333,
+      "durationFrames": 86,
       "music": {
         "sourceInSeconds": 73.45,
-        "sourceOutSeconds": 75.583333,
+        "sourceOutSeconds": 74.883333,
         "cueType": "实测起音附近；实际操作完成优先",
         "nearestMeasuredTransientSeconds": 73.4496,
         "transientOffsetMilliseconds": 0,
@@ -1749,18 +1749,18 @@
     {
       "id": "S05",
       "title": "上下场",
-      "startFrame": 341,
-      "endFrameExclusive": 425,
-      "startSeconds": 5.683333,
-      "endSeconds": 7.083333,
-      "durationFrames": 84,
+      "startFrame": 299,
+      "endFrameExclusive": 362,
+      "startSeconds": 4.983333,
+      "endSeconds": 6.033333,
+      "durationFrames": 63,
       "music": {
-        "sourceInSeconds": 75.583333,
-        "sourceOutSeconds": 76.983333,
+        "sourceInSeconds": 74.883333,
+        "sourceOutSeconds": 75.933333,
         "cueType": "实测起音附近；实际操作完成优先",
-        "nearestMeasuredTransientSeconds": 75.5848,
-        "transientOffsetMilliseconds": 1,
-        "transientRelativeStrength": 2.99
+        "nearestMeasuredTransientSeconds": 74.8764,
+        "transientOffsetMilliseconds": -7,
+        "transientRelativeStrength": 3.202
       },
       "function": "队伍配置",
       "composition": "Gr两监管者与上场槽同框",
@@ -1786,18 +1786,18 @@
     {
       "id": "S06",
       "title": "禁用地图",
-      "startFrame": 425,
-      "endFrameExclusive": 510,
-      "startSeconds": 7.083333,
-      "endSeconds": 8.5,
-      "durationFrames": 85,
+      "startFrame": 362,
+      "endFrameExclusive": 404,
+      "startSeconds": 6.033333,
+      "endSeconds": 6.733333,
+      "durationFrames": 42,
       "music": {
-        "sourceInSeconds": 76.983333,
-        "sourceOutSeconds": 78.4,
+        "sourceInSeconds": 75.933333,
+        "sourceOutSeconds": 76.633333,
         "cueType": "实测起音附近；实际操作完成优先",
-        "nearestMeasuredTransientSeconds": 76.9916,
-        "transientOffsetMilliseconds": 8,
-        "transientRelativeStrength": 2.365
+        "nearestMeasuredTransientSeconds": 75.934,
+        "transientOffsetMilliseconds": 1,
+        "transientRelativeStrength": 3.223
       },
       "function": "地图BP",
       "composition": "真实地图列表与输出地图条保持同一纵向位置",
@@ -1823,18 +1823,18 @@
     {
       "id": "S07",
       "title": "选定月亮河",
-      "startFrame": 510,
-      "endFrameExclusive": 574,
-      "startSeconds": 8.5,
-      "endSeconds": 9.566667,
-      "durationFrames": 64,
+      "startFrame": 404,
+      "endFrameExclusive": 446,
+      "startSeconds": 6.733333,
+      "endSeconds": 7.433333,
+      "durationFrames": 42,
       "music": {
-        "sourceInSeconds": 78.4,
-        "sourceOutSeconds": 79.466667,
+        "sourceInSeconds": 76.633333,
+        "sourceOutSeconds": 77.333333,
         "cueType": "实测起音附近；实际操作完成优先",
-        "nearestMeasuredTransientSeconds": 78.4083,
-        "transientOffsetMilliseconds": 8,
-        "transientRelativeStrength": 3.154
+        "nearestMeasuredTransientSeconds": 76.6424,
+        "transientOffsetMilliseconds": 9,
+        "transientRelativeStrength": 4.202
       },
       "function": "地图BP",
       "composition": "月亮河缩略图居中，留队伍归属",
@@ -1860,18 +1860,18 @@
     {
       "id": "S08",
       "title": "地图条",
-      "startFrame": 574,
-      "endFrameExclusive": 659,
-      "startSeconds": 9.566667,
-      "endSeconds": 10.983333,
-      "durationFrames": 85,
+      "startFrame": 446,
+      "endFrameExclusive": 488,
+      "startSeconds": 7.433333,
+      "endSeconds": 8.133333,
+      "durationFrames": 42,
       "music": {
-        "sourceInSeconds": 79.466667,
-        "sourceOutSeconds": 80.883333,
+        "sourceInSeconds": 77.333333,
+        "sourceOutSeconds": 78.033333,
         "cueType": "实测起音附近；实际操作完成优先",
-        "nearestMeasuredTransientSeconds": 79.4659,
-        "transientOffsetMilliseconds": -1,
-        "transientRelativeStrength": 3.646
+        "nearestMeasuredTransientSeconds": 77.3507,
+        "transientOffsetMilliseconds": 17,
+        "transientRelativeStrength": 3.515
       },
       "function": "前台动画",
       "composition": "MapV2条按1905:255原比例横贯画面，不拉伸满屏",
@@ -1880,8 +1880,8 @@
       "cameraAndContinuity": "地图条横向构图接角色选择器输入框",
       "onScreenText": "",
       "stateInId": "MAIN-MAP",
-      "stateOutId": "MAIN-PRE",
-      "stateId": "MAIN-PRE",
+      "stateOutId": "MAIN-MAP",
+      "stateId": "MAIN-MAP",
       "assetIds": [
         "A01",
         "A09"
@@ -1896,32 +1896,34 @@
     },
     {
       "id": "S09",
-      "title": "拼音检索",
-      "startFrame": 659,
-      "endFrameExclusive": 828,
-      "startSeconds": 10.983333,
-      "endSeconds": 13.8,
-      "durationFrames": 169,
+      "title": "开始对局引导",
+      "startFrame": 488,
+      "endFrameExclusive": 572,
+      "startSeconds": 8.133333,
+      "endSeconds": 9.533333,
+      "durationFrames": 84,
       "music": {
-        "sourceInSeconds": 80.883333,
-        "sourceOutSeconds": 83.7,
+        "sourceInSeconds": 78.033333,
+        "sourceOutSeconds": 79.433333,
         "cueType": "实测起音附近；实际操作完成优先",
-        "nearestMeasuredTransientSeconds": 80.8827,
-        "transientOffsetMilliseconds": -1,
-        "transientRelativeStrength": 2.788
+        "nearestMeasuredTransientSeconds": 78.0591,
+        "transientOffsetMilliseconds": 26,
+        "transientRelativeStrength": 2.498
       },
-      "function": "角色选择器",
-      "composition": "紧贴角色输入框，字母、结果名称和确认按钮均可辨",
-      "softwareAction": "在空求生0槽输入zajiyanyuan，按空格检索→出现杂技演员，停留后Enter确认；不是输入即过滤",
-      "cursor": "显示，进入框后固定；键盘输入不加虚构按键特效",
-      "cameraAndContinuity": "同一次输入录屏拆到下一镜，结果出现后再切",
+      "function": "对局引导",
+      "composition": "主窗口上方第2局下半、开始对局引导按钮与首组求生Ban区域同框；当前步骤文字和60秒计时可辨",
+      "softwareAction": "MAIN地图已准备；确认Game2SecondHalf及4Sur/1Hun当前和全局Ban。点击StartGameGuidanceButton，真实进入首步BanSur[0,1]；保持初始高亮与计时，不提前启动智慧BP自动识别。",
+      "cursor": "显示，点击开始后移到空白区",
+      "cameraAndContinuity": "地图条硬切同场完整后台；按钮消失、上/下一步出现及高亮为真实结果；不加独立标题卡。",
       "onScreenText": "",
-      "stateInId": "MAIN-PRE",
-      "stateOutId": "MAIN-PRE",
-      "stateId": "MAIN-PRE",
+      "stateInId": "MAIN-MAP",
+      "stateOutId": "MAIN-GUIDE-BAN0",
+      "stateId": "MAIN-GUIDE-BAN0",
       "assetIds": [
         "A01",
-        "A10"
+        "A26",
+        "A10",
+        "A12"
       ],
       "takeId": "T-MANUAL-BP",
       "takeIds": [
@@ -1933,31 +1935,32 @@
     },
     {
       "id": "S10",
-      "title": "确认与前台落位",
-      "startFrame": 828,
-      "endFrameExclusive": 997,
-      "startSeconds": 13.8,
-      "endSeconds": 16.616667,
-      "durationFrames": 169,
+      "title": "下一步，待选框亮起",
+      "startFrame": 572,
+      "endFrameExclusive": 698,
+      "startSeconds": 9.533333,
+      "endSeconds": 11.633333,
+      "durationFrames": 126,
       "music": {
-        "sourceInSeconds": 83.7,
-        "sourceOutSeconds": 86.516667,
+        "sourceInSeconds": 79.433333,
+        "sourceOutSeconds": 81.533333,
         "cueType": "实测起音附近；实际操作完成优先",
-        "nearestMeasuredTransientSeconds": 83.6963,
-        "transientOffsetMilliseconds": -4,
-        "transientRelativeStrength": 2.517
+        "nearestMeasuredTransientSeconds": 79.4659,
+        "transientOffsetMilliseconds": 33,
+        "transientRelativeStrength": 3.646
       },
-      "function": "角色BP与前台动画",
-      "composition": "上镜输入框相同高度对位前台杂技卡；再露空军卡",
-      "softwareAction": "接Enter真实提交→杂技原生入场；另拍空军确认，按动作衔接，不把一键改成选两人",
-      "cursor": "前半显示、输出隐藏",
-      "cameraAndContinuity": "后台与前台来自同次take，最多一次局部推近，保留完整入场",
+      "function": "对局引导",
+      "composition": "主窗口下一步按钮、动作名称和计时为起始焦点；随后切同次前台两个求生待选框呼吸，后台与前台不挤成小字拼贴",
+      "softwareAction": "同一长母带已完成先知/古董商并人工推进到BanHun[0]，选好跛脚羊。镜头从该步开始，点击NextGuidanceStepButton→进入PickSur[0,1]，计时重置60秒、后台选人区域高亮，Guidance.StepChanged触发前台0/1待选框原生呼吸。首步到监管Ban之间的操作允许跳剪但母带全留；不是一次下一步跳过两步。",
+      "cursor": "后台显示，点下一步后离开控件；前台隐藏",
+      "cameraAndContinuity": "前约1.3秒保留按钮→实际步骤改变，后约0.8秒切原生呼吸；两个视角来自同次推进。以待选框位置接S11拼音输入。",
       "onScreenText": "",
-      "stateInId": "MAIN-PRE",
-      "stateOutId": "MAIN-PRE",
-      "stateId": "MAIN-PRE",
+      "stateInId": "MAIN-GUIDE-BANHUN",
+      "stateOutId": "MAIN-GUIDE-PICK01",
+      "stateId": "MAIN-GUIDE-PICK01",
       "assetIds": [
         "A01",
+        "A26",
         "A10",
         "A12"
       ],
@@ -1971,19 +1974,96 @@
     },
     {
       "id": "S11",
-      "title": "照着游戏的方位点",
-      "startFrame": 997,
-      "endFrameExclusive": 1166,
-      "startSeconds": 16.616667,
-      "endSeconds": 19.433333,
+      "title": "拼音检索",
+      "startFrame": 698,
+      "endFrameExclusive": 867,
+      "startSeconds": 11.633333,
+      "endSeconds": 14.45,
       "durationFrames": 169,
       "music": {
-        "sourceInSeconds": 86.516667,
-        "sourceOutSeconds": 89.333333,
+        "sourceInSeconds": 81.533333,
+        "sourceOutSeconds": 84.35,
         "cueType": "实测起音附近；实际操作完成优先",
-        "nearestMeasuredTransientSeconds": 86.5199,
-        "transientOffsetMilliseconds": 3,
-        "transientRelativeStrength": 2.119
+        "nearestMeasuredTransientSeconds": 81.5911,
+        "transientOffsetMilliseconds": 58,
+        "transientRelativeStrength": 2.444
+      },
+      "function": "角色选择器",
+      "composition": "紧贴角色输入框，字母、结果名称和确认按钮均可辨",
+      "softwareAction": "在空求生0槽输入zajiyanyuan，按空格检索→出现杂技演员，停留后Enter确认；不是输入即过滤 延续S10的PickSur[0,1]；检索在已高亮槽位内完成，不另开无关示例。",
+      "cursor": "显示，进入框后固定；键盘输入不加虚构按键特效",
+      "cameraAndContinuity": "同一次输入录屏拆到下一镜，结果出现后再切",
+      "onScreenText": "",
+      "stateInId": "MAIN-GUIDE-PICK01",
+      "stateOutId": "MAIN-GUIDE-PICK01",
+      "stateId": "MAIN-GUIDE-PICK01",
+      "assetIds": [
+        "A01",
+        "A10",
+        "A26"
+      ],
+      "takeId": "T-MANUAL-BP",
+      "takeIds": [
+        "T-MANUAL-BP"
+      ],
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+    },
+    {
+      "id": "S12",
+      "title": "确认与前台落位",
+      "startFrame": 867,
+      "endFrameExclusive": 1015,
+      "startSeconds": 14.45,
+      "endSeconds": 16.916667,
+      "durationFrames": 148,
+      "music": {
+        "sourceInSeconds": 84.35,
+        "sourceOutSeconds": 86.816667,
+        "cueType": "实测起音附近；实际操作完成优先",
+        "nearestMeasuredTransientSeconds": 84.4147,
+        "transientOffsetMilliseconds": 65,
+        "transientRelativeStrength": 2.638
+      },
+      "function": "角色BP与前台动画",
+      "composition": "上镜输入框相同高度对位前台杂技卡；再露空军卡",
+      "softwareAction": "接Enter真实提交→杂技原生入场；另拍空军确认，按动作衔接，不把一键改成选两人 此段延续同一次引导的求生选择；后续步骤由操作者实际推进，不把选角确认包装成自动走完整流程。",
+      "cursor": "前半显示、输出隐藏",
+      "cameraAndContinuity": "后台与前台来自同次take，最多一次局部推近，保留完整入场",
+      "onScreenText": "",
+      "stateInId": "MAIN-GUIDE-PICK01",
+      "stateOutId": "MAIN-PRE",
+      "stateId": "MAIN-PRE",
+      "assetIds": [
+        "A01",
+        "A10",
+        "A12",
+        "A26"
+      ],
+      "takeId": "T-MANUAL-BP",
+      "takeIds": [
+        "T-MANUAL-BP"
+      ],
+      "captureInSeconds": null,
+      "captureOutSeconds": null,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+    },
+    {
+      "id": "S13",
+      "title": "照着游戏的方位点",
+      "startFrame": 1015,
+      "endFrameExclusive": 1184,
+      "startSeconds": 16.916667,
+      "endSeconds": 19.733333,
+      "durationFrames": 169,
+      "music": {
+        "sourceInSeconds": 86.816667,
+        "sourceOutSeconds": 89.633333,
+        "cueType": "实测起音附近；实际操作完成优先",
+        "nearestMeasuredTransientSeconds": 86.8791,
+        "transientOffsetMilliseconds": 62,
+        "transientRelativeStrength": 2.802
       },
       "function": "天赋选择",
       "composition": "天赋十字方位放大但四方向全保留；选中态清晰",
@@ -2008,19 +2088,19 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S12",
+      "id": "S14",
       "title": "当前禁用",
-      "startFrame": 1166,
-      "endFrameExclusive": 1250,
-      "startSeconds": 19.433333,
-      "endSeconds": 20.833333,
+      "startFrame": 1184,
+      "endFrameExclusive": 1268,
+      "startSeconds": 19.733333,
+      "endSeconds": 21.133333,
       "durationFrames": 84,
       "music": {
-        "sourceInSeconds": 89.333333,
-        "sourceOutSeconds": 90.733333,
-        "cueType": "实测起音附近；实际操作完成优先",
+        "sourceInSeconds": 89.633333,
+        "sourceOutSeconds": 91.033333,
+        "cueType": "动作/构图优先，最近已检测瞬态仅供参照",
         "nearestMeasuredTransientSeconds": 89.3335,
-        "transientOffsetMilliseconds": 0,
+        "transientOffsetMilliseconds": -300,
         "transientRelativeStrength": 0.581
       },
       "function": "角色BP",
@@ -2046,26 +2126,26 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S13",
+      "id": "S15",
       "title": "全局禁用",
-      "startFrame": 1250,
+      "startFrame": 1268,
       "endFrameExclusive": 1292,
-      "startSeconds": 20.833333,
+      "startSeconds": 21.133333,
       "endSeconds": 21.533333,
-      "durationFrames": 42,
+      "durationFrames": 24,
       "music": {
-        "sourceInSeconds": 90.733333,
+        "sourceInSeconds": 91.033333,
         "sourceOutSeconds": 91.433333,
         "cueType": "实测起音附近；实际操作完成优先",
-        "nearestMeasuredTransientSeconds": 90.7403,
-        "transientOffsetMilliseconds": 7,
-        "transientRelativeStrength": 0.614
+        "nearestMeasuredTransientSeconds": 91.0995,
+        "transientOffsetMilliseconds": 66,
+        "transientRelativeStrength": 0.778
       },
       "function": "全局禁选",
       "composition": "咒术师、教授、逃脱大师、魔术师与喧嚣行可辨",
       "softwareAction": "拍MAIN预设全局列表；不演示识别过去对局",
       "cursor": "隐藏",
-      "cameraAndContinuity": "静态0.7秒作为熟悉角色纹理闪切",
+      "cameraAndContinuity": "静态0.4秒作为熟悉角色纹理闪切",
       "onScreenText": "",
       "stateInId": "MAIN-PRE",
       "stateOutId": "MAIN-PRE",
@@ -2083,7 +2163,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S14",
+      "id": "S16",
       "title": "监管者落位",
       "startFrame": 1292,
       "endFrameExclusive": 1399,
@@ -2121,7 +2201,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S15",
+      "id": "S17",
       "title": "前台完整停留",
       "startFrame": 1399,
       "endFrameExclusive": 1569,
@@ -2158,7 +2238,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S16",
+      "id": "S18",
       "title": "智慧BP另起一场",
       "startFrame": 1569,
       "endFrameExclusive": 1653,
@@ -2197,7 +2277,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S17",
+      "id": "S19",
       "title": "游戏屏蔽",
       "startFrame": 1653,
       "endFrameExclusive": 1695,
@@ -2239,7 +2319,7 @@
       ]
     },
     {
-      "id": "S18",
+      "id": "S20",
       "title": "自动写入禁用",
       "startFrame": 1695,
       "endFrameExclusive": 1779,
@@ -2276,7 +2356,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S19",
+      "id": "S21",
       "title": "游戏选人",
       "startFrame": 1779,
       "endFrameExclusive": 1821,
@@ -2318,7 +2398,7 @@
       ]
     },
     {
-      "id": "S20",
+      "id": "S22",
       "title": "四求生自动落位",
       "startFrame": 1821,
       "endFrameExclusive": 1947,
@@ -2355,7 +2435,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S21",
+      "id": "S23",
       "title": "游戏确认监管",
       "startFrame": 1947,
       "endFrameExclusive": 1989,
@@ -2397,7 +2477,7 @@
       ]
     },
     {
-      "id": "S22",
+      "id": "S24",
       "title": "识别完成的前台",
       "startFrame": 1989,
       "endFrameExclusive": 2073,
@@ -2434,7 +2514,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S23",
+      "id": "S25",
       "title": "v3画布",
       "startFrame": 2073,
       "endFrameExclusive": 2157,
@@ -2472,7 +2552,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S24",
+      "id": "S26",
       "title": "拖动并调整",
       "startFrame": 2157,
       "endFrameExclusive": 2325,
@@ -2509,7 +2589,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S25",
+      "id": "S27",
       "title": "图层",
       "startFrame": 2325,
       "endFrameExclusive": 2367,
@@ -2546,7 +2626,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S26",
+      "id": "S28",
       "title": "数据绑定",
       "startFrame": 2367,
       "endFrameExclusive": 2430,
@@ -2583,7 +2663,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S27",
+      "id": "S29",
       "title": "事件触发器",
       "startFrame": 2430,
       "endFrameExclusive": 2472,
@@ -2620,7 +2700,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S28",
+      "id": "S30",
       "title": "连一条真实的线",
       "startFrame": 2472,
       "endFrameExclusive": 2598,
@@ -2657,7 +2737,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S29",
+      "id": "S31",
       "title": "修改进入时长",
       "startFrame": 2598,
       "endFrameExclusive": 2682,
@@ -2694,7 +2774,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S30",
+      "id": "S32",
       "title": "播放预览",
       "startFrame": 2682,
       "endFrameExclusive": 2745,
@@ -2731,7 +2811,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S31",
+      "id": "S33",
       "title": "保存后真实上屏",
       "startFrame": 2745,
       "endFrameExclusive": 2829,
@@ -2768,7 +2848,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S32",
+      "id": "S34",
       "title": "导出布局包",
       "startFrame": 2829,
       "endFrameExclusive": 2913,
@@ -2805,7 +2885,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S33",
+      "id": "S35",
       "title": "导入布局包",
       "startFrame": 2913,
       "endFrameExclusive": 2976,
@@ -2842,7 +2922,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S34",
+      "id": "S36",
       "title": "切换布局包",
       "startFrame": 2976,
       "endFrameExclusive": 3018,
@@ -2879,7 +2959,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S35",
+      "id": "S37",
       "title": "同数据换呈现",
       "startFrame": 3018,
       "endFrameExclusive": 3102,
@@ -2917,7 +2997,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S36",
+      "id": "S38",
       "title": "比分控制",
       "startFrame": 3102,
       "endFrameExclusive": 3207,
@@ -2954,7 +3034,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S37",
+      "id": "S39",
       "title": "比分上屏",
       "startFrame": 3207,
       "endFrameExclusive": 3270,
@@ -2991,7 +3071,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S38",
+      "id": "S40",
       "title": "赛后自动识别",
       "startFrame": 3270,
       "endFrameExclusive": 3354,
@@ -3030,7 +3110,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S39",
+      "id": "S41",
       "title": "赛后数据输出",
       "startFrame": 3354,
       "endFrameExclusive": 3417,
@@ -3067,7 +3147,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S40",
+      "id": "S42",
       "title": "内置插件",
       "startFrame": 3417,
       "endFrameExclusive": 3480,
@@ -3104,7 +3184,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S41",
+      "id": "S43",
       "title": "插件实际工作",
       "startFrame": 3480,
       "endFrameExclusive": 3564,
@@ -3141,7 +3221,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S42",
+      "id": "S44",
       "title": "社区插件",
       "startFrame": 3564,
       "endFrameExclusive": 3669,
@@ -3178,7 +3258,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S43",
+      "id": "S45",
       "title": "经典模式开关",
       "startFrame": 3669,
       "endFrameExclusive": 3711,
@@ -3215,7 +3295,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S44",
+      "id": "S46",
       "title": "经典后台",
       "startFrame": 3711,
       "endFrameExclusive": 3837,
@@ -3252,7 +3332,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S45",
+      "id": "S47",
       "title": "角色回闪",
       "startFrame": 3837,
       "endFrameExclusive": 3858,
@@ -3289,7 +3369,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S46",
+      "id": "S48",
       "title": "地图回闪",
       "startFrame": 3858,
       "endFrameExclusive": 3879,
@@ -3326,7 +3406,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S47",
+      "id": "S49",
       "title": "天赋回闪",
       "startFrame": 3879,
       "endFrameExclusive": 3900,
@@ -3363,7 +3443,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S48",
+      "id": "S50",
       "title": "比分回闪",
       "startFrame": 3900,
       "endFrameExclusive": 3921,
@@ -3400,7 +3480,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S49",
+      "id": "S51",
       "title": "完整前台收束",
       "startFrame": 3921,
       "endFrameExclusive": 4110,
@@ -3438,7 +3518,7 @@
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
-      "id": "S50",
+      "id": "S52",
       "title": "产品名",
       "startFrame": 4110,
       "endFrameExclusive": 4236,

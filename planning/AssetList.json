@@ -23,9 +23,9 @@
       "software": "c96c04fd433a7abb2b880b353ae85dfaef732f93",
       "docs": "fce4ccac47061750d3a88efe083d851a2461acad"
     },
-    "revision": "Review 2",
-    "shotCount": 50,
-    "reviewChanges": "功能宣传重排；狼队对GR、BO2下半；智慧BP独立BO5下半；取消角色视角与Web Renderer镜头"
+    "revision": "Review 3",
+    "shotCount": 52,
+    "reviewChanges": "加入对局引导启动、人工下一步、计时/高亮与前台呼吸响应；保持MAIN阵容比分、SMART/POST语境及原曲连续区间。"
   },
   "conventions": {
     "paths": "相对planning目录",
@@ -154,7 +154,19 @@
         "initialization": "ScoreV2标准模式：G1上半狼求生1:3、下半GR求生2:2，G1狼3:5负，故大比分0:1；G2上半不填结果，G2下半狼求生三跑3:1。G2只存在一个半场结果时不结算整局大比分；这是独立展示快照，不补写虚构的第二局上半赛果。",
         "captureAction": "从G2当前半场未记录→点击三跑→小比分3:1；大比分仍狼W0D0、GRW1D0。不得把3:1标成整局最终成绩。"
       },
-      "globalBanInitialization": "用队伍页现有全局禁用入口/实际队伍数据服务设置生效列表；恢复比赛快照会清暂存记录，恢复后复核全局列表；不要依赖上一版G1连续推进记录。"
+      "globalBanInitialization": "用队伍页现有全局禁用入口/实际队伍数据服务设置生效列表；恢复比赛快照会清暂存记录，恢复后复核全局列表；不要依赖上一版G1连续推进记录。",
+      "guidance": {
+        "progress": "Game2SecondHalf",
+        "demonstrationSequence": [
+          "StartGuidance→BanSur[0,1]",
+          "人工选择先知/古董商→NextStep→BanHun[0]",
+          "人工选择跛脚羊→NextStep→PickSur[0,1]",
+          "zajiyanyuan+空格检索→Enter选杂技；选空军",
+          "按实际规则继续后续Ban/Pick/分配/天赋/监管步骤，供后续母带拆镜"
+        ],
+        "policy": "关闭SmartBP自动识别；使用现有开始/下一步按钮。一次NextStep只推进一个步骤，不要求剪辑显示所有等待；前台呼吸对应PickSur，不虚构Ban槽呼吸。",
+        "globalBanPreparation": "启动前确认4/1生效全局列表；清理可能覆盖它的旧暂存记录。StartGuidance会设置Ban数量并把非空记录复制到生效列表，启动后再次复核指定全局禁用。"
+      }
     },
     "SMART": {
       "id": "SMART",
@@ -369,6 +381,21 @@
       "id": "MAIN-SCORE-PRE",
       "context": "MAIN",
       "description": "独立比分演示take：G1 GR已胜，G2当前半场未填；当前局0:0，大比分狼W0D0/GRW1D0"
+    },
+    {
+      "id": "MAIN-GUIDE-BAN0",
+      "context": "MAIN",
+      "description": "G2下半引导已开始，首步BanSur[0,1]；60秒计时及当前禁用区域高亮，智慧BP未启用"
+    },
+    {
+      "id": "MAIN-GUIDE-BANHUN",
+      "context": "MAIN",
+      "description": "同次引导先知/古董商已禁、人工下一步到BanHun[0]且跛脚羊已选；等待点击下一步"
+    },
+    {
+      "id": "MAIN-GUIDE-PICK01",
+      "context": "MAIN",
+      "description": "人工下一步进入PickSur[0,1]，60秒计时、后台选人高亮、前台0/1待选框原生呼吸；接拼音选杂技"
     }
   ],
   "capturePolicy": {
@@ -377,7 +404,7 @@
     "alpha": "独立WPF窗优先；普通OBS视频不保证alpha。RGBA/PNG序列链路实测后再用，否则按既定底色录制，不做抠像假透明。",
     "synchronization": "智慧BP游戏/后台/前台先留同次连续三源证据母带。OBS WebSocket只控制录制，不自动提供独立窗口视频轨；记录方案在下一阶段实测。",
     "captureOrder": [
-      "队伍/地图/手动BP/天赋→MAIN前台",
+      "队伍/地图→MAIN对局引导启动→当前Ban/人工下一步→拼音选人→其余BP/天赋→MAIN前台（同一BP长母带复用）",
       "SMART独立完整1倍速识别",
       "Designer→动画→保存后输出→包管理",
       "MAIN比分",
@@ -629,6 +656,12 @@
         "https://github.com/jefcrb/3DViewerIDV",
         "https://raw.githubusercontent.com/jefcrb/3DViewerIDV/refs/heads/master/README.md"
       ]
+    },
+    {
+      "id": "R37",
+      "title": "对局引导启动与逐步推进",
+      "path": "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/GameGuidanceService.cs",
+      "finding": "StartGuidance设置规则Ban数量、复制非空全局记录后从首步开始；NextStepAsync每次只前进一步。HandleStepChange真实导航、启动计时、等待250ms后发布步骤和高亮事件。G2下半前三步BanSur[0,1]→BanHun[0]→PickSur[0,1]；前台PickingBorderGuidanceBreathing只在对应Pick触发。"
     }
   ],
   "assets": [
@@ -688,7 +721,9 @@
         "S47",
         "S48",
         "S49",
-        "S50"
+        "S50",
+        "S51",
+        "S52"
       ],
       "windowOrPage": "音频",
       "initialState": "同SHA256原文件",
@@ -723,7 +758,7 @@
       "type": "透明静态资源",
       "status": "existing",
       "shotIds": [
-        "S50"
+        "S52"
       ],
       "windowOrPage": "品牌",
       "initialState": "现有图标",
@@ -764,22 +799,22 @@
         "S06",
         "S07",
         "S08",
-        "S09",
-        "S10",
         "S11",
         "S12",
         "S13",
         "S14",
         "S15",
-        "S23",
-        "S24",
+        "S16",
+        "S17",
         "S25",
         "S26",
-        "S35",
-        "S45",
-        "S46",
+        "S27",
+        "S28",
+        "S37",
         "S47",
-        "S49"
+        "S48",
+        "S49",
+        "S51"
       ],
       "windowOrPage": "资源字典",
       "initialState": "MAIN/SMART/POST所需角色均在当前角色列表",
@@ -936,8 +971,6 @@
         "S06",
         "S07",
         "S08",
-        "S09",
-        "S10",
         "S11",
         "S12",
         "S13",
@@ -954,21 +987,23 @@
         "S24",
         "S25",
         "S26",
-        "S31",
-        "S35",
-        "S36",
+        "S27",
+        "S28",
+        "S33",
         "S37",
         "S38",
         "S39",
         "S40",
         "S41",
+        "S42",
         "S43",
-        "S44",
         "S45",
         "S46",
         "S47",
         "S48",
-        "S49"
+        "S49",
+        "S50",
+        "S51"
       ],
       "windowOrPage": "共享状态/队伍/比分/前台管理",
       "initialState": "本JSON的MAIN、SMART、POST为策划值，不是产品持久化Schema",
@@ -1092,7 +1127,7 @@
         "S06",
         "S07",
         "S08",
-        "S46"
+        "S48"
       ],
       "windowOrPage": "MapBpPage、MapV2Window",
       "initialState": "MAIN-TEAM，地图未选",
@@ -1130,35 +1165,38 @@
     },
     {
       "id": "A10",
-      "name": "角色BP与拼音检索母带",
+      "name": "对局引导、角色BP与拼音检索母带",
       "category": 2,
       "type": "操作录屏/前台动画",
       "status": "capture_pending",
       "shotIds": [
         "S09",
         "S10",
+        "S11",
         "S12",
-        "S14"
+        "S14",
+        "S16"
       ],
       "windowOrPage": "BpPage与角色选择器",
       "initialState": "MAIN-PRE；当前Ban和Pick按每段留空，4/1全局已设",
       "operations": [
-        "输入zajiyanyuan+空格→Enter",
-        "选空军、大副、气象学家",
-        "按顺序拍四求生Ban和跛脚羊Ban",
-        "空监管槽选歌剧演员"
+        "从MAIN地图已选、当前BP空开始，显式关闭智慧BP自动识别",
+        "开始G2下半对局引导并录完整首步",
+        "选择先知/古董商→下一步到监管Ban；选择跛脚羊→下一步到PickSur[0,1]",
+        "真实输入zajiyanyuan+空格→Enter，选空军；保留前台待选框响应",
+        "按实际引导顺序继续Ban/Pick/角色分配/天赋/监管，完整录制；S13天赋与S14禁用是蒙太奇重排，不是跳步完成流程"
       ],
       "recording": {
         "resolution": "3840×2160优先；实际UI原生DPI，窗口按原比例",
         "fps": 60,
-        "recommendedRawSeconds": 120,
+        "recommendedRawSeconds": 210,
         "handlesSeconds": {
           "before": 3,
           "after": 5
         },
         "cursor": "后台需要；前台不需要"
       },
-      "postConditions": "禁止把输入即筛选或鼠标补齐说成自动；同母带可拆多镜",
+      "postConditions": "禁止把输入即筛选或鼠标补齐说成自动；同母带可拆多镜；开始前复核暂存全局记录，避免StartGuidance覆盖指定列表；每次下一步只推进一项规则。",
       "acquisition": {
         "primary": "UIA聚焦编辑框+真实键盘；选择通过UI统一业务服务",
         "sourcePaths": [
@@ -1182,8 +1220,8 @@
       "type": "操作录屏",
       "status": "capture_pending",
       "shotIds": [
-        "S11",
-        "S47"
+        "S13",
+        "S49"
       ],
       "windowOrPage": "TalentPage/TalentPicker",
       "initialState": "MAIN四求生已选；杂技大天赋未选",
@@ -1228,18 +1266,20 @@
       "shotIds": [
         "S01",
         "S04",
+        "S09",
         "S10",
-        "S11",
         "S12",
         "S13",
         "S14",
         "S15",
-        "S32",
-        "S33",
+        "S16",
+        "S17",
         "S34",
         "S35",
-        "S45",
-        "S49"
+        "S36",
+        "S37",
+        "S47",
+        "S51"
       ],
       "windowOrPage": "BpWindow、MapV2、Score窗口",
       "initialState": "MAIN-FULL；卡进入另从空位触发",
@@ -1291,8 +1331,6 @@
         "S06",
         "S07",
         "S08",
-        "S09",
-        "S10",
         "S11",
         "S12",
         "S13",
@@ -1309,21 +1347,23 @@
         "S24",
         "S25",
         "S26",
-        "S31",
-        "S35",
-        "S36",
+        "S27",
+        "S28",
+        "S33",
         "S37",
         "S38",
         "S39",
         "S40",
         "S41",
+        "S42",
         "S43",
-        "S44",
         "S45",
         "S46",
         "S47",
         "S48",
-        "S49"
+        "S49",
+        "S50",
+        "S51"
       ],
       "windowOrPage": "游戏源",
       "initialState": "与MAIN无关，SMART BO5下半",
@@ -1363,13 +1403,13 @@
       "type": "操作录屏/前台动画",
       "status": "capture_pending",
       "shotIds": [
-        "S16",
-        "S17",
         "S18",
         "S19",
         "S20",
         "S21",
-        "S22"
+        "S22",
+        "S23",
+        "S24"
       ],
       "windowOrPage": "播放器、SmartBP设置/后台、BP前台",
       "initialState": "SMART-PRE；源已选，Provider可用，自动应用显式开启",
@@ -1413,14 +1453,14 @@
       "type": "操作录屏",
       "status": "capture_pending",
       "shotIds": [
-        "S23",
-        "S24",
         "S25",
         "S26",
         "S27",
         "S28",
         "S29",
-        "S30"
+        "S30",
+        "S31",
+        "S32"
       ],
       "windowOrPage": "FrontedDesignerWindow",
       "initialState": "builtin复制为Promo-B；独立DESIGN-A预览",
@@ -1466,11 +1506,11 @@
       "type": "操作录屏/动画预览",
       "status": "capture_pending",
       "shotIds": [
-        "S27",
-        "S28",
         "S29",
         "S30",
-        "S31"
+        "S31",
+        "S32",
+        "S33"
       ],
       "windowOrPage": "行为编辑器/节点图",
       "initialState": "DESIGN-B；SurPick0原事件与ExitGraph保留",
@@ -1514,12 +1554,12 @@
       "type": "前台动画",
       "status": "capture_pending",
       "shotIds": [
-        "S31",
-        "S32",
         "S33",
         "S34",
         "S35",
-        "S49"
+        "S36",
+        "S37",
+        "S51"
       ],
       "windowOrPage": "Promo-B BpWindow",
       "initialState": "布局/行为已保存，MAIN恢复且Sur0空",
@@ -1560,11 +1600,11 @@
       "type": "操作录屏/前台输出",
       "status": "capture_pending",
       "shotIds": [
-        "S32",
-        "S33",
         "S34",
         "S35",
-        "S49"
+        "S36",
+        "S37",
+        "S51"
       ],
       "windowOrPage": "FrontManagePage包管理",
       "initialState": "builtin与Promo-B；隔离导入配置",
@@ -1608,11 +1648,11 @@
       "type": "操作录屏/前台",
       "status": "capture_pending",
       "shotIds": [
-        "S36",
-        "S37",
-        "S43",
-        "S44",
-        "S48"
+        "S38",
+        "S39",
+        "S45",
+        "S46",
+        "S50"
       ],
       "windowOrPage": "ScorePage/BpWindow当前局比分区域",
       "initialState": "MAIN G1 GR胜；G2上半空、下半未记",
@@ -1663,8 +1703,6 @@
         "S06",
         "S07",
         "S08",
-        "S09",
-        "S10",
         "S11",
         "S12",
         "S13",
@@ -1681,21 +1719,23 @@
         "S24",
         "S25",
         "S26",
-        "S31",
-        "S35",
-        "S36",
+        "S27",
+        "S28",
+        "S33",
         "S37",
         "S38",
         "S39",
         "S40",
         "S41",
+        "S42",
         "S43",
-        "S44",
         "S45",
         "S46",
         "S47",
         "S48",
-        "S49"
+        "S49",
+        "S50",
+        "S51"
       ],
       "windowOrPage": "无缩放图像窗口",
       "initialState": "1920×1080原截图；蜘蛛/医生/入殓师/佣兵/木偶师",
@@ -1731,8 +1771,8 @@
       "type": "操作录屏/前台",
       "status": "capture_pending",
       "shotIds": [
-        "S38",
-        "S39"
+        "S40",
+        "S41"
       ],
       "windowOrPage": "SmartBP赛后识别、GameDataWindow",
       "initialState": "POST-PRE角色匹配，数据空",
@@ -1777,9 +1817,9 @@
       "type": "操作录屏",
       "status": "capture_pending",
       "shotIds": [
-        "S40",
-        "S41",
-        "S42"
+        "S42",
+        "S43",
+        "S44"
       ],
       "windowOrPage": "PluginInstalledView/GameStopwatch",
       "initialState": "隔离配置预装内置插件并重启",
@@ -1822,7 +1862,7 @@
       "type": "社区目录/详情录屏",
       "status": "source_confirmed_capture_pending",
       "shotIds": [
-        "S42"
+        "S44"
       ],
       "windowOrPage": "PluginMarketBrowseView/详情",
       "initialState": "2026-12-09默认目录已读取：3DViewerIDV，paperwings，0.10.1，apiVersion 3.0.0.0；尚未安装或验证运行",
@@ -1869,8 +1909,8 @@
       "type": "操作录屏",
       "status": "capture_pending",
       "shotIds": [
-        "S43",
-        "S44"
+        "S45",
+        "S46"
       ],
       "windowOrPage": "SettingPage/ClassicBackendWindow",
       "initialState": "MAIN-SCORE已独立保存",
@@ -1915,10 +1955,10 @@
       "type": "后续Remotion元素",
       "status": "planned",
       "shotIds": [
-        "S16",
-        "S23",
-        "S38",
-        "S50"
+        "S18",
+        "S25",
+        "S40",
+        "S52"
       ],
       "windowOrPage": "16:9总画面",
       "initialState": "仅三处短标签和真实品牌尾板",
@@ -1946,6 +1986,57 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
+      }
+    },
+    {
+      "id": "A26",
+      "name": "对局引导启动与步骤响应（复用BP母带）",
+      "category": 2,
+      "type": "操作录屏/前台原生呼吸动画",
+      "status": "capture_pending",
+      "shotIds": [
+        "S09",
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "windowOrPage": "MainWindow上方对局引导控制/BP页面/BpWindow",
+      "initialState": "MAIN-MAP；Game2SecondHalf，智慧BP自动识别关闭；当前Ban/Pick空，指定全局4/1齐，旧暂存记录清理后复核",
+      "operations": [
+        "点击StartGameGuidanceButton，进入BanSur[0,1]并录60秒计时和后台高亮",
+        "选择先知/古董商→NextGuidanceStepButton→BanHun[0]，选跛脚羊",
+        "再次点击NextGuidanceStepButton→PickSur[0,1]，同步录计时、后台高亮和前台两个待选框呼吸",
+        "继续同一母带进行S11拼音检索与S12选人；无需另造演示赛事或额外游戏素材"
+      ],
+      "recording": {
+        "resolution": "3840×2160优先；后台和前台分别保持完整窗口，必要时同次同步记录",
+        "fps": 60,
+        "recommendedRawSeconds": 210,
+        "handlesSeconds": {
+          "before": 3,
+          "after": 5
+        },
+        "cursor": "后台需要；点下一步后离开控件，前台隐藏"
+      },
+      "postConditions": "复用A10/T-MANUAL-BP，不新增独立采集工具；记录首步与下一步的完整因果，250ms内部等待及实际计时/动画按原速；Ban阶段只拍真实后台高亮，呼吸动画只拍PickSur[0,1]；不声称引导自动识别游戏。",
+      "acquisition": {
+        "primary": "现有WPF引导按钮、业务服务与原生前台；UIA定位后真实鼠标点击",
+        "sourcePaths": [
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Services/GameGuidanceService.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Views/Windows/MainWindow.xaml",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Windows/MainWindowViewModel.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/FrontedBehaviors/BpWindow.behaviors.json"
+        ],
+        "feasibility": "已核对源码；未实机录制或验证UIA树"
+      },
+      "dependencyAssetIds": [
+        "A06",
+        "A10",
+        "A12"
+      ],
+      "userProvision": {
+        "required": false,
+        "description": "复用指定队伍、阵容和现有软件；无需额外提供。"
       }
     }
   ],
