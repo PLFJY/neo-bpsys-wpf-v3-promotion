@@ -164,3 +164,9 @@
 - POST在隔离profile中通过真实SmartBP UI选择WGC赛后截图源，点击“自动识别并填充赛后数据”，等待实际引擎完成。有效后台录屏`T-POST-RECORD-08-BASE.mkv`为1920×1080 H.264、16.017秒、961帧，完整解码、约60FPS；`.events.json`包含真实OCR结果与诊断。识别48行文本、构建5行数据；本轮名称/映射仍有错误，部分值为空，不声称准确写回ScoreV2。
 - GameDataWindow使用builtin布局。有效独立前台素材`T-POST-WGC-FRONT-OVER-SOURCE.mkv`为1440×810 FFV1/BGRA、3.317秒、199帧，完整解码并抽帧目视确认；能看到Game2下半、Wolves/Gr及实际猎人统计。它与RECORD-08后台不是同时录制，后期不可伪作逐帧同步。RECORD-08尝试对静态前台再做WGC录制时产出零帧，已停止并删除空视频；持续有效的前台录制仍需窗口保持重绘或在动态阶段捕获。
 - POST识别Scenario现在使用输出文件名推导takeId，避免事件日志中的编号与母带文件名不一致。隔离POST中的GameDataWindow已通过桥接命令隐藏；只枚举到后台管理窗口，没有留下前台窗口遮挡画面。
+
+## WGC静态窗口刷新、队伍演示与进程重启（2026-12-09）
+
+- 定位到单窗WGC在静态透明窗口停止提交新合成帧后会卡住的原因。采集器对目标HWND周期调用`RedrawWindow`并同步`DwmFlush`，只请求重新绘制现有UI，不改业务状态。静态builtin BP窗口实测`WGC-REFRESH-DWM-CHECK.mkv`为720×405 FFV1/BGRA、8.2秒、492帧、60FPS CFR；FFmpeg只报告4个重复帧，录制按时封口。集成到`Recording`后也以相同规格实测`WGC-REFRESH-60-CHECK.mkv`，后续T-TEAM-04无超时且前台文件封口。
+- `T-TEAM-04`真实UI连续母带完成Wolves与Gr JSON导入，主队色输入`#FF337FB9`，Wolves名单上/下场，并按规划操作Gr_mlx下场→Gr_Jin上场→Gr_mlx回场。事件日志确认业务快照，抽帧看到Wolves三名上场角色和Gr_mlx。后台1920×1080 H.264、51.6秒、3036帧、约58.8fps；builtin前台WGC原生720×405、FFV1/BGRA、51.534秒、3092帧、60FPS CFR，FFmpeg有225个重复帧。帧率接近但未完全达到60个独立帧/秒，A08仍标partial_capture。
+- 自动化工具增加`restart <PID> <exe> <dataRoot>`，仅重开带隔离标记且Core哈希匹配的capture runtime；自动关闭只会点击产品文本精确为“是否确认退出”的确认按钮，碰到别的对话框会停止。以真实MAIN进程执行launch PID 47400→restart PID 18324，确认旧进程退出且新PID有“后台管理”窗口；Profile保持`.capture/environments/MAIN`。补充`double-click`与坐标双击命令，普通click、拖拽、组合键和窗口位置命令在代码与实机记录中可用。

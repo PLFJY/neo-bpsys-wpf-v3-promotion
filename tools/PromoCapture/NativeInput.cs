@@ -31,6 +31,8 @@ internal static class NativeInput
     [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hwnd,out NativeRect rect);
     [DllImport("user32.dll")] private static extern bool SetWindowPos(IntPtr hwnd,IntPtr insertAfter,int x,int y,int width,int height,uint flags);
     [DllImport("user32.dll")] private static extern IntPtr WindowFromPoint(Point point);
+    [DllImport("user32.dll")] private static extern bool RedrawWindow(IntPtr hwnd,IntPtr updateRect,IntPtr updateRegion,uint flags);
+    [DllImport("dwmapi.dll")] private static extern int DwmFlush();
     [DllImport("user32.dll")] private static extern IntPtr GetAncestor(IntPtr hwnd,uint flags);
     [DllImport("user32.dll",EntryPoint="GetWindowLongPtrW")] private static extern IntPtr GetWindowLongPtr(IntPtr hwnd,int index);
     public static bool IsTopmost(IntPtr hwnd)=>(GetWindowLongPtr(hwnd,-20).ToInt64()&8)!=0;
@@ -100,6 +102,11 @@ internal static class NativeInput
         if(GetForegroundWindow()!=hwnd)throw new InvalidOperationException("Could not activate target window; input target was not acquired");
     }
     public static void Place(IntPtr hwnd, Rectangle bounds) { ShowWindow(hwnd,9);if (!MoveWindow(hwnd,bounds.X,bounds.Y,bounds.Width,bounds.Height,true)) throw new InvalidOperationException("MoveWindow failed"); }
+    public static void RefreshWindow(IntPtr hwnd)
+    {
+        RedrawWindow(hwnd,IntPtr.Zero,IntPtr.Zero,0x0001|0x0080|0x0100);
+        _=DwmFlush();
+    }
     public static Rectangle WindowBounds(IntPtr hwnd)
     {
         if(!GetWindowRect(hwnd,out var rect))throw new InvalidOperationException("GetWindowRect failed");

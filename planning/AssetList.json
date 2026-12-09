@@ -1079,7 +1079,7 @@
       "name": "队伍导入主题色上下场母带",
       "category": 2,
       "type": "操作录屏",
-      "status": "capture_pending",
+      "status": "partial_capture",
       "shotIds": [
         "S02",
         "S03",
@@ -1119,7 +1119,9 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
-      }
+      },
+      "captureEvidence": "captures/validation/T-TEAM-04-BASE.mkv; captures/validation/T-TEAM-04-FRONT.mkv",
+      "captureNote": "真实UI导入Wolves/Gr JSON、修改主队色值为#FF337FB9；Wolves三人上场/一人下场；Gr_mlx下场、Gr_Jin上场后恢复Gr_mlx。事件快照确认状态。后台1920×1080 H.264、51.6秒、3036帧、观察约58.8fps；builtin透明前台WGC 720×405 FFV1/BGRA、51.534秒、3092帧、60fps CFR（225重复帧）。画面已抽帧检查；剪辑前后台匹配以事件时间戳校准，后台轨有少量帧率差。"
     },
     {
       "id": "A09",

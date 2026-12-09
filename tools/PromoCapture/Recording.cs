@@ -16,6 +16,8 @@ internal sealed class Recording : IDisposable
     private readonly List<object> events=[];
     private readonly bool windowCapture;
     private readonly bool traceOnly;
+    private CancellationTokenSource? refreshCancellation;
+    private Task? refreshTask;
     private bool stopped;
     public Recording(string output,bool mouse=true,string encoder="h264_nvenc",string backend="ddagrab",long[]? windows=null,bool preserveAlpha=true,Rectangle? desktopCrop=null)
     {
@@ -63,6 +65,20 @@ internal sealed class Recording : IDisposable
         process=Process.Start(info) ?? throw new InvalidOperationException("FFmpeg did not start");
         logTask=Task.Run(async()=> { while(await process.StandardError.ReadLineAsync() is { } line) await log.WriteLineAsync(line); });
         Mark("recording-process-started");
+        if(windows is {Length:1})
+        {
+            var hwnd=new IntPtr(windows[0]);
+            refreshCancellation=new CancellationTokenSource();
+            var token=refreshCancellation.Token;
+            refreshTask=Task.Run(() =>
+            {
+                while(!token.IsCancellationRequested)
+                {
+                    NativeInput.RefreshWindow(hwnd);
+                }
+            },token);
+            Mark("wgc-window-refresh-started",new{hwnd=windows[0],cadence="DWM composition frames"});
+        }
         Thread.Sleep(1500);
         if(process.HasExited) { Dispose();throw new InvalidOperationException("FFmpeg exited early; inspect "+this.output+".ffmpeg.log"); }
     }
@@ -76,6 +92,12 @@ internal sealed class Recording : IDisposable
         {
             process.StandardInput.WriteLine("q");process.StandardInput.Flush();
             if(!process.WaitForExit(60000)) { process.Kill();process.WaitForExit(); }
+        }
+        if(refreshCancellation is not null)
+        {
+            refreshCancellation.Cancel();
+            try { refreshTask?.GetAwaiter().GetResult(); } catch(OperationCanceledException) { }
+            refreshCancellation.Dispose();
         }
         logTask.GetAwaiter().GetResult();log.Dispose();
         object capture=traceOnly?new{backend=(string?)null,nativeWindowSize=(bool?)null,mode="trace-only"}:new{backend=(string?)(windowCapture?"WGC":"desktop"),nativeWindowSize=(bool?)windowCapture,mode="video"};

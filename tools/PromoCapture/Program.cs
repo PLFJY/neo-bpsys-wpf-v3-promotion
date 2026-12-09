@@ -21,7 +21,7 @@ internal static class Program
         try
         {
             NativeInput.EnablePhysicalPixels();
-            if (args.Length == 0) throw new ArgumentException("Commands: environment | launch <exe> <dataRoot> | inspect <pid> | close <pid>");
+            if (args.Length == 0) throw new ArgumentException("Commands: environment | launch <exe> <dataRoot> | restart <pid> <exe> <dataRoot> | inspect <pid> | close <pid>");
             switch (args[0])
             {
                 case "environment":
@@ -30,24 +30,7 @@ internal static class Program
                 case "launch":
                     var exe = Path.GetFullPath(args[1]);
                     var root = Path.GetFullPath(args[2]);
-                    if (!File.Exists(exe)) throw new FileNotFoundException("Capture build missing", exe);
-                    if (!File.Exists(Path.Combine(Path.GetDirectoryName(exe)!, "neo-bpsys-wpf.Core.dll"))) throw new InvalidOperationException("Not a software runtime directory");
-                    var marker = JsonDocument.Parse(File.ReadAllText(Path.Combine(Path.GetDirectoryName(exe)!, "promo-runtime.json"))).RootElement;
-                    var coreHash = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(Path.GetDirectoryName(exe)!, "neo-bpsys-wpf.Core.dll"))));
-                    if (!marker.GetProperty("isolatedPaths").GetBoolean() || coreHash != marker.GetProperty("coreSha256").GetString()) throw new InvalidOperationException("Capture runtime identity/hash mismatch; rebuild isolation overlay");
-                    Directory.CreateDirectory(root);
-                    if(File.Exists(Path.Combine(Path.GetDirectoryName(exe)!,"Plugins","promo.capture.bridge","PromoBridge.dll")))
-                    {
-                        var statusPath=Path.Combine(root,"AppData","PluginStatus.json");Directory.CreateDirectory(Path.GetDirectoryName(statusPath)!);
-                        var status=File.Exists(statusPath)?System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(statusPath))!:new System.Text.Json.Nodes.JsonObject();
-                        status["PluginEnabledStatus"]??=new System.Text.Json.Nodes.JsonObject();
-                        status["PluginEnabledStatus"]!["promo.capture.bridge"]=true;
-                        File.WriteAllText(statusPath,status.ToJsonString());
-                    }
-                    var info = new ProcessStartInfo(exe) { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(exe)! };
-                    info.Environment["NEO_PROMO_DATA_ROOT"] = root;
-                    var proc = Process.Start(info) ?? throw new InvalidOperationException("Launch returned no process");
-                    Print(new { proc.Id, exe, dataRoot = root });
+                    Print(StartIsolated(exe,root));
                     break;
                 case "inspect":
                     using (var automation = new UIA3Automation())
@@ -197,7 +180,7 @@ internal static class Program
                         var target = WaitElement(window,args[2],args[3]);
                         var bounds=target.BoundingRectangle;
                         if(bounds.Width<=0 || bounds.Height<=0 || target.IsOffscreen) throw new InvalidOperationException("Target is not visible");
-                        NativeInput.Click(new Point(bounds.Left+bounds.Width/2,bounds.Top+bounds.Height/2));
+                        NativeInput.Click(new Point(bounds.Left+bounds.Width/2,bounds.Top+bounds.Height/2),twice:args.Length>4&&args[4]=="double");
                     }
                     break;
                 case "click-window":
@@ -208,7 +191,7 @@ internal static class Program
                         var target=WaitElement(targetWindow,args[3],args[4]);
                         var bounds=target.BoundingRectangle;
                         if(bounds.Width<=0 || bounds.Height<=0 || target.IsOffscreen)throw new InvalidOperationException("Target is not visible");
-                        NativeInput.Click(new Point(bounds.Left+bounds.Width/2,bounds.Top+bounds.Height/2));
+                        NativeInput.Click(new Point(bounds.Left+bounds.Width/2,bounds.Top+bounds.Height/2),twice:args.Length>5&&args[5]=="double");
                     }
                     break;
                 case "invoke-window":
@@ -273,6 +256,7 @@ internal static class Program
                     break;
                 case "pointer": NativeInput.Move(new Point(int.Parse(args[1]),int.Parse(args[2])),int.Parse(args[3]),args.Length>4?args[4]:"smooth"); break;
                 case "click-point": NativeInput.Click(new Point(int.Parse(args[1]),int.Parse(args[2]))); break;
+                case "double-click-point": NativeInput.Click(new Point(int.Parse(args[1]),int.Parse(args[2])),twice:true); break;
                 case "drag":
                     NativeInput.Drag(args.Skip(2).Select(x=>x.Split(',')).Select(x=>new Point(int.Parse(x[0]),int.Parse(x[1]))).ToArray(),int.Parse(args[1]));
                     break;
@@ -330,15 +314,78 @@ internal static class Program
                     }
                     break;
                 case "close":
-                    var closing = Process.GetProcessById(int.Parse(args[1]));
-                    if (!closing.CloseMainWindow()) throw new InvalidOperationException("Process has no closeable main window");
-                    if (!closing.WaitForExit(10000)) throw new TimeoutException("Software is still running; inspect any save dialog before retrying");
+                    CloseSoftware(int.Parse(args[1]));
+                    break;
+                case "restart":
+                    var restartPid=int.Parse(args[1]);
+                    var restartExe=Path.GetFullPath(args[2]);
+                    var restartRoot=Path.GetFullPath(args[3]);
+                    CloseSoftware(restartPid);
+                    Print(StartIsolated(restartExe,restartRoot));
                     break;
                 default: throw new ArgumentException("Unknown command: " + args[0]);
             }
             return 0;
         }
         catch (Exception error) { Console.Error.WriteLine(error); return 1; }
+    }
+
+    private static object StartIsolated(string exe,string root)
+    {
+        if (!File.Exists(exe)) throw new FileNotFoundException("Capture build missing", exe);
+        var runtimeDirectory=Path.GetDirectoryName(exe)!;
+        var corePath=Path.Combine(runtimeDirectory,"neo-bpsys-wpf.Core.dll");
+        if (!File.Exists(corePath)) throw new InvalidOperationException("Not a software runtime directory");
+        using var marker=JsonDocument.Parse(File.ReadAllText(Path.Combine(runtimeDirectory,"promo-runtime.json")));
+        var coreHash=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(corePath)));
+        if (!marker.RootElement.GetProperty("isolatedPaths").GetBoolean() || coreHash != marker.RootElement.GetProperty("coreSha256").GetString())
+            throw new InvalidOperationException("Capture runtime identity/hash mismatch; rebuild isolation overlay");
+        Directory.CreateDirectory(root);
+        if(File.Exists(Path.Combine(runtimeDirectory,"Plugins","promo.capture.bridge","PromoBridge.dll")))
+        {
+            var statusPath=Path.Combine(root,"AppData","PluginStatus.json");
+            Directory.CreateDirectory(Path.GetDirectoryName(statusPath)!);
+            var status=File.Exists(statusPath)?System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(statusPath))!:new System.Text.Json.Nodes.JsonObject();
+            status["PluginEnabledStatus"]??=new System.Text.Json.Nodes.JsonObject();
+            status["PluginEnabledStatus"]!["promo.capture.bridge"]=true;
+            File.WriteAllText(statusPath,status.ToJsonString());
+        }
+        var info=new ProcessStartInfo(exe){UseShellExecute=false,WorkingDirectory=runtimeDirectory};
+        info.Environment["NEO_PROMO_DATA_ROOT"]=root;
+        var process=Process.Start(info)??throw new InvalidOperationException("Launch returned no process");
+        return new{process.Id,exe,dataRoot=root};
+    }
+
+    private static void CloseSoftware(int pid)
+    {
+        using var process=Process.GetProcessById(pid);
+        if(!process.CloseMainWindow())
+        {
+            if(process.HasExited)return;
+            throw new InvalidOperationException("Process has no closeable main window");
+        }
+        var clock=Stopwatch.StartNew();
+        var confirmed=false;
+        while(!process.HasExited&&clock.ElapsedMilliseconds<15000)
+        {
+            var prompt=NativeInput.Windows(pid).FirstOrDefault(window=>window.Title is "Warning" or "警告");
+            if(prompt is not null)
+            {
+                using var automation=new UIA3Automation();
+                var dialog=automation.FromHandle(new IntPtr(prompt.Handle));
+                if(!dialog.Name.Contains("是否确认退出",StringComparison.Ordinal))
+                    throw new InvalidOperationException("Refusing to answer an unrelated modal while closing: "+dialog.Name);
+                if(!confirmed)
+                {
+                    var button=dialog.FindAllDescendants(cf=>cf.ByName("确认").And(cf.ByControlType(FlaUI.Core.Definitions.ControlType.Button))).Single();
+                    var bounds=button.BoundingRectangle;
+                    NativeInput.Click(new Point(bounds.Left+bounds.Width/2,bounds.Top+bounds.Height/2),120,80,120);
+                    confirmed=true;
+                }
+            }
+            if(process.WaitForExit(100))break;
+        }
+        if(!process.HasExited)throw new TimeoutException("Software is still running; inspect any remaining save dialog before retrying");
     }
 
     private static object Inspect(AutomationElement element, int depth)

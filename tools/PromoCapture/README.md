@@ -19,11 +19,12 @@ dotnet run --project tools/PromoCapture -- launch .capture/runtime/neo-bpsys-wpf
 ```powershell
 dotnet run --project tools/PromoCapture -- inspect <PID>
 dotnet run --project tools/PromoCapture -- close <PID>
+dotnet run --project tools/PromoCapture -- restart <PID> .capture/runtime/neo-bpsys-wpf.exe .capture/environments/MAIN
 ```
 
-`inspect` 输出实际 UIA3 控件树、AutomationId、名称和屏幕坐标；不要从 XAML 名字猜定位。`close` 只请求正常关闭；出现保存对话框时报告超时，不强制结束进程。
+`inspect` 输出实际 UIA3 控件树、AutomationId、名称和屏幕坐标；不要从 XAML 名字猜定位。`launch`会校验采集runtime隔离标记和Core哈希；`restart`先正常关闭旧进程，再用同一隔离数据根重开。`close`和`restart`只会自动确认产品明确标为“是否确认退出”的对话框；遇到其他保存或模态对话框会报告并停止，不强制杀进程。
 
-`click <PID> id|button|content|name <value>` 采用精确查找。`button` 避免同名Button/Text歧义；`content`用于导航条内无独立AutomationId的文字。重复匹配会拒绝点击。`pointer X Y durationMs [smooth|linear|easeInOutCubic]`、`drag durationMs X,Y X,Y [...]`、`key <virtual-key> [...]`、`text <literal>` 和 `scroll <delta>` 是底层操作；使用前必须确认目标窗口及焦点，尚未封装为正式Scenario。
+`click <PID> id|button|content|name <value> [double]` 采用精确查找；`click-window <PID> <HWND> <selector> <value> [double]`用于多窗口应用；`button` 避免同名Button/Text歧义，`content`用于导航条内无独立AutomationId的文字，重复匹配会拒绝点击。`pointer X Y durationMs [smooth|linear|easeInOutCubic]`、`click-point X Y`、`double-click-point X Y`、`drag durationMs X,Y X,Y [...]`、`key <virtual-key> [...]`、`text <literal>` 和 `scroll <delta>`提供物理鼠标与键盘操作。窗口可用`place`/`place-window`调整；`activate-window`激活指定HWND。
 
 ## 录制链路开发验证
 
@@ -34,7 +35,7 @@ dotnet run --project tools/PromoCapture -- screenshot <PID> captures/screenshots
 
 `capture-check`用于不透明界面的桌面链路验证，会激活目标并占满1920×1080桌面。它使用DXGI桌面抓取，适合队伍管理、设计器等不透明窗口；不要拿它抓透明前台，因为透明区会透出桌面上的其他窗口。
 
-`capture-window`和带目标HWND的Scenario走FFmpeg `gfxcapture` / Windows Graphics Capture（WGC），单独捕获窗口并以FFV1/BGRA保留Alpha。透明前台必须用窗口WGC采集；DXGI桌面抓取会把透明区域与其背后的窗口合成，所以背景可能意外透出。录屏写出MKV、FFmpeg日志和动作时间戳；文件已存在时拒绝覆盖。
+`capture-window`和带目标HWND的Scenario走FFmpeg `gfxcapture` / Windows Graphics Capture（WGC），单独捕获窗口并以FFV1/BGRA保留Alpha。透明前台必须用窗口WGC采集；DXGI桌面抓取会把透明区域与其背后的窗口合成，所以背景可能意外透出。WGC录制期间采集器请求窗口重绘并等待DWM合成帧，避免静态透明窗口停止通知新帧；录屏写出MKV、FFmpeg日志和动作时间戳，文件已存在时拒绝覆盖。
 
 智慧BP自动识别采用真实比赛录像，通过PromoCapture启动独立的无边框WPF视频源窗口；视频按原生1920×1080尺寸播放，SmartBP用WGC选择该窗口作为游戏画面来源。后台与透明前台另存为对齐时间的WGC图层，不做DXGI桌面合成。命令形式：
 
@@ -53,11 +54,12 @@ dotnet run --project tools/PromoCapture -- scenario T-SMART <PID> .capture/envir
 ## 当前Scenario与媒体核对
 
 ```powershell
-dotnet run --project tools/PromoCapture -- scenario T-TEAM <PID> . captures/validation/T-TEAM-02.mkv
-pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-TEAM-02.mkv
+dotnet run --project tools/PromoCapture -- scenario T-TEAM <PID> . captures/validation/T-TEAM-XX
+pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-TEAM-XX-BASE.mkv
+pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-TEAM-XX-FRONT.mkv
 ```
 
-从宣传片仓库根目录执行。T-TEAM实际操作中文界面中的队伍页、两个导入按钮及文件框，录前3秒、录后5秒，等待队名值确认。文件已存在时拒绝覆盖。当前默认采用FFmpeg内置ddagrab/DXGI + NVENC，尚未改动OBS配置。
+从宣传片仓库根目录执行。T-TEAM实际操作中文界面中的队伍页、两个导入按钮及文件框，导入Wolves和Gr，应用主题色，并真实切换Wolves上场名单及Gr监管者上/下场。操作状态以业务快照核验。BASE为DXGI桌面参考，FRONT为独立WGC/BGRA窗口轨；录像结束前会请求目标窗口重绘并同步DWM合成，避免静止透明窗口不再产帧导致录制超时。文件已存在时拒绝覆盖。当前默认采用FFmpeg内置ddagrab/DXGI + NVENC，尚未改动OBS配置。
 
 `windows <PID>`列出可见Win32窗口；`inspect-window <PID> <HWND>`读取指定窗口UIA；`open-file <PID> <path>`仅完成已存在且属于该进程的文件框。`prepare-roster <PID>`通过真实UI上场本片指定选手。`select-progress`已改为真实点击展开后的列表项。
 

@@ -239,7 +239,7 @@ BP角色禁选自动识别、显式自动应用；引导追赶可选。地图、
 ### A08 · 队伍导入主题色上下场母带
 
 - 镜头：S02, S03, S04, S05。
-- 类型/状态：操作录屏 / capture_pending。
+- 类型/状态：操作录屏/透明前台 / partial_capture。
 - 页面/窗口：TeamInfoPage与前台。
 - 初态：MAIN-EMPTY；Gr文件及本地图片已准备
 - 操作：一次连续拍Wolves和Gr导入；主题色中性→原色；Gr_mlx下场→Gr_Jin上场→恢复Gr_mlx；保留真实名单和前台变化。
@@ -248,6 +248,7 @@ BP角色禁选自动识别、显式自动应用；引导追赶可选。地图、
 - 独立窗口/后期：色盘真实拖动；有防抖提交，不承诺无延迟；不改用户数据
 - 获取：标准UIA定位+鼠标/键盘。
 - 现有来源：[TeamInfoViewModel.cs](../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Pages/TeamInfoViewModel.cs)
+- 实机证据：`captures/validation/T-TEAM-04-BASE.mkv` / `T-TEAM-04-FRONT.mkv`。真实导入Wolves与Gr JSON、输入主题色、执行Wolves名单上下场及Gr_mlx下→Gr_Jin上→恢复Gr_mlx；事件快照确认最终阵容。后台1920×1080、51.6秒、3036帧，观察约58.8fps；builtin透明前台WGC原生720×405、51.534秒、3092帧、60fps CFR，含225重复帧。画面抽帧可见Wolves队色和三名上场选手、Gr_mlx回场。帧率接近目标但仍需剪辑插帧/必要时重录，状态保留partial_capture。
 - 依赖：A05, A06。
 - 用户提供：无需用户额外提供。
 

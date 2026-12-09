@@ -63,6 +63,10 @@ internal static class TeamScenario
         foreach(var member in WolvesSurvivors)SetField(member,true);
         SetField("Gr_mlx",true);
         SetField("Wolves_DKing",false);
+        SetField("Gr_mlx",false);
+        SetField("Gr_Jin",true);
+        SetField("Gr_Jin",false);
+        SetField("Gr_mlx",true);
         using(var fields=JsonDocument.Parse(BridgeClient.Call(contextRoot,"snapshot")))
         {
             var result=fields.RootElement.GetProperty("result");
