@@ -95,8 +95,17 @@ internal sealed class BridgeWorker(ISharedDataService shared,IGameGuidanceServic
                 return new{prepared="MAIN-FULL with demo talents"};
             case "prepare-smartbp":
                 await MainPreparation.Prepare("MAIN-PRE",shared,guidance,selection,score);
+                var sourceSurvivorIds=new[]{"IHiganbanal","夜风之缚","磁兮小狗","叶落摘星"};
+                for(var i=0;i<sourceSurvivorIds.Length;i++)
+                {
+                    shared.HomeTeam.SurMemberList[i].GameId=sourceSurvivorIds[i];
+                    if(shared.CurrentGame.SurPlayerList[i].Member is { } member)member.GameId=sourceSurvivorIds[i];
+                }
+                var sourceHunter=shared.AwayTeam.HunMemberList.Single(member=>member.Name=="Gr_mlx");
+                sourceHunter.GameId="导播PLFJY";
+                if(shared.CurrentGame.HunPlayer.Member is { } hunterMember)hunterMember.GameId=sourceHunter.GameId;
                 shared.IsBo3Mode=false;
-                return new{prepared="SMART-PRE",format="BO5",progress=shared.CurrentGame.GameProgress.ToString(),home=shared.HomeTeam.Name,away=shared.AwayTeam.Name};
+                return new{prepared="SMART-PRE",format="BO5",progress=shared.CurrentGame.GameProgress.ToString(),home=shared.HomeTeam.Name,away=shared.AwayTeam.Name,sourcePlayerIds=sourceSurvivorIds.Append(sourceHunter.GameId).ToArray()};
             case "ui":
                 return Application.Current.Windows.Cast<Window>().Select(w=>new {title=w.Title,controls=Descendants(w).OfType<ComboBox>().Select(c=>new {c.Name,c.Text,selectedItem=Describe(c.SelectedItem),selectedValue=Describe(c.SelectedValue),dataContext=c.DataContext?.GetType().FullName,vmSelected=Describe(c.DataContext?.GetType().GetProperty("SelectedChara")?.GetValue(c.DataContext))}).ToArray()}).ToArray();
             case "windows":return Application.Current.Windows.Cast<Window>().Select(w=>new {w.Title,w.IsVisible,w.Visibility,w.Opacity,w.IsEnabled,w.WindowState,w.Left,w.Top,w.ActualWidth,w.ActualHeight}).ToArray();

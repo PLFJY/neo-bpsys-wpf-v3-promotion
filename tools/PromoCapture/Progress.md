@@ -241,3 +241,11 @@
 - SmartBP场景`SmartBpVideoScenario`新增独立`-GAME.mkv` WGC HWND输出，使真实输入游戏源与后台、builtin透明前台分别留轨，三轨都有独立首帧、events、cursor。`T-SMART-WGC-12`从用户真实录像100秒偏移开始播放80秒。GAME 1920×1080 H.264、158.117秒/8235帧/52.082FPS；BACKEND原生1010×800 FFV1/BGRA、157.384秒/8706帧/55.317FPS；FRONT原生1440×810 FFV1/BGRA、152.467秒/8218帧/53.900FPS，三轨完整解码。GAME文件媒体时间71.824秒标记实际放行播放；源时间100–180秒，先等待识别准备，故游戏媒体与源视频时间按`.source.json.state`/events映射。三轨均`cursorIncluded=false`，每轨有约54–60Hz样本和34个输入动作。抽帧确认真实游戏Ban/Pick与前台内容变化，无系统/Codex鼠标和调试覆盖。
 - SmartBP最终真实状态是Game2SecondHalf、`DistributeChara`、step 7；自动识别推进到角色分配，但角色应用为心理学家重复、守墓人和机械师，猎手仍未识别，玩家/角色映射与指定宣传阵容不同。故A14仍是`partial_capture`，S20–S22标部分可用、保持镜头级入出点待逐帧复核；源视频210–230秒的猎手确认段未被本take覆盖，S23/S24仍计划中。不得称为完整赛事无误识别，也不把预设状态当成识别结果。
 - 三轨WGC实测动态帧数约52–57FPS，低于成片60FPS目标；保持原始时间戳，不做插帧或CFR重复帧伪装。不得将容器声明`60/1`写作60个独立新帧/秒。代表性操作、引导、前台、动画、SmartBP、POST素材均已抽帧检查，更新了根`README.md`、工具`README.md`、AssetList、ShotList和Storyboard。所有本地媒体、截图及Probe输出仍被Git忽略。
+
+## SmartBP后段三轨WGC复采（2026-12-10）
+
+- 按审核意见，宣传片采集统一使用WGC：软件窗口使用`gfxcapture=hwnd`，需要窗口尚未创建或保留桌面上下文时使用`gfxcapture=monitor_idx=0`。素材仍按应用窗口自己的原生宽高比例保存；1920×1080仅为最后合成画布。普通窗口采集效果对应OBS的单窗口捕获，不会把其它桌面窗口录入；独立Popup若未被目标HWND包含，需用独立WGC窗口或WGC显示器补拍。启动Splash先录WGC显示器，再启动真实进程，未虚构启动动画。
+- 新增真实源区间复采`T-SMART-WGC-13`：GAME 1920×1080 H.264，236.650秒/11771帧/49.740FPS；BACKEND 1010×800 FFV1/BGRA，236.550秒/13016帧/55.024FPS；FRONT 1440×810 FFV1/BGRA，233.017秒/12045帧/51.692FPS。三路独立WGC HWND、各自首帧媒体零点、events/cursor侧车，完整解码并抽帧。识别确实推进到Game2SecondHalf/PickHunTalent并输出厂长；求生者仍重复心理学家、漏排记者，不能用作目标阵容正式素材。
+- 新增早段和显式身份诊断`T-SMART-WGC-16`：GAME 1920×1080 H.264，257.317秒/12034帧/46.767FPS；BACKEND 1010×800 FFV1/BGRA，257.234秒/13801帧/53.652FPS；FRONT 1440×810 FFV1/BGRA，253.850秒/12557帧/49.466FPS。试录在PromoCapture隔离演示夹具给样例选手配置源视频身份ID，未修改主程序；重录后仍有角色重复及猎手映射问题，因此该take仅为诊断，身份假设已随Sidecar/业务状态快照保留。
+- `T-SMART-WGC-14/15`为更早区间尝试，保留诊断；15的FRONT长文件探测被主动终止，不作为完整解码素材。已有WGC录制均关闭系统鼠标绘制，抽帧未见系统鼠标、Codex Computer Use光标、点击提示或调试标记；游戏源画面本身已有内容不做修饰。真实操作轨迹在各自`.cursor.json`，业务触发记录在`.events.json`。
+- ShotList/Storyboard将S19–S24的来源更新至新take，但SmartBP镜头精确剪辑入出点仍标为待逐帧挑选。A14依然`partial_capture`；没有将T13/16当成完整目标阵容或整场识别素材。动态帧率实测46.8–55.0FPS，低于60FPS目标，保留VFR原始时戳，不插帧、不补重复帧。已同步根README、工具README、AssetList与结构化ShotList；媒体仍在Git忽略目录。

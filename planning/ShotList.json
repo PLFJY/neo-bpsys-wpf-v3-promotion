@@ -25,13 +25,13 @@
     },
     "revision": "Phase 2.1 WGC capture validation",
     "shotCount": 52,
-    "reviewChanges": "Updated validated guidance, animation, startup and postgame takes; records use WGC-first-frame media timestamps and real recognition output."
+    "reviewChanges": "Added SmartBP WGC takes 13–16 with per-track first-frame clocks and cursor sidecars. Role mapping remains wrong; no full-lineup claim. New takes are diagnostic/partial and do not replace the formal timeline."
   },
   "conventions": {
     "frameIntervals": "[startFrame,endFrameExclusive)，帧为最终权威；秒字段为可读近似",
     "paths": "相对planning目录",
     "musicSource": "所有sourceIn/out指原曲，不能当录屏源入出点",
-    "captureSource": "Capture ranges are exact only where the relevant WGC event or cursor sidecar is verified; otherwise remain null pending frame review. Each HWND track has its own WGC first-frame time origin.",
+    "captureSource": "Capture ranges are WGC media seconds based on each track first frame and playback release event; shot-specific exact in/out remains null until frame review.",
     "stateDefinitions": "AssetList.json.stateDefinitions",
     "assetDefinitions": "AssetList.json.assets",
     "rate": "原生动画和关键操作1倍速",
@@ -2331,9 +2331,9 @@
         "A13",
         "A14"
       ],
-      "takeId": "T-SMART-WGC-12",
+      "takeId": "T-SMART-WGC-16",
       "takeIds": [
-        "T-SMART-WGC-12"
+        "T-SMART-WGC-16"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
@@ -2345,8 +2345,8 @@
       "captureStatus": "captured_partial_review",
       "captureTrackRangesSeconds": {
         "GAME": [
-          71.824,
-          90.0
+          74.649,
+          114.649
         ]
       }
     },
@@ -2379,9 +2379,9 @@
         "A01",
         "A14"
       ],
-      "takeId": "T-SMART-WGC-12",
+      "takeId": "T-SMART-WGC-16",
       "takeIds": [
-        "T-SMART-WGC-12"
+        "T-SMART-WGC-16"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
@@ -2389,8 +2389,8 @@
       "captureStatus": "captured_partial_review",
       "captureTrackRangesSeconds": {
         "BACKEND": [
-          63.795,
-          152.075
+          73.206,
+          253.206
         ]
       }
     },
@@ -2424,9 +2424,9 @@
         "A13",
         "A14"
       ],
-      "takeId": "T-SMART-WGC-12",
+      "takeId": "T-SMART-WGC-16",
       "takeIds": [
-        "T-SMART-WGC-12"
+        "T-SMART-WGC-16"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
@@ -2438,8 +2438,8 @@
       "captureStatus": "captured_partial_review",
       "captureTrackRangesSeconds": {
         "GAME": [
-          71.824,
-          152.075
+          104.649,
+          199.649
         ]
       }
     },
@@ -2472,9 +2472,9 @@
         "A01",
         "A14"
       ],
-      "takeId": "T-SMART-WGC-12",
+      "takeId": "T-SMART-WGC-16",
       "takeIds": [
-        "T-SMART-WGC-12"
+        "T-SMART-WGC-16"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
@@ -2482,8 +2482,8 @@
       "captureStatus": "captured_partial_review",
       "captureTrackRangesSeconds": {
         "FRONT": [
-          71.824,
-          152.075
+          71.557,
+          251.557
         ]
       }
     },
@@ -2517,8 +2517,10 @@
         "A13",
         "A14"
       ],
-      "takeId": null,
-      "takeIds": [],
+      "takeId": "T-SMART-WGC-13",
+      "takeIds": [
+        "T-SMART-WGC-13"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
@@ -2526,8 +2528,13 @@
         210,
         230
       ],
-      "captureStatus": "planned",
-      "captureTrackRangesSeconds": null
+      "captureStatus": "captured_partial_review",
+      "captureTrackRangesSeconds": {
+        "GAME": [
+          193.97,
+          213.97
+        ]
+      }
     },
     {
       "id": "S24",
@@ -2558,13 +2565,20 @@
         "A01",
         "A14"
       ],
-      "takeId": null,
-      "takeIds": [],
+      "takeId": "T-SMART-WGC-13",
+      "takeIds": [
+        "T-SMART-WGC-13"
+      ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureStatus": "planned",
-      "captureTrackRangesSeconds": null
+      "captureStatus": "captured_partial_review",
+      "captureTrackRangesSeconds": {
+        "FRONT": [
+          190.87,
+          210.87
+        ]
+      }
     },
     {
       "id": "S25",

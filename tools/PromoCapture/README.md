@@ -51,7 +51,7 @@ dotnet run --project tools/PromoCapture -- bridge .capture/environments/SMART lo
 dotnet run --project tools/PromoCapture -- scenario T-SMART <PID> .capture/environments/SMART <game-video.mp4> <source-offset-seconds> <duration-seconds> captures/validation/T-SMART-WGC-XX
 ```
 
-它会真实点击智慧BP的WGC方式、选取虚拟视频源、开启自动应用与调试日志并确认识别流程。视频源先停在指定起始时间，等WGC输入捕获和全流程识别都确认启动后才播放，避免页面准备时间消耗比赛素材。输出为`-GAME.mkv`（WGC独立捕获1920×1080真实输入）、`-BACKEND.mkv`（后台原生1010×800）和`-FRONT.mkv`（builtin透明赛事前台原生1440×810、BGRA）；三窗各输出`.events.json`与`.cursor.json`，独立首帧UTC/单调时钟用来对齐。`T-SMART-WGC-12`从真实录像100秒处播放80秒：GAME 1920×1080、158.117秒/8235帧/52.082FPS；BACKEND 1010×800、157.384秒/8706帧/55.317FPS；FRONT 1440×810 FFV1/BGRA、152.467秒/8218帧/53.900FPS，三轨完整解码。识别真实推进BO5第2局下半至`DistributeChara`，前台出现识别到的角色状态。选手名未完整关联且角色/禁选来自录像中的真实局面，与宣传片指定阵容不完全相同，故仍仅作部分可用的SmartBP链路验证，不作为目标阵容母带。动态捕获帧率低于60，不插帧掩盖。不得用预设角色状态伪装识别结果。完整采集状态见`Progress.md`与`planning/AssetList.md`。
+它会真实点击智慧BP的WGC方式、选取虚拟视频源、开启自动应用与调试日志并确认识别流程。视频源先停在指定起始时间，等WGC输入捕获和全流程识别都确认启动后才播放。输出为`-GAME.mkv`（WGC独立捕获1920×1080真实输入）、`-BACKEND.mkv`（后台原生1010×800）和`-FRONT.mkv`（builtin透明赛事前台原生1440×810、BGRA）；三窗各输出`.events.json`与`.cursor.json`，独立首帧UTC/单调时钟用来对齐。最新链路候选`T-SMART-WGC-13`覆盖真实录像100–250秒，GAME 1920×1080/236.650秒/11771帧/49.740FPS，BACKEND 1010×800/236.550秒/13016帧/55.024FPS，FRONT 1440×810 FFV1/BGRA/233.017秒/12045帧/51.692FPS，三轨全片解码。自动引导推进至Game2SecondHalf/PickHunTalent并识别厂长，但应用阵容仍有心理学家重复、记者未正确入位。更早起录和显式GameId映射诊断`T-SMART-WGC-16`仍有错位。两者都只验证部分SmartBP链路，不作为指定阵容或无误识别母带；不插帧掩盖动态帧率，也不预填状态。具体结果见`Progress.md`和`planning/AssetList.md`。
 
 演示与采集中的所有赛事BPUI输出均使用内置builtin布局。工作区提供的社区示例BPUI不激活、不录制、不用于署名镜头；包管理镜头如需演示导入导出，只使用从builtin派生的隔离包，并在赛事输出录制前恢复及核验builtin。
 

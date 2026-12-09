@@ -1469,11 +1469,11 @@
       },
       "postConditions": "GameId逐一复核；历史全局未知不编造；自动跟随是否能通过完整流程须实测，失败不叠假状态；允许关闭引导追赶展示BP识别主能力；核对录像“亡灵”与本地“博士”的名称解析差异，不改产品代码。",
       "acquisition": {
-        "primary": "PromoCapture WPF源窗口通过WGC输入SmartBP并同时独立WGC录制GAME；后台与builtin赛事前台分别录制WGC HWND，均带首帧时间及独立光标侧车。",
+        "primary": "PromoCapture WPF源窗口通过WGC输入SmartBP，同时独立WGC录制真实GAME、后台与builtin透明赛事前台；每轨带首帧时间、events和cursor侧车。",
         "sourcePaths": [
           "../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/Recognition/SmartBpDetectedOperationApplier.cs"
         ],
-        "feasibility": "T-SMART-WGC-12三路均完成实机采集、全片解码和抽帧检查。源录像偏移100–180秒的识别实际到Game2SecondHalf/DistributeChara step7；输出前台出现心理学家×2、守墓人、机械师；角色及玩家映射仍不完整，猎手未识别，目标名单不相同。WGC动态采集实测约52.1–55.3fps，不作60个独立帧/秒宣称。剩余全视频388.95秒覆盖和角色匹配仍需后续评估。"
+        "feasibility": "T-SMART-WGC-13（源100–250秒）全片解码/抽帧通过，识别从BanSur推进至PickHunTalent，监管者识别为厂长；四个求生者角色中心理学家重复、记者未正确入位。T-SMART-WGC-16（源50–230秒）验证更早阶段启动并补入可见GameId，但终态仍有重复角色，自动引导推进到PickHun；GameId映射尝试未解决错位。所有素材均为独立WGC三轨且cursorIncluded=false；约46.8–55.0fps，未达到60个独立帧/秒，不作完整无误识别宣传。"
       },
       "dependencyAssetIds": [
         "A06",
@@ -1483,9 +1483,9 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "captureEvidence": "captures/validation/T-SMART-WGC-12-GAME.mkv; captures/validation/T-SMART-WGC-12-BACKEND.mkv; captures/validation/T-SMART-WGC-12-FRONT.mkv; captures/validation/T-SMART-WGC-12-GAME.mkv.events.json; captures/validation/T-SMART-WGC-12-GAME.cursor.json; captures/validation/T-SMART-WGC-12-BACKEND.mkv.events.json; captures/validation/T-SMART-WGC-12-BACKEND.cursor.json; captures/validation/T-SMART-WGC-12-FRONT.mkv.events.json; captures/validation/T-SMART-WGC-12-FRONT.cursor.json",
-      "captureNote": "当前三轨WGC实录，GAME、BACKEND、FRONT均完整解码并抽帧。GAME 1920×1080 H.264，158.117秒/8235帧/52.082fps；后台原生1010×800 FFV1/BGRA，157.384秒/8706帧/55.317fps；builtin前台原生1440×810 FFV1/BGRA，152.467秒/8218帧/53.900fps。三窗独立WGC首帧、events与cursor；每轨视频cursorIncluded=false，侧车各有约54–60Hz采样和34动作。真实视频从偏移100s播放80s，只有识别捕获确认后才开始。最终识别状态为Game2SecondHalf/DistributeChara(step7)，识别填入心理学家×2、守墓人、机械师；与原游戏对应及指定阵容不完全相符、歌剧演员仍空。仅验证真实识别与引导前进，A14仍partial_capture；不声称全赛事完成或无误识别。未插帧/补重复帧。",
-      "takeId": "T-SMART-WGC-12"
+      "captureEvidence": "captures/validation/T-SMART-WGC-13-GAME.mkv; captures/validation/T-SMART-WGC-13-GAME.mkv.events.json; captures/validation/T-SMART-WGC-13-GAME.cursor.json; captures/validation/T-SMART-WGC-13-BACKEND.mkv; captures/validation/T-SMART-WGC-13-BACKEND.mkv.events.json; captures/validation/T-SMART-WGC-13-BACKEND.cursor.json; captures/validation/T-SMART-WGC-13-FRONT.mkv; captures/validation/T-SMART-WGC-13-FRONT.mkv.events.json; captures/validation/T-SMART-WGC-13-FRONT.cursor.json; captures/validation/T-SMART-WGC-16-GAME.mkv; captures/validation/T-SMART-WGC-16-GAME.mkv.events.json; captures/validation/T-SMART-WGC-16-GAME.cursor.json; captures/validation/T-SMART-WGC-16-BACKEND.mkv; captures/validation/T-SMART-WGC-16-BACKEND.mkv.events.json; captures/validation/T-SMART-WGC-16-BACKEND.cursor.json; captures/validation/T-SMART-WGC-16-FRONT.mkv; captures/validation/T-SMART-WGC-16-FRONT.mkv.events.json; captures/validation/T-SMART-WGC-16-FRONT.cursor.json",
+      "captureNote": "当前最佳SmartBP链路候选T-SMART-WGC-13从源录像100秒播放150秒：GAME 1920×1080 H.264，236.650秒/11771帧/49.740fps；BACKEND原生1010×800 FFV1/BGRA，236.550秒/13016帧/55.024fps；FRONT原生1440×810 FFV1/BGRA，233.017秒/12045帧/51.692fps。三轨全片解码通过、独立WGC首帧侧车，识别实际推进至Game2SecondHalf/PickHunTalent并识别厂长，但玩家名单仍显示心理学家×2、守墓人、机械师，与原画面对应和指定阵容不符。T-SMART-WGC-16从源50秒连续录至230秒，三轨也全解码；补入视频内可见GameId后角色错位仍在，最终停PickHun。两次均无光标/覆盖层；动态帧率低于60。只作链路部分验证，不能声称目标阵容、全388.95秒覆盖或识别无误。",
+      "takeId": "T-SMART-WGC-13"
     },
     {
       "id": "A15",
