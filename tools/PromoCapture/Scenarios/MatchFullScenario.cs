@@ -30,7 +30,7 @@ internal static class MatchFullScenario
         try
         {
             Validate(initial.RootElement.GetProperty("result"));
-            var setup=new{takeId="T-MATCH-FULL",shotIds=new[]{"S14","S15","S24"},state=initial.RootElement.Clone(),baseCapture="WGC monitor with full-screen black matte",frontCapture="native-size WGC with alpha"};
+            var setup=new{takeId=Path.GetFileNameWithoutExtension(output),shotIds=new[]{"S14","S15","S24"},state=initial.RootElement.Clone(),baseCapture="WGC HWND with native size",frontCapture="native-size WGC HWND with alpha"};
             recording.Mark("match-state-verified",setup);
             frontRecording.Mark("match-state-verified",setup);
             Thread.Sleep(1800);

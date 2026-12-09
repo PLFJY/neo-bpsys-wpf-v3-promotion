@@ -47,7 +47,7 @@ internal static class PackageScenario
         var outputPath=Path.GetFullPath(Path.ChangeExtension(output,".bpui"));
         if(File.Exists(outputPath))throw new IOException("Refusing to overwrite package export: "+outputPath);
         using var record=new Recording(Path.GetFullPath(output),"ffv1","gfxcapture",[backend.ToInt64()]);
-        record.Mark("scenario",new{takeId="T-PACKAGE",workflow="duplicate builtin, export and re-import the builtin-derived package, cancel activation, and finish with builtin active",excludedPackages=new[]{"acs2sp_ui_1.0","igal_3_bpui"}});
+        record.Mark("scenario",new{takeId=Path.GetFileNameWithoutExtension(output),workflow="duplicate builtin, export and re-import the builtin-derived package, cancel activation, and finish with builtin active",excludedPackages=new[]{"acs2sp_ui_1.0","igal_3_bpui"}});
         record.Mark("builtin-active-confirmed",new{activeText=ActivePackageText()});
 
         var packageIdsBefore=PackageIds();

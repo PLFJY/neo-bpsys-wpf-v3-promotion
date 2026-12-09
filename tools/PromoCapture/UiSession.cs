@@ -93,19 +93,31 @@ internal sealed class UiSession(int pid) : IDisposable
         },"fresh navigation root");
         _root=root;_rootHandle=handle.ToInt64();
         NativeInput.Activate(handle);
-        var target=Wait(()=>root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
+        var scrollViewer=Find(root,"MenuItemsScrollViewer");
+        AutomationElement Target()=>root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
             .Where(element=>element.Name.Trim().Contains(text.Trim(),StringComparison.Ordinal))
-            .Where(element=>element.BoundingRectangle.Width>0&&element.BoundingRectangle.Height>0&&!element.IsOffscreen)
-            .Where(element=>element.BoundingRectangle.Left<Find(root,"MenuItemsScrollViewer").BoundingRectangle.Right)
-            .OrderBy(element=>element.BoundingRectangle.Left).FirstOrDefault(),"navigation "+text);
-        var viewport=Find(root,"MenuItemsScrollViewer").BoundingRectangle;
+            .Where(element=>element.BoundingRectangle.Width>0&&element.BoundingRectangle.Height>0)
+            .Where(element=>element.BoundingRectangle.Left<scrollViewer.BoundingRectangle.Right)
+            .OrderBy(element=>element.BoundingRectangle.Left).FirstOrDefault()
+            ??throw new InvalidOperationException("Navigation target is not present: "+text);
+        var target=Wait(()=>Target(),"navigation "+text);
         for(var attempt=0;attempt<40;attempt++)
         {
+            var viewport=scrollViewer.BoundingRectangle;
             var bounds=target.BoundingRectangle;
             var center=new Point(bounds.Left+bounds.Width/2,bounds.Top+bounds.Height/2);
             if(center.Y>=viewport.Top&&center.Y<viewport.Bottom)break;
-            NativeInput.Move(new Point(viewport.Right-24,viewport.Bottom-24),80);
-            NativeInput.Scroll(center.Y<viewport.Top?720:-720);Thread.Sleep(100);
+            if(scrollViewer.Patterns.Scroll.IsSupported)
+            {
+                scrollViewer.Patterns.Scroll.Pattern.Scroll(ScrollAmount.NoAmount,center.Y<viewport.Top?ScrollAmount.LargeDecrement:ScrollAmount.LargeIncrement);
+            }
+            else
+            {
+                try { NativeInput.Move(new Point(viewport.Right-24,viewport.Bottom-24),80);NativeInput.Scroll(center.Y<viewport.Top?720:-720); }
+                catch(InvalidOperationException exception) { throw new InvalidOperationException("Navigation menu is not scrollable through UIA and the pointer fallback failed",exception); }
+            }
+            Thread.Sleep(100);
+            root=Automation.FromHandle(handle);_root=root;scrollViewer=Find(root,"MenuItemsScrollViewer");target=Target();
         }
         Click(target);
     }
@@ -183,15 +195,29 @@ internal sealed class UiSession(int pid) : IDisposable
     /// <summary>Require the built-in BPUI before any demonstration output is recorded.</summary>
     public string RequireBuiltInLayoutActive()
     {
+        DismissNotifications();
+        var later=Root.FindAllDescendants(cf=>cf.ByName("稍后阅读").Or(cf.ByName("Read later")).And(cf.ByControlType(ControlType.Button))).SingleOrDefault();
+        if(later is not null)
+        {
+            Click(later);
+            Thread.Sleep(250);
+        }
         Navigate("前台管理");
+        RefreshRoot();
         var frontTab=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
-            .SingleOrDefault(element=>element.Name.Trim()=="前台窗口"),"frontend windows tab");
+            .SingleOrDefault(element=>element.Name.Trim()=="前台窗口"),"frontend windows tab",30000);
+        NativeInput.Activate(Root.Properties.NativeWindowHandle.Value);
         Click(frontTab);
+        Thread.Sleep(150);
+        RefreshRoot();
         var packageTab=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
-            .SingleOrDefault(element=>element.Name.Trim()=="布局包"),"layout packages tab");
+            .SingleOrDefault(element=>element.Name.Trim()=="布局包"),"layout packages tab",30000);
+        NativeInput.Activate(Root.Properties.NativeWindowHandle.Value);
         Click(packageTab);
+        Thread.Sleep(150);
+        RefreshRoot();
         var active=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
-            .SingleOrDefault(element=>element.Name.StartsWith("活动包 :",StringComparison.Ordinal)),"active layout package label");
+            .SingleOrDefault(element=>element.Name.StartsWith("活动包 :",StringComparison.Ordinal)),"active layout package label",30000);
         if(!active.Name.Contains("(builtin)",StringComparison.Ordinal))
             throw new InvalidOperationException("Demo capture requires the built-in BPUI; active layout is: "+active.Name);
         return active.Name;

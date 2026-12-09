@@ -17,6 +17,7 @@ internal sealed class Recording : IDisposable
     private readonly List<CaptureEvent> events=[];
     private readonly bool windowCapture;
     private readonly string captureSource;
+    private readonly bool windowRefreshEnabled;
     private readonly bool traceOnly;
     private Task progressTask;
     private CursorTimeline? cursorTimeline;
@@ -27,10 +28,12 @@ internal sealed class Recording : IDisposable
     private CancellationTokenSource? refreshCancellation;
     private Task? refreshTask;
     private bool stopped;
+    public DateTimeOffset StartedAtUtc=>started.ToUniversalTime();
     public Recording(string output,string encoder="h264_nvenc",string backend="gfxmonitor",long[]? windows=null,bool preserveAlpha=true,Rectangle? desktopCrop=null)
     {
         windowCapture=windows is {Length:1};
         captureSource=windowCapture?"wgc-window":backend=="gfxmonitor"?"wgc-monitor":backend;
+        windowRefreshEnabled=windowCapture&&Environment.GetEnvironmentVariable("PROMOCAPTURE_DISABLE_REFRESH")!="1";
         traceOnly=Environment.GetEnvironmentVariable("PROMOCAPTURE_TRACE_ONLY")=="1";
         this.output=Path.GetFullPath(output);
         if(File.Exists(this.output)) throw new IOException("Recording output already exists: "+this.output);
@@ -76,7 +79,7 @@ internal sealed class Recording : IDisposable
         progressTask=Task.Run(ReadProgress);
         cursorTimeline=new CursorTimeline(this.output,ffmpegStartedUtc,ffmpegStartTicks,windowCapture?new IntPtr(windows![0]):IntPtr.Zero);
         Mark("recording-process-started");
-        if(windows is {Length:1})
+        if(windows is {Length:1}&&windowRefreshEnabled)
         {
             var hwnd=new IntPtr(windows[0]);
             refreshCancellation=new CancellationTokenSource();
@@ -90,6 +93,7 @@ internal sealed class Recording : IDisposable
             },token);
             Mark("wgc-window-refresh-started",new{hwnd=windows[0],cadence="DWM composition frames"});
         }
+        else if(windowCapture)Mark("wgc-window-refresh-disabled",new{hwnd=windows![0],reason="PROMOCAPTURE_DISABLE_REFRESH=1; dynamic-window A/B capture"});
         Thread.Sleep(1500);
         if(process.HasExited) { Dispose();throw new InvalidOperationException("FFmpeg exited early; inspect "+this.output+".ffmpeg.log"); }
     }
@@ -114,7 +118,7 @@ internal sealed class Recording : IDisposable
         cursorTimeline?.Dispose(firstFrameTicks==0?null:firstFrameTicks,firstFrameTicks==0?null:firstFrameMediaMicroseconds);
         var zeroTicks=firstFrameTicks==0?ffmpegStartTicks:firstFrameTicks;
         if(firstFrameTicks!=0&&firstFrameMediaMicroseconds>0)zeroTicks-=firstFrameMediaMicroseconds*Stopwatch.Frequency/1_000_000;
-        object capture=traceOnly?new{backend=(string?)null,nativeWindowSize=(bool?)null,cursorIncluded=false,mode="trace-only"}:new{backend=(string?)captureSource,nativeWindowSize=(bool?)windowCapture,cursorIncluded=false,mode="video"};
+        object capture=traceOnly?new{backend=(string?)null,nativeWindowSize=(bool?)null,cursorIncluded=false,mode="trace-only",windowRefresh=(bool?)null}:new{backend=(string?)captureSource,nativeWindowSize=(bool?)windowCapture,cursorIncluded=false,mode="video",windowRefresh=windowCapture?windowRefreshEnabled:(bool?)null};
         var eventRows=events.Select(item=>new
         {
             seconds=(item.Ticks-clockStartTicks)/(double)Stopwatch.Frequency,

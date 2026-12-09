@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Threading;
 using WpfApplication = System.Windows.Application;
 using WpfBrushes = System.Windows.Media.Brushes;
 
@@ -40,10 +41,25 @@ internal static class SmartBpVideoSourceWindow
             Background=WpfBrushes.Black,
             Content=media
         };
+        var control=Path.GetFullPath(marker)+".control";
+        var playTimer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(50)};
+        playTimer.Tick+=(_,_)=>
+        {
+            if(!File.Exists(control))return;
+            var command=File.ReadAllText(control).Trim();
+            if(command=="play")
+            {
+                File.Delete(control);
+                media.Play();
+                File.WriteAllText(marker+".state",System.Text.Json.JsonSerializer.Serialize(new{state="playing",startedAt=DateTimeOffset.UtcNow,positionSeconds=media.Position.TotalSeconds}));
+            }
+            else if(command=="pause")media.Pause();
+        };
+        playTimer.Start();
         media.MediaOpened+=(_,_)=>
         {
             media.Position=start;
-            media.Play();
+            media.Pause();
             File.WriteAllText(marker,System.Text.Json.JsonSerializer.Serialize(new{opened=true,duration=media.NaturalDuration.HasTimeSpan?(double?)media.NaturalDuration.TimeSpan.TotalSeconds:null,seek=start.TotalSeconds}));
         };
         media.MediaFailed+=(_,eventArgs)=>File.WriteAllText(marker,System.Text.Json.JsonSerializer.Serialize(new{opened=false,error=eventArgs.ErrorException?.ToString()}));

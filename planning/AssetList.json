@@ -771,7 +771,7 @@
         "提取产品图标"
       ],
       "recording": {
-        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "WGC分轨；后台1010×800、透明前台1440×810、游戏窗口1920×1080按各自原生尺寸；成片再放入1920×1080母版",
         "fps": null,
         "recommendedRawSeconds": 0,
         "handlesSeconds": null,
@@ -828,7 +828,7 @@
         "核对MoonlitRiverPark地图资源和使用字体"
       ],
       "recording": {
-        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "素材原始分辨率；按成片构图缩放",
         "fps": null,
         "recommendedRawSeconds": 0,
         "handlesSeconds": null,
@@ -1465,15 +1465,15 @@
           "before": 3,
           "after": 5
         },
-        "cursor": "后台鼠标静止；源鼠标原样"
+        "cursor": "视频默认不包含系统光标或Computer Use覆盖；后台真实操作记录在对应.cursor.json；游戏录像本身的游戏内画面内容保持原样"
       },
       "postConditions": "GameId逐一复核；历史全局未知不编造；自动跟随是否能通过完整流程须实测，失败不叠假状态；允许关闭引导追赶展示BP识别主能力；核对录像“亡灵”与本地“博士”的名称解析差异，不改产品代码。",
       "acquisition": {
-        "primary": "现有窗口回放+现有SmartBP；正式采集阶段验证",
+        "primary": "独立WPF窗口播放已有真实赛事录像；SmartBP选择WGC输入；后台与赛事前台各自独立WGC录制；已完成部分区间实机验证",
         "sourcePaths": [
           "../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/Recognition/SmartBpDetectedOperationApplier.cs"
         ],
-        "feasibility": "现有资源已读/已抽帧；运行效果与UIA可访问性待采集阶段实机验证"
+        "feasibility": "现有资源已读/已抽帧；WGC源捕获、自动识别和引导联动已实机验证部分区间；完整388.95秒识别与逐帧阵容一致性仍待复核"
       },
       "dependencyAssetIds": [
         "A06",
@@ -1483,8 +1483,8 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "captureEvidence": "captures/validation/T-SMART-17-BACKEND.mkv; captures/validation/T-SMART-17-FRONT.mkv",
-      "captureNote": "虚拟WPF窗口播放真实游戏视频并由SmartBP WGC识别，自动应用推进了共享状态；该源视频阵容不等于MAIN指定阵容。"
+      "captureEvidence": "captures/validation/T-SMART-WGC-10-BACKEND.mkv; captures/validation/T-SMART-WGC-10-FRONT.mkv; captures/validation/T-SMART-WGC-10-BACKEND.mkv.events.json; captures/validation/T-SMART-WGC-10-BACKEND.cursor.json; captures/validation/T-SMART-WGC-10-FRONT.mkv.events.json; captures/validation/T-SMART-WGC-10-FRONT.cursor.json",
+      "captureNote": "有效的新版WGC代表性采集：后台原生1010×800、前台1440×810 FFV1/BGRA，分别独立录制并保留Alpha；录制不含鼠标图像，轨迹侧车分别记录9183/9322个实际样点与34个输入事件。视频源仅在WGC输入、识别流程确认启动后才播放。真实OCR检测并应用禁选/选角信息，BO5第2局下半引导从BanSur前进到DistributeChara（step 7）。实际识别的队员/角色与目标宣传片阵容不完全一致，且本次只覆盖源视频局部；故仍为partial_capture。旧版T-SMART-17缺光标侧车、T-SMART-WGC-08/09分别为不完整推进的诊断录制，均不得替代本take作为当前正式候选。"
     },
     {
       "id": "A15",
@@ -1564,9 +1564,9 @@
         "关闭编辑器并放弃修改"
       ],
       "recording": {
-        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "WGC单窗口原生1280×760；FFV1/BGRA；正片按比例放入1920×1080主画布",
         "fps": 60,
-        "recommendedRawSeconds": 150,
+        "recommendedRawSeconds": 22,
         "handlesSeconds": {
           "before": 3,
           "after": 5
@@ -1580,7 +1580,7 @@
           "../../neo-bpsys-wpf/neo-bpsys-wpf/Views/FrontedDesigner/GraphEditor/FrontedNodeGraphEditorView.xaml.cs",
           "../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/FrontedDesigner/GraphEditor/FrontedNodeGraphEditorViewModel.Preview.cs"
         ],
-        "feasibility": "已实录验证内置CharacterSwapAsSource节点图；真实拖入Delay、连线和原生动画预览。图卡名称与动画编辑按钮未完整暴露UIA，需人工打开图编辑器后由采集工具执行真实鼠标操作。"
+        "feasibility": "已自动完成真实Designer启动、内置行为列表定位、CharacterSwapAsSource编辑器打开、Delay节点拖放、Parallel.Branch2→Delay.In连线、原生预览和关闭放弃。行为卡/按钮未完整暴露UIA，使用UIA加基于窗口边界的真实SendInput点击。"
       },
       "dependencyAssetIds": [
         "A15"
@@ -1589,15 +1589,15 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "captureEvidence": "captures/validation/T-ANIMATION-BUILTIN-03.mkv",
-      "captureNote": "内置BpWindow真实CharacterSwapAsSource行为编辑器，WGC FFV1/BGRA 1920×1080，20.667秒、60FPS，完整解码。抽帧确认真实Delay节点拖入、Parallel.Branch2→Delay.In连线、原生动画预览日志；关闭时放弃修改，未保存builtin布局。"
+      "captureEvidence": "captures/validation/T-ANIMATION-AUTO-14.mkv",
+      "captureNote": "有效全流程自动采集。WGC HWND，1280×760，FFV1/BGRA，21.567秒，60/1帧率，完整解码；.events.json记录真实节点操作，媒体时间基于首帧时钟；.cursor.json记录1313个采样点、14个动作。抽帧确认Delay节点、Parallel.Branch2→Delay.In有效连线及预览日志；视频无鼠标指针；关闭时放弃图编辑，未保存builtin布局。旧T-ANIMATION-BUILTIN-03及AUTO-10/12/13为诊断素材。"
     },
     {
       "id": "A17",
       "name": "内置BPUI原生前台动画",
       "category": 3,
       "type": "前台动画",
-      "status": "capture_pending",
+      "status": "partial_capture",
       "shotIds": [
         "S33",
         "S34",
@@ -1866,7 +1866,7 @@
       "name": "赛后OCR与数据前台母带",
       "category": 2,
       "type": "操作录屏/前台",
-        "status": "partial",
+      "status": "partial",
       "shotIds": [
         "S40",
         "S41"
@@ -1876,27 +1876,27 @@
       "operations": [
         "捕获A20窗口",
         "启动识别并留连续等待",
-        "记录实际数据回填",
+        "记录真实OCR识别及GameDataWindow实际可见结果，不补齐空值",
         "留GameData完整输出10秒"
       ],
       "recording": {
-        "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
+        "resolution": "WGC分轨：输入截图源1920×1080；后台1010×800；builtin GameDataWindow前台1440×810",
         "fps": 60,
         "recommendedRawSeconds": 70,
         "handlesSeconds": {
           "before": 3,
           "after": 5
         },
-        "cursor": "触发识别时有，其后静止"
+        "cursor": "视频不绘制系统/Codex光标；来源、后台、前台分别生成.cursor.json，后台记录实际点击及鼠标运动"
       },
       "postConditions": "期望值仅人工核对参考，不预写成成功；不把表格当自动比分结算",
       "acquisition": {
-        "primary": "已有赛后OCR，不制作新识别工具",
+        "primary": "PostgameScenario自动化：真实截图输入+SmartBP OCR+builtin结果窗口三路独立WGC",
         "sourcePaths": [
           "../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/SmartBpService.cs",
           "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/FrontedLayouts/GameDataWindow.json"
         ],
-        "feasibility": "现有资源已读/已抽帧；运行效果与UIA可访问性待采集阶段实机验证"
+        "feasibility": "同次实录与各轨UTC/单调时钟已核验；OCR真实识别48行及5个角色行；GameDataWindow只显示监管者统计、求生者表仍空，必须按部分结果表现"
       },
       "dependencyAssetIds": [
         "A06",
@@ -1906,10 +1906,10 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-        "captureEvidence": "captures/validation/T-POST-RECORD-08-BASE.mkv; captures/validation/T-POST-WGC-FRONT-OVER-SOURCE.mkv",
-        "captureNote": "后台母带实录SmartBP真实识别按钮及OCR结果：48行文本、5行重建。真实GameDataWindow前台WGC素材已独立实录并目视抽帧；因静态窗口再次捕获未可靠出帧，两条素材不是同一连续录制。识别值存在姓名/字符误识和空统计，作为真实过程镜头需剪辑避开误读；不声称自动填表零误差。前台1440×810 FFV1/BGRA，60fps、199帧、3.317秒。",
-        "plannedTakeId": "T-POST-RECORD-08",
-        "takeId": "T-POST-RECORD-08"
+      "captureEvidence": "captures/validation/T-POST-WGC-02-SOURCE.mkv; captures/validation/T-POST-WGC-02-BACKEND.mkv; captures/validation/T-POST-WGC-02-FRONT.mkv; captures/validation/T-POST-WGC-02-SOURCE.mkv.events.json; captures/validation/T-POST-WGC-02-SOURCE.cursor.json; captures/validation/T-POST-WGC-02-BACKEND.mkv.events.json; captures/validation/T-POST-WGC-02-BACKEND.cursor.json; captures/validation/T-POST-WGC-02-FRONT.mkv.events.json; captures/validation/T-POST-WGC-02-FRONT.cursor.json",
+      "captureNote": "同次场景分别录制真实输入截图WGC HWND源、后台WGC HWND和builtin GameDataWindow前台WGC HWND，并按各自UTC/单调时钟事件侧车关联；三个视频均禁用光标绘制。SOURCE 1920×1080 H.264、118.584秒、6992帧、58.962FPS；BACKEND原生1010×800 H.264、40.717秒、2354帧、57.814FPS；FRONT原生1440×810 FFV1/BGRA、13.017秒、749帧、57.540FPS；全片均完整解码。真实OCR识别48行文字和5个玩家/角色重建结果，蜘蛛/医生等存在原始误识，部分列为空。最终GameDataWindow只展示到监管者Gr mlx的数值，求生者表格仍空；分镜仅快速呈现真实过程及该可见结果，不宣称全表正确或完整回填。旧T-POST-RECORD-08和T-POST-WGC-FRONT-OVER-SOURCE为无新版光标侧车/未同步的历史材料，不再用作S40/S41候选。",
+      "plannedTakeId": "T-POST-WGC-02",
+      "takeId": "T-POST-WGC-02"
     },
     {
       "id": "A22",
@@ -2094,33 +2094,29 @@
       "name": "对局引导启动与步骤响应（复用BP母带）",
       "category": 2,
       "type": "操作录屏/前台原生呼吸动画",
-      "status": "partial_capture",
+      "status": "captured_verified",
       "shotIds": [
         "S09",
-        "S10",
-        "S11",
-        "S12"
+        "S10"
       ],
       "windowOrPage": "MainWindow上方对局引导控制/BP页面/BpWindow",
       "initialState": "MAIN-MAP；Game2SecondHalf，智慧BP自动识别关闭；当前Ban/Pick空，指定全局4/1齐，旧暂存记录清理后复核",
       "operations": [
-        "录制开始后真实调用NewGame，拍“新对局已创建”InfoBar原生入场动画；短暂停留后将指针移到专属CloseButton并调用UIA InvokePattern关闭，确认退场",
-        "InfoBar退场后点击StartGameGuidanceButton，进入BanSur[0,1]并录60秒计时和后台高亮",
-        "选择先知/古董商→NextGuidanceStepButton→BanHun[0]，选跛脚羊",
-        "再次点击NextGuidanceStepButton→PickSur[0,1]，同步录计时、后台高亮和前台两个待选框呼吸",
-        "继续同一母带进行S11拼音检索与S12选人；无需另造演示赛事或额外游戏素材"
+        "隔离MAIN-PRE状态下真实调用NewGame，采集“新对局已创建”InfoBar入场、停留和关闭退场",
+        "UIA关闭InfoBar后进入对局引导，真实推进BanSur→BanHun→PickSur并校验比赛状态",
+        "同次分别录制默认尺寸的后台管理HWND与builtin透明BP前台HWND，保留事件和光标侧车"
       ],
       "recording": {
-        "resolution": "后台WGC窗口原生1200×1080；前台WGC窗口原生720×405；后期置入1920×1080画布并保持各自比例",
+        "resolution": "后台WGC HWND原生1010×800 H.264；builtin前台WGC HWND原生1440×810 FFV1/BGRA；保持原生比例，后期进入1920×1080画布",
         "fps": 60,
-        "recommendedRawSeconds": 45,
+        "recommendedRawSeconds": 28,
         "handlesSeconds": {
           "before": 3,
           "after": 5
         },
-        "cursor": "提示出现时隐藏；关闭前移到X并调用关闭操作；点下一步后离开控件，前台隐藏"
+        "cursor": "视频不含系统/Codex光标；两轨分别输出.cursor.json和.events.json"
       },
-      "postConditions": "复用A10/T-MANUAL-BP，不新增独立采集工具；拍摄真实NewGame InfoBar原生进场动画，短暂停留后指针移至CloseButton并调用UIA InvokePattern确认退场，再记录引导首步与下一步完整因果；250ms内部等待及实际计时/动画按原速；Ban阶段只拍真实后台高亮，呼吸动画只拍PickSur[0,1]；不声称引导自动识别游戏。其他场景遇残留提示先关闭。",
+      "postConditions": "InfoBar退场后无残留；真实引导状态依次为BanSur、BanHun、PickSur；后台/前台分别WGC采集并以单调时钟侧车对齐；不声称引导自动识别游戏。S11拼音检索与S12选人由A10承担。",
       "acquisition": {
         "primary": "现有WPF引导按钮、业务服务与原生前台；UIA定位后真实鼠标点击",
         "sourcePaths": [
@@ -2129,7 +2125,7 @@
           "../../neo-bpsys-wpf/neo-bpsys-wpf/ViewModels/Windows/MainWindowViewModel.cs",
           "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/FrontedBehaviors/BpWindow.behaviors.json"
         ],
-        "feasibility": "已实录验证InfoBar原生入场、约1.2秒可读停留、鼠标移动至CloseButton、UIA关闭及原生退场；随后真实推进引导步骤。后台WGC 1200×1080 60FPS、前台WGC 720×405 60FPS并保留Alpha。"
+        "feasibility": "代表性场景已自动实录；WGC独立捕获后台和Builtin透明前台；UIA执行InfoBar关闭和引导步骤，实际鼠标输入采集独立光标轨迹。"
       },
       "dependencyAssetIds": [
         "A06",
@@ -2140,15 +2136,15 @@
         "required": false,
         "description": "复用指定队伍、阵容和现有软件；无需额外提供。"
       },
-      "captureEvidence": "captures/validation/T-GUIDANCE-INFOBAR-08-BASE.mkv; captures/validation/T-GUIDANCE-INFOBAR-08-FRONT.mkv",
-      "captureNote": "实录T-GUIDANCE-INFOBAR-08：录制中真实NewGame，InfoBar入场后可读停留约1.2秒，指针移至CloseButton后UIA InvokePattern关闭并保留完整退场；随后真实推进BanSur→BanHun→PickSur。后台采用WGC单窗原生1200×1080 H.264、27.767秒、60FPS；前台WGC 720×405 FFV1/BGRA、60FPS；两轨均完整解码。抽帧已确认InfoBar和求生者禁用页清晰，前台轨保留透明通道。流程可复用；全阵容引导和更长前台停留仍待正式母带补镜。"
+      "captureEvidence": "captures/validation/T-GUIDANCE-WGC-01-BASE.mkv; captures/validation/T-GUIDANCE-WGC-01-FRONT.mkv",
+      "captureNote": "两轨完整解码。BASE: WGC HWND 1010×800 H.264, 27.167s；FRONT: WGC HWND 1440×810 FFV1/BGRA, 26.850s。InfoBar打开2.33s、关闭4.40s；BanSur 5.64s、BanHun 13.97s、PickSur 19.19s。两轨各有.events.json和.cursor.json，按首帧单调时钟对齐；前台Alpha留白抽帧确认，视频无鼠标/Computer Use叠层；InfoBar已完整退场。"
     },
     {
       "id": "A27",
       "name": "软件原生启动动画候选素材",
       "category": 2,
       "type": "WGC显示器启动录屏",
-      "status": "capture_pending",
+      "status": "partial_capture",
       "shotIds": [],
       "windowOrPage": "neo-bpsys-wpf主窗口创建与加载动画",
       "initialState": "隔离STARTUP配置；WGC显示器录制已启动；全屏纯黑采集底板遮挡其它桌面内容",
@@ -2169,19 +2165,22 @@
       },
       "postConditions": "启动窗口不改尺寸，背景仅黑底而不含Codex/桌面应用；完整解码并关联真实帧时间后方可进入时间轴。此候选素材不调整现有52镜时间轴。",
       "acquisition": {
-        "primary": "PromoCapture T-STARTUP；FFmpeg gfxcapture monitor_idx=0；软件创建窗口前预录WGC显示器",
+        "primary": "PromoCapture startup-capture；FFmpeg gfxcapture monitor_idx=0；软件创建窗口前预录WGC显示器",
         "sourcePaths": [
           "tools/PromoCapture/Program.cs",
           "tools/PromoCapture/StartupMatte.cs",
           "tools/PromoCapture/Recording.cs"
         ],
-        "feasibility": "T-STARTUP-04已用全屏黑底+WGC显示器源采集并完成解码/抽帧检查：1920×1080 H.264，15.7秒、86帧；真实启动Splash约在素材3.05秒出现，默认主窗口实测1010×800并于素材0.05秒进入。视频不含光标，旁路轨迹1131点。文件整体平均5.48帧/秒且后段静态出现Loading Failed，因此只作为启动片段候选，需逐帧核对动态段后再接受；旧T-STARTUP-01含桌面背景，仅诊断。"
+        "feasibility": "两段真实应用启动采集均使用WGC显示器源、进程启动前开录、默认后台1010×800且不含鼠标。T-STARTUP-04：1920×1080、15.7秒、86帧，Splash/后台切换及后段Loading Failed，只作旧诊断候选。T-STARTUP-05：1920×1080 H.264、17.25秒、95帧，WGC窗口创建前录制成功；抽帧看到黑底、原生Splash、默认后台稳定画面，无桌面/鼠标覆盖。事件日志标记窗口出现；媒体非恒定60个新帧/秒，仍为启动动画候选而非验收母带。对应events/cursor侧车与真实素材均在captures/validation。"
       },
       "dependencyAssetIds": [],
       "userProvision": {
         "required": false,
         "description": "使用产品现有启动动画，无需外部资源。"
-      }
+      },
+      "captureEvidence": "captures/validation/T-STARTUP-05.mkv",
+      "takeId": "T-STARTUP-05",
+      "captureNote": "完整解码，WGC monitor 1920×1080 H.264，17.25秒、95帧；均值5.51帧/秒。Splash与稳定后台可见，静态重复间隔较长，不作60FPS动画验收素材。配套.events.json及.cursor.json。"
     }
   ],
   "communityPluginSelection": {

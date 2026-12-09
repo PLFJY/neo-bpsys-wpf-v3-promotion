@@ -4,6 +4,7 @@ namespace PromoCapture;
 internal sealed class CaptureStage : IDisposable
 {
     private readonly IntPtr backend,front;
+    private readonly Rectangle backendOriginalBounds,frontOriginalBounds;
     private readonly bool backendTopmost,frontTopmost;
     private readonly Thread? thread;
     private Form? matte;
@@ -13,6 +14,8 @@ internal sealed class CaptureStage : IDisposable
     {
         this.backend=backend;this.front=front;
         if(Environment.GetEnvironmentVariable("PROMOCAPTURE_TRACE_ONLY")=="1")return;
+        backendOriginalBounds=NativeInput.WindowBounds(backend);
+        frontOriginalBounds=NativeInput.WindowBounds(front);
         backendTopmost=NativeInput.IsTopmost(backend);frontTopmost=NativeInput.IsTopmost(front);
         thread=new Thread(()=> {
             matte=new Form{Text="PromoCapture WGC matte",FormBorderStyle=FormBorderStyle.None,BackColor=Color.Black,ShowInTaskbar=false,TopMost=true,StartPosition=FormStartPosition.Manual,Bounds=Screen.AllScreens.First().Bounds};
@@ -30,6 +33,8 @@ internal sealed class CaptureStage : IDisposable
     public void Dispose()
     {
         if(!staged)return;
+        NativeInput.MovePreservingSize(front,frontOriginalBounds.Location);
+        NativeInput.MovePreservingSize(backend,backendOriginalBounds.Location);
         NativeInput.Topmost(backend,backendTopmost);NativeInput.Topmost(front,frontTopmost);
         if(matte is {IsDisposed:false})matte.Invoke(new Action(()=>matte.Close()));
         thread!.Join(2000);ready.Dispose();

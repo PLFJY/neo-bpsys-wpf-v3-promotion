@@ -47,10 +47,11 @@ WGC窗口捕获与OBS窗口捕获一样指定一个已经创建的窗口HWND，�
 智慧BP自动识别采用真实比赛录像，通过PromoCapture启动独立的无边框WPF视频源窗口；视频按原生1920×1080尺寸播放，SmartBP用WGC选择该窗口作为游戏画面来源。后台与透明前台另存为对齐时间的WGC图层，不做DXGI桌面合成。命令形式：
 
 ```powershell
-dotnet run --project tools/PromoCapture -- scenario T-SMART <PID> .capture/environments/MAIN <game-video.mp4> <source-offset-seconds> <duration-seconds> captures/validation/T-SMART-XX
+dotnet run --project tools/PromoCapture -- bridge .capture/environments/SMART load-smartbp .capture/environments/MAIN/AppData/Components/SmartBpModule
+dotnet run --project tools/PromoCapture -- scenario T-SMART <PID> .capture/environments/SMART <game-video.mp4> <source-offset-seconds> <duration-seconds> captures/validation/T-SMART-WGC-XX
 ```
 
-它会真实点击智慧BP的WGC方式、选取虚拟视频源、开启自动应用与调试日志、启动识别并确认当前流程。输出为 `-BACKEND.mkv` 和 `-FRONT.mkv`，动作与赛后 SmartBP 识别日志写入 `.events.json`。素材只有在确认比赛状态发生真实更新且两条录制都解码正常后才能验收；空白识别或遮挡前台的录制只作诊断。不得用预设角色状态伪装识别结果。
+它会真实点击智慧BP的WGC方式、选取虚拟视频源、开启自动应用与调试日志并确认识别流程。视频源先停在指定起始时间，等WGC输入捕获和全流程识别都确认启动后才播放，避免页面准备时间消耗比赛素材。输出为`-BACKEND.mkv`（后台原生1010×800）和`-FRONT.mkv`（builtin透明赛事前台原生1440×810、BGRA）；另输出两个窗口各自的`.events.json`与`.cursor.json`。有效代表性实录`T-SMART-WGC-10`录制真实比赛录像的局部片段，识别使BO5第2局下半引导从BanSur推进到DistributeChara。该片段的识别角色/队员与宣传片目标阵容不完全一致，故当前只作SmartBP链路与采集验证，不当作目标阵容的正式镜头。不得用预设角色状态伪装识别结果。完整采集状态见`Progress.md`与`planning/AssetList.md`。
 
 演示与采集中的所有赛事BPUI输出均使用内置builtin布局。工作区提供的社区示例BPUI不激活、不录制、不用于署名镜头；包管理镜头如需演示导入导出，只使用从builtin派生的隔离包，并在赛事输出录制前恢复及核验builtin。
 
@@ -76,7 +77,7 @@ pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-TEA
 dotnet run --project tools/PromoCapture --no-build -- scenario T-GUIDANCE <PID> captures/validation/T-GUIDANCE-XX .capture/environments/MAIN
 ```
 
-此场景通过产品 UI 开始 Game 2 下半引导，依次执行求生者禁选、监管者禁选，再推进到求生者选角，并用共享比赛快照确认每一步已经提交。输出 `-BASE.mkv` 是加黑色遮罩的1920×1080同步参考画面；`-FRONT.mkv` 是720×405、保留Alpha的独立WGC前台。合成时以WGC前台替换参考画面中已压平的前台，勿单独将BASE当作透明前台成片。
+此场景通过产品 UI 开始 Game 2 下半引导，依次执行求生者禁选、监管者禁选，再推进到求生者选角，并用共享比赛快照确认每一步已经提交。输出 `-BASE.mkv` 是加黑色遮罩的1920×1080 WGC显示器同步参考画面；`-FRONT.mkv` 是1440×810（产品WindowSettings原生尺寸）、保留Alpha的独立WGC前台。合成时以WGC前台替换参考画面中已压平的前台，勿单独将BASE当作透明前台成片。两轨都禁用鼠标图像绘制，分别配套`.events.json`与`.cursor.json`。
 
 指定 Wolves–Gr 阵容由 `T-MATCH-FULL` 生成：
 
@@ -94,7 +95,7 @@ T-MANUAL-BP不能作为成功素材：那段角色只输入了文本，未确认
 dotnet run --project tools/PromoCapture --no-build -- scenario T-TALENT <PID> .capture/environments/MAIN captures/validation/T-TALENT-XX
 ```
 
-该场景准备MAIN-FULL与统一天赋预设，打开天赋特质页，只录1920×1080后台桌面，真实点选杂技演员左膝跳与右回光，并校验其它玩家预设。经验证的母带是 `T-TALENT-05-BASE.mkv`；勿使用早期诊断文件 `T-TALENT-03-FRONT.mkv` 或 `T-TALENT-04-BASE.mkv`。
+该场景准备MAIN-FULL与统一天赋预设，只录软件真实后台HWND（窗口保持原生大小），真实点选杂技演员左膝跳与右回光，并校验其它玩家预设。经验证的母带是 `T-TALENT-05-BASE.mkv`；勿使用早期诊断文件 `T-TALENT-03-FRONT.mkv` 或 `T-TALENT-04-BASE.mkv`。录制仍用WGC，实际光标轨迹另存侧车。
 
 ScoreV2单局分数操作及前台联动：
 
@@ -131,14 +132,13 @@ dotnet run --project tools/PromoCapture -- scenario T-ANIMATION <PID> <GRAPH-HWN
 
 ### T-POST（真实赛后截图识别）
 
-使用独立隔离的 POST 软件进程，将用户提供的结算截图通过 WGC 作为 SmartBP 输入；在后台真实点击识别并等待真实字段重建，然后显示 builtin `GameDataWindow`。后台识别可重复录制；前台透明窗口需另开独立 WGC 捕获。窗口保持静止时 WGC 可能没有持续帧，因此每次重录都要核对可解码帧数，不能只看 FFmpeg 退出码：
+使用隔离SMART profile和已安装的中文V5 OCR模型，将用户结算截图置于独立WPF源窗口，SmartBP通过WGC读取。`T-POST`一次运行分别录制SOURCE截图输入、BACKEND操作/OCR、builtin GameDataWindow FRONT三条WGC HWND轨，输出各自`.events.json`和`.cursor.json`；不把三个窗口压成桌面录像。当前S40/S41候选`T-POST-WGC-02`的三轨已完整解码并抽帧核对。OCR真实产生48行文本与5行角色重建，但原始姓名/角色有误识、部分数据为空；前台目前只显示Gr监管者统计，求生者表仍空。只能快速展示真实可见片段，不得手填缺项或宣传成全表正确：
 
 ```powershell
-dotnet run --project tools/PromoCapture --no-build -- scenario T-POST <PID> .capture/environments/POST "../Screenshot OBS-2026-10-10 21-09-53.png" captures/validation/T-POST-RECORD-XX-BASE.mkv captures/validation/T-POST-RECORD-XX-FRONT.mkv
-dotnet run --project tools/PromoCapture --no-build -- windows <PID>
-dotnet run --project tools/PromoCapture --no-build -- capture-window <PID> <GameDataWindow-HWND> 6 captures/validation/T-POST-RECORD-XX-FRONT.mkv
-pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-POST-RECORD-XX-BASE.mkv
-pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-POST-RECORD-XX-FRONT.mkv
+dotnet run --project tools/PromoCapture --no-build -- scenario T-POST <PID> .capture/environments/SMART "..\Screenshot OBS-2026-10-10 21-09-53.png" captures/validation/T-POST-WGC-XX-BACKEND.mkv captures/validation/T-POST-WGC-XX-FRONT.mkv
+pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-POST-WGC-XX-SOURCE.mkv
+pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-POST-WGC-XX-BACKEND.mkv
+pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-POST-WGC-XX-FRONT.mkv
 ```
 
-有效实机证据：`T-POST-RECORD-08-BASE.mkv`与独立录制的`T-POST-WGC-FRONT-OVER-SOURCE.mkv`。OCR实际生成48行与5行表格重建；姓名/角色映射存在错误、部分数据为空，不能以模拟字段或叠字伪造识别准确率。现有GameDataWindow画面只清楚显示Hunter统计和空白求生者数据；不要把两条不同时间录制的素材表述为同一同步镜头。
+有效实机证据：`T-POST-WGC-02-SOURCE.mkv`（1920×1080，118.584秒）、`-BACKEND.mkv`（原生1010×800，40.717秒）和`-FRONT.mkv`（原生1440×810、FFV1/BGRA，13.017秒）。三路事件/轨迹侧车共享UTC与单调时间关系，事件标记对齐OCR启动和结果窗出现；每路视频禁用光标绘制。后台与前台分别按真实窗口帧取景。旧`T-POST-RECORD-08`/`T-POST-WGC-FRONT-OVER-SOURCE`不符合新版侧车/同步要求，只保留诊断，不再引用为正式候选。

@@ -22,13 +22,19 @@ internal static class SmartBpVideoScenario
         if(File.Exists(backendOutput) || File.Exists(frontOutput))throw new IOException("One or more WGC recording outputs already exist for: "+output);
         var playerMarker=backendOutput+".source.json";
 
-        var sourcePlayer=Process.Start(new ProcessStartInfo(Environment.ProcessPath ?? throw new InvalidOperationException("Capture process path is unavailable"))
+        var captureHost=Path.Combine(AppContext.BaseDirectory,"PromoCapture.exe");
+        if(!File.Exists(captureHost))captureHost=Environment.ProcessPath ?? throw new InvalidOperationException("Capture process path is unavailable");
+        var playerStart=new ProcessStartInfo(captureHost)
         {
             UseShellExecute=false,
             CreateNoWindow=true,
             WorkingDirectory=AppContext.BaseDirectory,
-            ArgumentList={"video-source",video,startSeconds.ToString(System.Globalization.CultureInfo.InvariantCulture),"PROMO_SMARTBP_GAME_SOURCE",playerMarker}
-        }) ?? throw new InvalidOperationException("Could not start the SmartBP source window");
+        };
+        if(Path.GetFileNameWithoutExtension(captureHost).Equals("dotnet",StringComparison.OrdinalIgnoreCase))
+            playerStart.ArgumentList.Add(typeof(SmartBpVideoScenario).Assembly.Location);
+        foreach(var argument in new[]{"video-source",video,startSeconds.ToString(System.Globalization.CultureInfo.InvariantCulture),"PROMO_SMARTBP_GAME_SOURCE",playerMarker})
+            playerStart.ArgumentList.Add(argument);
+        var sourcePlayer=Process.Start(playerStart) ?? throw new InvalidOperationException("Could not start the SmartBP source window");
 
         try
         {
@@ -49,11 +55,11 @@ internal static class SmartBpVideoScenario
             var bridgeContext=Path.GetFullPath(contextRoot);
             var prepared=BridgeClient.Call(bridgeContext,"prepare-smartbp");
             var windows=NativeInput.Windows(pid);
-            var front=windows.SingleOrDefault(w=>w.Title=="BP 主窗口");
+            var front=windows.SingleOrDefault(w=>w.Title is "BP 主窗口" or "BP Main Window");
             if(front is null)
             {
                 BridgeClient.Call(bridgeContext,"show-bp");
-                front=UiSession.Wait(()=>NativeInput.Windows(pid).SingleOrDefault(w=>w.Title=="BP 主窗口"),"BP front window",10000);
+                front=UiSession.Wait(()=>NativeInput.Windows(pid).SingleOrDefault(w=>w.Title is "BP 主窗口" or "BP Main Window"),"BP front window",10000);
             }
             NativeInput.MovePreservingSize(new IntPtr(front.Handle),new Point(1200,0));
             NativeInput.Activate(mainHwnd);
@@ -62,7 +68,7 @@ internal static class SmartBpVideoScenario
             using var frontRecording=new Recording(frontOutput,"ffv1","gfxcapture",[front.Handle]);
             var setup=new
             {
-                takeId="T-SMART",
+                takeId=Path.GetFileNameWithoutExtension(output),
                 shotIds=new[]{"S20","S21","S22"},
                 backendOutput,
                 frontOutput,
@@ -82,6 +88,7 @@ internal static class SmartBpVideoScenario
             ui.RequireBuiltInLayoutActive();
             ui.CloseInfoBarIfOpen();
             ui.Navigate("智慧 BP");
+            ui.RefreshRoot();
             NativeInput.Activate(mainHwnd);
             var root=ui.Root;
             var stopFlow=root.FindAllDescendants(cf=>cf.ByName("停止智慧 BP 识别").And(cf.ByControlType(ControlType.Button))).SingleOrDefault();
@@ -135,6 +142,9 @@ internal static class SmartBpVideoScenario
             UiSession.Wait(()=>root.FindAllDescendants(cf=>cf.ByName("停止智慧 BP 识别").And(cf.ByControlType(ControlType.Button))).SingleOrDefault(x=>x.IsEnabled),"SmartBP auto recognition start",10000);
             recording.Mark("full-flow-auto-recognition-started");
             frontRecording.Mark("full-flow-auto-recognition-started");
+            File.WriteAllText(playerMarker+".control","play");
+            recording.Mark("game-video-playback-released",new{sourceMarker=playerMarker+".state",requestedOffsetSeconds=startSeconds});
+            frontRecording.Mark("game-video-playback-released",new{sourceMarker=playerMarker+".state",requestedOffsetSeconds=startSeconds});
             NativeInput.Activate(mainHwnd);
             NativeInput.Move(new Point(450,980),180);
             Thread.Sleep(durationSeconds*1000);

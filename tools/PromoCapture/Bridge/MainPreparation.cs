@@ -43,22 +43,29 @@ internal static class MainPreparation
         // used by the BP output is normally synchronized by the UI command.
         shared.CurrentGame.PickedMap=Map.MoonlitRiverPark;
         if(state=="MAIN-MAP")return;
-        var surGlobals=new[]{"咒术师","教授","逃脱大师","魔术师"};
-        for(var i=0;i<surGlobals.Length;i++)shared.HomeTeam.GlobalBannedSurList[i]=shared.SurCharaDict[surGlobals[i]];
-        shared.AwayTeam.GlobalBannedHunList[0]=shared.HunCharaDict["喧嚣"];
+        var surGlobals=new[]{("咒术师","Enchantress"),("教授","Professor"),("逃脱大师","Escapologist"),("魔术师","Magician")};
+        for(var i=0;i<surGlobals.Length;i++)shared.HomeTeam.GlobalBannedSurList[i]=shared.SurCharaDict[CharacterKey(shared.SurCharaDict,surGlobals[i].Item1,surGlobals[i].Item2)];
+        shared.AwayTeam.GlobalBannedHunList[0]=shared.HunCharaDict[CharacterKey(shared.HunCharaDict,"喧嚣","Hullabaloo")];
         if(state=="MAIN-PRE")return;
-        var bans=new[]{"先知","古董商","幸运儿","病患"};var picks=new[]{"杂技演员","空军","大副","气象学家"};
+        var bans=new[]{("先知","Seer"),("古董商","Antiquarian"),("幸运儿","Lucky Guy"),("病患","Patient")};var picks=new[]{("杂技演员","Acrobat"),("空军","Coordinator"),("大副","First Officer"),("气象学家","Meteorologist")};
         for(var i=0;i<4;i++)
         {
-            await selection.BanCharacterAsync(Camp.Sur,i,shared.SurCharaDict[bans[i]],false);
-            await selection.SelectSurvivorAsync(i,shared.SurCharaDict[picks[i]],false,false);
+            await selection.BanCharacterAsync(Camp.Sur,i,shared.SurCharaDict[CharacterKey(shared.SurCharaDict,bans[i].Item1,bans[i].Item2)],false);
+            await selection.SelectSurvivorAsync(i,shared.SurCharaDict[CharacterKey(shared.SurCharaDict,picks[i].Item1,picks[i].Item2)],false,false);
         }
-        await selection.BanCharacterAsync(Camp.Hun,0,shared.HunCharaDict["跛脚羊"],false);
-        await selection.SelectHunterAsync(shared.HunCharaDict["歌剧演员"],false,false);
+        await selection.BanCharacterAsync(Camp.Hun,0,shared.HunCharaDict[CharacterKey(shared.HunCharaDict,"跛脚羊","Goatman")],false);
+        await selection.SelectHunterAsync(shared.HunCharaDict[CharacterKey(shared.HunCharaDict,"歌剧演员","Opera Singer")],false,false);
         // Existing score service owns half/camp mapping and all derivation.
         shared.CurrentGame.GameProgress=GameProgress.Game1FirstHalf;score.SetCurrentHalfResult(GameResult.Out3);
         shared.CurrentGame.Swap();shared.CurrentGame.GameProgress=GameProgress.Game1SecondHalf;score.SetCurrentHalfResult(GameResult.Tie);
         shared.CurrentGame.Swap();shared.CurrentGame.GameProgress=GameProgress.Game2SecondHalf;
         if(state!="MAIN-SCORE-PRE")score.SetCurrentHalfResult(GameResult.Escape3);
+    }
+
+    private static string CharacterKey<T>(IReadOnlyDictionary<string,T> dictionary,string simplifiedChinese,string english)
+    {
+        if(dictionary.ContainsKey(simplifiedChinese))return simplifiedChinese;
+        if(dictionary.ContainsKey(english))return english;
+        throw new KeyNotFoundException($"Character is absent from the current locale catalog: {simplifiedChinese} / {english}");
     }
 }

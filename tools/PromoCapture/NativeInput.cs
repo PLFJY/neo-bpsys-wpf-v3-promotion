@@ -125,13 +125,19 @@ internal static class NativeInput
         if(!GetWindowRect(hwnd,out var rect))throw new InvalidOperationException("GetWindowRect failed");
         return Rectangle.FromLTRB(rect.Left,rect.Top,rect.Right,rect.Bottom);
     }
+    public static Point ScaleWindowPoint(IntPtr hwnd,double referenceX,double referenceY,double referenceWidth,double referenceHeight)
+    {
+        if(referenceWidth<=0||referenceHeight<=0)throw new ArgumentOutOfRangeException(nameof(referenceWidth));
+        var bounds=WindowBounds(hwnd);
+        return new Point(bounds.Left+(int)Math.Round(referenceX*bounds.Width/referenceWidth),bounds.Top+(int)Math.Round(referenceY*bounds.Height/referenceHeight));
+    }
     public static void SaveWgcScreenshot(IntPtr hwnd,string output)
     {
         output=Path.GetFullPath(output);
         if(File.Exists(output))throw new IOException("Screenshot output already exists: "+output);
         Directory.CreateDirectory(Path.GetDirectoryName(output)!);
         var start=new ProcessStartInfo("ffmpeg"){UseShellExecute=false,CreateNoWindow=true,RedirectStandardError=true};
-        foreach(var arg in new[]{"-hide_banner","-loglevel","error","-f","lavfi","-i",$"gfxcapture=hwnd={hwnd.ToInt64()}:max_framerate=60:capture_cursor=0:output_fmt=bgra","-frames:v","1","-y",output})start.ArgumentList.Add(arg);
+        foreach(var arg in new[]{"-hide_banner","-loglevel","error","-f","lavfi","-i",$"gfxcapture=hwnd={hwnd.ToInt64()}:max_framerate=60:capture_cursor=0:output_fmt=bgra","-vf","hwdownload,format=bgra","-frames:v","1","-y",output})start.ArgumentList.Add(arg);
         using var process=Process.Start(start)??throw new InvalidOperationException("FFmpeg WGC screenshot did not start");
         var logTask=process.StandardError.ReadToEndAsync();
         using var cancellation=new CancellationTokenSource();

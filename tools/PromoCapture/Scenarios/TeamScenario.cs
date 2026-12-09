@@ -25,8 +25,8 @@ internal static class TeamScenario
         using var stage=new CaptureStage(backendHandle,frontHandle);
         using var record=new Recording(output+"-BASE.mkv");
         using var frontRecord=new Recording(output+"-FRONT.mkv","ffv1","gfxcapture",[frontHandle.ToInt64()]);
-        record.Mark("scenario",new{takeId="T-TEAM",assetIds=new[]{"A05","A08"},shotIds=new[]{"S02","S03","S04","S05"},workflow="JSON import, imported theme colors, field on/off"});
-        frontRecord.Mark("scenario",new{takeId="T-TEAM",window="BP 主窗口"});
+        record.Mark("scenario",new{takeId=Path.GetFileNameWithoutExtension(output),assetIds=new[]{"A05","A08"},shotIds=new[]{"S02","S03","S04","S05"},workflow="JSON import, imported theme colors, field on/off"});
+        frontRecord.Mark("scenario",new{takeId=Path.GetFileNameWithoutExtension(output),window="BP 主窗口"});
         Thread.Sleep(1200);
 
         foreach(var (side,file,name) in new[]{("Home","队伍信息导入示例-Wolves.json","Wolves"),("Away","队伍信息导入示例-GR.json","Gr")})

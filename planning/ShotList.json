@@ -1915,7 +1915,7 @@
       "function": "对局引导",
       "composition": "同一后台窗口右上方出现原生“新对局已创建”InfoBar；提示退场后切至引导按钮和首组求生Ban区域",
       "softwareAction": "录制开始后真实调用NewGame，拍InfoBar原生入场动画；短暂停留后指针移至专属CloseButton并调用关闭操作，确认退场后再点StartGameGuidanceButton进入首步BanSur[0,1]；不提前启动智慧BP自动识别。",
-      "cursor": "提示出现时隐藏；关闭前移到X，之后移到空白区",
+      "cursor": "视频不含光标；需要时依据BASE/FRONT配对.cursor.json后期合成",
       "cameraAndContinuity": "地图条切同一后台窗口；InfoBar关闭动画后沿同一画面推进对局引导；不加独立标题卡。",
       "onScreenText": "",
       "stateInId": "MAIN-MAP",
@@ -1927,13 +1927,23 @@
         "A10",
         "A12"
       ],
-      "takeId": "T-GUIDANCE-INFOBAR-08",
+      "takeId": "T-GUIDANCE-WGC-01",
       "takeIds": [
-        "T-GUIDANCE-INFOBAR-08"
+        "T-GUIDANCE-WGC-01"
       ],
-      "captureInSeconds": 3.6,
-      "captureOutSeconds": 7.07,
-      "playbackPolicy": "真实UI操作保持1倍速；源入出点按事件时间戳定位，最终镜头可按音乐剪短。后台参考与透明前台分别取同名BASE/FRONT轨。"
+      "captureInSeconds": 2.0,
+      "captureOutSeconds": 5.64,
+      "playbackPolicy": "真实UI操作保持1倍速；源入出点按事件时间戳定位，最终镜头可按音乐剪短。后台参考与透明前台分别取同名BASE/FRONT轨。",
+      "captureTrackRangesSeconds": {
+        "BASE": [
+          2.0,
+          5.64
+        ],
+        "FRONT": [
+          1.04,
+          4.67
+        ]
+      }
     },
     {
       "id": "S10",
@@ -1954,7 +1964,7 @@
       "function": "对局引导",
       "composition": "主窗口下一步按钮、动作名称和计时为起始焦点；随后切同次前台两个求生待选框呼吸，后台与前台不挤成小字拼贴",
       "softwareAction": "同一长母带已完成先知/古董商并人工推进到BanHun[0]，选好跛脚羊。镜头从该步开始，点击NextGuidanceStepButton→进入PickSur[0,1]，计时重置60秒、后台选人区域高亮，Guidance.StepChanged触发前台0/1待选框原生呼吸。首步到监管Ban之间的操作允许跳剪但母带全留；不是一次下一步跳过两步。",
-      "cursor": "后台显示，点下一步后离开控件；前台隐藏",
+      "cursor": "视频不含光标；需要时依据BASE/FRONT配对.cursor.json后期合成",
       "cameraAndContinuity": "前约1.2秒保留按钮→实际步骤改变，后约0.5秒切原生呼吸；两个视角来自同次推进。以待选框位置接S11拼音输入。",
       "onScreenText": "",
       "stateInId": "MAIN-GUIDE-BANHUN",
@@ -1966,13 +1976,23 @@
         "A10",
         "A12"
       ],
-      "takeId": "T-GUIDANCE-INFOBAR-08",
+      "takeId": "T-GUIDANCE-WGC-01",
       "takeIds": [
-        "T-GUIDANCE-INFOBAR-08"
+        "T-GUIDANCE-WGC-01"
       ],
-      "captureInSeconds": 15.22,
-      "captureOutSeconds": 19.74,
-      "playbackPolicy": "真实UI操作保持1倍速；源入出点按事件时间戳定位，最终镜头可按音乐剪短。后台参考与透明前台分别取同名BASE/FRONT轨。"
+      "captureInSeconds": 13.97,
+      "captureOutSeconds": 19.19,
+      "playbackPolicy": "真实UI操作保持1倍速；源入出点按事件时间戳定位，最终镜头可按音乐剪短。后台参考与透明前台分别取同名BASE/FRONT轨。",
+      "captureTrackRangesSeconds": {
+        "BASE": [
+          13.97,
+          19.19
+        ],
+        "FRONT": [
+          13.0,
+          18.22
+        ]
+      }
     },
     {
       "id": "S11",
@@ -2684,7 +2704,7 @@
       "function": "动画编辑器",
       "composition": "内置CharacterSwapAsSource动画图的现有Parallel流程可辨",
       "softwareAction": "从内置Designer打开CharacterSwapAsSource真实动画图，停留读取现有节点结构；不创建或保存替代布局。",
-      "cursor": "显示，缓慢移向Delay目录项",
+      "cursor": "视频不含光标；如需光标效果，依据配对.cursor.json后期合成",
       "cameraAndContinuity": "向同一真实节点图裁切",
       "onScreenText": "",
       "stateInId": "DESIGN-EDIT",
@@ -2694,12 +2714,12 @@
         "A01",
         "A16"
       ],
-      "takeId": "T-ANIMATION",
+      "takeId": "T-ANIMATION-AUTO-14",
       "takeIds": [
-        "T-ANIMATION"
+        "T-ANIMATION-AUTO-14"
       ],
-      "captureInSeconds": 1.2,
-      "captureOutSeconds": 3.68,
+      "captureInSeconds": 0.84,
+      "captureOutSeconds": 2.96,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
@@ -2721,7 +2741,7 @@
       "function": "动画编辑器",
       "composition": "内置行为节点图中的Delay节点、Parallel.Branch2和Delay.In清晰可读",
       "softwareAction": "在真实行为节点编辑器中拖入Delay并连接Parallel.Branch2→Delay.In，记录节点选中和端口吸附；关闭时放弃，绝不写入活动builtin。",
-      "cursor": "显示，端口直线拖动，不吸附伪光效",
+      "cursor": "视频不含光标；如需光标效果，依据配对.cursor.json后期合成",
       "cameraAndContinuity": "不中断完成连线；同take接属性修改",
       "onScreenText": "",
       "stateInId": "DESIGN-EDIT",
@@ -2731,12 +2751,12 @@
         "A01",
         "A16"
       ],
-      "takeId": "T-ANIMATION",
+      "takeId": "T-ANIMATION-AUTO-14",
       "takeIds": [
-        "T-ANIMATION"
+        "T-ANIMATION-AUTO-14"
       ],
-      "captureInSeconds": 3.68,
-      "captureOutSeconds": 6.35,
+      "captureInSeconds": 2.96,
+      "captureOutSeconds": 10.56,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
@@ -2758,7 +2778,7 @@
       "function": "动画编辑器",
       "composition": "真实Delay节点属性和节点图同时可辨",
       "softwareAction": "停留在真实新建并已选中的Delay节点及其产品属性；不输入虚构值、不保存。",
-      "cursor": "显示，移向属性区后离开焦点",
+      "cursor": "视频不含光标；如需光标效果，依据配对.cursor.json后期合成",
       "cameraAndContinuity": "Enter后切真实预览播放，不用后期拉长500ms",
       "onScreenText": "",
       "stateInId": "DESIGN-EDIT",
@@ -2768,12 +2788,12 @@
         "A01",
         "A16"
       ],
-      "takeId": "T-ANIMATION",
+      "takeId": "T-ANIMATION-AUTO-14",
       "takeIds": [
-        "T-ANIMATION"
+        "T-ANIMATION-AUTO-14"
       ],
-      "captureInSeconds": 6.35,
-      "captureOutSeconds": 7.83,
+      "captureInSeconds": 10.56,
+      "captureOutSeconds": 12.47,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
@@ -2795,7 +2815,7 @@
       "function": "动画编辑器",
       "composition": "真实节点执行日志及内置Designer预览同框",
       "softwareAction": "运行真实节点预览并记录执行日志；预览结束后关闭编辑器并放弃图修改。",
-      "cursor": "显示，只点播放后移开",
+      "cursor": "视频不含光标；如需光标效果，依据配对.cursor.json后期合成",
       "cameraAndContinuity": "预览自然播放后硬切到另一条只使用builtin的比赛输出母带，不暗示编辑修改已发布。",
       "onScreenText": "",
       "stateInId": "DESIGN-EDIT",
@@ -2805,12 +2825,12 @@
         "A01",
         "A16"
       ],
-      "takeId": "T-ANIMATION",
+      "takeId": "T-ANIMATION-AUTO-14",
       "takeIds": [
-        "T-ANIMATION"
+        "T-ANIMATION-AUTO-14"
       ],
-      "captureInSeconds": 12.42,
-      "captureOutSeconds": 17.7,
+      "captureInSeconds": 12.47,
+      "captureOutSeconds": 17.75,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
     },
     {
@@ -3093,10 +3113,10 @@
         "transientRelativeStrength": 1.034
       },
       "function": "智慧BP赛后数据",
-      "composition": "短看原截图上方蜘蛛33次命中→后台数据填入，标签赛后数据识别",
-      "softwareAction": "POST独立四角色和蜘蛛已准备；图片在无缩放/无遮挡独立窗口显示，SmartBP捕获该窗口识别；后台自动回填不手写",
-      "cursor": "后台静止；点击识别可显示",
-      "cameraAndContinuity": "完整OCR等待剪掉并留母带，不标同场结果；截图与回填用33/14匹配",
+      "composition": "从真实赛后图的蜘蛛33切到后台真实OCR进度15%→45%，随后接GameDataWindow右侧监管者真实数据",
+      "softwareAction": "T-POST场景实录：WGC捕获用户提供的截图，SmartBP真实启动OCR并生成48行文本/5行角色重建；不手填遗漏值，不宣称全表准确",
+      "cursor": "视频无光标；后期需要时只按BACKEND.cursor.json合成真实触发动作",
+      "cameraAndContinuity": "SOURCE与BACKEND取各自事件时间戳；在OCR实际进度后切同次T-POST-WGC-02的结果前台，不使用旧片的时间码",
       "onScreenText": "赛后数据识别",
       "stateInId": "POST-PRE",
       "stateOutId": "POST-FILLED",
@@ -3107,15 +3127,15 @@
         "A21",
         "A25"
       ],
-      "takeId": "T-SMARTBP-REAL-01",
+      "takeId": "T-POST-WGC-02",
       "takeIds": [
-        "T-SMARTBP-REAL-01"
+        "T-POST-WGC-02"
       ],
-      "captureInSeconds": 0,
-      "captureOutSeconds": 17.934,
+      "captureInSeconds": 3.683,
+      "captureOutSeconds": 40.206,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureTrack": "FRONT",
-      "captureStatus": "source_display_only_recognition_action_not_recorded"
+      "captureTrack": "SOURCE+BACKEND",
+      "captureStatus": "captured_partial_review"
     },
     {
       "id": "S41",
@@ -3134,10 +3154,10 @@
         "transientRelativeStrength": 1.1
       },
       "function": "赛后数据",
-      "composition": "GameDataWindow真实前台，医生154%与蜘蛛33突出但不额外装饰",
-      "softwareAction": "实际识别结果驱动输出；若有错先记录并处理，不能叠字伪造成功",
-      "cursor": "隐藏",
-      "cameraAndContinuity": "快速过，向插件页面同一横向列表结构切",
+      "composition": "builtin GameDataWindow真实前台；裁切聚焦Gr监管者数据，其中蜘蛛33次命中可读，求生者表仍为空",
+      "softwareAction": "实际OCR结果驱动输出；姓名与角色有误识、统计列有空值，只展示实录可见部分，不补写数据",
+      "cursor": "视频无光标；不合成没有对应操作的指针",
+      "cameraAndContinuity": "从后台识别进度切到同次场景后打开的前台窗口，事件时间戳单独对齐；快停后转插件页",
       "onScreenText": "",
       "stateInId": "POST-FILLED",
       "stateOutId": "POST-FILLED",
@@ -3146,14 +3166,15 @@
         "A01",
         "A21"
       ],
-      "takeId": "T-POST-RECORD-01",
+      "takeId": "T-POST-WGC-02",
       "takeIds": [
-        "T-POST-RECORD-01"
+        "T-POST-WGC-02"
       ],
-      "captureInSeconds": null,
-      "captureOutSeconds": null,
+      "captureInSeconds": 0,
+      "captureOutSeconds": 13.017,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureStatus": "capture_pending"
+      "captureTrack": "FRONT",
+      "captureStatus": "captured_partial_review"
     },
     {
       "id": "S42",

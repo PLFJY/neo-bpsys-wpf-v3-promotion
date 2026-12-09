@@ -25,7 +25,7 @@ internal static class GuidanceScenario
         using var stage=new CaptureStage(backendHandle,frontHandle);
         using var recording=new Recording(backendOutput,"h264_nvenc","gfxcapture",[backendHandle.ToInt64()],false);
         using var frontRecording=new Recording(frontOutput,"ffv1","gfxcapture",[frontHandle.ToInt64()]);
-        var setup=new{takeId="T-GUIDANCE",assetIds=new[]{"A10","A12","A26"},shotIds=new[]{"S09","S10"},purpose="guidance-validation",capture="WGC monitor base with full-screen black matte plus alpha-preserving WGC front",baseOutput=backendOutput,frontOutput};
+        var setup=new{takeId=Path.GetFileName(output),assetIds=new[]{"A10","A12","A26"},shotIds=new[]{"S09","S10"},purpose="guidance-validation",capture="WGC HWND backend plus independent alpha-preserving WGC HWND front",baseOutput=backendOutput,frontOutput};
         recording.Mark("scenario",setup);frontRecording.Mark("scenario",setup);
         // Recreate the approved state while the recorders are live so the
         // product's own NewGame InfoBar entrance animation is captured.

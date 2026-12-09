@@ -29,14 +29,16 @@ internal static class DesignerScenario
     public static void Run(int pid,long hwnd,string output)
     {
         var target=new IntPtr(hwnd);NativeInput.MovePreservingSize(target,Point.Empty);NativeInput.Activate(target);
+        Point P(double x,double y)=>NativeInput.ScaleWindowPoint(target,x,y,1280,720);
         using var recording=new Recording(output,"h264_nvenc",windows:[hwnd]);
-        recording.Mark("scenario",new{takeId="T-DESIGN",shotIds=new[]{"S26","S28","S31","S32"},window="FrontedDesignerWindow",action="drag a real survivor layer, then apply its matching player-image binding"});
+        recording.Mark("scenario",new{takeId=Path.GetFileNameWithoutExtension(output),shotIds=new[]{"S26","S28","S31","S32"},window="FrontedDesignerWindow",action="drag a real survivor layer, then apply its matching player-image binding"});
         Thread.Sleep(1500);
-        NativeInput.Move(new Point(315,505),500);Thread.Sleep(500);
-        recording.Mark("drag-start",new{x=315,y=505});
-        NativeInput.Drag([new Point(315,505),new Point(322,503),new Point(334,498),new Point(350,490)],1400);
-        recording.Mark("drag-end",new{x=350,y=490});
-        NativeInput.Move(new Point(1100,680),500);Thread.Sleep(2000);
+        var dragStart=P(315,505);var dragEnd=P(350,490);
+        NativeInput.Move(dragStart,500);Thread.Sleep(500);
+        recording.Mark("drag-start",new{windowRelative=new{x=315,y=505},screen=new{x=dragStart.X,y=dragStart.Y}});
+        NativeInput.Drag([dragStart,P(322,503),P(334,498),dragEnd],1400);
+        recording.Mark("drag-end",new{windowRelative=new{x=350,y=490},screen=new{x=dragEnd.X,y=dragEnd.Y}});
+        NativeInput.Move(P(1100,680),500);Thread.Sleep(2000);
         ApplyDataBinding(hwnd);
         recording.Mark("data-binding-applied",new{layer="SurPick0",binding="CurrentGame.SurPlayerList[0].PictureShown"});
         Thread.Sleep(1000);

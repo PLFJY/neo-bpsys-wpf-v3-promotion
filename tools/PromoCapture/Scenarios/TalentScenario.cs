@@ -29,7 +29,7 @@ internal static class TalentScenario
         {
             VerifyMatch(initial.RootElement.GetProperty("result"));
             VerifyTalentPreset(initial.RootElement.GetProperty("result"),false);
-            var setup=new{takeId="T-TALENT",shotIds=new[]{"S13","S49"},match=initial.RootElement.Clone(),capture="WGC monitor with full-screen black matte; cursor-free video and sidecar pointer track"};
+            var setup=new{takeId=Path.GetFileNameWithoutExtension(output),shotIds=new[]{"S13","S49"},match=initial.RootElement.Clone(),capture="WGC HWND; cursor-free video and sidecar pointer track"};
             recording.Mark("exact-match-state-verified",setup);
             Thread.Sleep(1600);
 

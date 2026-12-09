@@ -27,7 +27,7 @@ internal static class ScoreScenario
         try
         {
             VerifyPre(state.RootElement.GetProperty("result"));
-            var setup=new{takeId="T-SCORE-01",shotIds=new[]{"S38","S39","S50"},state=state.RootElement.Clone(),capture="WGC monitor base with full-screen black matte plus alpha-preserving WGC front"};
+            var setup=new{takeId=Path.GetFileNameWithoutExtension(output),shotIds=new[]{"S38","S39","S50"},state=state.RootElement.Clone(),capture="WGC HWND backend plus alpha-preserving WGC HWND front"};
             recording.Mark("score-v2-pre-state-verified",setup);
             frontRecording.Mark("score-v2-pre-state-verified",new{teams="Wolves vs Gr",progress="Game 2 second half"});
             Thread.Sleep(1600);

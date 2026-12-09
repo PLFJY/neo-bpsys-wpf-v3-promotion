@@ -11,7 +11,7 @@ internal static class PickScenario
         using var stage=new CaptureStage(ui.Root.Properties.NativeWindowHandle.Value,new IntPtr(front.Handle));
         ui.Navigate("选择角色");
         using var record=new Recording(output);
-        record.Mark("scenario",new {takeId="T-MANUAL-BP",assetIds=new[]{"A10","A12"},shotIds=new[]{"S11","S12"},purpose="validation",layout="backend 1200x1080 and BP output 720x405 on one 1920x1080 desktop"});
+        record.Mark("scenario",new {takeId=Path.GetFileNameWithoutExtension(output),assetIds=new[]{"A10","A12"},shotIds=new[]{"S11","S12"},purpose="validation",layout="native-size backend and BP output on separate WGC HWND tracks"});
         Thread.Sleep(3000);
         record.Mark("pinyin-start");
         ui.PickSurvivor(0,"zajiyanyuan","杂技演员");

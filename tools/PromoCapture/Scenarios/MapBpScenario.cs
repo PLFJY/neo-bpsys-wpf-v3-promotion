@@ -27,7 +27,7 @@ internal static class MapBpScenario
         using var recording=new Recording(output+"-BASE.mkv");
         using var frontRecording=new Recording(output+"-FRONT.mkv","ffv1","gfxcapture",[frontHandle.ToInt64()]);
         using var initial=JsonDocument.Parse(BridgeClient.Call(contextRoot,"snapshot"));
-        recording.Mark("scenario-start",new{takeId="T-MAP-01",shotIds=new[]{"S06","S07","S08","S15","S17"},state=initial.RootElement.Clone()});
+        recording.Mark("scenario-start",new{takeId=Path.GetFileNameWithoutExtension(output),shotIds=new[]{"S06","S07","S08","S15","S17"},state=initial.RootElement.Clone()});
         frontRecording.Mark("scenario-start",new{map="none",layout="MapV2Window"});
         Thread.Sleep(1500);
 
@@ -46,9 +46,6 @@ internal static class MapBpScenario
             frontRecording.Mark("match-map-selected",new{map="MoonlitRiverPark"});
         }
 
-        NativeInput.Activate(backendHandle);
-        NativeInput.Move(new Point(950,920),250);NativeInput.Scroll(-790);
-        Thread.Sleep(450);
         ToggleMap(0,"ArmsFactory");
         using(var state=JsonDocument.Parse(BridgeClient.Call(contextRoot,"snapshot")))
         {

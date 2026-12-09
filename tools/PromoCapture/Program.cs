@@ -159,6 +159,7 @@ internal static class Program
                     else if(args[1]=="T-DESIGN")Scenarios.DesignerScenario.Run(int.Parse(args[2]),long.Parse(args[3]),args[4]);
                     else if(args[1]=="T-DESIGN-AUTO")Scenarios.DesignerScenario.RunFromUi(int.Parse(args[2]),Path.GetFullPath(args[3]),args[4]);
                     else if(args[1]=="T-ANIMATION")Scenarios.AnimationScenario.Run(int.Parse(args[2]),long.Parse(args[3]),args[4]);
+                    else if(args[1]=="T-ANIMATION-AUTO")Scenarios.AnimationScenario.RunFromUi(int.Parse(args[2]),Path.GetFullPath(args[3]),args[4]);
                     else if(args[1]=="T-SMART")Scenarios.SmartBpVideoScenario.Run(int.Parse(args[2]),args[3],Path.GetFullPath(args[4]),double.Parse(args[5],System.Globalization.CultureInfo.InvariantCulture),int.Parse(args[6]),args[7]);
                     else if(args[1]=="T-MATCH-FULL")Scenarios.MatchFullScenario.Run(int.Parse(args[2]),args[3],args[4]);
                     else if(args[1]=="T-TALENT")Scenarios.TalentScenario.Run(int.Parse(args[2]),args[3],args[4]);
@@ -336,7 +337,7 @@ internal static class Program
         recording.Mark("startup-matte-ready",new{bounds=matte.Bounds,capture="FFmpeg Windows Graphics Capture monitor source",cursorIncluded=false});
         var clock=Stopwatch.StartNew();
         var process=StartIsolatedProcess(exe,root);
-        recording.Mark("scenario",new{takeId="T-STARTUP",pid=process.Id,exe,dataRoot=root,action="launch original software with its default window size and native startup animation",cursorIncluded=false});
+        recording.Mark("scenario",new{takeId=Path.GetFileNameWithoutExtension(output),pid=process.Id,exe,dataRoot=root,action="launch original software with its default window size and native startup animation",cursorIncluded=false});
         NativeInput.WindowInfo? mainWindow=null;
         var originalTopmost=false;
         while(clock.ElapsedMilliseconds<20000&&!process.HasExited)

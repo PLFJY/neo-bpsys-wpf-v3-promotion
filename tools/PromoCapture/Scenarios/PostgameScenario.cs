@@ -21,13 +21,20 @@ internal static class PostgameScenario
         }) ?? throw new InvalidOperationException("Could not start the postgame image source");
         try
         {
-            var takeId=Path.GetFileNameWithoutExtension(backendOutput).Replace("-BASE", "", StringComparison.OrdinalIgnoreCase);
+            var takeId=Path.GetFileNameWithoutExtension(backendOutput)
+                .Replace("-BASE", "", StringComparison.OrdinalIgnoreCase)
+                .Replace("-BACKEND", "", StringComparison.OrdinalIgnoreCase);
+            var sourceOutput=backendOutput.Replace("-BACKEND.mkv","-SOURCE.mkv",StringComparison.OrdinalIgnoreCase);
+            if(sourceOutput==backendOutput)throw new ArgumentException("Postgame backend output name must end in -BACKEND.mkv so its WGC source track can be named.",nameof(backendOutput));
+            if(File.Exists(sourceOutput))throw new IOException("Postgame WGC source output already exists: "+sourceOutput);
             var source=UiSession.Wait(()=>NativeInput.Windows(sourcePlayer.Id).SingleOrDefault(window=>window.Title==sourceTitle),"postgame screenshot source window",15000);
             var main=NativeInput.Windows(pid).Single(window=>window.Title is "后台管理" or "Backend" or "Classic Backend Shell");
             NativeInput.MovePreservingSize(new IntPtr(source.Handle),Point.Empty);
             var context=Path.GetFullPath(contextRoot);
             BridgeClient.Call(context,"prepare-postgame-demo");
             NativeInput.MovePreservingSize(new IntPtr(main.Handle),Point.Empty);
+            using var sourceRecording=new Recording(sourceOutput,"libx264","gfxcapture",[source.Handle],preserveAlpha:false);
+            sourceRecording.Mark("postgame-source-window-ready",new{takeId,sourceImage=Path.GetFullPath(imagePath),sourceHwnd=source.Handle,sourceTitle,sourceMethod="WGC HWND"});
             using var ui=new UiSession(pid);
             // A clean isolated profile may still have the one-time bulletin on first launch.
             // Dismiss it through the normal UI and keep the backend unobstructed.
@@ -92,8 +99,9 @@ internal static class PostgameScenario
             WaitCapture(true);
             NativeInput.Activate(new IntPtr(main.Handle));
             using var recording=new Recording(backendOutput,"h264_nvenc","gfxcapture",[main.Handle],preserveAlpha:false);
-            recording.Mark("scenario",new{takeId,shotIds=new[]{"S41"},source="real user-provided postgame stats screenshot",captureSource="PromoCapture WPF image window via SmartBP WGC",frontOutput=Path.GetFullPath(frontOutput),layout="builtin"});
+            recording.Mark("scenario",new{takeId,shotIds=new[]{"S40","S41"},source="real user-provided postgame stats screenshot",sourceOutput=Path.GetFullPath(sourceOutput),captureSource="PromoCapture WPF image window via SmartBP WGC",frontOutput=Path.GetFullPath(frontOutput),layout="builtin"});
             recording.Mark("smartbp-capture-started",new{source=sourceTitle,method="WGC"});
+            sourceRecording.Mark("smartbp-capture-started",new{takeId,backendOutput=Path.GetFullPath(backendOutput),frontOutput=Path.GetFullPath(frontOutput)});
             ui.Navigate("赛后数据");
             root=ui.Root;
             var recognize=root.FindAllDescendants(cf=>cf.ByName("自动识别并填充赛后数据").And(cf.ByControlType(ControlType.Button))).Single();
@@ -131,7 +139,17 @@ internal static class PostgameScenario
             var gameDataWindow=UiSession.Wait(()=>NativeInput.Windows(pid).SingleOrDefault(window=>window.Title.Contains("GameDataWindow",StringComparison.OrdinalIgnoreCase)||window.Title.Contains("赛后数据窗口",StringComparison.Ordinal)),"builtin GameDataWindow",12000);
             NativeInput.MovePreservingSize(new IntPtr(gameDataWindow.Handle),Point.Empty);
             recording.Mark("game-data-window-ready",new{hwnd=gameDataWindow.Handle,title=gameDataWindow.Title,layout="builtin",nativeSize="1440x810",showResult,frontOutput=Path.GetFullPath(frontOutput),frontCapture="follow-up capture-window WGC session"});
+            sourceRecording.Mark("game-data-window-ready",new{takeId,hwnd=gameDataWindow.Handle,title=gameDataWindow.Title,layout="builtin"});
             recording.Dispose();
+            using(var frontRecording=new Recording(frontOutput,"ffv1","gfxcapture",[gameDataWindow.Handle]))
+            {
+                var paired=new{takeId,backendOutput=Path.GetFullPath(backendOutput),sourceOutput=Path.GetFullPath(sourceOutput),backendEvent="game-data-window-ready",sourceStartUtc=sourceRecording.StartedAtUtc};
+                frontRecording.Mark("paired-postgame-result-window",paired);
+                sourceRecording.Mark("postgame-result-front-capture-started",paired);
+                Thread.Sleep(10000);
+                frontRecording.Mark("postgame-result-display-complete");
+            }
+            sourceRecording.Mark("postgame-capture-complete",new{takeId,backendOutput=Path.GetFullPath(backendOutput),frontOutput=Path.GetFullPath(frontOutput)});
             Console.WriteLine(JsonSerializer.Serialize(new{takeId,backendOutput=Path.GetFullPath(backendOutput),frontOutput=Path.GetFullPath(frontOutput),screenshot=Path.GetFullPath(imagePath),source=new{pid=sourcePlayer.Id,hwnd=source.Handle,title=sourceTitle,method="WGC"},ocr=JsonDocument.Parse(recognitionJson).RootElement.GetProperty("result").Clone(),frontWindow=gameDataWindow.Title}));
             ui.Navigate("智慧 BP");
             var stopCapture=ui.Find(ui.Root,"SmartBpStopCaptureButton",ControlType.Button);

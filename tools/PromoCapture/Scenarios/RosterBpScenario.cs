@@ -38,7 +38,7 @@ internal static class RosterBpScenario
         try
         {
             VerifyInitial(initial.RootElement.GetProperty("result"));
-            var setup=new{takeId="T-BP-01",shotIds=new[]{"S09","S10","S11","S12","S14","S16"},state=initial.RootElement.Clone(),capture="WGC monitor base with full-screen black matte plus alpha-preserving WGC front"};
+            var setup=new{takeId=Path.GetFileNameWithoutExtension(output),shotIds=new[]{"S09","S10","S11","S12","S14","S16"},state=initial.RootElement.Clone(),capture="WGC HWND backend plus alpha-preserving WGC HWND front"};
             recording.Mark("main-pre-state-verified",setup);frontRecording.Mark("main-pre-state-verified",new{home="Wolves",away="Gr",map="MoonlitRiverPark"});
             Thread.Sleep(1800);
 
