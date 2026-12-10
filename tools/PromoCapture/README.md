@@ -152,3 +152,5 @@ pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-POS
 WGC可以像OBS窗口捕获一样针对单个已创建的HWND录制；PromoCapture通过FFmpeg `gfxcapture=hwnd`独立采集后台、Designer、动画编辑器、游戏源和赛事前台，透明前台输出BGRA/Alpha。没有为这些窗口统一改尺寸，也不需要虚拟显示器。软件启动动画开始时窗口尚未创建，`startup-capture`因此先录WGC显示器源，再启动真实程序，并以黑底隔离无关桌面；本轮没有制作或拼贴临时WPF启动动画Demo。独立Popup可能需要另一个WGC HWND或一次WGC显示器补录。
 
 `T-SMART-WGC-17`从真实录像源0秒播放至388秒，三路独立WGC素材全部解码：GAME 1920×1080 H.264、466.417秒/23662帧/50.731FPS；BACKEND原生1010×800 FFV1/BGRA、466.400秒/25520帧/54.717FPS；builtin FRONT原生1440×810 FFV1/BGRA、463.617秒/24335帧/52.489FPS，抽样Alpha为0–255。每轨有WGC首帧时钟、`.events.json`、`.cursor.json`；后台事件侧车另有78个识别状态快照。三轨抽帧检查未见光标或Computer Use覆盖层。实际自动识别结束于Game2SecondHalf / PickHunTalent，存在求生者角色重复/错配；这条完整区间take属于诊断素材，不是无误识别母带，也不改动52镜时间轴。详情见`tools/PromoCapture/Progress.md`和`planning/AssetList.md`。
+
+角色分配诊断take `T-SMART-WGC-18`播放源录像0–约228秒，后台事件侧车每5秒保存限长SmartBP识别日志。日志显示约源110秒的低置信OCR杂字使角色槽位推断偏移；约源180秒识别回正确四名角色后，引导已进入角色分配锁定阶段，只执行一次交换，最终第三槽仍错误。三轨均为WGC HWND；本take尚未全片解码，只用于定位问题。未修改neo-bpsys主程序，详情见`Progress.md`和`planning/AssetList.json`。

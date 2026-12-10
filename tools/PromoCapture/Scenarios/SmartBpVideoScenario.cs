@@ -176,6 +176,24 @@ internal static class SmartBpVideoScenario
                 recording.Mark("smartbp-progress-snapshot",progressSnapshot);
                 gameRecording.Mark("smartbp-progress-snapshot",progressSnapshot);
                 frontRecording.Mark("smartbp-progress-snapshot",progressSnapshot);
+                using var recognitionStatus=JsonDocument.Parse(BridgeClient.Call(bridgeContext,"smartbp-status"));
+                var status=recognitionStatus.RootElement.GetProperty("result");
+                static string Tail(JsonElement value,string property,int maxCharacters)
+                {
+                    if(!value.TryGetProperty(property,out var entry)||entry.ValueKind!=JsonValueKind.String)return "";
+                    var text=entry.GetString()??"";
+                    return text.Length<=maxCharacters?text:text[^maxCharacters..];
+                }
+                recording.Mark("smartbp-recognition-progress-snapshot",new
+                {
+                    elapsedSincePlaybackReleaseSeconds=playbackClock.Elapsed.TotalSeconds,
+                    sourcePosition,
+                    isCapturing=status.TryGetProperty("isCapturing",out var capturing)&&capturing.GetBoolean(),
+                    isRecognizing=status.TryGetProperty("isRecognizing",out var recognizing)&&recognizing.GetBoolean(),
+                    lastError=status.TryGetProperty("lastError",out var error)?error.GetString():null,
+                    debugLogTail=Tail(status,"debugLog",12000),
+                    recognitionDebugLogTail=Tail(status,"recognitionDebugLog",12000)
+                });
                 nextProgressSnapshot+=TimeSpan.FromSeconds(5);
             }
             var finalState=JsonDocument.Parse(BridgeClient.Call(bridgeContext,"snapshot")).RootElement.Clone();

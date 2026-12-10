@@ -1533,6 +1533,50 @@
             }
           ],
           "result": "识别推进至Game2SecondHalf/PickHunTalent，队员映射出现心理学家重复及错配，猎手为厂长；不作为无误识别或目标阵容的正式素材。抽帧未见鼠标或其他覆盖层，三轨全片解码成功。"
+        },
+        {
+          "takeId": "T-SMART-WGC-18",
+          "status": "diagnostic_capture_not_fully_decoded",
+          "sourceIntervalSeconds": [
+            0,
+            228.45
+          ],
+          "tracks": [
+            {
+              "file": "captures/validation/T-SMART-WGC-18-GAME.mkv",
+              "capture": "WGC HWND",
+              "resolution": "1920x1080",
+              "codec": "H.264",
+              "durationSeconds": 303.0,
+              "packetCount": 14384,
+              "packetRate": 47.472,
+              "cursorSidecar": "captures/validation/T-SMART-WGC-18-GAME.cursor.json",
+              "eventsSidecar": "captures/validation/T-SMART-WGC-18-GAME.mkv.events.json"
+            },
+            {
+              "file": "captures/validation/T-SMART-WGC-18-BACKEND.mkv",
+              "capture": "WGC HWND",
+              "resolution": "1010x800",
+              "codec": "FFV1/BGRA",
+              "durationSeconds": 302.867,
+              "packetCount": 16052,
+              "packetRate": 52.998,
+              "cursorSidecar": "captures/validation/T-SMART-WGC-18-BACKEND.cursor.json",
+              "eventsSidecar": "captures/validation/T-SMART-WGC-18-BACKEND.mkv.events.json"
+            },
+            {
+              "file": "captures/validation/T-SMART-WGC-18-FRONT.mkv",
+              "capture": "WGC HWND",
+              "resolution": "1440x810",
+              "codec": "FFV1/BGRA",
+              "durationSeconds": 299.117,
+              "packetCount": 14876,
+              "packetRate": 49.73,
+              "cursorSidecar": "captures/validation/T-SMART-WGC-18-FRONT.cursor.json",
+              "eventsSidecar": "captures/validation/T-SMART-WGC-18-FRONT.mkv.events.json"
+            }
+          ],
+          "recognitionFinding": "源约109.9秒时OCR将置信度0.14的‘华车’杂字并入四槽角色行，导致解析器回退并将心理学家/守墓人错放一槽；源约180秒恢复正确角色和ID行后，GameGuidance已进入锁定的DistributeChara阶段，只执行SwapSurvivors source=2 target=1，最终第三槽仍为心理学家。未修改主程序代码。45条限长日志/状态快照保存在BACKEND事件侧车。"
         }
       ],
       "takeId": "T-SMART-WGC-13"
