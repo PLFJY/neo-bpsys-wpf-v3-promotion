@@ -21,7 +21,7 @@ internal static class RosterBpScenario
     public static void Run(int pid,string contextRoot,string output)
     {
         output=Path.GetFullPath(output);
-        var baseOutput=output+"-BASE.mkv";
+        var baseOutput=output+"-BACKEND.mkv";
         var frontOutput=output+"-FRONT.mkv";
         BridgeClient.Call(contextRoot,"prepare","MAIN-PRE");
         using var ui=new UiSession(pid);
@@ -32,7 +32,7 @@ internal static class RosterBpScenario
         var backendHandle=ui.Root.Properties.NativeWindowHandle.Value;
         var frontHandle=new IntPtr(front.Handle);
         using var stage=new CaptureStage(backendHandle,frontHandle);
-        using var recording=new Recording(baseOutput);
+        using var recording=new Recording(baseOutput,"ffv1","gfxcapture",[backendHandle.ToInt64()]);
         using var frontRecording=new Recording(frontOutput,"ffv1","gfxcapture",[frontHandle.ToInt64()]);
         var initial=JsonDocument.Parse(BridgeClient.Call(contextRoot,"snapshot"));
         try

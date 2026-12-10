@@ -203,7 +203,16 @@ internal sealed class UiSession(int pid) : IDisposable
             Thread.Sleep(250);
         }
         Navigate("前台管理");
+        Thread.Sleep(450);
         RefreshRoot();
+        var active=Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
+            .SingleOrDefault(element=>element.Name.StartsWith("活动包 :",StringComparison.Ordinal));
+        if(active is not null)
+        {
+            if(!active.Name.Contains("(builtin)",StringComparison.Ordinal))
+                throw new InvalidOperationException("Demo capture requires the built-in BPUI; active layout is: "+active.Name);
+            return active.Name;
+        }
         var frontTab=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
             .SingleOrDefault(element=>element.Name.Trim()=="前台窗口"),"frontend windows tab",30000);
         NativeInput.Activate(Root.Properties.NativeWindowHandle.Value);
@@ -216,7 +225,7 @@ internal sealed class UiSession(int pid) : IDisposable
         Click(packageTab);
         Thread.Sleep(150);
         RefreshRoot();
-        var active=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
+        active=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
             .SingleOrDefault(element=>element.Name.StartsWith("活动包 :",StringComparison.Ordinal)),"active layout package label",30000);
         if(!active.Name.Contains("(builtin)",StringComparison.Ordinal))
             throw new InvalidOperationException("Demo capture requires the built-in BPUI; active layout is: "+active.Name);

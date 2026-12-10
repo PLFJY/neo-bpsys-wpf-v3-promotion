@@ -74,8 +74,9 @@ BP角色禁选自动识别、显式自动应用；引导追赶可选。地图、
 | --- | --- | --- |
 | MAIN-EMPTY | MAIN | 队伍未导入；使用独立导播配置 |
 | MAIN-TEAM | MAIN | 已导入Wolves和Gr；颜色及上场名单按MAIN |
-| MAIN-MAP | MAIN | 月亮河公园已选；红教堂禁用 |
+| MAIN-MAP | MAIN | 月亮河公园已选；军工厂与圣心医院由Gr禁用 |
 | MAIN-PRE | MAIN | G2下半；全局禁用齐、当前Ban和Pick按镜头分步准备 |
+| MAIN-ROSTER-PICKED | MAIN | 指定当前/全局禁用及四名求生者、歌剧演员已选；比分录入前局内0:0、大比分0:0 |
 | MAIN-FULL | MAIN | 指定4求生与歌剧齐；当前Ban、全局Ban、天赋齐；前台默认显示指定小比分狼3:1GR、大比分狼W0D0/GRW1D0 |
 | MAIN-TALENT-PRE | MAIN | 指定阵容、Ban、地图和比分已齐；仅杂技左膝跳/右回光初始关闭，其余玩家天赋按演示预设启用 |
 | MAIN-SCORE-PRE | MAIN | 独立比分演示take：G1 GR已胜，G2当前半场未填；当前局0:0，大比分狼W0D0/GRW1D0 |
@@ -254,12 +255,13 @@ BP角色禁选自动识别、显式自动应用；引导追赶可选。地图、
 
 ### A09 · 地图 BP 选图、禁用与前台联动母带
 
-- 镜头：S06、S08、S48。
-- 类别/状态：操作录屏与前台输出 / partial_capture（旧DXGI底片不符合当前全WGC母带要求）。
+- 镜头：S06、S07、S08、S48。
+- 类别/状态：操作录屏与前台输出 / captured_verified；真实动态帧率略低于60FPS目标，仍需成片镜头级审核。
 - 页面/窗口：地图禁选页与 MapV2Window。
 - 初始状态：隔离 MAIN-PRE，Game 2 下半、Wolves vs Gr；地图 BP 已重置。
 - 实际操作：真实下拉框选月亮河公园；以客队Gr为禁用方点击军工厂与圣心医院。每步共享状态确认选图、禁用状态和操作队伍。
-- 旧诊断素材：`captures/validation/T-MAP-03-BASE.mkv`为DXGI、`T-MAP-03-FRONT.mkv`为WGC；业务内容完整解码，地图前台原始1270×170、背景不透明。它们可核对地图状态，但BASE不符合当前全WGC母带要求，需按新采集链路重采并重新匹配。
+- 有效WGC候选：`T-MAP-WGC-05-BACKEND.mkv`是独立后台HWND轨（1010×800、FFV1/BGRA、16.567秒、990帧、59.757FPS）；`T-MAP-WGC-05-FRONT.mkv`是独立MapV2 HWND轨（1270×170、FFV1/BGRA、14.684秒、877帧、59.725FPS，Alpha全片范围239–255）。两轨全片解码，事件与鼠标轨迹为各自同名`.events.json`、`.cursor.json`，视频不含鼠标图像；画面按各自WGC首帧单调时钟对齐。前台已保留BGRA，但本take的背景近乎不透明。实际选择月亮河公园并将军工厂、圣心医院分配给Gr禁用均经共享状态快照确认。
+- 失败/历史诊断：`T-MAP-WGC-04-BASE.mkv`虽然是WGC显示器源，但抽帧可见桌面壁纸和任务栏，不能使用；其独立FRONT只留诊断。`T-MAP-03-BASE.mkv`为旧DXGI，`T-MAP-03-FRONT.mkv`是旧地图前台轨。`T-MAP-02`压扁了MapV2比例，同样弃用。新版独立窗口素材保留原生比例，后期再缩放到画布。
 - `T-MAP-02`将MapV2输出强行缩放成16:9，地图卡片受压变形，作为失败诊断不使用；修正后的T-MAP-03保留1270×170原生比例。
 - 获取：PromoCapture `T-MAP` 场景真实点击地图页，业务桥接仅初始化并核验。源码：`tools/PromoCapture/Scenarios/MapBpScenario.cs`。
 - 用户额外提供：否。
@@ -267,14 +269,16 @@ BP角色禁选自动识别、显式自动应用；引导追赶可选。地图、
 ### A10 · 指定禁选、角色 BP 与拼音检索母带
 
 - 镜头：S09–S12、S14、S16。
-- 类别/状态：操作录屏与前台输出 / partial_capture（正式全WGC母带待重采）。
+- 类别/状态：操作录屏与前台输出 / captured_verified；内容与轨迹侧车核验通过，动态实测略低于60FPS目标，仍需成片镜头级审核。
 - 页面/窗口：BP 后台主窗口与透明 BP 前台。
 - 初始状态：隔离 MAIN-PRE，Wolves vs Gr、Game 2 下半、月亮河公园、4个全局求生者禁选及喧嚣全局禁选已就绪；当前禁选和角色槽位为空。
 - 实际操作：真实界面提交先知、古董商、幸运儿、病患四个求生者禁选；提交跛脚羊监管者禁选；以拼音检索并提交杂技演员、空军、大副、气象学家，最后提交歌剧演员。每步由共享比赛状态验证。
-- 历史取证：T-BP-02的BASE使用DXGI，不能作为当前全WGC正式母带；T-BP-03已改为WGC monitor与独立WGC HWND并验证真实禁选/拼音选角，但尚未使用新版整屏黑底底板，只作诊断候选。正式全WGC母带需重新采集。S09 InfoBar由T-GUIDANCE-INFOBAR-08另行承担。
-- 鼠标：后台可见；前台无鼠标。
-- T-BP-02旧素材完整解码且有业务状态快照，但后台为DXGI，不能作为当前全WGC母带。T-BP-03两条WGC素材留作诊断，不因全屏黑底遮罩后启用才做过而视为正式镜头。
-- 引导操作另由T-GUIDANCE-INFOBAR-08承担；引导母带按真实BanSur→BanHun→PickSur推进，不把指定阵容录屏误称为引导流程。
+- 有效WGC候选：`T-BP-WGC-07-BACKEND.mkv`独立后台HWND轨（1010×800、FFV1/BGRA、68.334秒、4058帧、59.385FPS）；`T-BP-WGC-07-FRONT.mkv`builtin透明BP前台独立HWND轨（1440×810、FFV1/BGRA、66.017秒、3916帧、59.318FPS，Alpha抽样0–255）。全片解码通过；真实UI逐项提交指定当前Ban、拼音求生者选择和歌剧演员，隔离比赛快照确认完整阵容、Wolves–Gr、Game 2下半、月亮河公园及全局禁选。后台/前台各有事件、完整坐标轨迹、WGC首帧媒体零点和坐标空间侧车；视频不含系统鼠标/Codex光标图像。每轨媒体零点独立，合成时使用侧车时钟配对。
+- 失败/历史诊断：`T-BP-02`后台为DXGI；`T-BP-03`为旧WGC诊断；`T-BP-WGC-05`的BASE显示器轨包含桌面，不作正式画面；`T-BP-WGC-06`在开录前等待UIA页签超时，没有生成素材。InfoBar与对局引导由`T-GUIDANCE-WGC-02`另行承担。
+- 鼠标：两轨视频均不含光标图像；后台与前台的真实鼠标动作、屏幕/目标客户区坐标及按压事件留在各轨侧车中。
+- 该take在提交选角前的比分快照为0–0；ScoreV2后续镜头另用`T-SCORE-03`展示三跑后3–1和系列大比分Wolves 0胜0平 / Gr 1胜0平，避免将赛前BP包装成赛后分数。
+- InfoBar与对局引导由`T-GUIDANCE-WGC-02`承担；引导母带按真实BanSur→BanHun→PickSur推进，不把指定阵容录屏误称为引导流程。
+- 实际分轨：S11拼音输入与S14禁选从`T-BP-WGC-07-BACKEND.mkv`取；S12前台完整阵容与S16监管者落位从`T-BP-WGC-07-FRONT.mkv`取，按每轨事件时间和WGC首帧时钟定位。轨迹侧车均使用同名前缀`.cursor.json`，当前不烘焙光标。
 - 获取：PromoCapture T-BP 场景驱动真实UI；真实业务状态仅用于初始化与逐项验收。路径：`tools/PromoCapture/Scenarios/RosterBpScenario.cs`。
 - 用户额外提供：否。
 

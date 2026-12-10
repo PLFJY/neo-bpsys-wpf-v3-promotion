@@ -263,3 +263,20 @@
 - `T-SMART-WGC-18`播放源录像0–约228.45秒。ffprobe流信息/包数为GAME 1920×1080 H.264 303.000秒/14384包，BACKEND 1010×800 FFV1/BGRA 302.867秒/16052包，FRONT 1440×810 FFV1/BGRA 299.117秒/14876包；流名义60/1不代表60个独立新帧/秒，本次未做全片解码验收。抽取三路媒体约253.7秒画面及FRONT约258.6秒画面复核，图像干净，但SmartBP角色状态已经错位。
 - 同步日志定位到源约109.9秒：`picked_sur` OCR四槽行夹进一个置信度0.14的误识别“华车”，行内文本由4项变5项；识别器不再使用四个角色框锚点而回退到全局X范围槽位推断，日志实际写出Psychologist/Gravekeeper错后一槽。源约180秒四名角色再次被正确识别；此时GameGuidance已经进入锁定的`DistributeChara`，只补出一项Gravekeeper交换，后续校正没有应用，第三槽保留Psychologist。该因果链来自OCR行、槽位分配、应用事件与最终共享比赛状态的同轴侧车，可重复复核。
 - 这是主软件SmartBP识别/自动应用行为，不是采集窗口映射或WGC画面裁切问题。按照本工程不得改主程序的约束，没有伪造/预填角色状态，也没有修改相邻仓库；A14与52镜仍保持partial/待修正素材状态。T18只作诊断，不加入正式镜头时间码。
+
+## 原生窗口 WGC 正式采集核验（2026-12-10）
+
+- 按用户要求，地图BP与角色BP正式候选改为**后台管理 HWND + 赛事前台 HWND 两条独立WGC录制**，不压成桌面参考轨；各窗保持软件原生大小。独立前台保留BGRA Alpha，最终1920×1080只作为合成画布。
+- 地图 take `T-MAP-WGC-05`：真实UI选择月亮河公园，将军工厂和圣心医院分给Gr禁用，状态由隔离MAIN共享快照核验。后台`captures/validation/T-MAP-WGC-05-BACKEND.mkv`为1010×800、FFV1/BGRA、16.567秒、990帧、59.757FPS；MapV2前台`...-FRONT.mkv`为1270×170、FFV1/BGRA、14.684秒、877帧、59.725FPS。两轨全片解码；前台Alpha全片范围239–255，BGRA已保留但背景基本不透明。画面无光标，真实点击/拖动轨迹和时间基准侧车齐备。
+- 阵容 take `T-BP-WGC-07`：使用builtin BPUI，真实操作先知/古董商/幸运儿/病患Ban、跛脚羊Ban、拼音提交杂技演员/空军/大副/气象学家及歌剧演员。完整比赛快照核对Wolves–Gr、Game 2下半、月亮河公园、全局禁用咒术师/教授/逃脱大师/魔术师/喧嚣及所有指定角色；该BP take发生在本局比分录入前，分数为0–0，ScoreV2后续take另显示3–1及Wolves 0胜0平 / Gr 1胜0平。后台`...-BACKEND.mkv`为1010×800、FFV1/BGRA、68.334秒、4058帧、59.385FPS；透明前台`...-FRONT.mkv`为1440×810、FFV1/BGRA、66.017秒、3916帧、59.318FPS。两轨全片解码，Alpha抽样0–255，核对帧中没有鼠标或桌面覆盖。S11/S14使用后台轨，S12/S16使用前台轨；ShotList按每轨WGC首帧及独立events侧车更新源时码。
+- 轨迹侧车分别为每条媒体同名前缀`.cursor.json`与`.mkv.events.json`，记录屏幕/目标窗口坐标、按键、实际动作及目标HWND，媒体零点是该轨首个WGC视频帧时钟；跨窗合成按两轨首帧ticks/UTC校时，不直接将同一数值媒体秒视为同时刻。无光标画面来自WGC HWND单窗捕获和禁用鼠标绘制，操作仍使用真实SendInput/UIA。未用虚拟显示器或仿制启动动画。
+- 四条有效轨迹侧车分别含985/857个Map操作位置样本、4287/4159个阵容操作样本，实测采样约63.8–64.1Hz；输入事件轨同步记录真实点击、滚轮和UIA调用，视频不含光标覆盖。
+- 取证分类：旧`T-MAP-03`/`T-BP-02`含DXGI底片，保留作历史诊断；`T-MAP-WGC-04`与`T-BP-WGC-05`显示器轨抽帧发现露出桌面，禁用其BASE正式引用；`T-BP-WGC-06`在采集开始前等待UIA前台页签超时，无素材文件。新版Scenario已为Map与Roster后台显式传入WGC HWND，并让builtin活动包已在当前管理页时直接校验，避免重复切页签导致UIA超时。地图桌面漏入片段继续保留供诊断，不覆写。
+- 可复用命令（每次换新take名，不覆盖旧素材）：
+  ```powershell
+  dotnet build tools/PromoCapture/PromoCapture.csproj --no-restore
+  dotnet tools/PromoCapture/bin/Debug/net10.0-windows/PromoCapture.dll launch .capture/runtime/neo-bpsys-wpf.exe .capture/environments/MAIN
+  dotnet tools/PromoCapture/bin/Debug/net10.0-windows/PromoCapture.dll scenario T-MAP <PID> .capture/environments/MAIN captures/validation/T-MAP-WGC-XX
+  dotnet tools/PromoCapture/bin/Debug/net10.0-windows/PromoCapture.dll scenario T-BP <PID> .capture/environments/MAIN captures/validation/T-BP-WGC-XX
+  ```
+- `dotnet build tools/PromoCapture/PromoCapture.csproj --no-restore`成功，0警告、0错误。未修改或提交相邻neo-bpsys-wpf/文档仓库；正式母带与大型媒体仍在Git忽略目录。

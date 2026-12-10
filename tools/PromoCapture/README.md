@@ -108,16 +108,16 @@ dotnet run --project tools/PromoCapture --no-build -- scenario T-SCORE <PID> .ca
 
 ### T-BP（指定禁选与拼音选角）
 
-`dotnet run --project tools/PromoCapture -- scenario T-BP <pid> .capture/environments/MAIN captures/validation/T-BP-02`
+`dotnet tools/PromoCapture/bin/Debug/net10.0-windows/PromoCapture.dll scenario T-BP <PID> .capture/environments/MAIN captures/validation/T-BP-WGC-XX`
 
-场景会初始化隔离 MAIN-PRE，通过真实UI依次提交指定当前禁选，再用拼音选择四名求生者及歌剧演员。后台参考轨与透明前台WGC轨分开录制，状态/事件写入同名 `.events.json`。完整解码及验收记录见 `Progress.md`。
+场景会初始化隔离 MAIN-PRE，通过真实UI依次提交指定当前禁选，再用拼音选择四名求生者及歌剧演员。后台管理HWND与builtin透明BP前台HWND分别独立WGC录制，保留原生1010×800和1440×810尺寸，前台用FFV1/BGRA保留Alpha。每轨都有独立`.events.json`、`.cursor.json`和`.probe.json`；视频不含鼠标图像，后期如需再按轨迹侧车合成。已核验的候选是`T-BP-WGC-07`，不要覆盖；之前的`T-BP-WGC-05`整屏显示器轨露出桌面，`T-BP-WGC-06`在开录前UIA等待超时，均为诊断。完整解码及逐步业务状态验收见`Progress.md`。
 
 
 ### T-MAP（地图选择与地图禁用）
 
-`dotnet run --project tools/PromoCapture -- scenario T-MAP <pid> .capture/environments/MAIN captures/validation/T-MAP-03`
+`dotnet tools/PromoCapture/bin/Debug/net10.0-windows/PromoCapture.dll scenario T-MAP <PID> .capture/environments/MAIN captures/validation/T-MAP-WGC-XX`
 
-场景操作月亮河公园选图，并将军工厂、圣心医院作为Gr的地图禁用。后台为1920×1080参考轨；MapV2前台必须按默认1270×170宽屏比例WGC录制，不能套用通用16:9窗口尺寸。验收记录见 `Progress.md`。
+场景操作月亮河公园选图，并将军工厂、圣心医院作为Gr的地图禁用。后台管理HWND与MapV2前台HWND分别独立WGC录制，保留原生1010×800和1270×170比例；前台FFV1/BGRA保留Alpha，不为匹配1920×1080画布强制拉伸。已核验候选为`T-MAP-WGC-05`，不要覆盖。`T-MAP-WGC-04`显示器参考轨漏出桌面，T-MAP-03为旧DXGI/WGC诊断。完整验收记录见`Progress.md`。
 
 
 ### T-ANIMATION（builtin Designer）
@@ -149,7 +149,7 @@ pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-POS
 
 ## WGC 窗口采集说明及 SmartBP 全源诊断
 
-WGC可以像OBS窗口捕获一样针对单个已创建的HWND录制；PromoCapture通过FFmpeg `gfxcapture=hwnd`独立采集后台、Designer、动画编辑器、游戏源和赛事前台，透明前台输出BGRA/Alpha。没有为这些窗口统一改尺寸，也不需要虚拟显示器。软件启动动画开始时窗口尚未创建，`startup-capture`因此先录WGC显示器源，再启动真实程序，并以黑底隔离无关桌面；本轮没有制作或拼贴临时WPF启动动画Demo。独立Popup可能需要另一个WGC HWND或一次WGC显示器补录。
+WGC可以像OBS窗口捕获一样针对单个已创建的HWND录制；PromoCapture通过FFmpeg `gfxcapture=hwnd`独立采集后台、Designer、动画编辑器、游戏源和赛事前台，透明前台输出BGRA/Alpha。没有为这些窗口统一改尺寸，也不需要虚拟显示器。软件启动动画开始时窗口尚未创建，`startup-capture`因此先录WGC显示器源，再启动真实程序；启动候选已核对黑底、Splash和稳定后台。显示器源可能受系统桌面层级影响，不能仅凭铺设黑底假设遮罩生效：`T-MAP-WGC-04`抽帧发现桌面和任务栏漏入，已拒绝作为正式镜头；日常产品操作优先分录各HWND。独立Popup可能需要另一个WGC HWND或经画面核验的显示器补录。本轮没有制作或拼贴临时WPF启动动画Demo。
 
 `T-SMART-WGC-17`从真实录像源0秒播放至388秒，三路独立WGC素材全部解码：GAME 1920×1080 H.264、466.417秒/23662帧/50.731FPS；BACKEND原生1010×800 FFV1/BGRA、466.400秒/25520帧/54.717FPS；builtin FRONT原生1440×810 FFV1/BGRA、463.617秒/24335帧/52.489FPS，抽样Alpha为0–255。每轨有WGC首帧时钟、`.events.json`、`.cursor.json`；后台事件侧车另有78个识别状态快照。三轨抽帧检查未见光标或Computer Use覆盖层。实际自动识别结束于Game2SecondHalf / PickHunTalent，存在求生者角色重复/错配；这条完整区间take属于诊断素材，不是无误识别母带，也不改动52镜时间轴。详情见`tools/PromoCapture/Progress.md`和`planning/AssetList.md`。
 

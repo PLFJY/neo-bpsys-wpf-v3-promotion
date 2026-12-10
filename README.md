@@ -69,3 +69,7 @@ SmartBP 最新完整链路候选为`T-SMART-WGC-13`。真实比赛MP4在100秒�
 ## 赛后 OCR 三轨
 
 `T-POST-WGC-03`在一次自动化场景中分别以WGC捕获用户结算截图源、后台和builtin `GameDataWindow`。三轨均完整解码：SOURCE 1920×1080、117.184秒/6856帧；后台原生1010×800、39.484秒/2252帧；结果窗原生1440×810、FFV1/BGRA、12.984秒（解码检查见素材索引）。每轨有自己的首帧时间、`.events.json`与`.cursor.json`。OCR真实读到48行并重建5行，但姓名/角色有误识、数值有缺；输出窗实际只显示监管者统计，求生者表为空。S40/S41应按新版后台事件4.036–37.470秒和前台0.857–10.861秒取段；不沿用旧母带时间码，也不补造识别结果。
+
+## 最新地图 BP 与角色 BP WGC 素材
+
+Phase 2.1 的地图和角色 BP 最新候选分别为 `T-MAP-WGC-05` 与 `T-BP-WGC-07`。后台和各透明赛事前台作为原生尺寸 WGC HWND 独立采集，视频不含鼠标光标；对应真实轨迹与事件写入独立侧车。地图前台按1270×170、角色前台1440×810保存，再按比例用于1920×1080母版。素材已全片解码并检查 Alpha、状态快照及抽帧；实测动态帧率约55.96–59.45 FPS，未插帧。详细文件路径、帧率、事件时码及诊断分类见 [AssetList.md](planning/AssetList.md) 与 [Progress.md](tools/PromoCapture/Progress.md)。复采命令见 [PromoCapture README](tools/PromoCapture/README.md)。

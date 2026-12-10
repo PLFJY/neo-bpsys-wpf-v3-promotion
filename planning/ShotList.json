@@ -1801,9 +1801,9 @@
       },
       "function": "地图BP",
       "composition": "真实地图列表与输出地图条保持同一纵向位置",
-      "softwareAction": "同局选图准备：先禁红教堂；此片段是下半前准备回顾，不声称G2下半重新引导选图",
-      "cursor": "显示，单击后移出",
-      "cameraAndContinuity": "禁用图块暗下硬切另一格 使用T-MAP-03 WGC MapV2Window原生1270×170横幅；按宽屏比例合入1920×1080，不拉伸。",
+      "softwareAction": "用军工厂禁用状态作卡点，从同次真实录制的地图BP里抽取；地图BP仍以月亮河公园为选图结果，不声称G2下半重新引导选图",
+      "cursor": "视频不含光标；后期如需指示操作，依据独立.cursor.json轨迹合成。",
+      "cameraAndContinuity": "禁用图块暗下后硬切另一格；使用T-MAP-WGC-05 FRONT轨，MapV2Window原生1270×170，后期按比例缩放和构图，不要求素材为16:9。",
       "onScreenText": "",
       "stateInId": "MAIN-TEAM",
       "stateOutId": "MAIN-MAP",
@@ -1812,12 +1812,12 @@
         "A01",
         "A09"
       ],
-      "takeId": "T-MAP-03",
+      "takeId": "T-MAP-WGC-05",
       "takeIds": [
-        "T-MAP-03"
+        "T-MAP-WGC-05"
       ],
-      "captureInSeconds": 5.2,
-      "captureOutSeconds": 7.7,
+      "captureInSeconds": 7.1,
+      "captureOutSeconds": 8.55,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
       "captureTrack": "FRONT"
     },
@@ -1840,8 +1840,8 @@
       "function": "地图BP",
       "composition": "月亮河缩略图居中，留队伍归属",
       "softwareAction": "选图操作队Wolves，选择月亮河公园；无需构造游戏地图OCR",
-      "cursor": "显示，一次确认",
-      "cameraAndContinuity": "沿同一地图纹理切输出",
+      "cursor": "视频不含光标；后期如需指示操作，依据独立.cursor.json轨迹合成。",
+      "cameraAndContinuity": "选图输入动作后切MapV2条的月亮河公园输出；使用同次T-MAP-WGC-05 FRONT轨，保留1270×170原生比例。",
       "onScreenText": "",
       "stateInId": "MAIN-MAP",
       "stateOutId": "MAIN-MAP",
@@ -1850,13 +1850,14 @@
         "A01",
         "A09"
       ],
-      "takeId": "T-MAP",
+      "takeId": "T-MAP-WGC-05",
       "takeIds": [
-        "T-MAP"
+        "T-MAP-WGC-05"
       ],
-      "captureInSeconds": null,
-      "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "captureInSeconds": 4.85,
+      "captureOutSeconds": 6.65,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureTrack": "FRONT"
     },
     {
       "id": "S08",
@@ -1878,7 +1879,7 @@
       "composition": "MapV2条按1905:255原比例横贯画面，不拉伸满屏",
       "softwareAction": "保留地图输出实际选定动画和队名；运行G2下半之前已准备地图",
       "cursor": "隐藏",
-      "cameraAndContinuity": "地图条横向构图接角色选择器输入框 使用T-MAP-03 WGC MapV2Window原生1270×170横幅；按宽屏比例合入1920×1080，不拉伸。",
+      "cameraAndContinuity": "地图条按原比例横向构图，接角色选择器输入框；复用T-MAP-WGC-05 FRONT轨，在1920×1080后期画布按比例构图。",
       "onScreenText": "",
       "stateInId": "MAIN-MAP",
       "stateOutId": "MAIN-MAP",
@@ -1887,12 +1888,12 @@
         "A01",
         "A09"
       ],
-      "takeId": "T-MAP-03",
+      "takeId": "T-MAP-WGC-05",
       "takeIds": [
-        "T-MAP-03"
+        "T-MAP-WGC-05"
       ],
-      "captureInSeconds": 7.7,
-      "captureOutSeconds": 9.6,
+      "captureInSeconds": 9.45,
+      "captureOutSeconds": 12.5,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
       "captureTrack": "FRONT"
     },
@@ -2014,25 +2015,26 @@
       },
       "function": "角色选择器",
       "composition": "紧贴角色输入框，字母、结果名称和确认按钮均可辨",
-      "softwareAction": "在空求生0槽输入zajiyanyuan，按空格检索→出现杂技演员，停留后Enter确认；不是输入即过滤 延续S10的PickSur[0,1]；检索在已高亮槽位内完成，不另开无关示例。",
-      "cursor": "显示，进入框后固定；键盘输入不加虚构按键特效",
-      "cameraAndContinuity": "同一次输入录屏拆到下一镜，结果出现后再切",
+      "softwareAction": "在空求生0槽输入zajiyanyuan，按空格检索，等待结果变为杂技演员后用真实Tab交接/提交；共享比赛状态确认成功。镜头匹配S10高亮选人框，不声称跨母带时间连续。",
+      "cursor": "视频不含光标；轨迹在.cursor.json中。后期可只在搜索动作中合成光标，不加虚构按键特效。",
+      "cameraAndContinuity": "同一真实拼音选择录制拆镜；后台WGC轨S11接搜索，透明前台WGC轨S12接最终落位",
       "onScreenText": "",
-      "stateInId": "MAIN-GUIDE-PICK01",
-      "stateOutId": "MAIN-GUIDE-PICK01",
-      "stateId": "MAIN-GUIDE-PICK01",
+      "stateInId": "MAIN-PRE",
+      "stateOutId": "MAIN-PRE",
+      "stateId": "MAIN-PRE",
       "assetIds": [
         "A01",
         "A10",
         "A26"
       ],
-      "takeId": "T-BP-02",
+      "takeId": "T-BP-WGC-07",
       "takeIds": [
-        "T-BP-02"
+        "T-BP-WGC-07"
       ],
-      "captureInSeconds": 29.89,
-      "captureOutSeconds": 33.21,
-      "playbackPolicy": "真实UI操作保持1倍速；源入出点按事件时间戳定位，最终镜头可按音乐剪短。后台参考与透明前台分别取同名BASE/FRONT轨。"
+      "captureInSeconds": 30.03,
+      "captureOutSeconds": 37.0,
+      "playbackPolicy": "真实UI操作保持1倍速；源入出点按事件时间戳定位，最终镜头可按音乐剪短。后台参考与透明前台分别取同名BASE/FRONT轨。",
+      "captureTrack": "BACKEND"
     },
     {
       "id": "S12",
@@ -2052,26 +2054,27 @@
       },
       "function": "角色BP与前台动画",
       "composition": "上镜输入框相同高度对位前台杂技卡；再露空军卡",
-      "softwareAction": "接Enter真实提交→杂技原生入场；另拍空军确认，按动作衔接，不把一键改成选两人 此段延续同一次引导的求生选择；后续步骤由操作者实际推进，不把选角确认包装成自动走完整流程。",
-      "cursor": "前半显示、输出隐藏",
-      "cameraAndContinuity": "后台与前台来自同次take，最多一次局部推近，保留完整入场",
+      "softwareAction": "展示四名求生者与歌剧演员的真实选择写入后，前台按产品动画完整落位；此为同一隔离比赛数据的BP操作录制，不包装成S10之后连续自动选完或智慧BP自动识别。",
+      "cursor": "两轨均不含光标；如需表现确认动作，只在后台构图中根据.cursor.json合成，前台输出不叠鼠标。",
+      "cameraAndContinuity": "与S11来自同一take；后台与透明前台按各自首帧时钟和事件侧车对齐，产品原生入场动画保持完整。",
       "onScreenText": "",
-      "stateInId": "MAIN-GUIDE-PICK01",
-      "stateOutId": "MAIN-PRE",
-      "stateId": "MAIN-PRE",
+      "stateInId": "MAIN-PRE",
+      "stateOutId": "MAIN-ROSTER-PICKED",
+      "stateId": "MAIN-ROSTER-PICKED",
       "assetIds": [
         "A01",
         "A10",
         "A12",
         "A26"
       ],
-      "takeId": "T-BP-02",
+      "takeId": "T-BP-WGC-07",
       "takeIds": [
-        "T-BP-02"
+        "T-BP-WGC-07"
       ],
-      "captureInSeconds": 33.21,
-      "captureOutSeconds": 43.06,
-      "playbackPolicy": "真实UI操作保持1倍速；源入出点按事件时间戳定位，最终镜头可按音乐剪短。后台参考与透明前台分别取同名BASE/FRONT轨。"
+      "captureInSeconds": 53.5,
+      "captureOutSeconds": 60.0,
+      "playbackPolicy": "真实UI操作保持1倍速；源入出点按事件时间戳定位，最终镜头可按音乐剪短。后台参考与透明前台分别取同名BASE/FRONT轨。",
+      "captureTrack": "FRONT"
     },
     {
       "id": "S13",
@@ -2131,8 +2134,8 @@
       "function": "角色BP",
       "composition": "四求生Ban横排，切一次监管Ban跛脚羊",
       "softwareAction": "从同段母带抽先知/古董商→幸运儿/病患；监管Ban跛脚羊单独确认；局部剪辑不是一次五选",
-      "cursor": "显示，输出部分隐藏",
-      "cameraAndContinuity": "用禁用标记位置对齐，不叠额外红叉",
+      "cursor": "视频不含光标；真实按压事件单独记录，后期按需要合成。",
+      "cameraAndContinuity": "用真实禁用标记与列表位置对齐，不叠额外红叉。",
       "onScreenText": "",
       "stateInId": "MAIN-PRE",
       "stateOutId": "MAIN-PRE",
@@ -2142,13 +2145,14 @@
         "A10",
         "A12"
       ],
-      "takeId": "T-BP-02",
+      "takeId": "T-BP-WGC-07",
       "takeIds": [
-        "T-BP-02"
+        "T-BP-WGC-07"
       ],
-      "captureInSeconds": 10.34,
-      "captureOutSeconds": 25.24,
-      "playbackPolicy": "真实UI操作保持1倍速；源入出点按事件时间戳定位，最终镜头可按音乐剪短。后台参考与透明前台分别取同名BASE/FRONT轨。"
+      "captureInSeconds": 8.0,
+      "captureOutSeconds": 30.5,
+      "playbackPolicy": "真实UI操作保持1倍速；源入出点按事件时间戳定位，最终镜头可按音乐剪短。后台参考与透明前台分别取同名BASE/FRONT轨。",
+      "captureTrack": "BACKEND"
     },
     {
       "id": "S15",
@@ -2207,23 +2211,24 @@
       "composition": "歌剧演员入场保留空位→完整卡的变化",
       "softwareAction": "大副、气象学家已补齐；监管槽空→歌剧演员，实际统一服务触发原生动画",
       "cursor": "隐藏",
-      "cameraAndContinuity": "音乐抽空保留进入动作，落点打开完整前台",
+      "cameraAndContinuity": "从最后求生者选择切歌剧演员前台落位；音乐抽空保留原生进入动作，最后切完整阵容。",
       "onScreenText": "",
       "stateInId": "MAIN-PRE",
-      "stateOutId": "MAIN-FULL",
-      "stateId": "MAIN-FULL",
+      "stateOutId": "MAIN-ROSTER-PICKED",
+      "stateId": "MAIN-ROSTER-PICKED",
       "assetIds": [
         "A01",
         "A10",
         "A12"
       ],
-      "takeId": "T-BP-02",
+      "takeId": "T-BP-WGC-07",
       "takeIds": [
-        "T-BP-02"
+        "T-BP-WGC-07"
       ],
-      "captureInSeconds": 21.0,
-      "captureOutSeconds": 43.06,
-      "playbackPolicy": "真实UI操作保持1倍速；源入出点按事件时间戳定位，最终镜头可按音乐剪短。后台参考与透明前台分别取同名BASE/FRONT轨。"
+      "captureInSeconds": 48.7,
+      "captureOutSeconds": 57.8,
+      "playbackPolicy": "真实UI操作保持1倍速；源入出点按事件时间戳定位，最终镜头可按音乐剪短。后台参考与透明前台分别取同名BASE/FRONT轨。",
+      "captureTrack": "FRONT"
     },
     {
       "id": "S17",
@@ -3478,7 +3483,7 @@
       "composition": "月亮河原图条",
       "softwareAction": "复用T-MAP",
       "cursor": "隐藏",
-      "cameraAndContinuity": "同宽横向形状对位 使用T-MAP-03 WGC MapV2Window原生1270×170横幅；按宽屏比例合入1920×1080，不拉伸。",
+      "cameraAndContinuity": "同宽横向形状对位；复用T-MAP-WGC-05 FRONT轨11.55–12.50秒，在成片画布中保持原比例构图。",
       "onScreenText": "",
       "stateInId": "MAIN-MAP",
       "stateOutId": "MAIN-MAP",
@@ -3487,12 +3492,12 @@
         "A01",
         "A09"
       ],
-      "takeId": "T-MAP-03",
+      "takeId": "T-MAP-WGC-05",
       "takeIds": [
-        "T-MAP-03"
+        "T-MAP-WGC-05"
       ],
-      "captureInSeconds": 9.6,
-      "captureOutSeconds": 11.7,
+      "captureInSeconds": 11.55,
+      "captureOutSeconds": 12.5,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
       "captureTrack": "FRONT"
     },

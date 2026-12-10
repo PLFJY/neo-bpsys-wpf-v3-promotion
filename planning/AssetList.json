@@ -315,7 +315,7 @@
     {
       "id": "MAIN-MAP",
       "context": "MAIN",
-      "description": "月亮河公园已选；红教堂禁用"
+      "description": "月亮河公园已选；军工厂与圣心医院由Gr禁用"
     },
     {
       "id": "MAIN-PRE",
@@ -1128,9 +1128,10 @@
       "name": "地图 BP 选图、禁用与前台联动母带",
       "category": 2,
       "type": "操作录屏/前台动画",
-      "status": "partial_capture",
+      "status": "captured_verified",
       "shotIds": [
         "S06",
+        "S07",
         "S08",
         "S48"
       ],
@@ -1142,33 +1143,38 @@
         "MapV2前台同步显示Wolves选中月亮河公园、Gr禁用军工厂与圣心医院。"
       ],
       "recording": {
-        "resolution": "后台1920×1080；MapV2Window原生1270×170（宽屏设计比例，不强制16:9拉伸）",
+        "resolution": "BACKEND 1010×800（WGC HWND，FFV1/BGRA）；MapV2 FRONT 1270×170（WGC HWND，FFV1/BGRA，原生宽屏比例）",
         "fps": 60,
         "observedFps": {
-          "backend": 58.827,
-          "front": 59.998
+          "backend": 59.757,
+          "front": 59.725
         },
         "recordedSeconds": {
-          "backend": 19.6,
-          "front": 12.317
+          "backend": 16.567,
+          "front": 14.684
         },
         "recommendedRawSeconds": 20,
         "handlesSeconds": {
           "before": 3,
           "after": 5
         },
-        "cursor": "后台操作可见；前台无鼠标"
+        "cursor": "视频不含光标图像；后台与前台各自记录真实轨迹、输入事件和WGC首帧单调时钟。"
       },
-      "postConditions": "旧T-MAP-03业务状态与MapV2画面已完整验证：BASE 1920×1080为DXGI，FRONT经WGC捕获MapV2Window原始1270×170；布局背景不透明（Alpha全255）。因当前正式采集要求全链路WGC，BASE不能作为正式母带，需用更新后的WGC显示器/窗口场景重采。MapV2保持宽屏比例，禁止压成16:9；T-MAP-02已变形弃用。",
+      "postConditions": "正式候选T-MAP-WGC-05已实机完成选图月亮河公园与Gr禁用军工厂、圣心医院；逐步共享状态核验通过。后台与MapV2前台分别独立WGC HWND录制，MapV2保持1270×170原生尺寸。两轨全片解码，无光标绘制；MapV2 Alpha逐帧范围239–255，BGRA已保留但该take背景基本不透明。实际帧率59.757/59.725FPS，低于目标60FPS但未插帧。T-MAP-WGC-04的BASE露出桌面，T-MAP-03为旧DXGI参考，均仅作诊断；T-MAP-02压扁MapV2比例，为失败素材。",
       "acquisition": {
-        "primary": "真实UI点击地图下拉和地图禁用卡片；桥接服务仅用于隔离初始化、MapV2Window启动及业务结果核验；正式母带需后台WGC显示器/窗口源及前台WGC HWND分轨",
+        "primary": "PromoCapture T-MAP真实操作地图页；后台和MapV2前台分别由WGC HWND捕获，桥接服务仅初始化隔离数据并核验操作状态。",
         "sourcePaths": [
-          "captures/validation/T-MAP-03-BASE.mkv",
-          "captures/validation/T-MAP-03-FRONT.mkv",
-          "captures/validation/T-MAP-03-BASE.mkv.events.json",
+          "captures/validation/T-MAP-WGC-05-BACKEND.mkv",
+          "captures/validation/T-MAP-WGC-05-BACKEND.mkv.events.json",
+          "captures/validation/T-MAP-WGC-05-BACKEND.cursor.json",
+          "captures/validation/T-MAP-WGC-05-BACKEND.mkv.probe.json",
+          "captures/validation/T-MAP-WGC-05-FRONT.mkv",
+          "captures/validation/T-MAP-WGC-05-FRONT.mkv.events.json",
+          "captures/validation/T-MAP-WGC-05-FRONT.cursor.json",
+          "captures/validation/T-MAP-WGC-05-FRONT.mkv.probe.json",
           "tools/PromoCapture/Scenarios/MapBpScenario.cs"
         ],
-        "feasibility": "选图、两张地图卡片禁用和指定阵营归属均已通过实机操作与共享状态核验。旧DXGI参考保留为业务诊断，正式WGC重采待完成；MapV2前台WGC原生宽屏尺寸可复用。"
+        "feasibility": "T-MAP-WGC-05指定地图及两项地图禁用经实机操作和共享状态核验；后台、透明MapV2均独立WGC HWND录制并全片解码。Native 1270×170 MapV2可按比例放入最终16:9画布，不拉伸素材。T-MAP-WGC-04保留作失败诊断（显示器轨遮罩露出桌面），T-MAP-03保留旧DXGI/ WGC诊断。"
       },
       "dependencyAssetIds": [
         "A06",
@@ -1178,14 +1184,14 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "takeId": "T-MAP-03"
+      "takeId": "T-MAP-WGC-05"
     },
     {
       "id": "A10",
       "name": "指定禁选、角色 BP 与拼音检索母带",
       "category": 2,
       "type": "操作录屏/前台动画",
-      "status": "partial_capture",
+      "status": "captured_verified",
       "shotIds": [
         "S09",
         "S10",
@@ -1203,33 +1209,38 @@
         "每个提交步骤由共享比赛状态快照确认；启动前台倒计时并同时录后台参考画面与 WGC 透明前台。"
       ],
       "recording": {
-        "resolution": "后台参考画面1920×1080；前台WGC 720×405透明原分辨率，后期合入1920×1080画布",
+        "resolution": "BACKEND 1010×800（WGC HWND，FFV1/BGRA）；builtin FRONT 1440×810（独立WGC HWND，FFV1/BGRA保留Alpha）",
         "fps": 60,
         "observedFps": {
-          "backend": 58.23,
-          "front": 59.999
+          "backend": 59.385,
+          "front": 59.318
         },
         "recordedSeconds": {
-          "backend": 53.134,
-          "front": 52.284
+          "backend": 68.334,
+          "front": 66.017
         },
         "recommendedRawSeconds": 60,
         "handlesSeconds": {
           "before": 3,
           "after": 5
         },
-        "cursor": "操作可见；片尾移至画面外"
+        "cursor": "后台与前台视频均不绘制系统鼠标；实际SendInput轨迹和点击/键盘事件写入各轨.cursor.json/.events.json。UIA布局检查不伪造鼠标动作。"
       },
-      "postConditions": "T-BP-02是DXGI参考画面加WGC透明前台的历史验证，不能作为全WGC正式母带。T-BP-03已用WGC显示器源和独立WGC前台重演角色/禁选操作，业务状态与前台画面均已核验；它在整屏黑底遮罩更新前采集，只保留为诊断候选。需用当前全屏黑底WGC流程重采BASE与FRONT后进入正式时间轴。对局引导另用T-GUIDANCE-INFOBAR-08。",
+      "postConditions": "正式候选T-BP-WGC-07使用builtin前台；后台和透明赛事前台分别以原生1010×800、1440×810窗口HWND独立录制。所有指定禁选和角色均经真实UI逐项提交并与隔离比赛状态核对，结果为Game 2下半、Wolves–Gr、月亮河公园、指定全局禁用及完整阵容。该BP take发生在比分录入前，画面显示0–0；ScoreV2后续take另显示小比分3–1和系列比分Wolves W0 D0 / Gr W1 D0。两轨全片解码，前台Alpha抽帧范围0–255，视频不含光标图像；实际轨迹和事件按各自WGC首帧时间基准保存。实测59.385/59.318FPS，未插帧。T-BP-02后台为DXGI；T-BP-03与T-BP-WGC-05为旧WGC诊断；T-BP-WGC-06在开录前UIA等待超时，无录制素材。S09 InfoBar与对局引导由T-GUIDANCE-WGC-02承担。",
       "acquisition": {
-        "primary": "PromoCapture T-BP 场景驱动真实UI拼音选择器；真实业务共享状态用于结果核验；透明前台使用FFmpeg WGC窗口捕获",
+        "primary": "PromoCapture T-BP 真实操作拼音选择器；WGC HWND独立捕获后台与透明builtin BP前台；隔离服务仅初始化赛事数据并逐项核验业务状态。",
         "sourcePaths": [
-          "captures/validation/T-BP-02-BASE.mkv",
-          "captures/validation/T-BP-02-FRONT.mkv",
-          "captures/validation/T-BP-02-BASE.mkv.events.json",
+          "captures/validation/T-BP-WGC-07-BACKEND.mkv",
+          "captures/validation/T-BP-WGC-07-BACKEND.mkv.events.json",
+          "captures/validation/T-BP-WGC-07-BACKEND.cursor.json",
+          "captures/validation/T-BP-WGC-07-BACKEND.mkv.probe.json",
+          "captures/validation/T-BP-WGC-07-FRONT.mkv",
+          "captures/validation/T-BP-WGC-07-FRONT.mkv.events.json",
+          "captures/validation/T-BP-WGC-07-FRONT.cursor.json",
+          "captures/validation/T-BP-WGC-07-FRONT.mkv.probe.json",
           "tools/PromoCapture/Scenarios/RosterBpScenario.cs"
         ],
-        "feasibility": "指定阵容与禁选已实机采集并逐项核验；T-BP-02含DXGI参考，T-BP-03为WGC但不含新版整屏黑底，正式母带重采待完成。"
+        "feasibility": "T-BP-WGC-07为通过验证的全WGC双窗口候选；实际禁选/拼音操作逐项提交并与共享比赛快照对照，轨道无光标图像、透明输出Alpha与坐标侧车通过检查。平均实测帧率约59.3FPS，因略低于60FPS目标仍需镜头级画质审核。T-BP-WGC-05默认显示器参考轨包含桌面，T-BP-WGC-06未开录即超时，两者只保留为失败/诊断记录。"
       },
       "dependencyAssetIds": [
         "A06",
@@ -1239,7 +1250,7 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "takeId": "T-BP-02"
+      "takeId": "T-BP-WGC-07"
     },
     {
       "id": "A11",
