@@ -345,3 +345,23 @@ Phase 2.1工具和录制能力说明仍在下方历史日志中。历史记录�
 - 两路媒体零点HostTicks分别99461165491与99461170098，相差0.4607ms；对照代表帧，builtin前台稳定3.0–4.5s、IGL 8.0–9.5s、ACS2SP 12.0–13.5s，管理器所选/活动状态与前台输出一致。D26 roughcut按V13左右双窗并置，每段1.5s，源分段与两轨零点同步信息写入 `.capture/delivery/roughcut-source-report.json`。
 - 结束时隔离实例活动包恢复为 `内置布局方案 (builtin)`，再关闭；原MAIN profile未触碰。PU01中文三套布局同步画面已完成验证；D26仍标partial，仅因EN/JA本地化布局轨未录。
 - 署名核对：V13预期显示“制作：安勒个德啊”与“制作：矢量工作室灯泡、林枫”；ACS2SP本地包名为`acs2sp_ui_1.0-矢量工作室灯泡设计、林枫制作.bpui`、manifest Author为“矢量工作室”，实际前台未显示该署名。按真实画面约束不改包名、不制作覆盖层，标为署名素材缺口。
+
+## PU02 / D26 英文与日文UI同数据补录（2026-12-11）
+
+- 隔离副本设置语言为 `en_US`、`ja_JP`，保留MAIN-SCORE相同阵容与比分；原生PromoCapture UIA操作真实切换布局并对管理器/前台HWND分别做WGC双轨录制。EN有效take为 `T-PACKAGE-LAYOUT-TRIO-PU02-EN-02-MANAGER/FRONT.mkv`，JA有效take为 `T-PACKAGE-LAYOUT-TRIO-PU02-JA-02-MANAGER/FRONT.mkv`，均FFV1/BGRA 60fps、cursorIncluded=false。EN两轨mediaZeroHostTicks差0.16ms；JA差2.08ms。取builtin PTS 2.0–3.5、IGL EN 6.0–7.5 / JA 5.0–6.5、ACS2SP 14.0–15.5s作连续段。
+- JA语言设置原文提示准确性不保证；用户布局包名称/说明仍显示来源语言。该素材是实际ja_JP界面，不宣传为完整日文化。V13署名与本地ACS2SP manifest/文件名有出入，真实ACS2SP前台未显示指定位置署名，故不改包、不做后期文字覆盖。
+- EN-01取段因漏执行 `prepare MAIN-SCORE` 而显示空 Free Game 且没有布局切换；JA-01未先激活后台窗口，源轨全程builtin，记为archive-only。复核JA-02原始帧确认后端标题、侧边导航、布局包页均为ja_JP本地化；用户包内容保留源语言。剩余PU02为D03、D09、D21–D23、D29的英日UI；既有SmartBP与经典shell不重录。
+
+## PU03 / D25 日文builtin派生包补录（2026-12-11）
+
+- 将隔离的PACKAGE-V13-PU03副本启动配置设为 `ja_JP`，不读取或导入用户提供的BPUI；使用软件内置方案创建副本。PromoCapture现有包场景补齐日文导航/标签/系统对话框定位，仍经真实产品UI操作和WGC窗口采集。
+- 最终有效源 `captures/validation/T-PACKAGE-JA-PU03-04.mkv` 为1080×810 FFV1/BGRA 60fps，24.1s，`capture.cursorIncluded=false`。事件已记录builtin活动、派生副本创建、切回builtin、导出成功、同包导入确认、取消立即激活、导入条目可见、恢复并确认builtin及`scenario-complete`。
+- D25取PTS 10.4–11.8s（导出完成后稳定列表）与18.3–21.1s（导入成功、builtin恢复），合计4.2s。前三次调试take因日文对话框标题未匹配或前一异步导入仍开着而归档，不选作镜头。
+- 日文导航及包管理主要控件已本地化；公告内容、部分操作提示、包内用户标题/说明仍以中文或英文显示。只按实画面标注为日文软件UI，不声称所有内容均已翻译；未录并行前台输出。
+
+## PU02 / D03 英文与日文主题色双窗补录（2026-12-11）
+
+- T-TEAM既有场景增加可选隔离profile路径并识别EN/JA真实前台窗口标题、前台窗口页签及“Enter/Exit”“入場/退場”名单标签；默认旧调用仍指向MAIN，但本轮使用独立TEAM-V13-PU02-EN/JA副本，未改原MAIN profile。
+- 英文有效take `T-TEAM-PU02-EN-03`、日文有效take `T-TEAM-PU02-JA-02` 均完成json-teams-and-colors-verified、home-theme-color-applied及scenario-complete。后台1080×810与透明前台1440×810均为WGC FFV1/BGRA，60fps，`cursorIncluded=false`；输入文件选择器有独立窗口轨。
+- D03用英文后台PTS 27.1–28.6 / 前台25.5512–27.0512；日文后台26.8–28.3 / 前台25.3483–26.8483。源轨分别按firstVideoFrameHostTicks和home-theme-color-applied事件对齐。画面显示空阵容的队伍主题色反馈，匹配V13镜头。
+- EN前一条残片只完成颜色后在中文上/下场标签处中止，JA前一条在日文重复页签处中止；失败素材归档，不用于分镜。仍缺D09拼音/名字查找、D21 resize、D22字号、D23图层重排与D29多语MAIN-SCORE前台。

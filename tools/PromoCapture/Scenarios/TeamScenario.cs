@@ -10,16 +10,21 @@ internal static class TeamScenario
 {
     private static readonly string[] WolvesSurvivors=["Wolves_487","Wolves_Jelly","Wolves_XMX","Wolves_DKing"];
 
-    public static void Run(int pid,string repositoryRoot,string output)
+    public static void Run(int pid,string repositoryRoot,string output,string? isolatedContextRoot=null)
     {
-        var contextRoot=Path.Combine(Path.GetFullPath(repositoryRoot),".capture","environments","MAIN");
+        var contextRoot=isolatedContextRoot is null
+            ?Path.Combine(Path.GetFullPath(repositoryRoot),".capture","environments","MAIN")
+            :Path.GetFullPath(isolatedContextRoot);
+        if(!File.Exists(Path.Combine(contextRoot,"AppData","Config.json")))
+            throw new DirectoryNotFoundException("Isolated T-TEAM profile is missing AppData/Config.json: "+contextRoot);
         BridgeClient.Call(contextRoot,"prepare","MAIN-EMPTY");
         using var ui=new UiSession(pid);
         if(NativeInput.Windows(pid).Any(x=>x.ClassName=="#32770"))throw new InvalidOperationException("Close the pending modal before starting a fresh team workflow");
         ui.FormatBo3();
         ui.RequireBuiltInLayoutActive();
-        if(!NativeInput.Windows(pid).Any(window=>window.Title=="BP 主窗口"))BridgeClient.Call(contextRoot,"show-bp");
+        if(!NativeInput.Windows(pid).Any(IsBpWindow))BridgeClient.Call(contextRoot,"show-bp");
         var language=ReadLanguage(contextRoot);
+        var (onFieldLabel,offFieldLabel)=FieldLabels(language);
         ui.Navigate(language switch
         {
             "en_US"=>"Team Information",
@@ -27,7 +32,7 @@ internal static class TeamScenario
             _=>"队伍信息"
         });
         var backendHandle=ui.Root.Properties.NativeWindowHandle.Value;
-        var front=UiSession.Wait(()=>NativeInput.Windows(pid).SingleOrDefault(window=>window.Title=="BP 主窗口"),"BP front window",10000);
+        var front=UiSession.Wait(()=>NativeInput.Windows(pid).SingleOrDefault(IsBpWindow),"BP front window",10000);
         var frontHandle=new IntPtr(front.Handle);
         using var stage=new CaptureStage(backendHandle,frontHandle);
         // Record the actual backend HWND. A monitor capture would include unrelated
@@ -35,7 +40,7 @@ internal static class TeamScenario
         using var record=new Recording(output+"-BACKEND.mkv","ffv1","gfxcapture",[backendHandle.ToInt64()]);
         using var frontRecord=new Recording(output+"-FRONT.mkv","ffv1","gfxcapture",[frontHandle.ToInt64()]);
         record.Mark("scenario",new{takeId=Path.GetFileNameWithoutExtension(output),assetIds=new[]{"A05","A08"},shotIds=new[]{"S02","S03","S04","S05"},workflow="JSON import, imported theme colors, field on/off"});
-        frontRecord.Mark("scenario",new{takeId=Path.GetFileNameWithoutExtension(output),window="BP 主窗口"});
+        frontRecord.Mark("scenario",new{takeId=Path.GetFileNameWithoutExtension(output),window=front.Title});
         Thread.Sleep(1200);
 
         foreach(var (side,file,name) in new[]{("Home","队伍信息导入示例-Wolves.json","Wolves"),("Away","队伍信息导入示例-GR.json","Gr")})
@@ -104,12 +109,11 @@ internal static class TeamScenario
         {
             NativeInput.Activate(backendHandle);
             AutomationElement Row()=>ui.Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.DataItem))
-                .Single(row=>row.FindFirstDescendant(cf=>cf.ByControlType(ControlType.Text).And(cf.ByName("上场").Or(cf.ByName("下场")))) is not null
+                .Single(row=>row.FindFirstDescendant(cf=>cf.ByControlType(ControlType.Text).And(cf.ByName(onFieldLabel).Or(cf.ByName(offFieldLabel)))) is not null
                     &&row.FindAllDescendants(cf=>cf.ByControlType(ControlType.Edit)).Any(edit=>edit.Patterns.Value.IsSupported&&edit.Patterns.Value.Pattern.Value.Value==member));
             var row=UiSession.Wait(()=>Row(),"team row "+member);
             EnsureVisible(row);
             row=Row();
-                var (onFieldLabel,offFieldLabel)=FieldLabels(language);
                 var isOnField=row.FindFirstDescendant(cf=>cf.ByName(offFieldLabel).And(cf.ByControlType(ControlType.Text))) is not null;
             if(isOnField==onField)return;
             var action=onField?onFieldLabel:offFieldLabel;
@@ -168,6 +172,8 @@ internal static class TeamScenario
             }
         };
     }
+
+    private static bool IsBpWindow(NativeInput.WindowInfo window)=>window.Title is "BP 主窗口" or "BP Main Window" or "BPメインウィンドウ" or "BP メインウィンドウ";
 
     private static (string OnField,string OffField) FieldLabels(string language)=>language switch
     {

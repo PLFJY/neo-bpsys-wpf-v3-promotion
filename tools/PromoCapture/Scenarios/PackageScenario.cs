@@ -22,10 +22,10 @@ internal static class PackageScenario
         if(ui.Root.FindFirstDescendant(cf=>cf.ByAutomationId("LayoutPackageList")) is null)
         {
             var packageNavigation=ui.Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
-                .FirstOrDefault(element=>element.Name.Trim() is "前台管理" or "Frontend Management")
+                .FirstOrDefault(element=>element.Name.Trim() is "前台管理" or "Frontend Management" or "フロントエンド管理")
                 ??throw new InvalidOperationException("Frontend Management navigation item was not found");
             ui.Navigate(packageNavigation.Name.Trim());
-            var packageTab=FindText("布局包","Layout Packages");ui.Click(packageTab);Thread.Sleep(500);ui.RefreshRoot();
+            var packageTab=FindText("布局包","Layout Packages","レイアウトパッケージ");ui.Click(packageTab);Thread.Sleep(500);ui.RefreshRoot();
         }
         var backend=ui.Root.Properties.NativeWindowHandle.Value;
         NativeInput.MovePreservingSize(backend,new Point(48,0));
@@ -51,7 +51,7 @@ internal static class PackageScenario
         record.Mark("builtin-active-confirmed",new{activeText=ActivePackageText()});
 
         var packageIdsBefore=PackageIds();
-        ui.Click(FindButton("创建副本","Create Copy"));
+        ui.Click(FindButton("创建副本","Create Copy","複製を作成"));
         Thread.Sleep(500);ui.RefreshRoot();
         var copyId=UiSession.Wait(()=>
         {
@@ -75,8 +75,8 @@ internal static class PackageScenario
         ui.Click(copyRow);
         Thread.Sleep(350);ui.RefreshRoot();
         WaitForSelectedPackage(copyId);
-        ui.Click(FindButton("导出包","Export Package"));
-        var exportWindow=UiSession.Wait(()=>NativeInput.Windows(pid).SingleOrDefault(window=>window.Title.Contains("导出",StringComparison.Ordinal)||window.Title.Contains("Export",StringComparison.OrdinalIgnoreCase)),"package export dialog",10000);
+        ui.Click(FindButton("导出包","Export Package","パッケージをエクスポート"));
+        var exportWindow=UiSession.Wait(()=>NativeInput.Windows(pid).SingleOrDefault(window=>window.Title.Contains("导出",StringComparison.Ordinal)||window.Title.Contains("Export",StringComparison.OrdinalIgnoreCase)||window.Title.Contains("エクスポート",StringComparison.Ordinal)),"package export dialog",10000);
         ConfigureExport(exportWindow.Handle,outputPath);
         ConfirmWindowButton(pid,exportWindow.Handle,true);
         UiSession.Wait(()=>File.Exists(outputPath)?new FileInfo(outputPath):null,"builtin-derived package file",20000);
@@ -146,7 +146,7 @@ internal static class PackageScenario
             if(excluded.Length>0)throw new InvalidOperationException("Use a clean isolated package profile; excluded example packages are visible: "+string.Join(",",excluded));
         }
         string[] RowText(AutomationElement row)=>row.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text)).Select(item=>item.Name).Where(name=>!string.IsNullOrWhiteSpace(name)).ToArray();
-        string ActivePackageText()=>ui.Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text)).Single(text=>text.Name.StartsWith("活动包 :",StringComparison.Ordinal)||text.Name.StartsWith("Active Package :",StringComparison.Ordinal)).Name;
+        string ActivePackageText()=>ui.Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text)).Single(text=>text.Name.StartsWith("活动包 :",StringComparison.Ordinal)||text.Name.StartsWith("Active Package :",StringComparison.Ordinal)||text.Name.StartsWith("有効なパッケージ :",StringComparison.Ordinal)).Name;
         void WaitForBuiltinActive(){_ = UiSession.Wait(()=>ActivePackageText().Contains(BuiltInMarker,StringComparison.Ordinal)?new object():null,"builtin restored",15000);}
     }
 
@@ -165,7 +165,8 @@ internal static class PackageScenario
     private static void ConfirmDialog(int pid)=>InvokeDialogButton(pid,WaitDialog(pid),true);
 
     private static NativeInput.WindowInfo WaitDialog(int pid)=>UiSession.Wait(()=>NativeInput.Windows(pid)
-        .Where(window=>window.Title is "提示" or "Tips" or "Package already exists" or "布局包已存在")
+        .Where(window=>window.Title is "提示" or "Tips" or "Package already exists" or "布局包已存在" or "確認" or "お知らせ" or "ヒント" or "パッケージは既に存在します"
+            || window.Title.Contains("パッケージをインポートしました",StringComparison.Ordinal))
         .OrderByDescending(window=>window.Handle)
         .FirstOrDefault(),"package confirmation dialog",15000);
 
@@ -173,7 +174,7 @@ internal static class PackageScenario
     {
         using var automation=new FlaUI.UIA3.UIA3Automation();
         var root=automation.FromHandle(new IntPtr(dialog.Handle));
-        var labels=confirm?new[]{"确认","确定","Confirm","Yes"}:new[]{"取消","Cancel","No"};
+        var labels=confirm?new[]{"确认","确定","Confirm","Yes","確認","はい"}:new[]{"取消","Cancel","No","キャンセル","いいえ"};
         var button=UiSession.Wait(()=>root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Button)).SingleOrDefault(item=>labels.Contains(item.Name,StringComparer.OrdinalIgnoreCase)),"dialog button "+string.Join("/",labels),10000);
         if(button.Patterns.Invoke.IsSupported)UiSession.Invoke(button);
         else
@@ -188,7 +189,7 @@ internal static class PackageScenario
     {
         using var automation=new FlaUI.UIA3.UIA3Automation();
         var root=automation.FromHandle(new IntPtr(hwnd));
-        var labels=confirm?new[]{"确认","确定","Confirm","Yes"}:new[]{"取消","Cancel","No"};
+        var labels=confirm?new[]{"确认","确定","Confirm","Yes","確認","はい"}:new[]{"取消","Cancel","No","キャンセル","いいえ"};
         var button=UiSession.Wait(()=>root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Button)).SingleOrDefault(item=>labels.Contains(item.Name,StringComparer.OrdinalIgnoreCase)),"window button "+string.Join("/",labels),10000);
         if(button.Patterns.Invoke.IsSupported)UiSession.Invoke(button);
         else
@@ -203,7 +204,7 @@ internal static class PackageScenario
     {
         var root=ui.Root;
         var button=root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Button))
-            .FirstOrDefault(item=>item.Name.Trim() is "稍后阅读" or "Read later");
+            .FirstOrDefault(item=>item.Name.Trim() is "稍后阅读" or "Read later" or "あとで読む");
         if(button is not null)ui.Click(button);
     }
 }

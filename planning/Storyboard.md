@@ -24,8 +24,8 @@
 
 - 画面/动作：同屏后台色盘与空阵容前台；真实拖动并等主题色反馈，按事件时钟对齐。
 - Motion：D；锚点 `team-color`；构图按V13：后台色盘与空阵容前台同屏；拖动色盘，同步改变队伍主题色
-- 真实来源：`T-TEAM-WGC-08-BASE.mkv` 25.7–27.2s；`T-TEAM-WGC-08-FRONT.mkv` 25–26s
-- 三语/素材：partial_source_pickup_required；既有拖动与前台候选，须核验空阵容配对；PU02
+- 真实来源：中文沿用 `T-TEAM-WGC-08-BASE.mkv` 25.7–27.2s / `...-FRONT.mkv` 25–26s；英文取 `T-TEAM-PU02-EN-03-BACKEND.mkv` 27.1–28.6s / `...-FRONT.mkv` 25.5512–27.0512s；日文取 `T-TEAM-PU02-JA-02-BACKEND.mkv` 26.8–28.3s / `...-FRONT.mkv` 25.3483–26.8483s。
+- 三语/素材：同一隔离业务态下，EN/JA导入队伍JSON并应用主题色；后台与透明前台分别WGC，不含鼠标图像并按firstVideoFrameHostTicks对齐。前台依旧空阵容；D03可以提供三语替换轨。
 
 ### D04 选手管理 · 6.700–9.400s / [402,564)
 
@@ -188,15 +188,15 @@
 
 - 画面/动作：沿用V13包管理段落。现有中文PU03真实源是管理器单窗，呈现builtin派生包的导出/导入成功；双窗输出联动不在此take内，不通过后期伪造。
 - Motion：B；锚点 `package-manager`；构图按V13：导入、导出、启用，建立稳定双窗
-- 真实来源：中文 `T-PACKAGE-ZH-PU03-03.mkv` 10.4–11.8s（builtin派生包导出成功）与18.3–21.1s（导入成功、恢复builtin）；英文完整管理沿用 `T-PACKAGE-BUILTIN-09.mkv`。窗口WGC不含光标；不将 `T-BPUI-SWITCH-03` 的IGL/ACS2SP切换误作D25。
-- 三语/素材：中文PU03已录核；英文管理已有；日文管理UI与并行前台输出仍缺。粗剪按两段中文真实PTS拼接，保留D25的4.2秒V13时长。
+- 真实来源：中文 `T-PACKAGE-ZH-PU03-03.mkv` 与日文 `T-PACKAGE-JA-PU03-04.mkv` 均取10.4–11.8s（builtin派生包导出后稳定列表）与18.3–21.1s（导入成功、恢复builtin）；英文完整管理沿用 `T-PACKAGE-BUILTIN-09.mkv`。窗口WGC不含光标；不将 `T-BPUI-SWITCH-03` 的IGL/ACS2SP切换误作D25。
+- 三语/素材：中文及日文PU03已录核，英文管理已有。日文导航和包管理页为真实ja_JP，包内用户标题/说明仍显示来源语言，未录并行前台输出。粗剪按两段中文真实PTS拼接，保留D25的4.2秒V13时长。
 
 ### D26 三套布局 · 72.000–76.500s / [4320,4590)
 
 - 画面/动作：左侧管理器依次启用builtin→IGL→ACS2SP；右侧同一MAIN数据同步更换，署名在预览下方。
 - Motion：B；锚点 `three-layouts`；构图按V13：左侧依次启用，右侧同步更换；作者名在预览下方
-- 真实来源：`T-PACKAGE-LAYOUT-TRIO-PU01-03-MANAGER.mkv` 与 `...-FRONT.mkv` 同步窗口轨，源首帧HostTicks相差0.46ms；以媒体PTS 3.0–4.5s（builtin）、8.0–9.5s（IGL）、12.0–13.5s（ACS2SP）三组源段左右并置。原始稳定ACS2SP独立镜头另见 `T-PACKAGE-ACS2SP-MAIN-SCORE-PU01-01.mkv` 1.0–5.5s。两路WGC均cursorIncluded=false。
-- 三语/素材：PU01已完成中文管理器/前台同数据三布局联动；shot仍partial_source_pickup_required，仅因EN/JA可读布局输出未录。粗剪使用同步配对源分段，不叠加作者署名。V13要求“制作：安勒个德啊”与“制作：矢量工作室灯泡、林枫”；本地包名分别为`igal_3-安勒个德啊.bpui`与`acs2sp_ui_1.0-矢量工作室灯泡设计、林枫制作.bpui`，而ACS2SP的manifest Author仅为“矢量工作室”，真实前台没有显示V13署名位置。保持软件画面原样，不改名或后期伪造署名，需后续决定可见署名素材。
+- 真实来源：zh-CN 使用 `T-PACKAGE-LAYOUT-TRIO-PU01-03-MANAGER.mkv` / `...-FRONT.mkv`，时码3.0–4.5s（builtin）、8.0–9.5s（IGL）、12.0–13.5s（ACS2SP）；en-US 使用 `T-PACKAGE-LAYOUT-TRIO-PU02-EN-02-MANAGER.mkv` / `...-FRONT.mkv`，时码2.0–3.5、6.0–7.5、14.0–15.5s；ja-JP 使用 `T-PACKAGE-LAYOUT-TRIO-PU02-JA-02-MANAGER.mkv` / `...-FRONT.mkv`，时码2.0–3.5、5.0–6.5、14.0–15.5s。各语言轨按各自首帧HostTicks同步，WGC cursorIncluded=false。原始稳定ACS2SP独立镜头见 `T-PACKAGE-ACS2SP-MAIN-SCORE-PU01-01.mkv` 1.0–5.5s。
+- 三语/素材：zh-CN/en-US三布局已录；ja-JP真实UI也已录，但用户包名/说明保留原语言且设置提示准确性不保证，标部分本地化。D26仍partial，因D26 ACS2SP前台未显示V13指定作者署名位置，且来源文字不一致。粗剪使用zh-CN同步配对源段，不叠加作者署名。V13要求“制作：安勒个德啊”与“制作：矢量工作室灯泡、林枫”；本地包名分别为`igal_3-安勒个德啊.bpui`与`acs2sp_ui_1.0-矢量工作室灯泡设计、林枫制作.bpui`，ACS2SP manifest Author仅为“矢量工作室”。保持真实画面，不改名或后期伪造署名。
 
 ## 插件 / 经典 · 76.500–84.000s
 

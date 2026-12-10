@@ -158,7 +158,7 @@ internal static class Program
                     break;
                 case "scenario":
                     if(args[1]=="T-STARTUP")Print(CaptureStartup(Path.GetFullPath(args[2]),Path.GetFullPath(args[3]),Path.GetFullPath(args[4]),int.Parse(args[5])));
-                    else if(args[1]=="T-TEAM")Scenarios.TeamScenario.Run(int.Parse(args[2]),Path.GetFullPath(args[3]),args[4]);
+                    else if(args[1]=="T-TEAM")Scenarios.TeamScenario.Run(int.Parse(args[2]),Path.GetFullPath(args[3]),args[4],args.Length>5?Path.GetFullPath(args[5]):null);
                     else if(args[1]=="T-MANUAL-BP")Scenarios.PickScenario.Run(int.Parse(args[2]),args[3]);
                     else if(args[1]=="T-GUIDANCE")Scenarios.GuidanceScenario.Run(int.Parse(args[2]),args[3],args.Length>4?args[4]:".capture/environments/MAIN");
                     else if(args[1]=="T-DESIGN")Scenarios.DesignerScenario.Run(int.Parse(args[2]),long.Parse(args[3]),args[4]);

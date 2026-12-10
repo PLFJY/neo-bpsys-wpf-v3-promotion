@@ -161,7 +161,7 @@ internal sealed class UiSession(int pid) : IDisposable
     {
         NavigateAny("前台管理","Frontend Management","フロントエンド管理");
         var frontTab=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
-            .SingleOrDefault(element=>element.Name.Trim() is "前台窗口" or "All frontend windows" or "全てのフロントエンド画面"),"frontend windows tab");
+            .SingleOrDefault(element=>element.Name.Trim() is "前台窗口" or "Frontend Windows" or "All frontend windows" or "フロントウィンドウ" or "全てのフロントエンド画面"),"frontend windows tab");
         Click(frontTab);
         var row=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.DataItem))
             .SingleOrDefault(x=>x.Properties.Name.ValueOrDefault?.EndsWith("FrontedWindowManageItem")==true && x.FindFirstDescendant(cf=>cf.ByName(label).And(cf.ByControlType(ControlType.Text))) is not null),"front window card "+label);
@@ -219,13 +219,15 @@ internal sealed class UiSession(int pid) : IDisposable
             return active.Name;
         }
         var frontTab=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
-            .SingleOrDefault(element=>element.Name.Trim() is "前台窗口" or "All frontend windows" or "全てのフロントエンド画面"),"frontend windows tab",30000);
+            .Where(element=>element.Name.Trim() is "前台窗口" or "Frontend Windows" or "All frontend windows" or "フロントウィンドウ" or "全てのフロントエンド画面")
+            .Where(element=>!element.IsOffscreen&&element.BoundingRectangle.Width>0).OrderBy(element=>element.BoundingRectangle.Top).FirstOrDefault(),"frontend windows tab",30000);
         NativeInput.Activate(Root.Properties.NativeWindowHandle.Value);
         Click(frontTab);
         Thread.Sleep(150);
         RefreshRoot();
         var packageTab=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
-            .SingleOrDefault(element=>element.Name.Trim() is "布局包" or "Layout Packages" or "レイアウトパッケージ"),"layout packages tab",30000);
+            .Where(element=>element.Name.Trim() is "布局包" or "Layout Packages" or "レイアウトパッケージ")
+            .Where(element=>!element.IsOffscreen&&element.BoundingRectangle.Width>0).OrderBy(element=>element.BoundingRectangle.Top).FirstOrDefault(),"layout packages tab",30000);
         NativeInput.Activate(Root.Properties.NativeWindowHandle.Value);
         Click(packageTab);
         Thread.Sleep(150);

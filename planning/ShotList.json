@@ -131,7 +131,7 @@
       ],
       "scope": "Record ACS2SP output for the verified MAIN-SCORE snapshot; 8s clean FRONT capture; do not add credits into product video.",
       "status": "captured_verified",
-      "obstruction": "同MAIN-SCORE的ACS2SP输出与builtin→IGL→ACS2SP管理器/前台同步双轨已录核；EN/JA布局界面和V13指定前台作者署名仍缺。ACS2SP manifest Author“矢量工作室”、本地文件名作者与V13文字不一致；不改名或加覆盖层。",
+      "obstruction": "同MAIN-SCORE三布局管理器/前台同步双轨已完成zh-CN、en-US与ja-JP实录；日文用户包名称/说明为原始语言且应用标注准确性不保证；ACS2SP前台无V13指定作者署名显示，manifest/文件名作者文字有出入，不改名不叠加。",
       "result": "T-PACKAGE-ACS2SP-MAIN-SCORE-PU01-01.mkv (1440x810); synchronized trio in T-PACKAGE-LAYOUT-TRIO-PU01-03-MANAGER/FRONT.mkv."
     },
     {
@@ -143,11 +143,14 @@
         "D21",
         "D22",
         "D23",
+        "D25",
+        "D26",
         "D29"
       ],
       "scope": "EN/JA localized visible UI actions only; retain locale-specific real input strings and UI labels.",
       "status": "required",
-      "obstruction": "Previously scoped 6 short groups per locale; no valid localized Designer/search/front-end takes indexed."
+      "obstruction": "D03/D25/D26 locale pairs completed. D09 needs locale-specific search value/selection submission; D21–D23 require actual Designer resize/font/layer operations; D29 needs localized MAIN-SCORE output. These remain.",
+      "result": "D03 same-state en-US/ja-JP team import and theme color feedback are captured as synchronized BACKEND/FRONT pairs; D25 JA builtin-derived import/export in T-PACKAGE-JA-PU03-04; D26 EN/JA layout pairs captured. Remaining: D09/D21–D23/D29."
     },
     {
       "id": "PU03",
@@ -552,6 +555,66 @@
             810
           ],
           "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-TEAM-PU02-EN-03-BACKEND.mkv",
+          "sourceInSeconds": 27.1,
+          "sourceOutSeconds": 28.6,
+          "role": "backend",
+          "events": "../captures/validation/T-TEAM-PU02-EN-03-BACKEND.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "本地化界面中的真实队伍JSON导入及主题色反馈；WGC cursorIncluded=false。与FRONT按firstVideoFrameHostTicks和home-theme-color-applied事件对齐。",
+          "nativeSize": [
+            1080,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-TEAM-PU02-EN-03-FRONT.mkv",
+          "sourceInSeconds": 25.5512,
+          "sourceOutSeconds": 27.0512,
+          "role": "frontend",
+          "events": "../captures/validation/T-TEAM-PU02-EN-03-FRONT.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "真实1440×810透明前台显示导入的空阵容与主题色；WGC cursorIncluded=false，与BACKEND按firstVideoFrameHostTicks同步。",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-TEAM-PU02-JA-02-BACKEND.mkv",
+          "sourceInSeconds": 26.8,
+          "sourceOutSeconds": 28.3,
+          "role": "backend",
+          "events": "../captures/validation/T-TEAM-PU02-JA-02-BACKEND.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "本地化界面中的真实队伍JSON导入及主题色反馈；WGC cursorIncluded=false。与FRONT按firstVideoFrameHostTicks和home-theme-color-applied事件对齐。",
+          "nativeSize": [
+            1080,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-TEAM-PU02-JA-02-FRONT.mkv",
+          "sourceInSeconds": 25.3483,
+          "sourceOutSeconds": 26.8483,
+          "role": "frontend",
+          "events": "../captures/validation/T-TEAM-PU02-JA-02-FRONT.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "真实1440×810透明前台显示导入的空阵容与主题色；WGC cursorIncluded=false，与BACKEND按firstVideoFrameHostTicks同步。",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
         }
       ],
       "localeTracks": {
@@ -603,14 +666,98 @@
           ]
         },
         "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-TEAM-PU02-EN-03-BACKEND.mkv",
+              "sourceInSeconds": 27.1,
+              "sourceOutSeconds": 28.6,
+              "role": "backend",
+              "events": "../captures/validation/T-TEAM-PU02-EN-03-BACKEND.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "本地化界面中的真实队伍JSON导入及主题色反馈；WGC cursorIncluded=false。与FRONT按firstVideoFrameHostTicks和home-theme-color-applied事件对齐。",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-TEAM-PU02-EN-03-FRONT.mkv",
+              "sourceInSeconds": 25.5512,
+              "sourceOutSeconds": 27.0512,
+              "role": "frontend",
+              "events": "../captures/validation/T-TEAM-PU02-EN-03-FRONT.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "真实1440×810透明前台显示导入的空阵容与主题色；WGC cursorIncluded=false，与BACKEND按firstVideoFrameHostTicks同步。",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "captured_verified",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-TEAM-PU02-EN-03-BACKEND.mkv",
+              "sourceInSeconds": 27.1,
+              "sourceOutSeconds": 28.6
+            },
+            {
+              "path": "../captures/validation/T-TEAM-PU02-EN-03-FRONT.mkv",
+              "sourceInSeconds": 25.5512,
+              "sourceOutSeconds": 27.0512
+            }
+          ]
         },
         "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-TEAM-PU02-JA-02-BACKEND.mkv",
+              "sourceInSeconds": 26.8,
+              "sourceOutSeconds": 28.3,
+              "role": "backend",
+              "events": "../captures/validation/T-TEAM-PU02-JA-02-BACKEND.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "本地化界面中的真实队伍JSON导入及主题色反馈；WGC cursorIncluded=false。与FRONT按firstVideoFrameHostTicks和home-theme-color-applied事件对齐。",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-TEAM-PU02-JA-02-FRONT.mkv",
+              "sourceInSeconds": 25.3483,
+              "sourceOutSeconds": 26.8483,
+              "role": "frontend",
+              "events": "../captures/validation/T-TEAM-PU02-JA-02-FRONT.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "真实1440×810透明前台显示导入的空阵容与主题色；WGC cursorIncluded=false，与BACKEND按firstVideoFrameHostTicks同步。",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "captured_verified",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-TEAM-PU02-JA-02-BACKEND.mkv",
+              "sourceInSeconds": 26.8,
+              "sourceOutSeconds": 28.3
+            },
+            {
+              "path": "../captures/validation/T-TEAM-PU02-JA-02-FRONT.mkv",
+              "sourceInSeconds": 25.3483,
+              "sourceOutSeconds": 26.8483
+            }
+          ]
         }
       },
       "closingComposition": "前台仍是空阵容，队色更新已在对应动作后可见。",
@@ -3968,6 +4115,36 @@
             810
           ],
           "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-PACKAGE-JA-PU03-04.mkv",
+          "sourceInSeconds": 10.4,
+          "sourceOutSeconds": 11.8,
+          "role": "localized-alternative",
+          "events": "../captures/validation/T-PACKAGE-JA-PU03-04.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "ja_JP真实软件UI；WGC窗口capture.cursorIncluded=false。builtin派生包导出后留稳定列表；不触碰或显示用户提供的IGL/ACS2SP包。包标题和说明沿用源语言。",
+          "nativeSize": [
+            1080,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-PACKAGE-JA-PU03-04.mkv",
+          "sourceInSeconds": 18.3,
+          "sourceOutSeconds": 21.1,
+          "role": "localized-alternative",
+          "events": "../captures/validation/T-PACKAGE-JA-PU03-04.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "ja_JP真实软件UI；WGC窗口capture.cursorIncluded=false。builtin派生包导入成功后恢复并确认builtin活动；不触碰或显示用户提供的IGL/ACS2SP包。包标题和说明沿用源语言。",
+          "nativeSize": [
+            1080,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
         }
       ],
       "localeTracks": {
@@ -4086,9 +4263,51 @@
           ]
         },
         "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-PACKAGE-JA-PU03-04.mkv",
+              "sourceInSeconds": 10.4,
+              "sourceOutSeconds": 11.8,
+              "role": "localized-alternative",
+              "events": "../captures/validation/T-PACKAGE-JA-PU03-04.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "ja_JP真实软件UI；WGC窗口capture.cursorIncluded=false。builtin派生包导出后留稳定列表；不触碰或显示用户提供的IGL/ACS2SP包。包标题和说明沿用源语言。",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-PACKAGE-JA-PU03-04.mkv",
+              "sourceInSeconds": 18.3,
+              "sourceOutSeconds": 21.1,
+              "role": "localized-alternative",
+              "events": "../captures/validation/T-PACKAGE-JA-PU03-04.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "ja_JP真实软件UI；WGC窗口capture.cursorIncluded=false。builtin派生包导入成功后恢复并确认builtin活动；不触碰或显示用户提供的IGL/ACS2SP包。包标题和说明沿用源语言。",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "captured_verified",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-PACKAGE-JA-PU03-04.mkv",
+              "sourceInSeconds": 10.4,
+              "sourceOutSeconds": 11.8
+            },
+            {
+              "path": "../captures/validation/T-PACKAGE-JA-PU03-04.mkv",
+              "sourceInSeconds": 18.3,
+              "sourceOutSeconds": 21.1
+            }
+          ]
         }
       },
       "closingComposition": "管理器与实际当前布局输出停稳。",
@@ -4323,14 +4542,214 @@
           ]
         },
         "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-EN-02-MANAGER.mkv",
+              "sourceInSeconds": 2.0,
+              "sourceOutSeconds": 15.5,
+              "role": "manager",
+              "events": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-EN-02-MANAGER.mkv.events.json",
+              "cursor": null,
+              "selection": "captured_verified_take",
+              "note": "English UI in layout manager; package-provided labels/names are preserved.；同一MAIN-SCORE数据，真实WGC窗口capture.cursorIncluded=false。",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 116818353386,
+              "segments": [
+                {
+                  "layoutState": "builtin",
+                  "sourceInSeconds": 2.0,
+                  "sourceOutSeconds": 3.5,
+                  "timelineInSeconds": 0.0,
+                  "timelineOutSeconds": 1.5
+                },
+                {
+                  "layoutState": "IGL",
+                  "sourceInSeconds": 6.0,
+                  "sourceOutSeconds": 7.5,
+                  "timelineInSeconds": 1.5,
+                  "timelineOutSeconds": 3.0
+                },
+                {
+                  "layoutState": "ACS2SP",
+                  "sourceInSeconds": 14.0,
+                  "sourceOutSeconds": 15.5,
+                  "timelineInSeconds": 3.0,
+                  "timelineOutSeconds": 4.5
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-EN-02-FRONT.mkv",
+              "sourceInSeconds": 2.0,
+              "sourceOutSeconds": 15.5,
+              "role": "front",
+              "events": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-EN-02-FRONT.mkv.events.json",
+              "cursor": null,
+              "selection": "captured_verified_take",
+              "note": "English UI in layout manager; package-provided labels/names are preserved.；同一MAIN-SCORE数据，真实WGC窗口capture.cursorIncluded=false。",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 116818354986,
+              "segments": [
+                {
+                  "layoutState": "builtin",
+                  "sourceInSeconds": 2.0,
+                  "sourceOutSeconds": 3.5,
+                  "timelineInSeconds": 0.0,
+                  "timelineOutSeconds": 1.5
+                },
+                {
+                  "layoutState": "IGL",
+                  "sourceInSeconds": 6.0,
+                  "sourceOutSeconds": 7.5,
+                  "timelineInSeconds": 1.5,
+                  "timelineOutSeconds": 3.0
+                },
+                {
+                  "layoutState": "ACS2SP",
+                  "sourceInSeconds": 14.0,
+                  "sourceOutSeconds": 15.5,
+                  "timelineInSeconds": 3.0,
+                  "timelineOutSeconds": 4.5
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-EN-02-MANAGER.mkv",
+              "sourceInSeconds": 2.0,
+              "sourceOutSeconds": 15.5,
+              "cuts": [
+                2.0,
+                6.0,
+                14.0
+              ]
+            },
+            {
+              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-EN-02-FRONT.mkv",
+              "sourceInSeconds": 2.0,
+              "sourceOutSeconds": 15.5,
+              "cuts": [
+                2.0,
+                6.0,
+                14.0
+              ]
+            }
+          ]
         },
         "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-JA-02-MANAGER.mkv",
+              "sourceInSeconds": 2.0,
+              "sourceOutSeconds": 15.5,
+              "role": "manager",
+              "events": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-JA-02-MANAGER.mkv.events.json",
+              "cursor": null,
+              "selection": "captured_verified_take",
+              "note": "Japanese UI setting; some user package names/descriptions remain in their original language and the setting shows its accuracy disclaimer.；同一MAIN-SCORE数据，真实WGC窗口capture.cursorIncluded=false。",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 121061211685,
+              "segments": [
+                {
+                  "layoutState": "builtin",
+                  "sourceInSeconds": 2.0,
+                  "sourceOutSeconds": 3.5,
+                  "timelineInSeconds": 0.0,
+                  "timelineOutSeconds": 1.5
+                },
+                {
+                  "layoutState": "IGL",
+                  "sourceInSeconds": 5.0,
+                  "sourceOutSeconds": 6.5,
+                  "timelineInSeconds": 1.5,
+                  "timelineOutSeconds": 3.0
+                },
+                {
+                  "layoutState": "ACS2SP",
+                  "sourceInSeconds": 14.0,
+                  "sourceOutSeconds": 15.5,
+                  "timelineInSeconds": 3.0,
+                  "timelineOutSeconds": 4.5
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-JA-02-FRONT.mkv",
+              "sourceInSeconds": 2.0,
+              "sourceOutSeconds": 15.5,
+              "role": "front",
+              "events": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-JA-02-FRONT.mkv.events.json",
+              "cursor": null,
+              "selection": "captured_verified_take",
+              "note": "Japanese UI setting; some user package names/descriptions remain in their original language and the setting shows its accuracy disclaimer.；同一MAIN-SCORE数据，真实WGC窗口capture.cursorIncluded=false。",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 121061190837,
+              "segments": [
+                {
+                  "layoutState": "builtin",
+                  "sourceInSeconds": 2.0,
+                  "sourceOutSeconds": 3.5,
+                  "timelineInSeconds": 0.0,
+                  "timelineOutSeconds": 1.5
+                },
+                {
+                  "layoutState": "IGL",
+                  "sourceInSeconds": 5.0,
+                  "sourceOutSeconds": 6.5,
+                  "timelineInSeconds": 1.5,
+                  "timelineOutSeconds": 3.0
+                },
+                {
+                  "layoutState": "ACS2SP",
+                  "sourceInSeconds": 14.0,
+                  "sourceOutSeconds": 15.5,
+                  "timelineInSeconds": 3.0,
+                  "timelineOutSeconds": 4.5
+                }
+              ]
+            }
+          ],
+          "status": "captured_partial_localization",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-JA-02-MANAGER.mkv",
+              "sourceInSeconds": 2.0,
+              "sourceOutSeconds": 15.5,
+              "cuts": [
+                2.0,
+                5.0,
+                14.0
+              ]
+            },
+            {
+              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-JA-02-FRONT.mkv",
+              "sourceInSeconds": 2.0,
+              "sourceOutSeconds": 15.5,
+              "cuts": [
+                2.0,
+                5.0,
+                14.0
+              ]
+            }
+          ]
         }
       },
       "closingComposition": "ACS2SP同MAIN-SCORE完整阵容与比分稳定可读；不新增、覆盖或重绘作者署名。",
@@ -4349,7 +4768,7 @@
       },
       "pickupId": "PU01",
       "availability": "partial_source_pickup_required",
-      "availabilityNote": "中文隔离MAIN-SCORE管理器与前台已按 builtin→IGL→ACS2SP同步双轨实录；仍缺EN/JA布局输出，因此三语交付状态保留局部补录。；另有本地包署名与V13署名文案不一致：manifest/文件名作者信息保留原样，真实ACS2SP前台未见V13要求的署名位置，不后期伪造。",
+      "availabilityNote": "中文/英文三布局管理器与同数据前台均有同步真实录制；日文UI版本亦有同步轨，但用户包名称/说明保留原文并带日文准确性提示，列为部分本地化；ACS2SP前台未显示V13要求的作者署名位置，且署名文字与本地包名/manifest不同，不后期伪造。",
       "continuity": {
         "previous": "D25",
         "next": "D27",

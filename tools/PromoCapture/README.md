@@ -65,12 +65,12 @@ dotnet run --project tools/PromoCapture -- scenario T-SMART <PID> .capture/envir
 ## 当前Scenario与媒体核对
 
 ```powershell
-dotnet run --project tools/PromoCapture -- scenario T-TEAM <PID> . captures/validation/T-TEAM-XX
+dotnet run --project tools/PromoCapture -- scenario T-TEAM <PID> . captures/validation/T-TEAM-XX [isolated-profile-root]
 pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-TEAM-XX-BASE.mkv
 pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-TEAM-XX-FRONT.mkv
 ```
 
-从宣传片仓库根目录执行。T-TEAM实际操作中文界面中的队伍页、两个导入按钮及文件框，导入Wolves和Gr，应用主题色，并真实切换Wolves上场名单及Gr监管者上/下场。操作状态以业务快照核验。BASE使用全屏黑底WGC显示器源作为操作/弹窗参考，FRONT为独立WGC/BGRA窗口轨；产品窗口移动至采集位置但不改自身尺寸，录制结束后可恢复窗口层级。文件已存在时拒绝覆盖。
+从宣传片仓库根目录执行。T-TEAM实际操作当前profile语言中的队伍页、两个导入按钮及文件框，导入Wolves和Gr，应用主题色，并真实切换Wolves上场名单及Gr监管者上/下场。传入`isolated-profile-root`时所有业务快照和语言设置均来自该隔离profile；省略时沿用`.capture/environments/MAIN`。操作状态以业务快照核验。BASE使用全屏黑底WGC显示器源作为操作/弹窗参考，FRONT为独立WGC/BGRA窗口轨；产品窗口移动至采集位置但不改自身尺寸，录制结束后可恢复窗口层级。文件已存在时拒绝覆盖。
 
 `windows <PID>`列出可见Win32窗口；`inspect-window <PID> <HWND>`读取指定窗口UIA；`open-file <PID> <path>`仅完成已存在且属于该进程的文件框。`prepare-roster <PID>`通过真实UI上场本片指定选手。`select-progress`已改为真实点击展开后的列表项。
 
