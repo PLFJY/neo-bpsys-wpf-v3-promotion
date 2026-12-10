@@ -1,5 +1,8 @@
 # neo-bpsys PromoCapture
 
+> 当前导演方案：见 [最终策划摘要](planning/FinalPlanSummary.md)。2026-12-10重构为第二次Build/Drop/原曲自然结尾，34镜约96秒；本页后续采集记录包含旧S编号，仅作历史素材索引。当前BPUI范围为builtin、IGL、ACS2SP，包与媒体只留本地；补录以planning/AssetList为准。
+
+
 这是 neo-bpsys 第五人格赛事导播系统宣传片的独立采集工程。Phase 2.2素材采集与镜头索引已整理；WGC原生窗口素材在后期进入1920×1080画布。不会修改相邻的neo-bpsys软件与用户文档仓库。
 
 ## 采集原则
@@ -9,7 +12,7 @@
 - WGC 视频默认不烧入系统鼠标、Codex Computer Use 光标或点击提示。脚本仍用真实鼠标执行操作，并单独输出 `.cursor.json`；`.events.json`记录操作和媒体时钟。
 - 透明赛事前台单独以 WGC HWND 录制为 FFV1/BGRA。独立文件对话框等弹窗不保证出现在主 HWND 采集里，应另录弹窗窗口或使用 WGC 显示器参考轨。
 - 启动动画使用真实产品：先启动 WGC 显示器采集，再启动隔离运行副本。没有仿制启动界面的 WPF Demo，也没有建立虚拟显示器。
-- 正式 BPUI 演示使用软件内置 `builtin` 包。采集状态、有效/诊断素材和源时间码以 `planning/AssetList.md`、`planning/ShotList.json` 与 `tools/PromoCapture/Progress.md` 为准。
+- 正式BPUI演示按新方案使用`builtin`、用户提供的IGL与ACS2SP；旧builtin-only采集约束已被本轮明确授权替代。采集状态、有效/诊断素材和源时间码以 `planning/AssetList.md`、`planning/ShotList.json` 与 `tools/PromoCapture/Progress.md` 为准。
 
 ## 构建与运行
 

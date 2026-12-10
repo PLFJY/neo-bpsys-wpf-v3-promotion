@@ -1,5 +1,8 @@
 # PromoCapture
 
+> 当前导演方案：见 [最终策划摘要](../../planning/FinalPlanSummary.md)。2026-12-10重构为第二次Build/Drop/原曲自然结尾，34镜约96秒；本页后续采集记录包含旧S编号，仅作历史素材索引。当前BPUI范围为builtin、IGL、ACS2SP，包与媒体只留本地；补录以planning/AssetList为准。
+
+
 Phase 2.2实际采集与索引已完成，有限素材问题见 `Progress.md`。成片规格为 **1920×1080、60 FPS**；窗口素材保持原生尺寸和比例。
 
 工具、开发插件及配置只属于宣传片工程。软件源码仍来自相邻仓库；采集构建在 `.capture/runtime`，数据在 `.capture/environments/<context>`，录屏和截图将放在 `captures/`，均被 Git 忽略。
@@ -53,7 +56,7 @@ dotnet run --project tools/PromoCapture -- scenario T-SMART <PID> .capture/envir
 
 它会真实点击智慧BP的WGC方式、选取虚拟视频源、开启自动应用与调试日志并确认识别流程。视频源先停在指定起始时间，等WGC输入捕获和全流程识别都确认启动后才播放。输出为`-GAME.mkv`（WGC独立捕获1920×1080真实输入）、`-BACKEND.mkv`（后台原生1010×800）和`-FRONT.mkv`（builtin透明赛事前台原生1440×810、BGRA）；三窗各输出`.events.json`与`.cursor.json`，独立首帧UTC/单调时钟用来对齐。最新链路候选`T-SMART-WGC-13`覆盖真实录像100–250秒，GAME 1920×1080/236.650秒/11771帧/49.740FPS，BACKEND 1010×800/236.550秒/13016帧/55.024FPS，FRONT 1440×810 FFV1/BGRA/233.017秒/12045帧/51.692FPS，三轨全片解码。自动引导推进至Game2SecondHalf/PickHunTalent并识别厂长，但应用阵容仍有心理学家重复、记者未正确入位。更早起录和显式GameId映射诊断`T-SMART-WGC-16`仍有错位。两者都只验证部分SmartBP链路，不作为指定阵容或无误识别母带；不插帧掩盖动态帧率，也不预填状态。具体结果见`Progress.md`和`planning/AssetList.md`。
 
-演示与采集中的所有赛事BPUI输出均使用内置builtin布局。工作区提供的社区示例BPUI不激活、不录制、不用于署名镜头；包管理镜头如需演示导入导出，只使用从builtin派生的隔离包，并在赛事输出录制前恢复及核验builtin。
+历史Phase2大部分赛事输出使用builtin；新方案明确允许本地IGL和ACS2SP同数据切换及后期署名。导入/导出操作使用builtin派生示例；社区包、解包资源和视频不上传。不要按旧S编号重录，详见最新AssetList。
 
 历史开发验证 `captures/validation/CAPTURE-CHECK-01.mkv` 使用旧DXGI链路，仅作诊断并含系统桌面画面；新录制必须用更新后的WGC链路重新采集。WGC帧率以解码帧和动态画面复核，不以容器名义FPS代替实际采集性能。
 

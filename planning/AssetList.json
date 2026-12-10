@@ -1,31 +1,21 @@
 {
   "project": {
-    "name": "neo-bpsys 宣传片 / Phase 1",
-    "date": "2026-12-10",
-    "status": "phase2.2_capture_complete_with_noted_limitations",
+    "name": "neo-bpsys v3 final director plan",
+    "revision": "Final replan 2026-12-10",
+    "status": "review_ready_music_and_pickups_pending",
+    "fps": 60,
     "width": 1920,
     "height": 1080,
-    "fps": 60,
-    "durationFrames": 4236,
-    "durationSeconds": 70.6,
-    "audio": {
-      "file": "../iMeiden - Destination.mp3",
-      "sha256": "a3156d124356c36636d5a599c5e9daf0bbdfd20167034bbc790e0d73b1006ca1",
-      "sourceInSeconds": 69.9,
-      "sourceOutSeconds": 140.5,
-      "sourceDurationSeconds": 279.5914739229025,
-      "edit": "single_continuous_excerpt",
-      "rate": 1,
-      "fadeOutSeconds": 0.8
-    },
-    "scope": "Phase 2.2 source capture and indexing. Localized SmartBP uses official UI with recognition-event replay in isolated capture build; not locale-specific OCR validation.",
-    "sourceCommits": {
-      "software": "c96c04fd433a7abb2b880b353ae85dfaef732f93",
-      "docs": "fce4ccac47061750d3a88efe083d851a2461acad"
-    },
-    "revision": "Review 4 · SmartBP EN/JA supplement",
-    "shotCount": 52,
-    "reviewChanges": "加入对局引导启动、人工下一步、计时/高亮与前台呼吸响应；保持MAIN阵容比分、SMART/POST语境及原曲连续区间。；主画幅按用户确认调整为1920×1080。"
+    "durationFrames": 5761,
+    "durationSeconds": 96.01666666666667,
+    "shotCount": 34,
+    "locales": [
+      "zh-CN",
+      "en-US",
+      "ja-JP"
+    ],
+    "noVoiceover": true,
+    "replaces": "Review3 S01–S52 / 4236 frames; historical mappings only in Git history"
   },
   "conventions": {
     "paths": "相对planning目录",
@@ -39,7 +29,8 @@
       "5": "社区外部资源",
       "6": "后续Remotion元素"
     },
-    "assetShotRelation": "shotIds含直接出镜与支持性依赖；直接入画以ShotList.assetIds为准"
+    "assetShotRelation": "shotIds含直接出镜与支持性依赖；直接入画以ShotList.assetIds为准",
+    "activeShotIds": "N01–N34; legacy S mappings retained only in history; source evidence takes remain valid"
   },
   "demoContexts": {
     "MAIN": {
@@ -109,7 +100,7 @@
         "name": "月亮河公园",
         "enum": "MoonlitRiverPark",
         "operationTeam": "Wolves",
-        "mapBpDemonstration": "同局选图准备片段，先禁红教堂再选月亮河；下半不重新启动上半地图引导。"
+        "mapBpDemonstration": "T-MAP-WGC-05：Gr禁军工厂/圣心医院，Wolves选月亮河；同局准备蒙太奇，不在下半重新启动地图引导。"
       },
       "talents": {
         "杂技演员": [
@@ -133,7 +124,7 @@
           "TrumpCard"
         ],
         "hunterTrait": "Blink",
-        "note": "演示预设，不是用户提供的实战天赋；只拍大天赋方位点击，非完整人格脉络模拟。"
+        "note": "仅天赋功能演示预设；MAIN全貌T-MAIN-FULL-WGC-01与ScoreV2实录对应talent字段为false，不强制所有镜头都已选择这些预设。"
       },
       "score": {
         "small": {
@@ -150,7 +141,7 @@
             "D": 0
           }
         },
-        "interpretation": "用户末行GG按已更正对阵归为GR；当前小比分与大比分各自保留。",
+        "interpretation": "用户指定小比分与大比分保留；BP录入前与独立ScoreV2录入后的实际快照分开。",
         "initialization": "ScoreV2标准模式：G1上半狼求生1:3、下半GR求生2:2，G1狼3:5负，故大比分0:1；G2上半不填结果，G2下半狼求生三跑3:1。G2只存在一个半场结果时不结算整局大比分；这是独立展示快照，不补写虚构的第二局上半赛果。",
         "captureAction": "从G2当前半场未记录→点击三跑→小比分3:1；大比分仍狼W0D0、GRW1D0。不得把3:1标成整局最终成绩。"
       },
@@ -171,11 +162,12 @@
     "SMART": {
       "id": "SMART",
       "label": "智慧 BP 演示",
-      "progress": "Game5SecondHalf",
-      "seriesContext": "BO5，第5局下半",
+      "progress": "Game2SecondHalf",
+      "seriesContext": "独立BO5；成功T21后台实际Game2SecondHalf，不沿用旧稿G5标签；原游戏录像画面不能独立证明局号。以实际禁选/分配/监管步骤展示。",
       "teams": {
-        "survivors": "示例蓝队",
-        "hunter": "示例红队"
+        "survivors": "Wolves",
+        "hunter": "Gr",
+        "note": "隔离样例名单/队名；与MAIN同名但属于独立BO5，N24用BO5演示标签区分，不宣称历史比赛。"
       },
       "videoPath": "../../OBS-2026-02-28 22-30-48.mp4",
       "durationSeconds": 388.949349,
@@ -197,8 +189,7 @@
         "祭司"
       ],
       "hunterCurrentBans": [
-        "梦之女巫",
-        "博士"
+        "梦之女巫"
       ],
       "gameIds": [
         "1Higanbana1",
@@ -207,8 +198,8 @@
         "叶落摘星",
         "导播PLFJY"
       ],
-      "nameConfidence": "角色/地图已看抽帧；游戏名来自抽帧人工暂录，I/l/1及汉字须正式采集前以原始1080p帧复核，不能当成已确认的OCR或GameId。",
-      "globalBans": "录像没有展示前四局全局列表。G5默认16Sur/4Hun槽位不能凭空补成历史；未提供项保持未知/空，或仅在素材准备时经用户确认后填入不冲突演示历史。不把空槽当作真实无全局禁用。",
+      "nameConfidence": "已有成功识别事件与业务角色映射；本片不宣传姓名OCR精度。",
+      "globalBans": "原片未给全局历史，不补造；不从旧G5策划反推槽位或史实。",
       "automation": "BP角色禁选自动识别、显式自动应用；引导追赶可选。地图、天赋与出生点不在自动识别承诺内。天赋步骤/名字映射等未完成前不能声称无人操作跑完引导。",
       "sourceReview": [
         {
@@ -217,7 +208,7 @@
         },
         {
           "seconds": 150,
-          "observed": "求生已选心理学家、守墓人、机械师；四求生Ban齐；监管Ban梦之女巫、亡灵"
+          "observed": "原片求生选择/四求生Ban已出现；监管有两图标，旧稿第二Ban名称未重新证实，T21仅应用梦之女巫。"
         },
         {
           "seconds": 210,
@@ -236,9 +227,10 @@
           "observed": "已进游戏，出现投降提示；无赛后表格"
         }
       ],
-      "sourceRanges": "剪辑候选：约50–90s监管Ban、约80–175s求生选择、约210–230s厂长确认；这些是抽帧定位范围，不是已锁定确认帧。正式采集逐帧确定游戏确认与识别延迟。",
-      "proof": "先以正常1倍速回放全文件并录制游戏源/识别后台/前台连续母带。剪辑可跳过等待，但不得把晚写入剪到确认之前，也不对延迟作速度承诺。",
-      "sourceNamingNote": "录像抽帧第二监管Ban显示为亡灵，本地角色列表使用博士（ImageFileName=博士.png）。仅凭抽帧不能保证OCR解析别名；采集前须以原始帧确认并验证名称解析，失败不得用手动填充冒充自动。"
+      "sourceRanges": "N24–N27复用T21及原片176.5–225.3等候选；完整细项见ShotList。",
+      "proof": "T21真实OCR；EN29/JA32识别事件回放，必须明确区分，不宣称外语OCR验证。",
+      "sourceNamingNote": "撤销旧稿亡灵/博士别名已成功识别的假定；T21实际只有梦之女巫，第二监管Ban空白。无需新录像、不改主程序。",
+      "hunterBanEvidenceNote": "T21后台全部成功阶段快照第二监管禁用槽为空；原片画面有另一监管Ban，本轮不确认其名称，不宣称已识别该槽。只展示已核验四求生禁用与梦之女巫。"
     },
     "POST": {
       "id": "POST",
@@ -254,8 +246,8 @@
       ],
       "hunter": "蜘蛛",
       "teams": [
-        "数据示例蓝队",
-        "数据示例红队"
+        "Wolves",
+        "Gr"
       ],
       "expectedHunter": {
         "remainingCiphers": 1,
@@ -298,7 +290,8 @@
           "kiteSeconds": 73
         }
       ],
-      "policy": "独立样本。识别前按这四角色和蜘蛛准备Player，避免按角色匹配失败；短标签“赛后数据识别”建立场景边界。不回填狼队/GR，也不接成SMART录像的赛后。横线保留缺项语义，是否写0按真实解析结果，不预造OCR成功值。"
+      "policy": "独立样本。识别前按这四角色和蜘蛛准备Player，避免按角色匹配失败；短标签“赛后数据识别”建立场景边界。不回填狼队/GR，也不接成SMART录像的赛后。横线保留缺项语义，是否写0按真实解析结果，不预造OCR成功值。",
+      "teamNameNote": "采集夹具标签沿用示例队名，并非指定截图真实队伍；只展示该独立截图与实际统计回填。"
     }
   },
   "stateDefinitions": [
@@ -330,7 +323,7 @@
     {
       "id": "MAIN-FULL",
       "context": "MAIN",
-      "description": "指定4求生与歌剧齐；当前Ban、全局Ban、天赋齐；前台默认显示指定小比分狼3:1GR、大比分狼W0D0/GRW1D0"
+      "description": "完整指定阵容的展示快照；必须依take区分录入前BP 0–0与T-MATCH-FULL-02已录入3–1，不将FULL一词当统一比分。"
     },
     {
       "id": "MAIN-SCORE",
@@ -340,7 +333,7 @@
     {
       "id": "SMART-PRE",
       "context": "SMART",
-      "description": "独立BO5下半，空当前BP槽；来源窗口已选、自动应用开启"
+      "description": "独立BO5示例队；成功采集后台Game2SecondHalf；源170秒待命，开启自动应用后放行。"
     },
     {
       "id": "SMART-FULL",
@@ -404,20 +397,12 @@
     }
   ],
   "capturePolicy": {
-    "resolution": "目标1080p60；原录像/截图1080p按原样标注，不能声称原生1080p。软件窗口需在采集阶段验证高DPI与高分辨率。",
-    "handles": "操作母带默认前3秒后5秒；动画完整1倍速；未锁定母带的源入出点不预编。",
-    "alpha": "独立WPF窗优先；普通OBS视频不保证alpha。RGBA/PNG序列链路实测后再用，否则按既定底色录制，不做抠像假透明。",
-    "synchronization": "智慧BP游戏/后台/前台先留同次连续三源证据母带。OBS WebSocket只控制录制，不自动提供独立窗口视频轨；记录方案在下一阶段实测。",
-    "captureOrder": [
-      "队伍/地图→MAIN对局引导启动→当前Ban/人工下一步→拼音选人→其余BP/天赋→MAIN前台（同一BP长母带复用）",
-      "SMART独立完整1倍速识别",
-      "Designer→动画→保存后输出→包管理",
-      "MAIN比分",
-      "POST截图OCR及前台",
-      "内置/社区插件",
-      "经典模式开关→重启→恢复拍摄"
-    ],
-    "git": "只提交策划、结构化数据、未来源码脚本与小静态资源；MP3/视频/大媒体/缓存与输出忽略。实际采集完成后标明文件位置，不提交原片。"
+    "resolution": "成片1080p60；媒体按ffprobe原生尺寸/PTS。T-SCORE-03-FRONT=720×405 IGL，短镜等比使用并接受柔软，不新增中文补录；MAIN全貌优先T-MAIN-FULL-WGC-01 1440×810。",
+    "handles": "PU01 ACS2SP、PU02英日短动作、PU03中文导入下一轮补缺；已有可用中文/英文动作不重录，等待另留。",
+    "alpha": "独立WGC BGRA已有实证，按各take保留Alpha；显示器参考轨不充当透明输出。",
+    "synchronization": "各轨独立首帧HostTicks+可见事件；旧take无首帧时钟标为legacy，人工依可见输入/结果校准。",
+    "captureOrder": "无整轮重新采集；只按pickups执行，等待音乐与整体策划审阅。",
+    "git": "仅规划/轻量索引；音频、视频、BPUI及解包资源、原始侧车/缓存均不上传。"
   },
   "automationFeasibility": [
     {
@@ -679,65 +664,12 @@
       "name": "Destination原曲",
       "category": 1,
       "type": "音频",
-      "status": "existing",
-      "shotIds": [
-        "S01",
-        "S02",
-        "S03",
-        "S04",
-        "S05",
-        "S06",
-        "S07",
-        "S08",
-        "S09",
-        "S10",
-        "S11",
-        "S12",
-        "S13",
-        "S14",
-        "S15",
-        "S16",
-        "S17",
-        "S18",
-        "S19",
-        "S20",
-        "S21",
-        "S22",
-        "S23",
-        "S24",
-        "S25",
-        "S26",
-        "S27",
-        "S28",
-        "S29",
-        "S30",
-        "S31",
-        "S32",
-        "S33",
-        "S34",
-        "S35",
-        "S36",
-        "S37",
-        "S38",
-        "S39",
-        "S40",
-        "S41",
-        "S42",
-        "S43",
-        "S44",
-        "S45",
-        "S46",
-        "S47",
-        "S48",
-        "S49",
-        "S50",
-        "S51",
-        "S52"
-      ],
+      "status": "local_sample_ready_pending_listening",
+      "shotIds": [],
       "windowOrPage": "音频",
       "initialState": "同SHA256原文件",
       "operations": [
-        "连续69.9–140.5秒，不重组"
+        "原曲172.294–183.589→194.883–279.591474；接点±6ms线性交叉，详见musicEdit"
       ],
       "recording": {
         "resolution": "44.1kHz stereo",
@@ -758,7 +690,8 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
-      }
+      },
+      "finalPlanUse": "reference_or_archive"
     },
     {
       "id": "A02",
@@ -767,7 +700,7 @@
       "type": "透明静态资源",
       "status": "existing",
       "shotIds": [
-        "S52"
+        "N34"
       ],
       "windowOrPage": "品牌",
       "initialState": "现有图标",
@@ -793,7 +726,8 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
-      }
+      },
+      "finalPlanUse": "selected_existing"
     },
     {
       "id": "A03",
@@ -801,30 +735,7 @@
       "category": 1,
       "type": "透明资源/静态图",
       "status": "existing",
-      "shotIds": [
-        "S01",
-        "S02",
-        "S04",
-        "S06",
-        "S07",
-        "S08",
-        "S11",
-        "S12",
-        "S13",
-        "S14",
-        "S15",
-        "S16",
-        "S17",
-        "S25",
-        "S26",
-        "S27",
-        "S28",
-        "S37",
-        "S47",
-        "S48",
-        "S49",
-        "S51"
-      ],
+      "shotIds": [],
       "windowOrPage": "资源字典",
       "initialState": "MAIN/SMART/POST所需角色均在当前角色列表",
       "operations": [
@@ -887,7 +798,8 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
-      }
+      },
+      "finalPlanUse": "reference_or_archive"
     },
     {
       "id": "A04",
@@ -921,7 +833,8 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
-      }
+      },
+      "finalPlanUse": "reference_or_archive"
     },
     {
       "id": "A05",
@@ -930,10 +843,7 @@
       "type": "模拟赛事数据来源",
       "status": "existing",
       "shotIds": [
-        "S02",
-        "S03",
-        "S04",
-        "S05"
+        "N02"
       ],
       "windowOrPage": "队伍配置",
       "initialState": "现有模板；名单不是历史比赛事实",
@@ -963,7 +873,8 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
-      }
+      },
+      "finalPlanUse": "selected_existing"
     },
     {
       "id": "A06",
@@ -971,49 +882,7 @@
       "category": 3,
       "type": "计划中的比赛数据/布局包",
       "status": "planned",
-      "shotIds": [
-        "S01",
-        "S02",
-        "S03",
-        "S04",
-        "S05",
-        "S06",
-        "S07",
-        "S08",
-        "S11",
-        "S12",
-        "S13",
-        "S14",
-        "S15",
-        "S16",
-        "S17",
-        "S18",
-        "S19",
-        "S20",
-        "S21",
-        "S22",
-        "S23",
-        "S24",
-        "S25",
-        "S26",
-        "S27",
-        "S28",
-        "S33",
-        "S37",
-        "S38",
-        "S39",
-        "S40",
-        "S41",
-        "S42",
-        "S43",
-        "S45",
-        "S46",
-        "S47",
-        "S48",
-        "S49",
-        "S50",
-        "S51"
-      ],
+      "shotIds": [],
       "windowOrPage": "共享状态/队伍/比分/前台管理",
       "initialState": "本JSON的MAIN、SMART、POST为策划值，不是产品持久化Schema",
       "operations": [
@@ -1042,7 +911,8 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
-      }
+      },
+      "finalPlanUse": "reference_or_archive"
     },
     {
       "id": "A07",
@@ -1076,7 +946,8 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
-      }
+      },
+      "finalPlanUse": "reference_or_archive"
     },
     {
       "id": "A08",
@@ -1085,10 +956,9 @@
       "type": "操作录屏",
       "status": "captured_verified",
       "shotIds": [
-        "S02",
-        "S03",
-        "S04",
-        "S05"
+        "N02",
+        "N03",
+        "N04"
       ],
       "windowOrPage": "TeamInfoPage与前台",
       "initialState": "MAIN-EMPTY；Gr文件及本地图片已准备",
@@ -1125,7 +995,7 @@
         "description": "无需用户额外提供。"
       },
       "captureEvidence": "../captures/validation/T-TEAM-WGC-08-BASE.mkv; ../captures/validation/T-TEAM-WGC-08-FRONT.mkv; both .events.json and .cursor.json",
-      "captureNote": "Wolves/Gr JSON imports, actual theme color and player on/off actions verified in the event track; WGC monitor BASE 1920×1080 72.484s/4177 frames/57.627FPS and native transparent FRONT 1440×810 72.45s/4169/57.543FPS. Full decode passed, cursor excluded, events and trajectory sidecars retained. Use BASE for file picker and operation context, FRONT for color/lineup output.",
+      "captureNote": "T08末段Wolves_DKing曾下场，不能据T08宣称后续完整阵容连续产生。后续使用独立MAIN快照；不重录导入。",
       "takeId": "T-TEAM-WGC-08",
       "captureStatus": "captured_verified",
       "tracks": {
@@ -1139,7 +1009,8 @@
           "events": "../captures/validation/T-TEAM-WGC-08-FRONT.mkv.events.json",
           "cursor": "../captures/validation/T-TEAM-WGC-08-FRONT.cursor.json"
         }
-      }
+      },
+      "finalPlanUse": "selected_existing"
     },
     {
       "id": "A09",
@@ -1148,10 +1019,7 @@
       "type": "操作录屏/前台动画",
       "status": "captured_verified",
       "shotIds": [
-        "S06",
-        "S07",
-        "S08",
-        "S48"
+        "N05"
       ],
       "windowOrPage": "地图禁选页与 MapV2Window 前台",
       "initialState": "隔离 MAIN-PRE：Game 2 下半、Wolves vs Gr、全局Ban和角色数据已就绪；重置地图 BP，尚无选图或地图禁用。",
@@ -1202,7 +1070,8 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "takeId": "T-MAP-WGC-05"
+      "takeId": "T-MAP-WGC-05",
+      "finalPlanUse": "selected_existing"
     },
     {
       "id": "A10",
@@ -1211,12 +1080,10 @@
       "type": "操作录屏/前台动画",
       "status": "captured_verified",
       "shotIds": [
-        "S09",
-        "S10",
-        "S11",
-        "S12",
-        "S14",
-        "S16"
+        "N06",
+        "N08",
+        "N09",
+        "N10"
       ],
       "windowOrPage": "BP 主窗口（后台）与透明 BP 前台",
       "initialState": "隔离 MAIN-PRE：Wolves vs Gr、Game 2 下半、月亮河公园、四个全局求生者禁选及一个全局监管者禁选已就绪；当前禁选和角色槽位为空。",
@@ -1244,7 +1111,7 @@
         },
         "cursor": "后台与前台视频均不绘制系统鼠标；实际SendInput轨迹和点击/键盘事件写入各轨.cursor.json/.events.json。UIA布局检查不伪造鼠标动作。"
       },
-      "postConditions": "正式候选T-BP-WGC-07使用builtin前台；后台和透明赛事前台分别以原生1010×800、1440×810窗口HWND独立录制。所有指定禁选和角色均经真实UI逐项提交并与隔离比赛状态核对，结果为Game 2下半、Wolves–Gr、月亮河公园、指定全局禁用及完整阵容。该BP take发生在比分录入前，画面显示0–0；ScoreV2后续take另显示小比分3–1和系列比分Wolves W0 D0 / Gr W1 D0。两轨全片解码，前台Alpha抽帧范围0–255，视频不含光标图像；实际轨迹和事件按各自WGC首帧时间基准保存。实测59.385/59.318FPS，未插帧。T-BP-02后台为DXGI；T-BP-03与T-BP-WGC-05为旧WGC诊断；T-BP-WGC-06在开录前UIA等待超时，无录制素材。S09 InfoBar与对局引导由T-GUIDANCE-WGC-02承担。",
+      "postConditions": "正式候选T-BP-WGC-07使用builtin前台；后台和透明赛事前台分别以原生1010×800、1440×810窗口HWND独立录制。所有指定禁选和角色均经真实UI逐项提交并与隔离比赛状态核对，结果为Game 2下半、Wolves–Gr、月亮河公园、指定全局禁用及完整阵容。该BP take发生在比分录入前，画面显示0–0；ScoreV2后续take另显示小比分3–1和系列比分Wolves W0 D0 / Gr W1 D0。两轨全片解码，前台Alpha抽帧范围0–255，视频不含光标图像；实际轨迹和事件按各自WGC首帧时间基准保存。实测59.385/59.318FPS，未插帧。T-BP-02后台为DXGI；T-BP-03与T-BP-WGC-05为旧WGC诊断；T-BP-WGC-06在开录前UIA等待超时，无录制素材。手动引导母带T-GUIDANCE-WGC-02保留备用。",
       "acquisition": {
         "primary": "PromoCapture T-BP 真实操作拼音选择器；WGC HWND独立捕获后台与透明builtin BP前台；隔离服务仅初始化赛事数据并逐项核验业务状态。",
         "sourcePaths": [
@@ -1268,7 +1135,8 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "takeId": "T-BP-WGC-07"
+      "takeId": "T-BP-WGC-07",
+      "finalPlanUse": "selected_existing"
     },
     {
       "id": "A11",
@@ -1277,8 +1145,7 @@
       "type": "操作录屏",
       "status": "captured_verified",
       "shotIds": [
-        "S13",
-        "S49"
+        "N07"
       ],
       "windowOrPage": "TalentPage/TalentPicker",
       "initialState": "MAIN-TALENT-PRE；指定阵容与比分已齐，除杂技的膝跳反射/回光返照外其他天赋按演示预设启用",
@@ -1320,7 +1187,8 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
-      }
+      },
+      "finalPlanUse": "selected_existing"
     },
     {
       "id": "A12",
@@ -1329,22 +1197,8 @@
       "type": "前台动画/静态停留",
       "status": "partial_capture",
       "shotIds": [
-        "S01",
-        "S04",
-        "S09",
-        "S10",
-        "S12",
-        "S13",
-        "S14",
-        "S15",
-        "S16",
-        "S17",
-        "S34",
-        "S35",
-        "S36",
-        "S37",
-        "S47",
-        "S51"
+        "N21",
+        "N33"
       ],
       "windowOrPage": "BpWindow、MapV2、Score窗口",
       "initialState": "MAIN-FULL；卡进入另从空位触发",
@@ -1380,8 +1234,9 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "captureEvidence": "captures/validation/T-MATCH-FULL-02-FRONT.mkv; captures/validation/T-BP-02-FRONT.mkv",
-      "captureNote": "WGC前台自然更新与Alpha保留已验证，覆盖指定阵容和比分输出；部分镜头、完整UI联动仍待采集。"
+      "captureEvidence": "captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv",
+      "captureNote": "本轮新增核对：1440×810/15.300秒，完整指定阵容和MAIN-SCORE业务数据与T-SCORE-03一致；用于N21/N33。旧T-MATCH-FULL-02实际720×405，仅保留历史。",
+      "finalPlanUse": "selected_existing"
     },
     {
       "id": "A13",
@@ -1390,47 +1245,9 @@
       "type": "真实游戏录像",
       "status": "existing",
       "shotIds": [
-        "S01",
-        "S02",
-        "S03",
-        "S04",
-        "S05",
-        "S06",
-        "S07",
-        "S08",
-        "S11",
-        "S12",
-        "S13",
-        "S14",
-        "S15",
-        "S16",
-        "S17",
-        "S18",
-        "S19",
-        "S20",
-        "S21",
-        "S22",
-        "S23",
-        "S24",
-        "S25",
-        "S26",
-        "S27",
-        "S28",
-        "S33",
-        "S37",
-        "S38",
-        "S39",
-        "S40",
-        "S41",
-        "S42",
-        "S43",
-        "S45",
-        "S46",
-        "S47",
-        "S48",
-        "S49",
-        "S50",
-        "S51"
+        "N24",
+        "N25",
+        "N26"
       ],
       "windowOrPage": "游戏源",
       "initialState": "与MAIN无关，SMART BO5下半",
@@ -1449,7 +1266,7 @@
         },
         "cursor": "保留源鼠标"
       },
-      "postConditions": "1080p60，保持比例；不冒充原生1080p；末尾投降片段不采用；无赛后表格",
+      "postConditions": "历史全局未知不编造；T21实际四求生Ban与梦之女巫有效，第二监管Ban空白，不再承诺旧稿亡灵/博士解析；角色与引导联动按真实take。",
       "acquisition": {
         "primary": "用户已提供本地文件",
         "sourcePaths": [
@@ -1461,22 +1278,20 @@
       "userProvision": {
         "required": false,
         "description": "已提供；无需再提供同场完整比赛或游戏环境。"
-      }
+      },
+      "finalPlanUse": "selected_existing"
     },
     {
       "id": "A14",
       "name": "智慧BP三来源连续母带",
       "category": 2,
       "type": "操作录屏/前台动画",
-      "status": "partial_capture",
+      "status": "usable_selected_role_recognition",
       "shotIds": [
-        "S18",
-        "S19",
-        "S20",
-        "S21",
-        "S22",
-        "S23",
-        "S24"
+        "N24",
+        "N25",
+        "N26",
+        "N27"
       ],
       "windowOrPage": "播放器、SmartBP设置/后台、BP前台",
       "initialState": "SMART-PRE；源已选，Provider可用，自动应用显式开启",
@@ -1513,7 +1328,7 @@
         "description": "无需用户额外提供。"
       },
       "captureEvidence": "captures/validation/T-SMART-WGC-13-GAME.mkv; captures/validation/T-SMART-WGC-13-GAME.mkv.events.json; captures/validation/T-SMART-WGC-13-GAME.cursor.json; captures/validation/T-SMART-WGC-13-BACKEND.mkv; captures/validation/T-SMART-WGC-13-BACKEND.mkv.events.json; captures/validation/T-SMART-WGC-13-BACKEND.cursor.json; captures/validation/T-SMART-WGC-13-FRONT.mkv; captures/validation/T-SMART-WGC-13-FRONT.mkv.events.json; captures/validation/T-SMART-WGC-13-FRONT.cursor.json; captures/validation/T-SMART-WGC-16-GAME.mkv; captures/validation/T-SMART-WGC-16-GAME.mkv.events.json; captures/validation/T-SMART-WGC-16-GAME.cursor.json; captures/validation/T-SMART-WGC-16-BACKEND.mkv; captures/validation/T-SMART-WGC-16-BACKEND.mkv.events.json; captures/validation/T-SMART-WGC-16-BACKEND.cursor.json; captures/validation/T-SMART-WGC-16-FRONT.mkv; captures/validation/T-SMART-WGC-16-FRONT.mkv.events.json; captures/validation/T-SMART-WGC-16-FRONT.cursor.json; captures/validation/T-SMART-WGC-19-GAME.mkv; captures/validation/T-SMART-WGC-19-GAME.mkv.events.json; captures/validation/T-SMART-WGC-19-GAME.cursor.json; captures/validation/T-SMART-WGC-19-BACKEND.mkv; captures/validation/T-SMART-WGC-19-BACKEND.mkv.events.json; captures/validation/T-SMART-WGC-19-BACKEND.cursor.json; captures/validation/T-SMART-WGC-19-FRONT.mkv; captures/validation/T-SMART-WGC-19-FRONT.mkv.events.json; captures/validation/T-SMART-WGC-19-FRONT.cursor.json; captures/validation/T-SMART-WGC-20-GAME.mkv; captures/validation/T-SMART-WGC-20-GAME.mkv.events.json; captures/validation/T-SMART-WGC-20-GAME.cursor.json; captures/validation/T-SMART-WGC-20-BACKEND.mkv; captures/validation/T-SMART-WGC-20-BACKEND.mkv.events.json; captures/validation/T-SMART-WGC-20-BACKEND.cursor.json; captures/validation/T-SMART-WGC-20-FRONT.mkv; captures/validation/T-SMART-WGC-20-FRONT.mkv.events.json; captures/validation/T-SMART-WGC-20-FRONT.cursor.json; captures/validation/T-SMART-WGC-21-GAME.mkv; captures/validation/T-SMART-WGC-21-GAME.mkv.events.json; captures/validation/T-SMART-WGC-21-GAME.cursor.json; captures/validation/T-SMART-WGC-21-BACKEND.mkv; captures/validation/T-SMART-WGC-21-BACKEND.mkv.events.json; captures/validation/T-SMART-WGC-21-BACKEND.cursor.json; captures/validation/T-SMART-WGC-21-FRONT.mkv; captures/validation/T-SMART-WGC-21-FRONT.mkv.events.json; captures/validation/T-SMART-WGC-21-FRONT.cursor.json",
-      "captureNote": "当前最长SmartBP实录为T-SMART-WGC-21：三个独立WGC轨道覆盖源文件剩余区间，后台四人角色映射在44组快照中保持正确并到达规则末步PickHunTalent。源文件末尾仍处于比赛中，没有赛后结算，A14继续标为partial_capture。完整文件路径、帧率、Alpha、时钟和侧车见verifiedPartialTakes。",
+      "captureNote": "T21已核验正确四求生/厂长及引导到规则末步；不是地图/天赋识别或赛后素材。EN/JA见A28/A29。旧失败take仅诊断。 本轮补核T21成功快照：四求生Ban齐，监管仅梦之女巫、第二Ban空白。镜头聚焦已核验槽位，后台可见页面是SmartBP设置及自动应用/引导状态；不补造后台角色页。",
       "diagnosticTakes": [
         {
           "takeId": "T-SMART-WGC-17",
@@ -1828,7 +1643,9 @@
           "playbackWindowSeconds": 220,
           "sourcePlayerReportedEndPositionSeconds": 388
         }
-      ]
+      ],
+      "finalPlanUse": "selected_existing",
+      "captureStatus": "T21_selected_role_BP_verified"
     },
     {
       "id": "A15",
@@ -1837,14 +1654,9 @@
       "type": "操作录屏",
       "status": "captured_verified",
       "shotIds": [
-        "S25",
-        "S26",
-        "S27",
-        "S28",
-        "S29",
-        "S30",
-        "S31",
-        "S32"
+        "N11",
+        "N12",
+        "N13"
       ],
       "windowOrPage": "FrontedDesignerWindow",
       "initialState": "隔离MAIN-FULL；活动包builtin；内置BpWindow Designer临时编辑会话",
@@ -1883,7 +1695,8 @@
         "description": "无需用户额外提供。"
       },
       "captureEvidence": "captures/validation/T-DESIGN-BUILTIN-03.mkv",
-      "captureNote": "builtin Designer WGC单窗口FFV1/BGRA，1280×720，22.634秒，60FPS，完整解码。抽帧确认真实控件拖动选中态、吸附反馈、图层选中及完整绑定路径CurrentGame.SurPlayerList[0].PictureShown；真实拖宽属性面板后路径清晰可读。关闭时放弃临时修改，未保存布局。"
+      "captureNote": "builtin Designer WGC单窗口FFV1/BGRA，1280×720，22.634秒，60FPS，完整解码。抽帧确认真实控件拖动选中态、吸附反馈、图层选中及完整绑定路径CurrentGame.SurPlayerList[0].PictureShown；真实拖宽属性面板后路径清晰可读。关闭时放弃临时修改，未保存布局。",
+      "finalPlanUse": "selected_existing"
     },
     {
       "id": "A16",
@@ -1892,11 +1705,9 @@
       "type": "操作录屏/动画预览",
       "status": "captured_verified",
       "shotIds": [
-        "S29",
-        "S30",
-        "S31",
-        "S32",
-        "S33"
+        "N14",
+        "N15",
+        "N16"
       ],
       "windowOrPage": "行为编辑器/节点图",
       "initialState": "隔离MAIN-FULL；活动包builtin；内置BpWindow的CharacterSwapAsSource真实行为编辑会话",
@@ -1934,7 +1745,8 @@
         "description": "无需用户额外提供。"
       },
       "captureEvidence": "captures/validation/T-ANIMATION-AUTO-19.mkv; captures/validation/T-ANIMATION-AUTO-19.mkv.events.json; captures/validation/T-ANIMATION-AUTO-19.cursor.json",
-      "captureNote": "新版时间基准录制。WGC HWND原生1280×760 FFV1/BGRA，20.934秒，1212帧完整解码，约57.896帧/秒。events和cursor以WGC首帧HostTicks为媒体零点；轨迹1273点、14动作。抽帧确认真实Delay拖拽、Parallel.Branch2→Delay.In连线及原生预览，无光标叠层。自动打开并关闭节点编辑器/Designer，放弃修改，未保存builtin布局。"
+      "captureNote": "新版时间基准录制。WGC HWND原生1280×760 FFV1/BGRA，20.934秒，1212帧完整解码，约57.896帧/秒。events和cursor以WGC首帧HostTicks为媒体零点；轨迹1273点、14动作。抽帧确认真实Delay拖拽、Parallel.Branch2→Delay.In连线及原生预览，无光标叠层。自动打开并关闭节点编辑器/Designer，放弃修改，未保存builtin布局。",
+      "finalPlanUse": "selected_existing"
     },
     {
       "id": "A17",
@@ -1943,12 +1755,8 @@
       "type": "前台动画",
       "status": "captured_verified",
       "shotIds": [
-        "S33",
-        "S34",
-        "S35",
-        "S36",
-        "S37",
-        "S51"
+        "N09",
+        "N17"
       ],
       "windowOrPage": "经核验活动包为builtin的BpWindow",
       "initialState": "MAIN-FULL，builtin活动状态已核验",
@@ -1984,28 +1792,29 @@
       "captureNote": "builtin transparent BP frontend recorded at native 1440×810 in a separate WGC HWND, FFV1/BGRA; full decode passed, Alpha sampled 0–255. Real role bans/picks produce frontend changes and score/lineup output. Combine with T-MATCH-FULL-02 for full-match hold; keep this file as dynamic transparent detail.",
       "takeId": "T-BP-WGC-07-FRONT",
       "captureStatus": "captured_verified",
-      "captureEvidence": "../captures/validation/T-BP-WGC-07-FRONT.mkv; ../captures/validation/T-MATCH-FULL-02-FRONT.mkv; independent .events.json and .cursor.json sidecars"
+      "captureEvidence": "../captures/validation/T-BP-WGC-07-FRONT.mkv; ../captures/validation/T-MATCH-FULL-02-FRONT.mkv; independent .events.json and .cursor.json sidecars",
+      "finalPlanUse": "selected_existing"
     },
     {
       "id": "A18",
       "name": "布局包导出导入切换母带",
       "category": 2,
       "type": "操作录屏/前台输出",
-      "status": "captured_verified",
+      "status": "existing_EN_manager_ZH_export_switch_ZH_import_pickup",
       "shotIds": [
-        "S34",
-        "S35",
-        "S36",
-        "S37",
-        "S51"
+        "N18",
+        "N19",
+        "N20",
+        "N22"
       ],
       "windowOrPage": "FrontManagePage包管理",
-      "initialState": "隔离环境；仅builtin派生包用于真实管理器操作，前台输出采集前恢复builtin",
+      "initialState": "允许用户提供IGL/ACS2SP用于本地演示；导入/导出演示只用builtin派生包；三套输出同一MAIN-SCORE。",
       "operations": [
-        "通过真实UI导出builtin派生包",
-        "隔离导入并取消激活导入包",
-        "展示一次布局切换并切回builtin",
-        "录制任何赛事输出前确认活动标签为builtin"
+        "中文导出T-BPUI-SWITCH-01",
+        "中文激活T-BPUI-SWITCH-03",
+        "英文完整导出/导入/激活T-PACKAGE-BUILTIN-09",
+        "中文成功导入仅补PU03",
+        "IGL同数据T-SCORE-03-FRONT；ACS2SP见PU01"
       ],
       "recording": {
         "resolution": "1920×1080优先；实际UI原生DPI，窗口按原比例",
@@ -2017,7 +1826,7 @@
         },
         "cursor": "操作有，输出无"
       },
-      "postConditions": "不启用或录制两个用户提供的社区示例BPUI；所有赛事BP前台输出均为builtin。",
+      "postConditions": "IGL/ACS2SP文件及解包资源不上Git；作者名后期层，不能复用已烧署名CREDIT录像；最后恢复builtin。",
       "acquisition": {
         "primary": "真实包管理UI",
         "sourcePaths": [
@@ -2033,31 +1842,10 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "excludedUserProvidedPackages": [
-        {
-          "id": "acs2sp_ui_1.0",
-          "file": "../acs2sp_ui_1.0-矢量工作室灯泡设计、林枫制作.bpui",
-          "sha256": "cfd245850eed471081c89500afbc2c3d35db51b7318c83036661730a1908f30e",
-          "name": "ACSIISP布局包 1.0（无动画）",
-          "manifestAuthor": "矢量工作室",
-          "formatVersion": 3,
-          "layoutModel": "WindowCentric",
-          "validationStatus": "excluded_from_promo_demo"
-        },
-        {
-          "id": "igal_3_bpui",
-          "file": "../igal_3-安勒个德啊.bpui",
-          "sha256": "1d38a54a2ce9bbfac894e0a05976b1c3c3d7dcc0ad00ebc6468950d812dfa16a",
-          "name": "igal_3_bpui",
-          "manifestAuthor": "4679Ender",
-          "formatVersion": 3,
-          "layoutModel": "WindowCentric",
-          "validationStatus": "excluded_from_promo_demo"
-        }
-      ],
-      "creditPolicy": "用户提供的两个社区BPUI仅作为切换示例资源，不在本片演示或录制中使用；所有赛事BP前台画面均使用builtin。",
-      "captureEvidence": "captures/validation/T-PACKAGE-BUILTIN-09.mkv",
-      "captureNote": "真实包管理UI完成builtin复制、导出、覆盖导入、取消导入激活、切回builtin；全程未使用用户提供的示例包，任何比赛前台输出只用builtin。录屏为WGC 1280×720 FFV1，21.5秒，实测60FPS，完整解码并人工抽帧核对。"
+      "creditPolicy": "作者名仅后期居中留白，IGL=安勒个德啊；ACS2SP=矢量工作室灯泡设计、林枫制作；原始录屏无署名；禁止上传包与解包资源",
+      "captureEvidence": "captures/validation/T-PACKAGE-BUILTIN-09.mkv (EN); T-BPUI-SWITCH-01.mkv (ZH export); T-BPUI-SWITCH-03.mkv (ZH activation)",
+      "captureNote": "英文T-PACKAGE-BUILTIN-09为完整干净窗口；中文T-BPUI-SWITCH-01导出、03激活可用，但中文成功导入缺口PU03；IGL同数据来自T-SCORE-03。",
+      "finalPlanUse": "selected_existing"
     },
     {
       "id": "A19",
@@ -2066,11 +1854,9 @@
       "type": "操作录屏/前台",
       "status": "captured_verified",
       "shotIds": [
-        "S38",
-        "S39",
-        "S45",
-        "S46",
-        "S50"
+        "N22",
+        "N28",
+        "N29"
       ],
       "windowOrPage": "ScorePage/BpWindow当前局比分区域",
       "initialState": "MAIN G1 GR胜；G2上半空、下半未记",
@@ -2113,7 +1899,7 @@
           }
         }
       },
-      "postConditions": "记录当前半场，不补G2上半；若选定前台不展示所需小比分字段，应选实际绑定控件，不用后期假数字",
+      "postConditions": "真实ScoreV2三跑操作及IGL 720×405数字更新；N28/N29依实际两轨可见反馈校准；N22同数据完整IGL复用。",
       "acquisition": {
         "primary": "标准比分UI服务",
         "sourcePaths": [
@@ -2130,7 +1916,7 @@
         "description": "无需用户额外提供。"
       },
       "captureEvidence": "../captures/validation/T-SCORE-03-BASE.mkv; ../captures/validation/T-SCORE-03-FRONT.mkv; respective events/cursor sidecars",
-      "captureNote": "ScoreV2 real three-run selection and actual frontend update verified: BASE 1920×1080 H.264 17.034s, FRONT 720×405 FFV1/BGRA 16.017s, full decode, cursor excluded and Alpha 0–255. Current minor score is Wolves 3–1 GR; major W/D remains Wolves 0/0 and GR 1/0 because this is only one half result. Classic mode is separately indexed in A24.",
+      "captureNote": "实际T-SCORE-03前台是IGL整幅BP，720×405/16.017秒；4–5秒从0–0更新3–1，大比分W0D0/W1D0保持；不能称为builtin或独立长条。源BASE无新首帧timebase，实际可见输入约6–7秒，FRONT约4–5秒，需按画面校准。N22复用11.2–12.75秒同数据IGL全貌。",
       "takeId": "T-SCORE-03",
       "captureStatus": "captured_verified",
       "tracks": {
@@ -2144,7 +1930,8 @@
           "events": "../captures/validation/T-SCORE-03-FRONT.mkv.events.json",
           "cursor": "../captures/validation/T-SCORE-03-FRONT.cursor.json"
         }
-      }
+      },
+      "finalPlanUse": "selected_existing"
     },
     {
       "id": "A20",
@@ -2153,47 +1940,7 @@
       "type": "游戏结算静态截图",
       "status": "existing",
       "shotIds": [
-        "S01",
-        "S02",
-        "S03",
-        "S04",
-        "S05",
-        "S06",
-        "S07",
-        "S08",
-        "S11",
-        "S12",
-        "S13",
-        "S14",
-        "S15",
-        "S16",
-        "S17",
-        "S18",
-        "S19",
-        "S20",
-        "S21",
-        "S22",
-        "S23",
-        "S24",
-        "S25",
-        "S26",
-        "S27",
-        "S28",
-        "S33",
-        "S37",
-        "S38",
-        "S39",
-        "S40",
-        "S41",
-        "S42",
-        "S43",
-        "S45",
-        "S46",
-        "S47",
-        "S48",
-        "S49",
-        "S50",
-        "S51"
+        "N30"
       ],
       "windowOrPage": "无缩放图像窗口",
       "initialState": "1920×1080原截图；蜘蛛/医生/入殓师/佣兵/木偶师",
@@ -2220,7 +1967,8 @@
       "userProvision": {
         "required": false,
         "description": "已提供，无需额外游戏录像。"
-      }
+      },
+      "finalPlanUse": "selected_existing"
     },
     {
       "id": "A21",
@@ -2229,8 +1977,7 @@
       "type": "操作录屏/前台",
       "status": "partial",
       "shotIds": [
-        "S40",
-        "S41"
+        "N30"
       ],
       "windowOrPage": "SmartBP赛后识别、GameDataWindow",
       "initialState": "POST-PRE角色匹配，数据空",
@@ -2268,10 +2015,11 @@
         "description": "无需用户额外提供。"
       },
       "captureEvidence": "captures/validation/T-POST-WGC-03-SOURCE.mkv; captures/validation/T-POST-WGC-03-BACKEND.mkv; captures/validation/T-POST-WGC-03-FRONT.mkv; captures/validation/T-POST-WGC-03-SOURCE.mkv.events.json; captures/validation/T-POST-WGC-03-SOURCE.cursor.json; captures/validation/T-POST-WGC-03-BACKEND.mkv.events.json; captures/validation/T-POST-WGC-03-BACKEND.cursor.json; captures/validation/T-POST-WGC-03-FRONT.mkv.events.json; captures/validation/T-POST-WGC-03-FRONT.cursor.json",
-      "captureNote": "首帧时间基准版三轨WGC采集；全片解码通过并抽帧检查。SOURCE 1920×1080、117.184秒/6856帧/58.506fps；BACKEND原生1010×800、39.484秒/2252帧/57.036fps；FRONT原生1440×810 FFV1/BGRA、12.984秒/743帧/57.224fps。各轨首帧/UTC、events与cursor独立，可通过monotonic HostTicks映射。OCR实录48行、5行数据重建；姓名/角色有误识、部分数值为空。前台仅真实显示监管者Gr统计，求生者表为空，不得补填或声称完整识别。S40/41应使用本take新时间码，旧T-POST-WGC-02仅历史诊断。",
+      "captureNote": "WGC三轨和48行/5数据行证据保留；前台实际仅监管者Gr的[1,3,33,3,14]，求生表为空。N30只拍真实可见回填，不能写成五人统计完整输出。",
       "plannedTakeId": "T-POST-WGC-03",
       "takeId": "T-POST-WGC-03",
-      "captureStatus": "captured_partial_review"
+      "captureStatus": "captured_partial_review",
+      "finalPlanUse": "selected_existing"
     },
     {
       "id": "A22",
@@ -2280,9 +2028,7 @@
       "type": "操作录屏",
       "status": "captured_verified_with_crop_note",
       "shotIds": [
-        "S42",
-        "S43",
-        "S44"
+        "N31"
       ],
       "windowOrPage": "PluginInstalledView/GameStopwatch",
       "initialState": "隔离配置预装内置插件并重启",
@@ -2325,7 +2071,8 @@
         "PLUGIN_LIST": "../captures/validation/T-PLUGIN-WGC-02-ENABLE.mkv",
         "STOPWATCH_BACKEND": "../captures/validation/T-PLUGIN-WGC-03-BACKEND.mkv",
         "STOPWATCH_FRONT": "../captures/validation/T-PLUGIN-WGC-03-FRONT.mkv"
-      }
+      },
+      "finalPlanUse": "selected_existing"
     },
     {
       "id": "A23",
@@ -2334,7 +2081,7 @@
       "type": "社区目录/详情录屏",
       "status": "captured_verified",
       "shotIds": [
-        "S44"
+        "N31"
       ],
       "windowOrPage": "PluginMarketBrowseView/详情",
       "initialState": "2026-12-09默认目录已读取：3DViewerIDV，paperwings，0.10.1，apiVersion 3.0.0.0；尚未安装或验证运行",
@@ -2376,7 +2123,8 @@
       "takeId": "T-PLUGIN-WGC-01-MARKET",
       "captureStatus": "captured_verified",
       "captureEvidence": "../captures/validation/T-PLUGIN-WGC-01-MARKET.mkv; associated .events.json and .cursor.json",
-      "captureNote": "Real plugin marketplace row shows 3DViewerIDV, v0.10.1, author paperwings, with English description. Single WGC HWND 1010×800, 25.067s/1500 frames, full decode; cursor not burned in. Capture details only; do not install or claim the community plugin runs."
+      "captureNote": "Real plugin marketplace row shows 3DViewerIDV, v0.10.1, author paperwings, with English description. Single WGC HWND 1010×800, 25.067s/1500 frames, full decode; cursor not burned in. Capture details only; do not install or claim the community plugin runs.",
+      "finalPlanUse": "selected_existing"
     },
     {
       "id": "A24",
@@ -2385,8 +2133,7 @@
       "type": "操作录屏",
       "status": "captured_verified",
       "shotIds": [
-        "S45",
-        "S46"
+        "N32"
       ],
       "windowOrPage": "SettingPage/ClassicBackendWindow",
       "initialState": "MAIN-SCORE已独立保存",
@@ -2426,7 +2173,7 @@
       "takeId": "T-CLASSIC-WGC-01-EN-TOGGLE",
       "captureStatus": "captured_verified",
       "captureEvidence": "../captures/validation/T-CLASSIC-WGC-01-EN-TOGGLE.mkv; ../captures/validation/T-CLASSIC-WGC-02-EN-SHELL.mkv; ../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.mkv; ../captures/validation/T-CLASSIC-WGC-04-JA-SHELL.mkv; each with .events.json and .cursor.json",
-      "captureNote": "Actual classic-mode toggle and restarted shell captured in EN/zh-CN/ja-JP. Toggle 1010×800/15.067s; shells 1280×760/17.067s, 16.967s and 17.000s. All full-decode verified and cursorExcluded; each shell displays the same Wolves–Gr Game 2 second-half state and score snapshot.",
+      "captureNote": "三语重启后shell可用；只做现代/经典构图比较，不需要补录开关或暗示实时切换。",
       "localeTakes": {
         "en-US": {
           "toggle": "T-CLASSIC-WGC-01-EN-TOGGLE",
@@ -2438,7 +2185,8 @@
         "ja-JP": {
           "shell": "T-CLASSIC-WGC-04-JA-SHELL"
         }
-      }
+      },
+      "finalPlanUse": "selected_existing"
     },
     {
       "id": "A25",
@@ -2447,10 +2195,7 @@
       "type": "后续Remotion元素",
       "status": "planned",
       "shotIds": [
-        "S18",
-        "S25",
-        "S40",
-        "S52"
+        "N34"
       ],
       "windowOrPage": "16:9总画面",
       "initialState": "仅三处短标签和真实品牌尾板",
@@ -2478,7 +2223,8 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
-      }
+      },
+      "finalPlanUse": "selected_existing"
     },
     {
       "id": "A26",
@@ -2486,10 +2232,7 @@
       "category": 2,
       "type": "操作录屏/前台原生呼吸动画",
       "status": "captured_verified",
-      "shotIds": [
-        "S09",
-        "S10"
-      ],
+      "shotIds": [],
       "windowOrPage": "MainWindow上方对局引导控制/BP页面/BpWindow",
       "initialState": "MAIN-MAP；Game2SecondHalf，智慧BP自动识别关闭；当前Ban/Pick空，指定全局4/1齐，旧暂存记录清理后复核",
       "operations": [
@@ -2507,7 +2250,7 @@
         },
         "cursor": "视频不含系统/Codex光标；两轨分别输出.cursor.json和.events.json"
       },
-      "postConditions": "InfoBar退场后无残留；真实引导状态依次为BanSur、BanHun、PickSur；后台/前台分别WGC采集并以单调时钟侧车对齐；不声称引导自动识别游戏。S11拼音检索与S12选人由A10承担。",
+      "postConditions": "InfoBar退场后无残留；真实引导状态依次为BanSur、BanHun、PickSur；后台/前台分别WGC采集并以单调时钟侧车对齐；不声称引导自动识别游戏。角色检索与选人由A10承担。",
       "acquisition": {
         "primary": "现有WPF引导按钮、业务服务与原生前台；UIA定位后真实鼠标点击",
         "sourcePaths": [
@@ -2528,7 +2271,8 @@
         "description": "复用指定队伍、阵容和现有软件；无需额外提供。"
       },
       "captureEvidence": "captures/validation/T-GUIDANCE-WGC-02-BASE.mkv; captures/validation/T-GUIDANCE-WGC-02-FRONT.mkv; captures/validation/T-GUIDANCE-WGC-02-BASE.mkv.events.json; captures/validation/T-GUIDANCE-WGC-02-BASE.cursor.json; captures/validation/T-GUIDANCE-WGC-02-FRONT.mkv.events.json; captures/validation/T-GUIDANCE-WGC-02-FRONT.cursor.json",
-      "captureNote": "新版首帧时间基准WGC双轨实录，完整解码和抽帧通过。BASE后台原生1010×800 H.264，27.417秒/1555帧/56.717fps；FRONT builtin透明前台原生1440×810 FFV1/BGRA，27.334秒/1554帧/56.852fps。InfoBar真实出现2.753秒、关闭4.881秒，BanSur 6.213秒、BanHun 14.776秒、PickSur 20.114秒。前台相应事件1.423、3.551、4.883、13.446、18.784秒。各轨WGC首帧/HostTicks独立；轨迹光标不进入视频。InfoBar正常入场、停留、关闭退场；结束无残留。抽帧未见系统/Codex光标或其他覆盖。"
+      "captureNote": "新版首帧时间基准WGC双轨实录，完整解码和抽帧通过。BASE后台原生1010×800 H.264，27.417秒/1555帧/56.717fps；FRONT builtin透明前台原生1440×810 FFV1/BGRA，27.334秒/1554帧/56.852fps。InfoBar真实出现2.753秒、关闭4.881秒，BanSur 6.213秒、BanHun 14.776秒、PickSur 20.114秒。前台相应事件1.423、3.551、4.883、13.446、18.784秒。各轨WGC首帧/HostTicks独立；轨迹光标不进入视频。InfoBar正常入场、停留、关闭退场；结束无残留。抽帧未见系统/Codex光标或其他覆盖。",
+      "finalPlanUse": "reference_or_archive"
     },
     {
       "id": "A27",
@@ -2536,7 +2280,9 @@
       "category": 2,
       "type": "WGC显示器启动录屏",
       "status": "partial_capture",
-      "shotIds": [],
+      "shotIds": [
+        "N01"
+      ],
       "windowOrPage": "neo-bpsys-wpf主窗口创建与加载动画",
       "initialState": "隔离STARTUP配置；WGC显示器录制已启动；全屏纯黑采集底板遮挡其它桌面内容",
       "operations": [
@@ -2554,7 +2300,7 @@
         },
         "cursor": "视频中禁用系统/Codex光标，另存每帧轨迹"
       },
-      "postConditions": "启动窗口不改尺寸，背景仅黑底而不含Codex/桌面应用；完整解码并关联真实帧时间后方可进入时间轴。此候选素材不调整现有52镜时间轴。",
+      "postConditions": "启动窗口不改尺寸，背景仅黑底而不含Codex/桌面应用；完整解码并关联真实帧时间后方可进入时间轴。正式用途改为N01。",
       "acquisition": {
         "primary": "PromoCapture startup-capture；FFmpeg gfxcapture monitor_idx=0；软件创建窗口前预录WGC显示器",
         "sourcePaths": [
@@ -2562,7 +2308,7 @@
           "tools/PromoCapture/StartupMatte.cs",
           "tools/PromoCapture/Recording.cs"
         ],
-        "feasibility": "T-STARTUP-11为真实软件启动WGC候选：开录后再启动进程，保留Splash、默认尺寸后台和短暂稳定画面，无桌面/光标覆盖。130帧/17.15秒完整解码；Splash动态片段55帧/1.05秒，接近60fps但最大间隔66ms；全片VFR均值7.58仅由大量静止帧不重复造成，不可将其当独帧稳定度。保持额外候选且不调整52镜时间轴。使用STARTUP隔离profile隐藏更新提示，不修改正式应用设置。"
+        "feasibility": "T-STARTUP-11为真实软件启动WGC候选：开录后再启动进程，保留Splash、默认尺寸后台和短暂稳定画面，无桌面/光标覆盖。130帧/17.15秒完整解码；Splash动态片段55帧/1.05秒，接近60fps但最大间隔66ms；全片VFR均值7.58仅由大量静止帧不重复造成，不可将其当独帧稳定度。新N01使用完整Splash 3.45–4.50秒的前后handle。使用STARTUP隔离profile隐藏更新提示，不修改正式应用设置。"
       },
       "dependencyAssetIds": [],
       "userProvision": {
@@ -2571,19 +2317,17 @@
       },
       "captureEvidence": "captures/validation/T-STARTUP-11.mkv; captures/validation/T-STARTUP-11.mkv.events.json; captures/validation/T-STARTUP-11.cursor.json",
       "takeId": "T-STARTUP-11",
-      "captureNote": "WGC显示器在产品进程启动前开始采集，黑色底板隔离桌面；1920×1080 H.264，17.15秒，完整解码130帧。真实Splash切至默认1010×800后台；事件、轨迹以WGC首帧为0。Splash媒体3.45–4.50秒有55帧，平均间隔19.4ms、最大66ms；全片真实VFR，静止段不填重复帧，全片均值7.58帧/秒。无指针/桌面覆盖；脚本校验旧进程并正常关闭所启进程。仅为额外候选，不改52镜时间轴。隔离profile仅折叠更新提示，无业务代码改动。"
+      "captureNote": "WGC显示器在产品进程启动前开始采集，黑色底板隔离桌面；1920×1080 H.264，17.15秒，完整解码130帧。真实Splash切至默认1010×800后台；事件、轨迹以WGC首帧为0。Splash媒体3.45–4.50秒有55帧，平均间隔19.4ms、最大66ms；全片真实VFR，静止段不填重复帧，全片均值7.58帧/秒。无指针/桌面覆盖；脚本校验旧进程并正常关闭所启进程。新策划用作N01。隔离profile仅折叠更新提示，无业务代码改动。",
+      "finalPlanUse": "selected_existing"
     },
     {
       "category": 3,
       "type": "本地化SmartBP操作录屏+透明前台WGC / 识别事件回放",
       "shotIds": [
-        "S18",
-        "S19",
-        "S20",
-        "S21",
-        "S22",
-        "S23",
-        "S24"
+        "N24",
+        "N25",
+        "N26",
+        "N27"
       ],
       "windowOrPage": "SmartBP真实本地化后台、builtin BP前台、PROMO_SMARTBP_GAME_SOURCE输入窗口",
       "initialState": "隔离MAIN运行配置；Wolves–Gr，Game2SecondHalf；队伍、禁选、地图和T21一致的比赛起点；EN/JA界面语言与中文OCR模型分离",
@@ -2593,7 +2337,9 @@
         "回放只提交T21确认的角色禁选、角色选择及对局引导事件；通过真实ICharacterSelectionService与IGameGuidanceService更新业务状态",
         "独立WGC HWND采集后台与透明builtin前台；关闭鼠标绘制，保留各轨.cursor.json与.events.json"
       ],
-      "postConditions": "EN/JA是中文T21成功识别业务事件的本地化演示回放，不是英文/日文游戏画面的实际OCR验证；不合成识别文本、置信度或OCR日志。赛事前台状态来自真实业务服务和builtin绑定动画。",
+      "postConditions": [
+        "识别事件回放，不作为当前语言OCR验证；N24–N27使用；JA排除GAME轨。"
+      ],
       "acquisition": {
         "primary": "PromoCapture T-SMART隔离运行+Bridge对真实业务服务提交T21参考事件；WGC HWND分轨",
         "sourcePaths": [
@@ -2704,19 +2450,17 @@
         0,
         255
       ],
-      "visualCheck": "captures/screenshots contains reviewed localized SmartBP and native frontend frames."
+      "visualCheck": "captures/screenshots contains reviewed localized SmartBP and native frontend frames.",
+      "finalPlanUse": "selected_existing"
     },
     {
       "category": 3,
       "type": "本地化SmartBP操作录屏+透明前台WGC / 识别事件回放",
       "shotIds": [
-        "S18",
-        "S19",
-        "S20",
-        "S21",
-        "S22",
-        "S23",
-        "S24"
+        "N24",
+        "N25",
+        "N26",
+        "N27"
       ],
       "windowOrPage": "SmartBP真实本地化后台、builtin BP前台、PROMO_SMARTBP_GAME_SOURCE输入窗口",
       "initialState": "隔离MAIN运行配置；Wolves–Gr，Game2SecondHalf；队伍、禁选、地图和T21一致的比赛起点；EN/JA界面语言与中文OCR模型分离",
@@ -2726,7 +2470,9 @@
         "回放只提交T21确认的角色禁选、角色选择及对局引导事件；通过真实ICharacterSelectionService与IGameGuidanceService更新业务状态",
         "独立WGC HWND采集后台与透明builtin前台；关闭鼠标绘制，保留各轨.cursor.json与.events.json"
       ],
-      "postConditions": "EN/JA是中文T21成功识别业务事件的本地化演示回放，不是英文/日文游戏画面的实际OCR验证；不合成识别文本、置信度或OCR日志。赛事前台状态来自真实业务服务和builtin绑定动画。",
+      "postConditions": [
+        "识别事件回放，不作为当前语言OCR验证；N24–N27使用；JA排除GAME轨。"
+      ],
       "acquisition": {
         "primary": "PromoCapture T-SMART隔离运行+Bridge对真实业务服务提交T21参考事件；WGC HWND分轨",
         "sourcePaths": [
@@ -2842,7 +2588,33 @@
         0,
         255
       ],
-      "visualCheck": "captures/screenshots contains reviewed localized SmartBP and native frontend frames."
+      "visualCheck": "captures/screenshots contains reviewed localized SmartBP and native frontend frames.",
+      "finalPlanUse": "selected_existing"
+    },
+    {
+      "id": "A30",
+      "name": "ACS2SP同MAIN-SCORE输出补录",
+      "category": "software_capture",
+      "type": "video",
+      "status": "targeted_pickup_required",
+      "shotIds": [
+        "N23"
+      ],
+      "pickupId": "PU01",
+      "paths": [],
+      "credits": [
+        {
+          "layout": "IGL",
+          "sourceFilename": "igal_3-安勒个德啊.bpui",
+          "author": "安勒个德啊"
+        },
+        {
+          "layout": "ACS2SP",
+          "sourceFilename": "acs2sp_ui_1.0-矢量工作室灯泡设计、林枫制作.bpui",
+          "author": "矢量工作室灯泡设计、林枫制作"
+        }
+      ],
+      "captureNote": "builtin N21和IGL N22现有中文输出已找到且业务数据一致；只补ACS2SP约8秒，不重录前两套。"
     }
   ],
   "communityPluginSelection": {
@@ -2855,5 +2627,3234 @@
     "catalogUrl": "https://bpsys-plugin-index.plfjy.top/",
     "repositoryUrl": "https://github.com/jefcrb/3DViewerIDV",
     "scope": "目录及详情展示；未安装、不承诺当前可运行3D输出"
+  },
+  "finalPlanRevision": "2026-12-10",
+  "musicEdit": {
+    "source": "../iMeiden - Destination.mp3",
+    "sourceSha256": "a3156d124356c36636d5a599c5e9daf0bbdfd20167034bbc790e0d73b1006ca1",
+    "sample": "../.capture/music-review/Destination-v3-recommended.wav",
+    "listeningCopy": "../.capture/music-review/Destination-v3-recommended.mp3",
+    "approval": "recommended_pending_user_listening",
+    "audioDurationSeconds": 96.0035,
+    "filmDurationFrames": 5761,
+    "fps": 60,
+    "segments": [
+      {
+        "id": "M1",
+        "sourceIn": 172.294,
+        "sourceOut": 183.589,
+        "filmIn": 0,
+        "filmOut": 11.295
+      },
+      {
+        "id": "M2",
+        "sourceIn": 194.883,
+        "sourceOut": 279.591474,
+        "filmIn": 11.295,
+        "filmOut": 96.003474
+      }
+    ],
+    "seam": {
+      "filmSeconds": 11.295,
+      "outgoingSourceSeconds": 183.589,
+      "incomingSourceSeconds": 194.883,
+      "removedSeconds": 11.294,
+      "overlapSeconds": 0.012,
+      "handlesEachSideSeconds": 0.006,
+      "curve": "linear equal-gain",
+      "humanReview": [
+        "吟唱是否在乐句边界结束",
+        "跳入roll的鼓型与能量跳变",
+        "混响/尾响是否断裂或重影",
+        "170 BPM参考网格的拍相与旋律重音"
+      ]
+    },
+    "decodeTimebase": "FFmpeg decoded sample 0; do not add container start_time 0.025057 again",
+    "drop": {
+      "source": [
+        206.108,
+        251.385
+      ],
+      "film": [
+        22.52,
+        67.797
+      ],
+      "fullBodyRetained": true
+    },
+    "outro": {
+      "source": [
+        251.385,
+        279.591474
+      ],
+      "film": [
+        67.797,
+        96.003474
+      ],
+      "continuousFromDrop": true,
+      "naturalTail": true
+    },
+    "processing": {
+      "speed": 1,
+      "gainDb": -3,
+      "entryFadeMs": 8,
+      "endFade": false,
+      "endPadToFilmMs": 13.167
+    },
+    "measurement": {
+      "tempoReference": 170,
+      "localCombBestBpm": 170.02,
+      "searchBpmRange": [
+        168,
+        172
+      ],
+      "bpmStep": 0.02,
+      "phaseStepMs": 5,
+      "method": "22050Hz mono; 4096 Hann FFT, hop220; positive log low-band difference 35–160Hz; comb scoring in second Drop",
+      "pitchClassProxyCosine": 0.9279,
+      "pitchClassWindowSeconds": 1.4,
+      "seam80msRmsDb": [
+        -10.04,
+        -3.65
+      ],
+      "notMeasured": [
+        "melody transcription",
+        "perceptual seamlessness",
+        "true peak",
+        "LUFS"
+      ]
+    }
+  },
+  "pickups": [
+    {
+      "id": "PU01",
+      "priority": "required_for_same_data_BPUI",
+      "shots": [
+        "N23"
+      ],
+      "locales": [
+        "shared-author-credit; localize visible UI labels if package supports it"
+      ],
+      "rawDurationSeconds": 8,
+      "screen": "ACS2SP原生前台独立WGC约8秒",
+      "operations": "恢复与T-SCORE-03及T-MAIN-FULL-WGC-01一致的MAIN-SCORE快照，激活ACS2SP并稳定8秒；builtin和IGL中文已有同数据输出直接复用",
+      "verify": "每套核对Game2SecondHalf、BO3、全部指定Pick/Ban/global/map/3–1/W0D0/W1D0；不靠覆盖分数字段补齐",
+      "reason": "全部ACS现存输出抽样为Game1/空角色，部分CREDIT已烧作者；不用于同数据正式镜头。IGL采用已核验ScoreV2 720×405完整阵容，builtin采用1440×810的MAIN-FULL。",
+      "capture": "raw without author text; preserve alpha/PTS; no uploads; no new packages"
+    },
+    {
+      "id": "PU02",
+      "priority": "required_for_localized_visible_software",
+      "shots": [
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14",
+        "N15",
+        "N16",
+        "N17",
+        "N18",
+        "N19",
+        "N20",
+        "N21",
+        "N22",
+        "N28",
+        "N29",
+        "N30",
+        "N31",
+        "N33"
+      ],
+      "locales": [
+        "en-US",
+        "ja-JP"
+      ],
+      "rawDurationSecondsPerLocale": {
+        "en-US": 100,
+        "ja-JP": 107
+      },
+      "operations": [
+        {
+          "screen": "队伍页与前台",
+          "rawSeconds": 18,
+          "action": "导入Wolves JSON，名单结果；颜色应用；Gr两成员一出一入"
+        },
+        {
+          "screen": "地图/角色/天赋页",
+          "rawSeconds": 18,
+          "action": "月亮河选禁状态→Acrobat或kyokugeishi+Space/Tab真实检索→左/右天赋点击→当前与全局Ban读帧"
+        },
+        {
+          "screen": "Designer/节点编辑器",
+          "rawSeconds": 26,
+          "action": "画布拖动→选图层/显示属性→应用图片绑定；拖入Delay→端口连接→原生预览，放弃临时修改"
+        },
+        {
+          "screen": "前台管理/三套输出",
+          "rawSeconds": {
+            "en-US": 8,
+            "ja-JP": 15
+          },
+          "action": "EN导出/导入/切回builtin直接复用干净完整的T-PACKAGE-BUILTIN-09；只补必要本地化同数据输出。JA补导出/导入/切换与输出。"
+        },
+        {
+          "screen": "比分/独立赛后OCR",
+          "rawSeconds": 18,
+          "action": "ScoreV2三跑与前台；复用指定截图真实识别。识别等待另留，不算18秒有效操作/结果段；失败不伪造英文日文OCR结果"
+        },
+        {
+          "screen": "插件/最终完整前台",
+          "rawSeconds": 12,
+          "action": "内置条目、实际秒表、已有社区详情及MAIN-SCORE完整前台；经典的现代参照EN/JA已经分别从英文包管理/日文SmartBP取得。"
+        }
+      ],
+      "reason": "实际296个视频已枚举，并抽查31条历史母带、当前代表帧与8条包输出。除SmartBP英日/经典三语外，发现T-PACKAGE-BUILTIN-09与08为英文；01导出与导入完整，可复用。其它可读本地化短片未确认成功take，仅补缺项。",
+      "fallback": "前台语言不可见的立绘/图标可共享；可读字段仍须本地化。OCR文字解析若不支持当前语言，保留中文真实OCR流程并明确来源，最终呈现决策留制作轮，不改主程序"
+    },
+    {
+      "id": "PU03",
+      "shots": [
+        "N19"
+      ],
+      "locales": [
+        "zh-CN"
+      ],
+      "rawDurationSeconds": 7,
+      "screen": "中文前台管理导入对话框及成功列表",
+      "operations": "导入已有builtin派生示例包，记录真实确认与成功条目，前后各留约1秒；无须重做导出或激活",
+      "reason": "T-PACKAGE-BUILTIN-09实际是完整英文界面；中文T-BPUI-SWITCH-01只到导出，不含成功导入。中文导出与激活已有，不要求重录。"
+    }
+  ],
+  "localizationMatrix": [
+    {
+      "shotId": "N01",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "shared_splash_crop_only",
+        "ja-JP": "shared_splash_crop_only"
+      }
+    },
+    {
+      "shotId": "N02",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N03",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N04",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N05",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N06",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N07",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N08",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N09",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N10",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N11",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N12",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N13",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N14",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N15",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N16",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N17",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N18",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "existing_candidate",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N19",
+      "locales": {
+        "zh-CN": "pickup_required",
+        "en-US": "existing_candidate",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N20",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "existing_candidate",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N21",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N22",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N23",
+      "locales": {
+        "zh-CN": "pickup_required",
+        "en-US": "pickup_required",
+        "ja-JP": "pickup_required"
+      }
+    },
+    {
+      "shotId": "N24",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "existing_recognition_event_replay",
+        "ja-JP": "existing_recognition_event_replay"
+      }
+    },
+    {
+      "shotId": "N25",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "existing_recognition_event_replay",
+        "ja-JP": "existing_recognition_event_replay"
+      }
+    },
+    {
+      "shotId": "N26",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "existing_recognition_event_replay",
+        "ja-JP": "existing_recognition_event_replay"
+      }
+    },
+    {
+      "shotId": "N27",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "existing_recognition_event_replay",
+        "ja-JP": "existing_recognition_event_replay"
+      }
+    },
+    {
+      "shotId": "N28",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N29",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N30",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N31",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N32",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "existing_candidate",
+        "ja-JP": "existing_candidate"
+      }
+    },
+    {
+      "shotId": "N33",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N34",
+      "locales": {
+        "zh-CN": "planned_graphic",
+        "en-US": "planned_graphic",
+        "ja-JP": "planned_graphic"
+      }
+    }
+  ],
+  "localMediaInventory": {
+    "checkedAt": "2026-12-10",
+    "videoCount": 296,
+    "items": [
+      {
+        "path": "../captures/diagnostics/ACTIVATE-ANIMATION.mkv",
+        "bytes": 20819126,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/diagnostics/ACTIVATE-ANIMATION2.mkv",
+        "bytes": 17026459,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/diagnostics/ACTIVATE-ANIMATION3.mkv",
+        "bytes": 36031129,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/diagnostics/ACTIVATED.mkv",
+        "bytes": 20664426,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/diagnostics/T-ANIMATION-1920-BASE.mkv",
+        "bytes": 37855189,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/diagnostics/T-ANIMATION-CLICK.mkv",
+        "bytes": 34286300,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/diagnostics/T-ANIMATION-EDITOR.mkv",
+        "bytes": 31861060,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/diagnostics/T-ANIMATION-EXPANDED.mkv",
+        "bytes": 24370079,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/diagnostics/T-ANIMATION-LIVE.mkv",
+        "bytes": 54803930,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/diagnostics/T-ANIMATION-SCROLL.mkv",
+        "bytes": 27096653,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/diagnostics/T-SMART-BACKEND.mkv",
+        "bytes": 0,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/diagnostics/T-SMART-DESKTOP.mkv",
+        "bytes": 243392,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/diagnostics/T-SMART-MODEL-AFTER.mkv",
+        "bytes": 458685,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/diagnostics/T-SMART-READY.mkv",
+        "bytes": 110676,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/diagnostics/T-SMART-TOP.mkv",
+        "bytes": 109628,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/CAPTURE-CHECK-01.mkv",
+        "bytes": 667987,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/CAPTURE-CHECK-02-DXGI.mkv",
+        "bytes": 278732,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-ANIMATION-01.mkv",
+        "bytes": 177691706,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-ANIMATION-02.mkv",
+        "bytes": 184579319,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-ANIMATION-AUTO-10.mkv",
+        "bytes": 113084019,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-ANIMATION-AUTO-12.mkv",
+        "bytes": 112622687,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-ANIMATION-AUTO-13.mkv",
+        "bytes": 123204573,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-ANIMATION-AUTO-14.mkv",
+        "bytes": 124497016,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-ANIMATION-AUTO-15.mkv",
+        "bytes": 1564585,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-ANIMATION-AUTO-16.mkv",
+        "bytes": 14155776,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-ANIMATION-AUTO-17.mkv",
+        "bytes": 120157988,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-ANIMATION-AUTO-18.mkv",
+        "bytes": 122311744,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-ANIMATION-AUTO-19.mkv",
+        "bytes": 120659399,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-ANIMATION-AUTO-20.mkv",
+        "bytes": 123091371,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-ANIMATION-BASE.mkv",
+        "bytes": 37437143,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-ANIMATION-BUILTIN-03.mkv",
+        "bytes": 164430408,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-BP-01-BASE.mkv",
+        "bytes": 4156896,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-BP-01-FRONT.mkv",
+        "bytes": 285999104,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-BP-02-BASE.mkv",
+        "bytes": 3719101,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-BP-02-FRONT.mkv",
+        "bytes": 443104116,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-BP-03-BASE.mkv",
+        "bytes": 5895318,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-BP-03-FRONT.mkv",
+        "bytes": 1040722575,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-BP-WGC-05-BACKEND.mkv",
+        "bytes": 4694421,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-BP-WGC-05-FRONT.mkv",
+        "bytes": 1007056869,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
+        "bytes": 251658794,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+        "bytes": 1108007146,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-BPUI-IGL-01-BACKEND.mkv",
+        "bytes": 289794653,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-BPUI-IGL-01-FRONT.mkv",
+        "bytes": 1488745185,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-BPUI-SWITCH-01.mkv",
+        "bytes": 221699255,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-BPUI-SWITCH-02.mkv",
+        "bytes": 136734229,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-BPUI-SWITCH-03.mkv",
+        "bytes": 69032949,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-CLASSIC-WGC-01-EN-TOGGLE.mkv",
+        "bytes": 59990050,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-CLASSIC-WGC-02-EN-SHELL.mkv",
+        "bytes": 81078714,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.mkv",
+        "bytes": 86787955,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-CLASSIC-WGC-04-JA-SHELL.mkv",
+        "bytes": 86835010,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-DESIGN-01.mkv",
+        "bytes": 623334,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-DESIGN-02.mkv",
+        "bytes": 74513389,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-DESIGN-AUTOOPEN-DIAG.mkv",
+        "bytes": 38976074,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-DESIGN-BASE.mkv",
+        "bytes": 39658516,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-DESIGN-BUILTIN-01.mkv",
+        "bytes": 116890890,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-DESIGN-BUILTIN-02.mkv",
+        "bytes": 133984563,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+        "bytes": 133349741,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-DESIGN-EDIT-DIAG.mkv",
+        "bytes": 32249102,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-GUIDANCE-01-BACKEND.mkv",
+        "bytes": 64934517,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-GUIDANCE-01-FRONT.mkv",
+        "bytes": 24269576,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-GUIDANCE-01.mkv",
+        "bytes": 1638095,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-GUIDANCE-02-BACKEND.mkv",
+        "bytes": 12668939,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-GUIDANCE-02-FRONT.mkv",
+        "bytes": 170310542,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-GUIDANCE-03-BASE.mkv",
+        "bytes": 1977492,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-GUIDANCE-03-FRONT.mkv",
+        "bytes": 215693699,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-GUIDANCE-DEBUG-BACKEND.mkv",
+        "bytes": 0,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-GUIDANCE-INFOBAR-06-BASE.mkv",
+        "bytes": 1899822,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-GUIDANCE-INFOBAR-06-FRONT.mkv",
+        "bytes": 133796334,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-GUIDANCE-INFOBAR-07-BASE.mkv",
+        "bytes": 1416670,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-GUIDANCE-INFOBAR-07-FRONT.mkv",
+        "bytes": 134816732,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-GUIDANCE-INFOBAR-08-BASE.mkv",
+        "bytes": 1174313,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-GUIDANCE-INFOBAR-08-FRONT.mkv",
+        "bytes": 137812505,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-GUIDANCE-WGC-01-BASE.mkv",
+        "bytes": 859402,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-GUIDANCE-WGC-01-FRONT.mkv",
+        "bytes": 386505511,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-GUIDANCE-WGC-02-BASE.mkv",
+        "bytes": 840746,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-GUIDANCE-WGC-02-FRONT.mkv",
+        "bytes": 396395710,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-MAIN-FULL-WGC-01-BASE.mkv",
+        "bytes": 856636,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv",
+        "bytes": 281414396,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-MANUAL-BP-01.mkv",
+        "bytes": 1027062,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-MANUAL-BP-02.mkv",
+        "bytes": 0,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-MANUAL-BP-03.mkv",
+        "bytes": 625211,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-MAP-01-BASE.mkv",
+        "bytes": 2602102,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-MAP-01-FRONT.mkv",
+        "bytes": 69468160,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-MAP-02-BASE.mkv",
+        "bytes": 2073854,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-MAP-02-FRONT.mkv",
+        "bytes": 121073017,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-MAP-03-BASE.mkv",
+        "bytes": 1883347,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-MAP-03-FRONT.mkv",
+        "bytes": 104239705,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-MAP-WGC-04-BASE.mkv",
+        "bytes": 915020,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-MAP-WGC-04-FRONT.mkv",
+        "bytes": 158430177,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv",
+        "bytes": 98786683,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-MAP-WGC-05-FRONT.mkv",
+        "bytes": 159999177,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-MATCH-FULL-02-BASE.mkv",
+        "bytes": 839455,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-MATCH-FULL-02-FRONT.mkv",
+        "bytes": 131116071,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-MATCH-FULL-FRONT-02.mkv",
+        "bytes": 97374561,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-MATCH-FULL-FRONT.mkv",
+        "bytes": 0,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-ACS-ACTIVE.mkv",
+        "bytes": 1369785,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-ACS-CFR.mkv",
+        "bytes": 28128211,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-ACS-CREDIT.mkv",
+        "bytes": 78040628,
+        "eventsPresent": false,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-ACS-CURRENT.mkv",
+        "bytes": 1368739,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-ACS-TAIL.mkv",
+        "bytes": 75642645,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-ACS.mkv",
+        "bytes": 3863887,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-BUILTIN-01.mkv",
+        "bytes": 93061120,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-BUILTIN-02.mkv",
+        "bytes": 524288,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-BUILTIN-04.mkv",
+        "bytes": 262144,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-BUILTIN-05.mkv",
+        "bytes": 14155776,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-BUILTIN-06.mkv",
+        "bytes": 78118912,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-BUILTIN-07.mkv",
+        "bytes": 2718066,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-BUILTIN-08.mkv",
+        "bytes": 134451355,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv",
+        "bytes": 96799077,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-IGAL-CLEAN-02.mkv",
+        "bytes": 2601832,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-IGAL-CLEAN.mkv",
+        "bytes": 681702,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-IGAL-CREDIT.mkv",
+        "bytes": 685528,
+        "eventsPresent": false,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-IGAL-FINAL.mkv",
+        "bytes": 132083478,
+        "eventsPresent": false,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-IGAL-POST.mkv",
+        "bytes": 3631217,
+        "eventsPresent": false,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-IGAL-RETAKE.mkv",
+        "bytes": 3640305,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-IGAL-TAIL.mkv",
+        "bytes": 130783918,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-IGAL-THREADS.mkv",
+        "bytes": 2601022,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PACKAGE-IGAL.mkv",
+        "bytes": 2029394,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PLUGIN-WGC-01-MARKET.mkv",
+        "bytes": 104763072,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-PLUGIN-WGC-02-ENABLE.mkv",
+        "bytes": 79932625,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-PLUGIN-WGC-03-BACKEND.mkv",
+        "bytes": 196827294,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-PLUGIN-WGC-03-FRONT.mkv",
+        "bytes": 50607606,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-POST-CHILD-PSTEST.mkv",
+        "bytes": 0,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-RECORD-02-BASE.mkv",
+        "bytes": 2097152,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-RECORD-02-FRONT.mkv",
+        "bytes": 631504896,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-RECORD-03-BASE.mkv",
+        "bytes": 3932160,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-RECORD-03-FRONT.mkv",
+        "bytes": 0,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-RECORD-04-BASE.mkv",
+        "bytes": 3932160,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-RECORD-04-FRONT.mkv",
+        "bytes": 0,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-RECORD-05-BASE.mkv",
+        "bytes": 1884739,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-RECORD-05-FRONT.mkv",
+        "bytes": 0,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-RECORD-06-BASE.mkv",
+        "bytes": 1744333,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-RECORD-06-FRONT.mkv",
+        "bytes": 0,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-RECORD-07-BASE.mkv",
+        "bytes": 1838006,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-RECORD-07-FRONT.mkv",
+        "bytes": 0,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-RECORD-08-BASE.mkv",
+        "bytes": 1775729,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-WGC-01-BACKEND.mkv",
+        "bytes": 1569546,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-WGC-01-FRONT.mkv",
+        "bytes": 757752647,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-WGC-01-SOURCE.mkv",
+        "bytes": 5211680,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-WGC-02-BACKEND.mkv",
+        "bytes": 1499463,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-WGC-02-FRONT.mkv",
+        "bytes": 763869989,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-WGC-02-SOURCE.mkv",
+        "bytes": 5069264,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-WGC-03-BACKEND.mkv",
+        "bytes": 1509537,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-POST-WGC-03-FRONT.mkv",
+        "bytes": 757752647,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-POST-WGC-03-SOURCE.mkv",
+        "bytes": 5055436,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-WGC-BACKEND-OVER-SOURCE.mkv",
+        "bytes": 34790422,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-WGC-CHECK.mkv",
+        "bytes": 373452426,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-POST-WGC-FRONT-OVER-SOURCE.mkv",
+        "bytes": 203054159,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SCORE-01-BASE.mkv",
+        "bytes": 554577,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SCORE-01-FRONT.mkv",
+        "bytes": 17679020,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SCORE-02-BASE.mkv",
+        "bytes": 571446,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SCORE-02-FRONT.mkv",
+        "bytes": 17679020,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SCORE-03-BASE.mkv",
+        "bytes": 844395,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-SCORE-03-FRONT.mkv",
+        "bytes": 141146250,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-SMART-01.mkv",
+        "bytes": 283374,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-02.mkv",
+        "bytes": 309973,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-03.mkv",
+        "bytes": 1064144,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-05.mkv",
+        "bytes": 933220,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-06.mkv",
+        "bytes": 677785,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-07.mkv",
+        "bytes": 620057,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-09.mkv",
+        "bytes": 1032887,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-10.mkv",
+        "bytes": 998635,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-11.mkv",
+        "bytes": 996769,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-12.mkv",
+        "bytes": 10682234,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-13-BACKEND.mkv",
+        "bytes": 571926569,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-13-FRONT.mkv",
+        "bytes": 113246208,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-16-BACKEND.mkv",
+        "bytes": 508841868,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-16-FRONT.mkv",
+        "bytes": 1021913524,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-17-BACKEND.mkv",
+        "bytes": 508133580,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-17-FRONT.mkv",
+        "bytes": 1023843330,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-01-BACKEND.mkv",
+        "bytes": 32898603,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-01-FRONT.mkv",
+        "bytes": 47412175,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-03-BACKEND.mkv",
+        "bytes": 450975738,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-03-FRONT.mkv",
+        "bytes": 1013000539,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-04-BACKEND.mkv",
+        "bytes": 204412703,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-04-FRONT.mkv",
+        "bytes": 702625525,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-05-BACKEND.mkv",
+        "bytes": 122934557,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-05-FRONT.mkv",
+        "bytes": 416519145,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-06-BACKEND.mkv",
+        "bytes": 309740156,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-06-FRONT.mkv",
+        "bytes": 1193103743,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-08-BACKEND.mkv",
+        "bytes": 639053051,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-08-FRONT.mkv",
+        "bytes": 1606285642,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-09-BACKEND.mkv",
+        "bytes": 535503697,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-09-FRONT.mkv",
+        "bytes": 1816248954,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-10-BACKEND.mkv",
+        "bytes": 656719598,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-10-FRONT.mkv",
+        "bytes": 2271425577,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-11-BACKEND.mkv",
+        "bytes": 798451577,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-11-FRONT.mkv",
+        "bytes": 2209940854,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-12-BACKEND.mkv",
+        "bytes": 868174437,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-12-FRONT.mkv",
+        "bytes": 2239378301,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-12-GAME.mkv",
+        "bytes": 22437101,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-13-BACKEND.mkv",
+        "bytes": 974605813,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-13-FRONT.mkv",
+        "bytes": 3356726372,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-13-GAME.mkv",
+        "bytes": 34290995,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-14-BACKEND.mkv",
+        "bytes": 1034569157,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-14-FRONT.mkv",
+        "bytes": 3424437082,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-14-GAME.mkv",
+        "bytes": 36254306,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-15-BACKEND.mkv",
+        "bytes": 1080091813,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-15-FRONT.mkv",
+        "bytes": 3571656105,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-15-GAME.mkv",
+        "bytes": 38202207,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-16-BACKEND.mkv",
+        "bytes": 1264271681,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-16-FRONT.mkv",
+        "bytes": 3477666077,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-16-GAME.mkv",
+        "bytes": 37366430,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-17-BACKEND.mkv",
+        "bytes": 2112181457,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-17-FRONT.mkv",
+        "bytes": 6882161500,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-17-GAME.mkv",
+        "bytes": 110189875,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-18-BACKEND.mkv",
+        "bytes": 1444429918,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-18-FRONT.mkv",
+        "bytes": 4045809662,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-18-GAME.mkv",
+        "bytes": 57859406,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-19-BACKEND.mkv",
+        "bytes": 808285988,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-19-FRONT.mkv",
+        "bytes": 1996873053,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-19-GAME.mkv",
+        "bytes": 18326275,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-20-BACKEND.mkv",
+        "bytes": 830167623,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-20-FRONT.mkv",
+        "bytes": 2109862535,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-20-GAME.mkv",
+        "bytes": 19058458,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+        "bytes": 1414699529,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+        "bytes": 4684261984,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-21-GAME.mkv",
+        "bytes": 69842780,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-22-EN-BACKEND.mkv",
+        "bytes": 743208111,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-22-EN-FRONT.mkv",
+        "bytes": 1213990340,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-22-EN-GAME.mkv",
+        "bytes": 8342244,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-23-EN-BACKEND.mkv",
+        "bytes": 1337615046,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-23-EN-FRONT.mkv",
+        "bytes": 3241404232,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-23-EN-GAME.mkv",
+        "bytes": 68003875,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-24-JA-BACKEND.mkv",
+        "bytes": 458872022,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-24-JA-FRONT.mkv",
+        "bytes": 389662711,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-24-JA-GAME.mkv",
+        "bytes": 2759007,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-25-JA-BACKEND.mkv",
+        "bytes": 1124335616,
+        "eventsPresent": false,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-25-JA-FRONT.mkv",
+        "bytes": 2517368832,
+        "eventsPresent": false,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-25-JA-GAME.mkv",
+        "bytes": 18678830,
+        "eventsPresent": false,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-26-JA-BACKEND.mkv",
+        "bytes": 1576268131,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-26-JA-FRONT.mkv",
+        "bytes": 4182567697,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-26-JA-GAME.mkv",
+        "bytes": 68485637,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-27-EN-BACKEND.mkv",
+        "bytes": 894796263,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-27-EN-FRONT.mkv",
+        "bytes": 2043264373,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-27-EN-GAME.mkv",
+        "bytes": 17509219,
+        "eventsPresent": false,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+        "bytes": 969728778,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+        "bytes": 2353790260,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-29-EN-GAME.mkv",
+        "bytes": 26127394,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-30-JA-BACKEND.mkv",
+        "bytes": 1092801354,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-30-JA-FRONT.mkv",
+        "bytes": 2645206345,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-30-JA-GAME.mkv",
+        "bytes": 9537945,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+        "bytes": 799757844,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+        "bytes": 2602253364,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-32-JA-GAME.mkv",
+        "bytes": 15866179,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-33-EN-BACKEND.mkv",
+        "bytes": 998164378,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-33-EN-FRONT.mkv",
+        "bytes": 2620909219,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMART-WGC-33-EN-GAME.mkv",
+        "bytes": 11088159,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMARTBP-REAL-01.mkv",
+        "bytes": 73018070,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMARTBP-REAL-02.mkv",
+        "bytes": 0,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-SMARTBP-REAL-03.mkv",
+        "bytes": 0,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-STARTUP-01.mkv",
+        "bytes": 2317000,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-STARTUP-02.mkv",
+        "bytes": 545602,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-STARTUP-03.mkv",
+        "bytes": 581112,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-STARTUP-04.mkv",
+        "bytes": 509916,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-STARTUP-05.mkv",
+        "bytes": 539791,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-STARTUP-06.mkv",
+        "bytes": 10204,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-STARTUP-07.mkv",
+        "bytes": 889729,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-STARTUP-08.mkv",
+        "bytes": 765530,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-STARTUP-09.mkv",
+        "bytes": 848177,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-STARTUP-10.mkv",
+        "bytes": 842923,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-STARTUP-11.mkv",
+        "bytes": 746687,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-STARTUP-GUARD-02.mkv",
+        "bytes": 514743,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-STARTUP-GUARD.mkv",
+        "bytes": 522375,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-TALENT-01-BASE.mkv",
+        "bytes": 1258891,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-TALENT-01-FRONT.mkv",
+        "bytes": 65609155,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-TALENT-02-BASE.mkv",
+        "bytes": 782451,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-TALENT-02-FRONT.mkv",
+        "bytes": 58031719,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-TALENT-03-BASE.mkv",
+        "bytes": 1606067,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-TALENT-03-FRONT.mkv",
+        "bytes": 71565312,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-TALENT-04-BASE.mkv",
+        "bytes": 576575,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-TALENT-05-BASE.mkv",
+        "bytes": 941584,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-TEAM-01.mkv",
+        "bytes": 2768666,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-TEAM-02-BASE.mkv",
+        "bytes": 4093308,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-TEAM-02-FRONT.mkv",
+        "bytes": 129777294,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-TEAM-03-BASE.mkv",
+        "bytes": 7920261,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-TEAM-03-FRONT.mkv",
+        "bytes": 152567808,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-TEAM-04-BASE.mkv",
+        "bytes": 5190329,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-TEAM-04-FRONT.mkv",
+        "bytes": 193680976,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-TEAM-WGC-06-BASE.mkv",
+        "bytes": 2048264,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-TEAM-WGC-06-FRONT.mkv",
+        "bytes": 325587096,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-TEAM-WGC-07-BASE.mkv",
+        "bytes": 6365072,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-TEAM-WGC-07-FRONT.mkv",
+        "bytes": 775607580,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+        "bytes": 6001152,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/T-TEAM-WGC-08-FRONT.mkv",
+        "bytes": 737704819,
+        "eventsPresent": true,
+        "cursorPresent": true,
+        "use": "selected_candidate"
+      },
+      {
+        "path": "../captures/validation/WGC-BACKEND-ALONE-01.mkv",
+        "bytes": 0,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/WGC-FRONT-01.mkv",
+        "bytes": 0,
+        "eventsPresent": false,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/WGC-FRONT-02.mkv",
+        "bytes": 118258,
+        "eventsPresent": false,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/WGC-FRONT-ALPHA-01.mkv",
+        "bytes": 17233827,
+        "eventsPresent": false,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/WGC-RECORDER-01.mkv",
+        "bytes": 29895308,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/WGC-RECORDER-1920-01.mkv",
+        "bytes": 37986130,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/WGC-RECORDER-1920-02.mkv",
+        "bytes": 65075033,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/WGC-REDRAW-CHECK.mkv",
+        "bytes": 36040011,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/WGC-REFRESH-60-CHECK.mkv",
+        "bytes": 35966968,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/WGC-REFRESH-DWM-CHECK.mkv",
+        "bytes": 36113044,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      },
+      {
+        "path": "../captures/validation/WGC-REFRESH-INTEGRATED-CHECK.mkv",
+        "bytes": 36113044,
+        "eventsPresent": true,
+        "cursorPresent": false,
+        "use": "archive_not_automatically_approved"
+      }
+    ],
+    "method": "actual inventory + sidecars + current 16-frame contact sheet, 31 historical language samples, 8 package-output samples, score input/output timing and new MAIN full; not full decode of all archives"
+  },
+  "selectedTrackAudit": [
+    {
+      "path": "../captures/validation/T-ANIMATION-AUTO-19.mkv",
+      "durationSeconds": 20.934,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1280,
+          "height": 760,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-09T21:25:03.754104+00:00",
+        "firstVideoFrameHostTicks": 1164265250231,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 635.647,
+        "firstProgressHostTicks": 1164265811409,
+        "firstProgressMediaTimeMicroseconds": 83333,
+        "mediaZeroHostTicks": 1164265250231
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
+      "durationSeconds": 68.334,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1010,
+          "height": 800,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T00:21:45.8949362+00:00",
+        "firstVideoFrameHostTicks": 1270285481456,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 517.938,
+        "firstProgressHostTicks": 1270286128302,
+        "firstProgressMediaTimeMicroseconds": 83333,
+        "mediaZeroHostTicks": 1270285481456
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+      "durationSeconds": 66.017,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1440,
+          "height": 810,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T00:21:47.4524254+00:00",
+        "firstVideoFrameHostTicks": 1270300410621,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 453.365,
+        "firstProgressHostTicks": 1270301458762,
+        "firstProgressMediaTimeMicroseconds": 116667,
+        "mediaZeroHostTicks": 1270300410621
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-BPUI-SWITCH-01.mkv",
+      "durationSeconds": 33.884,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1620,
+          "height": 1215,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T07:34:47.8632232+00:00",
+        "firstVideoFrameHostTicks": 1530117368664,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 661.5178,
+        "firstProgressHostTicks": 1530118367480,
+        "firstProgressMediaTimeMicroseconds": 116667,
+        "mediaZeroHostTicks": 1530117368664
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-BPUI-SWITCH-03.mkv",
+      "durationSeconds": 14.334,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1080,
+          "height": 810,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T07:45:30.0040255+00:00",
+        "firstVideoFrameHostTicks": 1536538273090,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 611.1573,
+        "firstProgressHostTicks": 1536538929978,
+        "firstProgressMediaTimeMicroseconds": 83333,
+        "mediaZeroHostTicks": 1536538273090
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-CLASSIC-WGC-02-EN-SHELL.mkv",
+      "durationSeconds": 17.067,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1280,
+          "height": 760,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T02:59:17.8521006+00:00",
+        "firstVideoFrameHostTicks": 1364816738030,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 609.5762,
+        "firstProgressHostTicks": 1364817167107,
+        "firstProgressMediaTimeMicroseconds": 33333,
+        "mediaZeroHostTicks": 1364816738030
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.mkv",
+      "durationSeconds": 16.967,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1280,
+          "height": 760,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T03:01:42.4528108+00:00",
+        "firstVideoFrameHostTicks": 1366262527271,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 587.7903,
+        "firstProgressHostTicks": 1366263130445,
+        "firstProgressMediaTimeMicroseconds": 83333,
+        "mediaZeroHostTicks": 1366262527271
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-CLASSIC-WGC-04-JA-SHELL.mkv",
+      "durationSeconds": 17.0,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1280,
+          "height": 760,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T03:03:07.1703706+00:00",
+        "firstVideoFrameHostTicks": 1367109932596,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 610.7634,
+        "firstProgressHostTicks": 1367110486321,
+        "firstProgressMediaTimeMicroseconds": 66667,
+        "mediaZeroHostTicks": 1367109932596
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+      "durationSeconds": 22.634,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "legacy-no-first-frame-anchor"
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv",
+      "durationSeconds": 15.3,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1440,
+          "height": 810,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T02:26:39.2400214+00:00",
+        "firstVideoFrameHostTicks": 1345218772798,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 501.9898,
+        "firstProgressHostTicks": 1345219920361,
+        "firstProgressMediaTimeMicroseconds": 133333,
+        "mediaZeroHostTicks": 1345218772798
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv",
+      "durationSeconds": 16.567,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1010,
+          "height": 800,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T00:15:58.1261945+00:00",
+        "firstVideoFrameHostTicks": 1266807430134,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 481.5471,
+        "firstProgressHostTicks": 1266808003740,
+        "firstProgressMediaTimeMicroseconds": 66667,
+        "mediaZeroHostTicks": 1266807430134
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-MAP-WGC-05-FRONT.mkv",
+      "durationSeconds": 14.684,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1270,
+          "height": 170,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T00:15:59.6856965+00:00",
+        "firstVideoFrameHostTicks": 1266823131158,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 492.1479,
+        "firstProgressHostTicks": 1266823786013,
+        "firstProgressMediaTimeMicroseconds": 83333,
+        "mediaZeroHostTicks": 1266823131158
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv",
+      "durationSeconds": 21.5,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "legacy-no-first-frame-anchor"
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-PLUGIN-WGC-01-MARKET.mkv",
+      "durationSeconds": 25.067,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1010,
+          "height": 800,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T02:34:18.5924539+00:00",
+        "firstVideoFrameHostTicks": 1349823528933,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 548.3152,
+        "firstProgressHostTicks": 1349823958026,
+        "firstProgressMediaTimeMicroseconds": 66667,
+        "mediaZeroHostTicks": 1349823528933
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-PLUGIN-WGC-02-ENABLE.mkv",
+      "durationSeconds": 20.884,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1010,
+          "height": 800,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T02:35:28.3435304+00:00",
+        "firstVideoFrameHostTicks": 1350522795448,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 723.8882,
+        "firstProgressHostTicks": 1350523254591,
+        "firstProgressMediaTimeMicroseconds": 66667,
+        "mediaZeroHostTicks": 1350522795448
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-PLUGIN-WGC-03-FRONT.mkv",
+      "durationSeconds": 28.0,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1404,
+          "height": 1100,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T02:40:58.4125876+00:00",
+        "firstVideoFrameHostTicks": 1353822421269,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 617.4135,
+        "firstProgressHostTicks": 1353822961717,
+        "firstProgressMediaTimeMicroseconds": 16667,
+        "mediaZeroHostTicks": 1353822421269
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-POST-WGC-03-BACKEND.mkv",
+      "durationSeconds": 39.484,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1010,
+          "height": 800,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-09T21:39:32.9650754+00:00",
+        "firstVideoFrameHostTicks": 1172958532494,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 752.9036,
+        "firstProgressHostTicks": 1172963476364,
+        "firstProgressMediaTimeMicroseconds": 0,
+        "mediaZeroHostTicks": 1172958532494
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-POST-WGC-03-FRONT.mkv",
+      "durationSeconds": 12.984,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1440,
+          "height": 810,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-09T21:40:13.5187779+00:00",
+        "firstVideoFrameHostTicks": 1173363113300,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 657.2842,
+        "firstProgressHostTicks": 1173363634588,
+        "firstProgressMediaTimeMicroseconds": 16667,
+        "mediaZeroHostTicks": 1173363113300
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-SCORE-03-BASE.mkv",
+      "durationSeconds": 17.034,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "legacy-no-first-frame-anchor"
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-SCORE-03-FRONT.mkv",
+      "durationSeconds": 16.017,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 720,
+          "height": 405,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "legacy-no-first-frame-anchor"
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+      "durationSeconds": 295.384,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1010,
+          "height": 800,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T01:23:45.2204799+00:00",
+        "firstVideoFrameHostTicks": 1307478071827,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 451.4318,
+        "firstProgressHostTicks": 1307478501075,
+        "firstProgressMediaTimeMicroseconds": 66667,
+        "mediaZeroHostTicks": 1307478071827
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+      "durationSeconds": 292.65,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1440,
+          "height": 810,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T01:23:46.7890333+00:00",
+        "firstVideoFrameHostTicks": 1307494240112,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 499.7065,
+        "firstProgressHostTicks": 1307495388042,
+        "firstProgressMediaTimeMicroseconds": 116667,
+        "mediaZeroHostTicks": 1307494240112
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+      "durationSeconds": 167.684,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1080,
+          "height": 810,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T04:16:55.1025139+00:00",
+        "firstVideoFrameHostTicks": 1411388174690,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 502.8297,
+        "firstProgressHostTicks": 1411388660023,
+        "firstProgressMediaTimeMicroseconds": 66667,
+        "mediaZeroHostTicks": 1411388174690
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+      "durationSeconds": 164.95,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1440,
+          "height": 810,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T04:16:56.6578646+00:00",
+        "firstVideoFrameHostTicks": 1411404352047,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 565.217,
+        "firstProgressHostTicks": 1411405379478,
+        "firstProgressMediaTimeMicroseconds": 116667,
+        "mediaZeroHostTicks": 1411404352047
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+      "durationSeconds": 176.884,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1080,
+          "height": 810,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T04:29:50.4092947+00:00",
+        "firstVideoFrameHostTicks": 1419140436469,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 422.2273,
+        "firstProgressHostTicks": 1419140980665,
+        "firstProgressMediaTimeMicroseconds": 66667,
+        "mediaZeroHostTicks": 1419140436469
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+      "durationSeconds": 174.35,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1440,
+          "height": 810,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T04:29:51.9766085+00:00",
+        "firstVideoFrameHostTicks": 1419156919682,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 503.2366,
+        "firstProgressHostTicks": 1419157535274,
+        "firstProgressMediaTimeMicroseconds": 50000,
+        "mediaZeroHostTicks": 1419156919682
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-STARTUP-11.mkv",
+      "durationSeconds": 17.15,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-09T21:22:08.9901967+00:00",
+        "firstVideoFrameHostTicks": 1162516252322,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 499.763,
+        "firstProgressHostTicks": 1162552460202,
+        "firstProgressMediaTimeMicroseconds": 0,
+        "mediaZeroHostTicks": 1162516252322
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-TALENT-05-BASE.mkv",
+      "durationSeconds": 10.867,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "legacy-no-first-frame-anchor"
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+      "durationSeconds": 72.484,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T02:21:20.0018632+00:00",
+        "firstVideoFrameHostTicks": 1342030360522,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 898.9178,
+        "firstProgressHostTicks": 1342039528632,
+        "firstProgressMediaTimeMicroseconds": 0,
+        "mediaZeroHostTicks": 1342030360522
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    },
+    {
+      "path": "../captures/validation/T-TEAM-WGC-08-FRONT.mkv",
+      "durationSeconds": 72.45,
+      "streams": [
+        {
+          "codec_name": "ffv1",
+          "width": 1440,
+          "height": 810,
+          "avg_frame_rate": "60/1"
+        }
+      ],
+      "clock": {
+        "kind": "wgc-first-video-frame-monotonic-clock",
+        "ffmpegStartedUtc": "2026-12-10T02:21:21.5825206+00:00",
+        "firstVideoFrameHostTicks": 1342044202036,
+        "firstVideoFramePtsMicroseconds": 0,
+        "timeToFirstVideoFrameMilliseconds": 702.4117,
+        "firstProgressHostTicks": 1342045263142,
+        "firstProgressMediaTimeMicroseconds": 133333,
+        "mediaZeroHostTicks": 1342044202036
+      },
+      "verification": "ffprobe + selected static frames/events; not a new complete decode"
+    }
+  ],
+  "finalStateDefinitions": {
+    "STARTUP": "真实Splash，软件业务数据尚未展示",
+    "MAIN-SETUP": "队伍配置独立母带；成员上下场用于示例，不要求连续完成后续阵容",
+    "MAIN-MAP": "BO3/Game2SecondHalf同局选图准备，Gr禁军工厂/圣心医院，Wolves选月亮河",
+    "MAIN-BP-PRE": "BO3/Game2SecondHalf手动BP；指定角色按镜头逐步写入；BP take当前与大比分都0–0",
+    "MAIN-TALENT-PRESET": "天赋功能独立预置，左/右真实点击；不展示或衔接其预置比分",
+    "MAIN-SCORE-PRE": "G1 Gr已胜，G2当前半场未录；小比分0–0，大比分W0D0/W1D0",
+    "MAIN-SCORE": "指定阵容/当前与全局禁用/月亮河；已记录G2三跑3–1，大比分W0D0/W1D0；布局可不显示所有字段",
+    "DESIGN": "独立HomeTeam/AwayTeam/幸运儿/厂长预览，临时编辑后放弃，不保存上屏",
+    "PACKAGE": "管理器演示builtin派生包导入导出及既有IGL/ACS2SP激活；独立于即时赛程",
+    "SMART": "独立BO5/Game2SecondHalf示例Wolves/Gr；源真实四求生/厂长；中文OCR、英日事件回放",
+    "POST-OCR-ROWS-WITH-HUNTER-ONLY-FRONT": "指定独立截图：后台5行OCR；前台仅监管者Gr统计，求生表为空",
+    "OTHER": "插件列表/秒表/市场真实演示",
+    "BRAND": "真实产品图标和三语描述后期层"
   }
 }
