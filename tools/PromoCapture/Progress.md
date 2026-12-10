@@ -1,60 +1,27 @@
-# Phase 2.1 实际进度
+# Phase 2.2 实际采集与索引进度
 
-本阶段仍在开发与实机验证中，未达到阶段完成条件。
+日期：2026-12-10。此文件下方保留Phase 2.1基础设施和历次实机记录；当前有效take及其限制以本文末尾的“Phase 2.2收尾”及 `planning/AssetList.json`、`planning/ShotList.json` 为准。素材视频、音频和截图仍由Git忽略。
 
-## 已取得的实机证据
+## 当前可剪辑素材
 
-- 软件源码提交 `c96c04fd433a7abb2b880b353ae85dfaef732f93`；采集专用Preview构建位于 `.capture/runtime`。主仓库和文档仓库没有跟踪文件改动。
-- MAIN配置、日志、缓存已实际生成在 `.capture/environments/MAIN/AppData`。界面已切换中文，桌面物理尺寸1920×1080。
-- UIA3通过实际主窗口HWND读取控件树成功。桌面子节点按进程筛选曾返回空，应先枚举Win32窗口再绑定句柄，不能用空结果证明没有控件。
-- `StartGameGuidanceButton`、`GameProgressComboBox`、`HomeTeamJsonImportButton`、`AwayTeamJsonImportButton`均在真实UIA树中出现。导航按钮名字为类型名，导航文字“队伍信息”有单独Text节点；已用其真实边界平滑移动鼠标并完成导航。
-- “稍后阅读”同时出现在Button与子Text，纯名称查找产生歧义，已增加类型筛选并实际点击成功。
-- 真实录制 `captures/validation/CAPTURE-CHECK-01.mkv`：NVENC H.264，1920×1080，8.284秒，402个可解码帧。帧率字段60/1，但实际约48.5帧/秒，尚未满足60FPS目标。完整解码无错误；第3秒截图显示后台完整画面和鼠标。
-- 时间戳和FFmpeg日志分别在同名 `.events.json`、`.ffmpeg.log`；诊断UIA树和抽帧位于 `captures/diagnostics`。这些生成文件均Git忽略。
+- 队伍JSON、颜色和上下场：`T-TEAM-WGC-08`，后台参考与1440×810透明前台两轨，真实导入和名单业务事件有侧车。
+- 地图BP：`T-MAP-WGC-05`；指定角色禁选、拼音检索：`T-BP-WGC-07`；引导与InfoBar退场：`T-GUIDANCE-WGC-02`；天赋肌肉记忆点击：`T-TALENT-05`。
+- Designer v3画布/绑定：`T-DESIGN-BUILTIN-03`；动画节点及播放：`T-ANIMATION-AUTO-19`；布局包真实导出/导入并回切builtin：`T-PACKAGE-BUILTIN-09`。
+- ScoreV2：`T-SCORE-03`；真实赛后OCR：`T-POST-WGC-03`（仅识别到监管者数据，求生表空、姓名/角色有误，不伪称完整结果）。
+- 插件：`T-PLUGIN-WGC-02-ENABLE`与`T-PLUGIN-WGC-03`；社区市场项：`T-PLUGIN-WGC-01-MARKET`。经典模式EN/zh-CN/ja-JP分别有 `T-CLASSIC-WGC-02/03/04` shell；切换操作take为 `T-CLASSIC-WGC-01-EN-TOGGLE`。
+- 完整阵容前台参考：`T-MATCH-FULL-02`；启动动画候选：`T-STARTUP-11`，仅保留候选，不把静态区间称为连续60动态帧。
+- WGC源窗口都保持产品实际尺寸与比例，再放入1920×1080/60fps主画布；影片源宽高比不强制一致。视频不烘焙系统/Codex鼠标，透明前台用BGRA/Alpha，操作轨迹留在cursor侧车。
 
-## 尚未完成
+## 当前必须保留的素材边界
 
-- 窗口枚举/模态窗口、稳定等待与目标焦点约束仍需完善；现有底层文本/键盘命令要求先确认焦点。
-- MAIN/SMART/POST快照初始化与恢复、开发桥接插件尚未实现。
-- 真正的队伍JSON导入、选人、前台联动、引导推进尚未录成验证母带。
-- Designer选框拖动、节点连线与预览尚未验证。
-- SmartBP模块准备、播放器捕获、真实OCR及自动应用尚未验证。
-- OBS已安装于 `E:/Program Files/obs-studio`，尚未启动或修改其配置。VLC已安装。需调查OBS独立配置的窗口捕获，以改善当前gdigrab帧间隔并保留同步因果素材。
-- 完整Scenario执行、自动开始停止、可重复状态恢复及素材清单关联仍需实现。
+- SmartBP中文take `T-SMART-WGC-21`是英/日演示回放的业务来源，不等于新版用户指定的MAIN阵容，也不是完整无误的388秒识别承诺。A14保持partial。
+- 英文/日文SmartBP使用官方本地化真实界面、中文游戏录像和T21真实识别事件回放；没有宣称对应语言OCR成功。A28/A29及S18–S24按 `live-ocr` / `recognition-replay` 区分。日文take的游戏播放器在219.230秒停住；后续事件时钟偏差已记录，成片应直接共用原始中文MP4，不使用该take GAME轨。
+- 赛后截图OCR确实有误识与空值；保留失败的数据语义，A21为partial。启动动画和少数窗口层素材的源分辨率/动态帧率低于主画布，按原比例作小画面或短插镜，不拉伸冒充4K源。
+- 隔离采集构建包含PromoCapture Development Bridge插件，最终插件列表镜头必须裁掉该行；正常发行程序与相邻软件/文档仓库没有改动。
 
-## 后续实机结果（本轮）
+## 旧待办区
 
-- 新增Win32按PID枚举窗口与显式HWND检查。原生文件框的AutomationId/IsOffscreen属性并非全部受支持；检查器已容忍缺失属性，文件名编辑框实际为AutomationId `1148`、ControlType.Edit。ComboBox也有同ID，必须带类型定位。
-- 新增可独立执行的 `T-TEAM` Scenario：真实文件对话框导入Wolves与Gr，并等待两个队名编辑框实际值正确。`captures/validation/T-TEAM-01.mkv`已完整解码并看过20秒抽帧；1920×1080、26.85秒、1576帧，约58.7帧/秒。此次主队导入前已做过文件框诊断导入，因此不把该段说成“首次导入空名单”。
-- 通过真实上场按钮把Wolves四求生与Gr_mlx上场，导航选择角色。上场后的名单会在右侧当前选手区域重复出现；行定位现在只选择带上/下场操作的DataItem，避免重复名字歧义。
-- 物理点击下拉项后，已从自由对局实际切到BO3第2局下半。此前仅调用UIA SelectionPattern未得到实际进度改变，不能当成成功。
-- 新增DXGI桌面录制：`CAPTURE-CHECK-02-DXGI.mkv`约7.75秒、462帧（约59.6帧/秒），改善原GDI帧间隔；仍须对每段正式验证母带独立核对。
-- `T-MANUAL-BP-01.mkv`虽有可播放画面，但角色只有输入文本、前台没有角色立绘；透明前台还透出了桌面背景。这段被拒绝为宣传片素材，只保留失败诊断，不作为选角/前台联动成功证据。
-- `T-MANUAL-BP-02.mkv`尝试FFmpeg 8.1内置gfxcapture双窗口捕获，未取得可用帧，文件为空；Scenario还因确认按钮不在UIA树中而失败。已实现基于实际ComboBox边界的相对鼠标确认回退，后续物理确认仍未见立绘，因此不能声称已提交角色。
-- 当前需要在进程内读取实际共享状态/选择器绑定值与绑定诊断，区分“文本检索成功”和“角色业务提交成功”。计划使用本仓库独立开发桥接插件，初始化和诊断不替代展示过程的真实UI。
-
-下一步调查选角提交和预览绑定，继续对局引导；并单独验证指定窗口捕获或使用独立OBS配置，避免透明窗口录入桌面。Designer、节点与SmartBP仍待执行。完整目标保持进行中。
-
-## 最新进度（2026-12-09 10:26）
-
-以下内容为最新状态，覆盖前文中“尚未实现/仍待执行”的相应旧结论：
-
-- 已新增隔离桥接插件 `promo.capture.bridge`：使用随机令牌和当前用户命名管道，仅在采集构建环境运行。可复用实际业务服务恢复 MAIN、读取比赛快照、导入并激活 BPUI、重载前台、显示 BpWindow。地图初始化现同时更新地图V2选择状态和 `PickedMap`。
-- 早期测试曾把用户提供的 `acs2sp_ui_1.0` 与 `igal_3_bpui` 导入隔离 MAIN，并分别录过前台画面；这些测试与署名录像现明确列为废弃诊断素材，禁止用于宣传片演示、剪辑或作者署名。后续赛事输出和Designer均强制使用 builtin。
-- WGC 单窗口录制已接入 `Recording`：`gfxcapture` 捕获指定 HWND、下载 BGRA、FFV1无损保存Alpha、CFR 60FPS并在结束时补2秒静止尾帧。后期离线加作者文字，不让字体滤镜拖慢实时捕获。社区包当前原生输出尺寸为1440×810（按各包布局设置），Alpha抽帧范围0–255。
-- 早期社区包输出 `T-PACKAGE-ACS-CREDIT.mkv` 与 `T-PACKAGE-IGAL-FINAL.mkv` 仅供追溯，不是有效交付素材；根据用户最新要求不得播放、合成或交付。
-- 修复通用 UIA `inspect/click` 错误使用 `Process.MainWindowHandle` 的问题；进程显示多个WPF窗口后，MainWindowHandle指向BP前台。现在按窗口标题选择“后台管理”。
-- Designer v3 已通过真实 `OpenFrontedDesignerButton` 打开。`T-DESIGN-BASE.mkv` 为基线；`T-DESIGN-02.mkv` 在真实预览画布拖动底部求生者卡片，完整解码1280×720、8.767秒、526帧、约56.9FPS。最后画面显示 `SurPick0` 实际属性 L=83、T=580.5、W=130.5、H=145.5 与选中框、未保存标志。未保存此布局，避免改写活动包。
-- Designer拖拽Scenario使用物理屏幕坐标并按窗口录制；在其他显示缩放或布局窗口尺寸下需先重新取坐标。动画节点连线/预览、SmartBP真实视频OCR自动应用、POST识别仍未完成。
-- 近期 WGC录制规格以 `.probe.json` 为准；不可把容器名义60FPS当独帧60FPS。DDA后台片仍约58–60FPS；社区静止布局的WGC CFR帧包含重复帧。
-
-## 用户远程离开期间的继续记录（2026-12-09）
-
-- 使用运行中的隔离版本、FFmpeg播放器和SmartBP的WGC预览器验证了源窗口选择。WGC预览中清楚显示用户提供的赛后统计屏幕；画面没有叠入桌面或其他窗口，证明透明窗口应该走WGC，不能用DXGI桌面捕获代替。
-- 历史验证证据：`captures/validation/T-SMARTBP-REAL-01.mkv`（早期成功录制）为FFV1/BGRA、约1010×800、59.998FPS、17.934秒、1076帧，完整解码。WGC预览曾显示用户真实赛后截图。新版三轨`T-POST-WGC-02`已替代它作为S40/S41候选；旧片不符合当前游标侧车及同次对齐规范。
-- 重新启动独立图片播放器后，通过SmartBP刷新并选择`PROMO_POSTGAME_SOURCE`，WGC预览显示的是用户指定的完整赛后统计图。点击SmartBP“识别赛后数据”后，UIA确认整表识别结束并生成46行OCR文本、5行玩家/角色重建结果。蜘蛛、医生、入殓师、佣兵、木偶师等角色识别正确；部分空指标列正确留空，玩家名“愚鸮”误识为“愚雞”。因此这是可用的赛后整表识别展示证据，但数值列与玩家名仍需人工复核，不宣称零误差或已可靠写入ScoreV2。
-- 已移除社区BPUI署名采集流程和对应前台录制；这些示例包不参与后续镜头。WGC单窗文件保留原生尺寸和Alpha，在后期放入1920×1080母版。
-- 修改后 `PromoCapture.csproj` 构建成功：0警告、0错误。Phase 2.1剩余：指定BP列表的完整真实UI联动录像、游戏画面全流程SmartBP自动操作/比赛状态自动应用、赛后识别结果的最终人工核对、动画/前台场景稳定母带及采集状态初始化复位。不要把当前阶段标为素材采集全部完成。
+Phase 2.1工具和录制能力说明仍在下方历史日志中。历史记录的“尚未完成”条目已由后续新版WGC take替代；请以末尾收尾记录及规划索引为当前状态。
 
 ## 虚拟游戏窗口与 SmartBP 全流程验证（2026-12-09）
 
@@ -107,14 +74,9 @@
 - 同次采集的DXGI轨只用于后台操作参考；透明前台始终独立用WGC捕获，避免桌面背景透入。后台实测帧率未达60FPS，正式剪辑应插帧或重采。素材关联已写入AssetList、ShotList和Storyboard：`T-GUIDANCE-03`承担引导步骤，`T-BP-02`承担阵容禁选与拼音选角，两个场景以剪辑匹配衔接。
 - 规划主画幅统一修正为用户确认的1920×1080。
 
-## 仍未完成
+## Phase 2.1早期待办（历史）
 
-- 完整队伍JSON导入、主题色与上下场控制的可剪母带复核；地图BP的真实操作母带。
-- Designer v3数据绑定操作；动画节点素材已有初步实录，仍需按画面可读性复核。
-- 前台布局包切换、插件生态、经典模式完整展示的母带复核。
-- SmartBP源视频全流程自动识别结果与后续自动选择、赛后数据识别素材的可用性复核。
-- 所有前台透明素材按WGC单独捕获并核对Alpha；所有候选镜头完成视觉抽帧检查、场景复位与阶段汇总。
-
+此处原先列出的素材缺口已在后续WGC复采和本文件末尾Phase 2.2收尾段逐项处理；当时的录制结论仅作为历史。
 
 ## 地图 BP 实际选图与禁用（2026-12-09）
 
@@ -306,3 +268,23 @@
 - 三轨全片解码通过：GAME 1920×1080 H.264，295.250秒/16090帧/54.496FPS；BACKEND原生1010×800 FFV1/BGRA，295.384秒/16711帧/56.574FPS；FRONT原生1440×810 FFV1/BGRA，292.650秒/16133帧/55.127FPS，Alpha抽样0–255。每轨34个动作，轨迹样本17115/17740/18021点（约58/60/62Hz）。抽帧未见系统/Codex指针、点击提示、桌面或调试覆盖。FPS按实测记录，低于60；没有插帧或CFR填充重复帧。
 - 44组后台业务快照确认四求生者保持心理学家、守墓人、机械师、记者，监管者厂长，无SmartBP错误。引导依次经过DistributeChara、PickSurTalent、PickHun，源234.87秒到Step10 PickHunTalent。只读检查相邻主仓GameRule.json：Game2SecondHalf.WorkFlow的最后一个动作就是PickHunTalent，因此它是规则末步，不是缺失下一条BP步骤。
 - 源388秒（文件时长388.949秒）仍是对局中游戏画面，没有结算/赛后统计；停止回放后SmartBP回到待启动页，复位尾帧不作镜头。长区间证明SmartBP在用户录像剩余全段持续维持正确角色/监管者映射并到达规则末步，但不含赛后识别；A14仍为partial_capture，赛后OCR使用T-POST-WGC-03真实截图。S20–S24切到T21实际分轨时码；T20/T19保留同源短版。本次未修改相邻软件/文档仓库。
+
+
+## Phase 2.2收尾：英日SmartBP与全镜头索引更新（2026-12-10）
+
+### 英文及日文SmartBP采集
+
+- 源码调查确认软件界面语言由Config `Language`选择（`en_US`/`ja_JP`），OCR模型可独立固定中文V5模型；但识别文本解析通过活动语言的CharacterList名称匹配，当前名称表不能将中文识别名转换成英文/日文角色内部ID。真实英文/日文页读到中文游戏画面但角色解析无结果。因此使用方案B，不修改正式软件行为。
+- `data/smartbp-recognition-replay.json`来源于中文版成功take `T-SMART-WGC-21`的真实业务快照和源片时间点。隔离PromoBridge按语言无关的 `Character.ImageFileName` / `GameProgress`调用真实选择与对局引导服务。没有构造OCR文本、置信度或伪造日志；视频模式清楚标为 `recognition-replay`。
+- 英语take `T-SMART-WGC-29-EN`：真实WGC GAME 1920×1080 167.717s/8389帧，BACKEND 1080×810 BGRA 167.684s/9109帧，FRONT 1440×810 BGRA 164.950s/8502帧。三轨完整解码通过，前台Alpha抽样0–255。五事件均实际通过业务服务应用；按原播放器位置触发的实测事件源时码相对T21阈值约晚4.6–4.8秒，精确值已写入轨道侧车及A28。视觉抽帧核验英文SmartBP页面和builtin前台。
+- 日语take `T-SMART-WGC-32-JA`：GAME 1920×1080 135.017s/6938帧，BACKEND 1080×810 BGRA 176.884s/9864帧，FRONT 1440×810 BGRA 174.350s/9371帧。三轨完整解码通过；前台Alpha抽样0–255。视觉抽帧核验日语SmartBP页、实际引导步骤和builtin前台。五个事件均通过真实业务服务应用；播放器在源219.230秒停住，最后两个事件以源释放时钟继续回放，侧车delta分别为-10.693s、-15.718s。因此成片共享原始MP4相应源秒，不能用日文GAME轨。
+- 两个take所有视频均 `cursorIncluded=false`，cursor轨迹独立存储且未发现采样错误。EN/JA不是语言OCR验证。用户无需补提供外语游戏录像。
+- `T-SMART-WGC-23-EN`/`26-JA`是实时OCR角色映射诊断；`T-SMART-WGC-30-JA`仅回放1/5事件；`T-SMART-WGC-33-EN`在验证定时回放时播放器停在188.882秒。这些均不作为最终素材。
+
+### 清理过期占位与镜头映射
+
+- S02–S05已改用T-TEAM-WGC-08实录及BASE/FRONT各自时间轴。S06–S08改为T-MAP-WGC-05；S11–S16按T-BP-WGC-07、T-TALENT-05与T-MATCH-FULL-02实际轨道更新；S25–S32分别落到T-DESIGN-BUILTIN-03与T-ANIMATION-AUTO-19。
+- S34–S37采用T-PACKAGE-BUILTIN-09真实包操作，活动包最终回到builtin；未展示用户准备的社区BPUI。S38/S39/S50落到T-SCORE-03。S40/S41落到T-POST-WGC-03并保持OCR局限。
+- A22/A23/A24从旧的待采集标记改为已有真录制：内置Game Stopwatch列表与实际前台、真实社区市场3DViewerIDV作者/版本条目、以及经典模式切换和EN/zh-CN/ja-JP shell。插件列表镜头需裁掉隔离工具PromoCapture Development Bridge这一条；社区插件只拍真实市场资料，不承诺安装运行。
+- ShotList 52镜均已关联素材take或Phase 3视觉元素，并记录源时码/轨道文件；S52仍为Remotion尾板资产。AssetList、Storyboard和索引说明已同步。源视频、录屏、侧车、截图保持.gitignore排除。
+- 本次变更仅限宣传片仓库：`tools/PromoCapture`隔离采集脚本/Bridge、`data/smartbp-recognition-replay.json`和规划/进度文档。未改相邻neo-bpsys软件业务源码、用户文档或MotionDirection。

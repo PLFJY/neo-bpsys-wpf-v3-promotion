@@ -16,7 +16,7 @@ internal sealed class UiSession(int pid) : IDisposable
     {
         get
         {
-            var window=NativeInput.Windows(ProcessId).SingleOrDefault(x=>x.Title is "后台管理" or "Backend" or "Classic Backend Shell");
+            var window=NativeInput.Windows(ProcessId).SingleOrDefault(x=>IsBackendTitle(x.Title));
             if(window is null)return Wait<AutomationElement>(()=>null,"backend window",15000);
             if(_root is not null&&_rootHandle==window.Handle)return _root;
             _root=Wait(() =>
@@ -28,6 +28,8 @@ internal sealed class UiSession(int pid) : IDisposable
             return _root;
         }
     }
+
+    public static bool IsBackendTitle(string title)=>title is "后台管理" or "Backend" or "Classic Backend Shell" or "バックエンド管理" or "クラシック導播台";
 
     public void RefreshRoot()
     {
@@ -73,7 +75,7 @@ internal sealed class UiSession(int pid) : IDisposable
     {
         var rect=element.BoundingRectangle;
         var screenBounds=Screen.AllScreens.Select(screen=>screen.Bounds).Aggregate(Rectangle.Union);
-        var backend=NativeInput.Windows(ProcessId).Single(window=>window.Title is "后台管理" or "Backend" or "Classic Backend Shell");
+        var backend=NativeInput.Windows(ProcessId).Single(window=>IsBackendTitle(window.Title));
         var windowBounds=NativeInput.WindowBounds(new IntPtr(backend.Handle));
         var center=new Point(rect.Left+rect.Width/2,rect.Top+rect.Height/2);
         var centerPixel=new System.Drawing.Point((int)center.X,(int)center.Y);
@@ -82,7 +84,9 @@ internal sealed class UiSession(int pid) : IDisposable
         NativeInput.Click(new Point(rect.Left+rect.Width/2,rect.Top+rect.Height/2));
     }
 
-    public void Navigate(string text)
+    public void Navigate(string text)=>NavigateAny(text);
+
+    public void NavigateAny(params string[] texts)
     {
         var current=Root;
         var handle=current.Properties.NativeWindowHandle.Value;
@@ -95,12 +99,12 @@ internal sealed class UiSession(int pid) : IDisposable
         NativeInput.Activate(handle);
         var scrollViewer=Find(root,"MenuItemsScrollViewer");
         AutomationElement Target()=>root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
-            .Where(element=>element.Name.Trim().Contains(text.Trim(),StringComparison.Ordinal))
+            .Where(element=>texts.Any(text=>element.Name.Trim().Contains(text.Trim(),StringComparison.Ordinal)))
             .Where(element=>element.BoundingRectangle.Width>0&&element.BoundingRectangle.Height>0)
             .Where(element=>element.BoundingRectangle.Left<scrollViewer.BoundingRectangle.Right)
             .OrderBy(element=>element.BoundingRectangle.Left).FirstOrDefault()
-            ??throw new InvalidOperationException("Navigation target is not present: "+text);
-        var target=Wait(()=>Target(),"navigation "+text);
+            ??throw new InvalidOperationException("Navigation target is not present: "+string.Join(" / ",texts));
+        var target=Wait(()=>Target(),"navigation "+string.Join(" / ",texts));
         for(var attempt=0;attempt<40;attempt++)
         {
             var viewport=scrollViewer.BoundingRectangle;
@@ -155,9 +159,9 @@ internal sealed class UiSession(int pid) : IDisposable
 
     public void OpenFront(string label)
     {
-        Navigate("前台管理");
+        NavigateAny("前台管理","Frontend Management","フロントエンド管理");
         var frontTab=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
-            .SingleOrDefault(element=>element.Name.Trim()=="前台窗口"),"frontend windows tab");
+            .SingleOrDefault(element=>element.Name.Trim() is "前台窗口" or "All frontend windows" or "全てのフロントエンド画面"),"frontend windows tab");
         Click(frontTab);
         var row=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.DataItem))
             .SingleOrDefault(x=>x.Properties.Name.ValueOrDefault?.EndsWith("FrontedWindowManageItem")==true && x.FindFirstDescendant(cf=>cf.ByName(label).And(cf.ByControlType(ControlType.Text))) is not null),"front window card "+label);
@@ -196,17 +200,18 @@ internal sealed class UiSession(int pid) : IDisposable
     public string RequireBuiltInLayoutActive()
     {
         DismissNotifications();
-        var later=Root.FindAllDescendants(cf=>cf.ByName("稍后阅读").Or(cf.ByName("Read later")).And(cf.ByControlType(ControlType.Button))).SingleOrDefault();
+        var later=Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Button))
+            .SingleOrDefault(element=>element.Name is "稍后阅读" or "Read later" or "後で読む");
         if(later is not null)
         {
             Click(later);
             Thread.Sleep(250);
         }
-        Navigate("前台管理");
+        NavigateAny("前台管理","Frontend Management","フロントエンド管理");
         Thread.Sleep(450);
         RefreshRoot();
         var active=Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
-            .SingleOrDefault(element=>element.Name.StartsWith("活动包 :",StringComparison.Ordinal));
+            .SingleOrDefault(element=>element.Name.Contains("(builtin)",StringComparison.Ordinal));
         if(active is not null)
         {
             if(!active.Name.Contains("(builtin)",StringComparison.Ordinal))
@@ -214,19 +219,19 @@ internal sealed class UiSession(int pid) : IDisposable
             return active.Name;
         }
         var frontTab=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
-            .SingleOrDefault(element=>element.Name.Trim()=="前台窗口"),"frontend windows tab",30000);
+            .SingleOrDefault(element=>element.Name.Trim() is "前台窗口" or "All frontend windows" or "全てのフロントエンド画面"),"frontend windows tab",30000);
         NativeInput.Activate(Root.Properties.NativeWindowHandle.Value);
         Click(frontTab);
         Thread.Sleep(150);
         RefreshRoot();
         var packageTab=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
-            .SingleOrDefault(element=>element.Name.Trim()=="布局包"),"layout packages tab",30000);
+            .SingleOrDefault(element=>element.Name.Trim() is "布局包" or "Layout Packages" or "レイアウトパッケージ"),"layout packages tab",30000);
         NativeInput.Activate(Root.Properties.NativeWindowHandle.Value);
         Click(packageTab);
         Thread.Sleep(150);
         RefreshRoot();
         active=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
-            .SingleOrDefault(element=>element.Name.StartsWith("活动包 :",StringComparison.Ordinal)),"active layout package label",30000);
+            .SingleOrDefault(element=>element.Name.Contains("(builtin)",StringComparison.Ordinal)),"active layout package label",30000);
         if(!active.Name.Contains("(builtin)",StringComparison.Ordinal))
             throw new InvalidOperationException("Demo capture requires the built-in BPUI; active layout is: "+active.Name);
         return active.Name;
@@ -236,7 +241,7 @@ internal sealed class UiSession(int pid) : IDisposable
     {
         return Wait(() =>
         {
-            var window=NativeInput.Windows(ProcessId).Single(x=>x.Title is "后台管理" or "Backend" or "Classic Backend Shell");
+            var window=NativeInput.Windows(ProcessId).Single(x=>IsBackendTitle(x.Title));
             var client=NativeInput.WindowBounds(new IntPtr(window.Handle));
             return VisibleInfoBarCloseButtons(Root,client).FirstOrDefault();
         },"InfoBar close button",timeoutMs);
@@ -245,10 +250,10 @@ internal sealed class UiSession(int pid) : IDisposable
     public bool CloseInfoBarIfOpen()
     {
         var closedAny=false;
-        while(true)
+        for(var attempt=0;attempt<3;attempt++)
         {
             var root=Root;
-            var window=NativeInput.Windows(ProcessId).Single(x=>x.Title is "后台管理" or "Backend" or "Classic Backend Shell");
+            var window=NativeInput.Windows(ProcessId).Single(x=>IsBackendTitle(x.Title));
             var client=NativeInput.WindowBounds(new IntPtr(window.Handle));
             var matches=VisibleInfoBarCloseButtons(root,client);
             if(matches.Length==0)return closedAny;
@@ -257,14 +262,24 @@ internal sealed class UiSession(int pid) : IDisposable
             var bounds=close.BoundingRectangle;
             NativeInput.Move(new Point(bounds.Left+bounds.Width/2,bounds.Top+bounds.Height/2),100);
             if(close.Patterns.Invoke.IsSupported)Invoke(close,"uia-invoke-infobar-close");
-            else Click(close);
-            Wait(() =>
+            Thread.Sleep(150);
+            RefreshRoot();
+            var afterInvoke=VisibleInfoBarCloseButtons(Root,client);
+            if(afterInvoke.Length>=matches.Length)
             {
-                try { return VisibleInfoBarCloseButtons(Root,client).Length<matches.Length?new object():null; }
-                catch(InvalidOperationException) { return new object(); }
-            },"InfoBar close animation",3000);
+                close=afterInvoke[0];
+                Click(close);
+                Thread.Sleep(180);
+                RefreshRoot();
+                afterInvoke=VisibleInfoBarCloseButtons(Root,client);
+            }
+            if(afterInvoke.Length>=matches.Length)
+                throw new TimeoutException("InfoBar close button remained visible after Invoke and physical click");
             closedAny=true;
         }
+        if(VisibleInfoBarCloseButtons(Root,NativeInput.WindowBounds(Root.Properties.NativeWindowHandle.Value)).Length>0)
+            throw new InvalidOperationException("More than three InfoBars remained visible after close attempts");
+        return closedAny;
     }
 
     private static AutomationElement[] VisibleInfoBarCloseButtons(AutomationElement root,Rectangle client)

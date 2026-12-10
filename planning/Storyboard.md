@@ -707,3 +707,16 @@
 - 内置前台原生变化动画、布局管理器导入/导出/切回builtin、社区3DViewerIDV目录版本和音乐听审仍待后续核实。
 
 详见 [CreativeDirection.md](CreativeDirection.md)、[MusicAnalysis.md](MusicAnalysis.md)、[AssetList.md](AssetList.md)。
+
+
+## SmartBP英日语言版本素材映射（S18–S24）
+
+中文主线使用 `T-SMART-WGC-21` 已确认的真实OCR结果，方式标记 `live-ocr`。英文、日文素材使用同一中文OBS原片和同一组T21事件语义，分别采集真实软件的 `en_US`、`ja_JP` 页面和builtin赛事前台；隔离版Bridge通过产品业务服务提交事件，未验证对应语言OCR。游戏画面用 `../../OBS-2026-02-28 22-30-48.mp4` 原片秒数，不重绘游戏内文字。
+
+| 语言 | 后台/前台take | 来源 | 编辑同步方式 |
+| --- | --- | --- | --- |
+| zh-CN | `T-SMART-WGC-21` | `live-ocr`；参照事件源179.91、194.85、209.94、229.92、234.94秒 | 保留原始OCR结果和限制。 |
+| en-US | `T-SMART-WGC-29-EN` | `recognition-replay`；引用T21，五事件由实际播放器位置触发 | 后台事件实际时码较参考阈值晚约4.6–4.8秒；以侧车observed source对齐原片。 |
+| ja-JP | `T-SMART-WGC-32-JA` | `recognition-replay`；引用T21，按源释放时钟调度 | 播放器停在219.230秒；后两事件偏差记录于侧车。仅用后台/前台轨，游戏画面使用原片。 |
+
+T30只应用1/5事件，T33播放器停在188.882秒，列为诊断。T23/T26实时OCR没有用本地化名称解析角色，不标作识别成功。详细时间码与文件路径见 `AssetList.json` A28/A29及ShotList的S18–S24 `localeVariants`。

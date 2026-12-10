@@ -43,18 +43,18 @@ internal static class MainPreparation
         // used by the BP output is normally synchronized by the UI command.
         shared.CurrentGame.PickedMap=Map.MoonlitRiverPark;
         if(state=="MAIN-MAP")return;
-        var surGlobals=new[]{("咒术师","Enchantress"),("教授","Professor"),("逃脱大师","Escapologist"),("魔术师","Magician")};
-        for(var i=0;i<surGlobals.Length;i++)shared.HomeTeam.GlobalBannedSurList[i]=shared.SurCharaDict[CharacterKey(shared.SurCharaDict,surGlobals[i].Item1,surGlobals[i].Item2)];
-        shared.AwayTeam.GlobalBannedHunList[0]=shared.HunCharaDict[CharacterKey(shared.HunCharaDict,"喧嚣","Hullabaloo")];
+        var surGlobals=new[]{"咒术师.png","教授.png","逃脱大师.png","魔术师.png"};
+        for(var i=0;i<surGlobals.Length;i++)shared.HomeTeam.GlobalBannedSurList[i]=shared.SurCharaDict[CharacterKey(shared.SurCharaDict,surGlobals[i])];
+        shared.AwayTeam.GlobalBannedHunList[0]=shared.HunCharaDict[CharacterKey(shared.HunCharaDict,"喧嚣.png")];
         if(state=="MAIN-PRE")return;
-        var bans=new[]{("先知","Seer"),("古董商","Antiquarian"),("幸运儿","Lucky Guy"),("病患","Patient")};var picks=new[]{("杂技演员","Acrobat"),("空军","Coordinator"),("大副","First Officer"),("气象学家","Meteorologist")};
+        var bans=new[]{"先知.png","古董商.png","幸运儿.png","病患.png"};var picks=new[]{"杂技演员.png","空军.png","大副.png","气象学家.png"};
         for(var i=0;i<4;i++)
         {
-            await selection.BanCharacterAsync(Camp.Sur,i,shared.SurCharaDict[CharacterKey(shared.SurCharaDict,bans[i].Item1,bans[i].Item2)],false);
-            await selection.SelectSurvivorAsync(i,shared.SurCharaDict[CharacterKey(shared.SurCharaDict,picks[i].Item1,picks[i].Item2)],false,false);
+            await selection.BanCharacterAsync(Camp.Sur,i,shared.SurCharaDict[CharacterKey(shared.SurCharaDict,bans[i])],false);
+            await selection.SelectSurvivorAsync(i,shared.SurCharaDict[CharacterKey(shared.SurCharaDict,picks[i])],false,false);
         }
-        await selection.BanCharacterAsync(Camp.Hun,0,shared.HunCharaDict[CharacterKey(shared.HunCharaDict,"跛脚羊","Goatman")],false);
-        await selection.SelectHunterAsync(shared.HunCharaDict[CharacterKey(shared.HunCharaDict,"歌剧演员","Opera Singer")],false,false);
+        await selection.BanCharacterAsync(Camp.Hun,0,shared.HunCharaDict[CharacterKey(shared.HunCharaDict,"跛脚羊.png")],false);
+        await selection.SelectHunterAsync(shared.HunCharaDict[CharacterKey(shared.HunCharaDict,"歌剧演员.png")],false,false);
         // Existing score service owns half/camp mapping and all derivation.
         shared.CurrentGame.GameProgress=GameProgress.Game1FirstHalf;score.SetCurrentHalfResult(GameResult.Out3);
         shared.CurrentGame.Swap();shared.CurrentGame.GameProgress=GameProgress.Game1SecondHalf;score.SetCurrentHalfResult(GameResult.Tie);
@@ -62,10 +62,10 @@ internal static class MainPreparation
         if(state!="MAIN-SCORE-PRE")score.SetCurrentHalfResult(GameResult.Escape3);
     }
 
-    private static string CharacterKey<T>(IReadOnlyDictionary<string,T> dictionary,string simplifiedChinese,string english)
+    private static string CharacterKey(IReadOnlyDictionary<string,Character> dictionary,string imageFileName)
     {
-        if(dictionary.ContainsKey(simplifiedChinese))return simplifiedChinese;
-        if(dictionary.ContainsKey(english))return english;
-        throw new KeyNotFoundException($"Character is absent from the current locale catalog: {simplifiedChinese} / {english}");
+        var matches=dictionary.Where(pair=>StringComparer.OrdinalIgnoreCase.Equals(pair.Value.ImageFileName,imageFileName)).Select(pair=>pair.Key).ToArray();
+        if(matches.Length==1)return matches[0];
+        throw new KeyNotFoundException($"Expected one character for stable image asset id '{imageFileName}', found {matches.Length}");
     }
 }

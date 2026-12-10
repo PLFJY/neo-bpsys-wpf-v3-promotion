@@ -16,6 +16,8 @@ internal sealed class CursorTimeline : IDisposable
     private readonly List<TimedAction> actions=[];
     private readonly object gate=new();
     private readonly Task sampler;
+    private Rectangle? lastKnownBounds;
+    private string? samplingError;
     private bool disposed;
 
     public CursorTimeline(string mediaPath,DateTimeOffset ffmpegStartedUtc,long ffmpegStartedTicks,IntPtr targetWindow)
@@ -31,8 +33,15 @@ internal sealed class CursorTimeline : IDisposable
 
     private void OnPointerAction(PointerAction action)
     {
-        var sample=NativeInput.ReadCursorSample(targetWindow);
-        lock(gate)actions.Add(new(action,sample));
+        try
+        {
+            var sample=NativeInput.ReadCursorSample(targetWindow);
+            lock(gate)actions.Add(new(action,sample));
+        }
+        catch(Exception error)
+        {
+            lock(gate)samplingError??="pointer action sample: "+error.Message;
+        }
     }
 
     private void SampleLoop()
@@ -41,8 +50,20 @@ internal sealed class CursorTimeline : IDisposable
         while(!token.IsCancellationRequested)
         {
             var now=Stopwatch.GetTimestamp();
-            var sample=NativeInput.ReadCursorSample(targetWindow);
-            lock(gate)samples.Add(new(now,sample));
+            try
+            {
+                var sample=NativeInput.ReadCursorSample(targetWindow);
+                lock(gate)
+                {
+                    samples.Add(new(now,sample));
+                    if(sample.CaptureWidth>0&&sample.CaptureHeight>0)lastKnownBounds=new Rectangle(sample.CaptureX,sample.CaptureY,sample.CaptureWidth,sample.CaptureHeight);
+                }
+            }
+            catch(Exception error)
+            {
+                lock(gate)samplingError??=error.Message;
+                break;
+            }
             Thread.Sleep(8);
         }
     }
@@ -55,20 +76,29 @@ internal sealed class CursorTimeline : IDisposable
         disposed=true;
         NativeInput.PointerActionRecorded-=OnPointerAction;
         cancellation.Cancel();
-        try{sampler.GetAwaiter().GetResult();}catch(OperationCanceledException){}
+        try{sampler.GetAwaiter().GetResult();}catch(OperationCanceledException){}catch(Exception error){samplingError??=error.Message;}
         cancellation.Dispose();
         // showinfo observes the first decoded WGC frame; progress reporting can
         // be delayed for static sources and must not define the media origin.
         var zeroTicks=firstVideoFrameHostTicks??ffmpegStartedTicks;
         TimedSample[] sampleCopy;TimedAction[] actionCopy;
         lock(gate){sampleCopy=samples.ToArray();actionCopy=actions.ToArray();}
-        var targetInfo=targetWindow==IntPtr.Zero?null:NativeInput.CaptureWindowStatus(targetWindow.ToInt64());
-        var initialBounds=targetWindow==IntPtr.Zero?System.Windows.Forms.Screen.AllScreens.First().Bounds:NativeInput.ClientBoundsOnScreen(targetWindow);
-        var dpi=NativeInput.DpiForWindow(targetWindow);
+        object? targetInfo=null;
+        if(targetWindow!=IntPtr.Zero){try{targetInfo=NativeInput.CaptureWindowStatus(targetWindow.ToInt64());}catch(Exception error){samplingError??="window metadata: "+error.Message;}}
+        Rectangle initialBounds;
+        if(targetWindow==IntPtr.Zero)initialBounds=System.Windows.Forms.Screen.AllScreens.First().Bounds;
+        else
+        {
+            try{initialBounds=NativeInput.ClientBoundsOnScreen(targetWindow);}
+            catch(Exception error){samplingError??="final window bounds: "+error.Message;initialBounds=lastKnownBounds??System.Windows.Forms.Screen.AllScreens.First().Bounds;}
+        }
+        uint dpi;
+        try{dpi=NativeInput.DpiForWindow(targetWindow);}catch{dpi=NativeInput.DpiForWindow(IntPtr.Zero);}
         var payload=new
         {
             schemaVersion=2,
             media=mediaPath,
+            samplingError,
             timebase=new
             {
                 kind="wgc-first-video-frame-monotonic-clock",

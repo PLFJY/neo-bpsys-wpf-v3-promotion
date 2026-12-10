@@ -1,6 +1,6 @@
-# neo-bpsys 宣传片：素材与采集规划（Review 3）
+# neo-bpsys 宣传片：素材与采集规划（Review 4 · Phase 2.2）
 
-> 2026-12-09 · 26项素材，52镜。原录像与赛后截图已提供；无需补拍同场完整游戏。以下全部仍是采集需求，不代表已经录制。
+> 2026-12-10 · 29项素材，52镜。原录像与赛后截图已提供；本表区分已采集、部分可用与诊断素材。英/日 SmartBP 使用正式本地化UI和中文T21识别事件回放；游戏录像共享原始MP4，不重复采集。
 
 ## 统一演示数据
 
@@ -616,3 +616,31 @@ Phase 1策划交付到此停止并等待Review；后续采集验证单独记录�
 ## Phase 2.1 补充：外部 BPUI 排除
 
 工作区中的 `acs2sp_ui_1.0` 与 `igal_3_bpui` 是用户提供的切换示例包，但用户已明确要求不在宣传片演示或录制中使用它们，因此不激活、不选择、不捕获其任何前台画面，也不为其添加作者署名。所有赛事前台及设计器操作均使用软件内置 `builtin` BPUI；包管理镜头仅处理从 builtin 派生的隔离副本，赛事输出录制前核验已恢复 builtin。
+
+
+## Phase 2.2补充：SmartBP英日素材
+
+英语版使用 `T-SMART-WGC-29-EN`，日语版使用 `T-SMART-WGC-32-JA`。两个take均在隔离MAIN环境运行真实WPF SmartBP页面、正式 `en_US` / `ja_JP` 资源及builtin透明BP前台。参考事件来自中文版真实识别 take `T-SMART-WGC-21`，并通过真实 `ICharacterSelectionService`、`IGameGuidanceService`提交角色状态及引导变化；识别回放不生成OCR文字、置信度或伪造识别日志。当前角色名称解析依赖界面语言，因此不能把EN/JA素材标为实时OCR验证。
+
+共享中文游戏录像：`../../OBS-2026-02-28 22-30-48.mp4`，使用原片秒数与两个本地化后台/前台轨同步，不翻译、重绘或替换游戏内中文。范围：S19 `50–90s`；S20/S21约 `179.91–194.85s`；S22 `179.91–209.94s`；S23 `209.94–229.92s`；S24 `229.92–234.94s`。完整事件、媒体时间和光标侧车见ShotList及各轨 `.events.json` / `.cursor.json`。
+
+| 素材 | Take / 实际文件 | 视觉与技术核验 | 时间与编辑限制 |
+| --- | --- | --- | --- |
+| A28 English | `../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv`、`...-FRONT.mkv`、`...-GAME.mkv` | 正式英文SmartBP页面、builtin前台。WGC关闭光标绘制并生成轨迹/事件侧车；GAME 1920×1080，后台1080×810 BGRA，前台1440×810 BGRA。GAME与后台全片解码通过；前台全片解码通过，Alpha抽样范围0–255。 | 5个事件依据原片播放器实测位置触发，比T21阈值晚约4.6–4.8秒。用 `.events.json` observed source定位；可复用共享原始MP4。 |
+| A29 日本語 | `../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv`、`...-FRONT.mkv`、`...-GAME.mkv` | 正式日语SmartBP页面和builtin前台；三轨全片解码通过。后台1080×810 BGRA、前台1440×810 BGRA、GAME1920×1080。抽帧核对日语UI、引导状态和真实前台；轨迹侧车无错误。 | 虚拟播放器在源219.230秒停住；后两个事件仍由释放时钟调度。偏差-10.693s/-15.718s已记录。**不要使用日文take GAME轨**，改用共享原片对应源秒与其后台/前台轨拼接。 |
+
+事件对应：禁用与求生者落位（源179.91s；T21实录82.18s）、求生者天赋引导（194.85s；97.24s）、监管者选择引导（209.94s；112.19s）、厂长确认（229.92s；132.20s）、监管天赋引导（234.94s；137.20s）。`T-SMART-WGC-23-EN`、`T-SMART-WGC-26-JA`是实时OCR诊断，无法用本地化角色名键解析，不选作成片。`T-SMART-WGC-30-JA`只应用1/5事件；`T-SMART-WGC-33-EN`验证时间轴调度但播放器停在188.882秒，也只作诊断。无需用户另供英文/日文游戏录像。
+
+
+## Phase 2.2其余可剪素材确认
+
+| 素材 | 已核验素材 | 状态及剪辑提示 |
+| --- | --- | --- |
+| A08 队伍导入/颜色/上下场 | `../captures/validation/T-TEAM-WGC-08-BASE.mkv` + `...-FRONT.mkv` | 实际Wolves/Gr JSON导入、颜色应用、队员上下场事件已核对。BASE 1920×1080/72.484s，FRONT 1440×810/72.450s；57.6FPS左右且全片解码通过，按原比例进入1080画布。各轨事件与鼠标侧车在同名文件。 |
+| A22 内置插件 | `../captures/validation/T-PLUGIN-WGC-02-ENABLE.mkv`、`T-PLUGIN-WGC-03-BACKEND.mkv`、`T-PLUGIN-WGC-03-FRONT.mkv` | 02插件页1010×800/20.884s；03后台1010×800/53.117s、前台1404×1100/28s；均全解码通过。03前台实际计时。最终插件页裁切掉只存在于隔离采集环境的PromoCapture Development Bridge条目。 |
+| A23 社区插件目录 | `../captures/validation/T-PLUGIN-WGC-01-MARKET.mkv` | 1010×800/25.067s/1500帧，全解码；真实市场显示3DViewerIDV、paperwings、v0.10.1。只介绍真实条目，不安装。局部裁切保证作者与版本可读。 |
+| A24 经典模式 | `T-CLASSIC-WGC-01-EN-TOGGLE.mkv`及 `T-CLASSIC-WGC-02-EN-SHELL.mkv`、`03-ZH-SHELL.mkv`、`04-JA-SHELL.mkv` | WGC真实开关与重启后shell。所有轨完整解码；EN开关1010×800，三个shell均1280×760；英文/简中/日文shell均呈现同一队伍比赛状态。取景按原比例放入主画布。 |
+| A15/A16 Designer与动画编辑器 | `T-DESIGN-BUILTIN-03.mkv`、`T-ANIMATION-AUTO-19.mkv` | Designer显示真实拖拽、吸附、完整绑定路径；动画编辑器显示Delay拖入、连线和原生预览，结束放弃未保存。事件时间分别记录在tracks/events。 |
+| A18/A19 布局包与ScoreV2 | `T-PACKAGE-BUILTIN-09.mkv`、`T-SCORE-03-BASE/FRONT.mkv` | 布局副本导出/导入后切回builtin；ScoreV2三跑实际更新小比分，系列胜负未因单个半场伪造结算。对应S34–S39/S50。 |
+
+`ShotList.json`含每镜候选区间和实际文件轨道。独立窗口源不要求都是16:9；后期按原比例定位或裁切到1920×1080画布。

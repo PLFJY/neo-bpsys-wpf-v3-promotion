@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Globalization;
 using FlaUI.Core.AutomationElements;
 using FlaUI.Core.Definitions;
 
@@ -18,12 +19,20 @@ internal static class TeamScenario
         ui.FormatBo3();
         ui.RequireBuiltInLayoutActive();
         if(!NativeInput.Windows(pid).Any(window=>window.Title=="BP 主窗口"))BridgeClient.Call(contextRoot,"show-bp");
-        ui.Navigate("队伍信息");
+        var language=ReadLanguage(contextRoot);
+        ui.Navigate(language switch
+        {
+            "en_US"=>"Team Information",
+            "ja_JP"=>"チーム情報",
+            _=>"队伍信息"
+        });
         var backendHandle=ui.Root.Properties.NativeWindowHandle.Value;
         var front=UiSession.Wait(()=>NativeInput.Windows(pid).SingleOrDefault(window=>window.Title=="BP 主窗口"),"BP front window",10000);
         var frontHandle=new IntPtr(front.Handle);
         using var stage=new CaptureStage(backendHandle,frontHandle);
-        using var record=new Recording(output+"-BASE.mkv");
+        // Record the actual backend HWND. A monitor capture would include unrelated
+        // windows and the absolute path shown by the OS file picker.
+        using var record=new Recording(output+"-BACKEND.mkv","ffv1","gfxcapture",[backendHandle.ToInt64()]);
         using var frontRecord=new Recording(output+"-FRONT.mkv","ffv1","gfxcapture",[frontHandle.ToInt64()]);
         record.Mark("scenario",new{takeId=Path.GetFileNameWithoutExtension(output),assetIds=new[]{"A05","A08"},shotIds=new[]{"S02","S03","S04","S05"},workflow="JSON import, imported theme colors, field on/off"});
         frontRecord.Mark("scenario",new{takeId=Path.GetFileNameWithoutExtension(output),window="BP 主窗口"});
@@ -36,7 +45,18 @@ internal static class TeamScenario
             record.Mark("import-click",new{side,file});frontRecord.Mark("import-click",new{side});
             var importButton=ui.Find(ui.Root,side+"TeamJsonImportButton");EnsureVisible(importButton);
             ui.Click(importButton);
-            ui.CompleteOpenFile(Path.Combine(repositoryRoot,"../neo-bpsys-wpf/neo-bpsys-wpf/Resources/Examples",file));
+            // Use a short neutral path that is safe to appear in a captured file picker.
+            var demoDirectory=@"C:\Temp\neo-bpsys-team-demo";
+            Directory.CreateDirectory(demoDirectory);
+            var sourcePath=Path.GetFullPath(Path.Combine(repositoryRoot,"../neo-bpsys-wpf/neo-bpsys-wpf/Resources/Examples",file));
+            var demoPath=Path.Combine(demoDirectory,file);
+            File.Copy(sourcePath,demoPath,true);
+            var dialog=UiSession.Wait(()=>NativeInput.Windows(pid).SingleOrDefault(window=>window.ClassName=="#32770"),"team JSON file picker");
+            using(var dialogRecord=new Recording(output+"-"+side+"-DIALOG.mkv","ffv1","gfxcapture",[dialog.Handle]))
+            {
+                dialogRecord.Mark("team-json-picker",new{side,file,displayPath=demoPath,locale=language});
+                ui.CompleteOpenFile(demoPath);
+            }
             ui.ExpectValue(side+"TeamNameInput",name);
             record.Mark("import-visible",new{side,name});frontRecord.Mark("import-visible",new{side,name});
             Thread.Sleep(900);
@@ -50,7 +70,7 @@ internal static class TeamScenario
         }
 
         // Apply a visible color change through the real color hex field and its Enter handler.
-        const string homeColor="#FF337FB9";
+        const string homeColor="#FF4892A1";
         NativeInput.Activate(backendHandle);
         var colorEdit=UiSession.Wait(()=>ui.Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Edit))
             .Where(edit=>edit.Patterns.Value.IsSupported&&edit.Patterns.Value.Pattern.Value.Value.StartsWith("#",StringComparison.Ordinal)&&edit.BoundingRectangle.Left<1000)
@@ -89,13 +109,14 @@ internal static class TeamScenario
             var row=UiSession.Wait(()=>Row(),"team row "+member);
             EnsureVisible(row);
             row=Row();
-            var isOnField=row.FindFirstDescendant(cf=>cf.ByName("下场").And(cf.ByControlType(ControlType.Text))) is not null;
+                var (onFieldLabel,offFieldLabel)=FieldLabels(language);
+                var isOnField=row.FindFirstDescendant(cf=>cf.ByName(offFieldLabel).And(cf.ByControlType(ControlType.Text))) is not null;
             if(isOnField==onField)return;
-            var action=onField?"上场":"下场";
+            var action=onField?onFieldLabel:offFieldLabel;
             ui.Click(row.FindAllDescendants(cf=>cf.ByName(action).And(cf.ByControlType(ControlType.Text))).Single());
             UiSession.Wait(()=>
             {
-                var updated=Row();var nowOnField=updated.FindFirstDescendant(cf=>cf.ByName("下场").And(cf.ByControlType(ControlType.Text))) is not null;
+                var updated=Row();var nowOnField=updated.FindFirstDescendant(cf=>cf.ByName(offFieldLabel).And(cf.ByControlType(ControlType.Text))) is not null;
                 return nowOnField==onField?new object():null;
             },member+(onField?" on":" off")+" field");
             record.Mark(onField?"member-on-field":"member-off-field",new{member});frontRecord.Mark(onField?"member-on-field":"member-off-field",new{member});
@@ -129,6 +150,31 @@ internal static class TeamScenario
             return doc.RootElement.GetProperty("result").Clone();
         }
     }
+
+    private static string ReadLanguage(string contextRoot)
+    {
+        using var config=JsonDocument.Parse(File.ReadAllText(Path.Combine(contextRoot,"AppData","Config.json")));
+        var configured=config.RootElement.TryGetProperty("Language",out var value)?value.GetString():null;
+        return configured switch
+        {
+            "en_US"=>"en_US",
+            "ja_JP"=>"ja_JP",
+            "zh_Hans"=>"zh_Hans",
+            _=>CultureInfo.CurrentUICulture.Name switch
+            {
+                "en-US"=>"en_US",
+                "ja-JP"=>"ja_JP",
+                _=>"zh_Hans"
+            }
+        };
+    }
+
+    private static (string OnField,string OffField) FieldLabels(string language)=>language switch
+    {
+        "en_US"=>("Enter","Exit"),
+        "ja_JP"=>("入場","退場"),
+        _=>("上场","下场")
+    };
 
     private static void Require(bool condition,string expected)
     {

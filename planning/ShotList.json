@@ -1,8 +1,8 @@
 {
   "project": {
     "name": "neo-bpsys 宣传片 / Phase 1",
-    "date": "2026-12-09",
-    "status": "phase2.1_capture_validation_in_progress",
+    "date": "2026-12-10",
+    "status": "phase2.2_capture_complete_with_noted_limitations",
     "width": 1920,
     "height": 1080,
     "fps": 60,
@@ -18,12 +18,12 @@
       "rate": 1,
       "fadeOutSeconds": 0.8
     },
-    "scope": "Phase 2.1 automated capture validation; no Remotion implementation",
+    "scope": "52-shot Phase 2.2 source capture and indexing. No Remotion project or final video render. Source windows remain native-size and are placed on a 1920×1080/60fps master canvas.",
     "sourceCommits": {
       "software": "c96c04fd433a7abb2b880b353ae85dfaef732f93",
       "docs": "fce4ccac47061750d3a88efe083d851a2461acad"
     },
-    "revision": "Phase 2.1 WGC capture validation",
+    "revision": "Review 4 · Phase 2.2 capture mapping",
     "shotCount": 52,
     "reviewChanges": "Added SmartBP WGC takes 13–16 with per-track first-frame clocks and cursor sidecars. Role mapping remains wrong; no full-lineup claim. New takes are diagnostic/partial and do not replace the formal timeline."
   },
@@ -1624,13 +1624,26 @@
         "A01",
         "A12"
       ],
-      "takeId": "T-MAIN-FRONT",
+      "takeId": "T-MATCH-FULL-02",
       "takeIds": [
-        "T-MAIN-FRONT"
+        "T-MATCH-FULL-02"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "FRONT": [
+          1.565,
+          13.716
+        ]
+      },
+      "captureTrackFiles": {
+        "FRONT": {
+          "path": "../captures/validation/T-MATCH-FULL-02-FRONT.mkv",
+          "events": "../captures/validation/T-MATCH-FULL-02-FRONT.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S02",
@@ -1663,13 +1676,26 @@
         "A06",
         "A08"
       ],
-      "takeId": "T-TEAM-04",
+      "takeId": "T-TEAM-WGC-08",
       "takeIds": [
-        "T-TEAM-04"
+        "T-TEAM-WGC-08"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BASE": [
+          3.411,
+          11.343
+        ]
+      },
+      "captureTrackFiles": {
+        "BASE": {
+          "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+          "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S03",
@@ -1700,13 +1726,26 @@
         "A01",
         "A08"
       ],
-      "takeId": "T-TEAM-04",
+      "takeId": "T-TEAM-WGC-08",
       "takeIds": [
-        "T-TEAM-04"
+        "T-TEAM-WGC-08"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BASE": [
+          13.047,
+          22.285
+        ]
+      },
+      "captureTrackFiles": {
+        "BASE": {
+          "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+          "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S04",
@@ -1738,13 +1777,34 @@
         "A08",
         "A12"
       ],
-      "takeId": "T-TEAM-04",
+      "takeId": "T-TEAM-WGC-08",
       "takeIds": [
-        "T-TEAM-04"
+        "T-TEAM-WGC-08"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BASE": [
+          22.285,
+          29.67
+        ],
+        "FRONT": [
+          22.285,
+          28.286
+        ]
+      },
+      "captureTrackFiles": {
+        "BASE": {
+          "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+          "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json"
+        },
+        "FRONT": {
+          "path": "../captures/validation/T-TEAM-WGC-08-FRONT.mkv",
+          "events": "../captures/validation/T-TEAM-WGC-08-FRONT.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S05",
@@ -1775,13 +1835,26 @@
         "A01",
         "A08"
       ],
-      "takeId": "T-TEAM-04",
+      "takeId": "T-TEAM-WGC-08",
       "takeIds": [
-        "T-TEAM-04"
+        "T-TEAM-WGC-08"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BASE": [
+          29.67,
+          71.68
+        ]
+      },
+      "captureTrackFiles": {
+        "BASE": {
+          "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+          "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S06",
@@ -1819,7 +1892,28 @@
       "captureInSeconds": 7.1,
       "captureOutSeconds": 8.55,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureTrack": "FRONT"
+      "captureTrack": "FRONT",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          2.592,
+          7.401
+        ],
+        "FRONT": [
+          1.022,
+          5.831
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv",
+          "events": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv.events.json"
+        },
+        "FRONT": {
+          "path": "../captures/validation/T-MAP-WGC-05-FRONT.mkv",
+          "events": "../captures/validation/T-MAP-WGC-05-FRONT.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S07",
@@ -1857,7 +1951,28 @@
       "captureInSeconds": 4.85,
       "captureOutSeconds": 6.65,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureTrack": "FRONT"
+      "captureTrack": "FRONT",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          7.401,
+          11.326
+        ],
+        "FRONT": [
+          5.831,
+          9.756
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv",
+          "events": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv.events.json"
+        },
+        "FRONT": {
+          "path": "../captures/validation/T-MAP-WGC-05-FRONT.mkv",
+          "events": "../captures/validation/T-MAP-WGC-05-FRONT.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S08",
@@ -1895,7 +2010,20 @@
       "captureInSeconds": 9.45,
       "captureOutSeconds": 12.5,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureTrack": "FRONT"
+      "captureTrack": "FRONT",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "FRONT": [
+          5.831,
+          12.579
+        ]
+      },
+      "captureTrackFiles": {
+        "FRONT": {
+          "path": "../captures/validation/T-MAP-WGC-05-FRONT.mkv",
+          "events": "../captures/validation/T-MAP-WGC-05-FRONT.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S09",
@@ -1938,14 +2066,24 @@
       "captureTrackRangesSeconds": {
         "BASE": [
           2.753,
-          6.213
+          7.07
         ],
         "FRONT": [
           1.423,
-          4.883
+          4.881
         ]
       },
-      "captureStatus": "captured_verified"
+      "captureStatus": "captured_verified",
+      "captureTrackFiles": {
+        "BASE": {
+          "path": "../captures/validation/T-GUIDANCE-WGC-02-BASE.mkv",
+          "events": "../captures/validation/T-GUIDANCE-WGC-02-BASE.mkv.events.json"
+        },
+        "FRONT": {
+          "path": "../captures/validation/T-GUIDANCE-WGC-02-FRONT.mkv",
+          "events": "../captures/validation/T-GUIDANCE-WGC-02-FRONT.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S10",
@@ -1987,15 +2125,25 @@
       "playbackPolicy": "真实UI操作保持1倍速；源入出点按事件时间戳定位，最终镜头可按音乐剪短。后台参考与透明前台分别取同名BASE/FRONT轨。",
       "captureTrackRangesSeconds": {
         "BASE": [
-          14.776,
-          20.114
+          15.22,
+          19.74
         ],
         "FRONT": [
           13.446,
           18.784
         ]
       },
-      "captureStatus": "captured_verified"
+      "captureStatus": "captured_verified",
+      "captureTrackFiles": {
+        "BASE": {
+          "path": "../captures/validation/T-GUIDANCE-WGC-02-BASE.mkv",
+          "events": "../captures/validation/T-GUIDANCE-WGC-02-BASE.mkv.events.json"
+        },
+        "FRONT": {
+          "path": "../captures/validation/T-GUIDANCE-WGC-02-FRONT.mkv",
+          "events": "../captures/validation/T-GUIDANCE-WGC-02-FRONT.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S11",
@@ -2034,7 +2182,20 @@
       "captureInSeconds": 30.03,
       "captureOutSeconds": 37.0,
       "playbackPolicy": "真实UI操作保持1倍速；源入出点按事件时间戳定位，最终镜头可按音乐剪短。后台参考与透明前台分别取同名BASE/FRONT轨。",
-      "captureTrack": "BACKEND"
+      "captureTrack": "BACKEND",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          34.0,
+          41.0
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
+          "events": "../captures/validation/T-BP-WGC-07-BACKEND.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S12",
@@ -2065,7 +2226,8 @@
         "A01",
         "A10",
         "A12",
-        "A26"
+        "A26",
+        "A17"
       ],
       "takeId": "T-BP-WGC-07",
       "takeIds": [
@@ -2074,7 +2236,28 @@
       "captureInSeconds": 53.5,
       "captureOutSeconds": 60.0,
       "playbackPolicy": "真实UI操作保持1倍速；源入出点按事件时间戳定位，最终镜头可按音乐剪短。后台参考与透明前台分别取同名BASE/FRONT轨。",
-      "captureTrack": "FRONT"
+      "captureTrack": "FRONT",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          48.728,
+          55.595
+        ],
+        "FRONT": [
+          48.728,
+          63.949
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
+          "events": "../captures/validation/T-BP-WGC-07-BACKEND.mkv.events.json"
+        },
+        "FRONT": {
+          "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+          "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S13",
@@ -2106,14 +2289,27 @@
         "A11",
         "A12"
       ],
-      "takeId": "T-TALENT",
+      "takeId": "T-TALENT-05",
       "takeIds": [
         "T-TALENT-05"
       ],
       "captureInSeconds": 5.2,
       "captureOutSeconds": 7.25,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureTrack": "BASE"
+      "captureTrack": "BASE",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BASE": [
+          5.391,
+          6.699
+        ]
+      },
+      "captureTrackFiles": {
+        "BASE": {
+          "path": "../captures/validation/T-TALENT-05-BASE.mkv",
+          "events": "../captures/validation/T-TALENT-05-BASE.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S14",
@@ -2152,7 +2348,20 @@
       "captureInSeconds": 8.0,
       "captureOutSeconds": 30.5,
       "playbackPolicy": "真实UI操作保持1倍速；源入出点按事件时间戳定位，最终镜头可按音乐剪短。后台参考与透明前台分别取同名BASE/FRONT轨。",
-      "captureTrack": "BACKEND"
+      "captureTrack": "BACKEND",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          10.34,
+          30.03
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
+          "events": "../captures/validation/T-BP-WGC-07-BACKEND.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S15",
@@ -2181,15 +2390,29 @@
       "stateId": "MAIN-PRE",
       "assetIds": [
         "A01",
-        "A12"
+        "A12",
+        "A17"
       ],
-      "takeId": "T-MAIN-FRONT",
+      "takeId": "T-BP-WGC-07",
       "takeIds": [
-        "T-MAIN-FRONT"
+        "T-BP-WGC-07"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "FRONT": [
+          54.102,
+          63.949
+        ]
+      },
+      "captureTrackFiles": {
+        "FRONT": {
+          "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+          "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S16",
@@ -2219,7 +2442,8 @@
       "assetIds": [
         "A01",
         "A10",
-        "A12"
+        "A12",
+        "A17"
       ],
       "takeId": "T-BP-WGC-07",
       "takeIds": [
@@ -2228,7 +2452,20 @@
       "captureInSeconds": 48.7,
       "captureOutSeconds": 57.8,
       "playbackPolicy": "真实UI操作保持1倍速；源入出点按事件时间戳定位，最终镜头可按音乐剪短。后台参考与透明前台分别取同名BASE/FRONT轨。",
-      "captureTrack": "FRONT"
+      "captureTrack": "FRONT",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          50.221,
+          58.079
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
+          "events": "../captures/validation/T-BP-WGC-07-BACKEND.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S17",
@@ -2259,13 +2496,26 @@
         "A01",
         "A12"
       ],
-      "takeId": "T-MAIN-FRONT",
+      "takeId": "T-MATCH-FULL-02",
       "takeIds": [
-        "T-MAIN-FRONT"
+        "T-MATCH-FULL-02"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "FRONT": [
+          5.352,
+          13.716
+        ]
+      },
+      "captureTrackFiles": {
+        "FRONT": {
+          "path": "../captures/validation/T-MATCH-FULL-02-FRONT.mkv",
+          "events": "../captures/validation/T-MATCH-FULL-02-FRONT.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S18",
@@ -2300,11 +2550,169 @@
       ],
       "takeId": "T-SMART-WGC-12",
       "takeIds": [
-        "T-SMART-WGC-12"
+        "T-SMART-WGC-21",
+        "T-SMART-WGC-29-EN",
+        "T-SMART-WGC-32-JA"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "localeVariants": {
+        "en-US": {
+          "locale": "en-US",
+          "takeId": "T-SMART-WGC-29-EN",
+          "mode": "recognition-replay",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "backendPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+          "frontPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "sourceTimeline": "Use original source seconds in the source MP4; T29 GAME track is capture evidence/backup. Replay markers were triggered from the live source position and appear about 4.6–4.8 seconds after the reference threshold.",
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18,
+              "backendMediaSeconds": 89.938
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24,
+              "backendMediaSeconds": 104.763
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19,
+              "backendMediaSeconds": 119.81
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2,
+              "backendMediaSeconds": 139.501
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2,
+              "backendMediaSeconds": 144.787
+            }
+          },
+          "backendEventsPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv.events.json",
+          "frontEventsPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv.events.json",
+          "backendCursorPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.cursor.json",
+          "frontCursorPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.cursor.json"
+        },
+        "zh-CN": {
+          "locale": "zh-CN",
+          "takeId": "T-SMART-WGC-21",
+          "mode": "live-ocr",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2
+            }
+          }
+        },
+        "ja-JP": {
+          "locale": "ja-JP",
+          "takeId": "T-SMART-WGC-32-JA",
+          "mode": "recognition-replay",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "backendPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+          "frontPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "sourceTimeline": "Use original source seconds in the source MP4; JA GAME WGC take is not selected after its virtual player stalled at source 219.23 seconds. Replay events were scheduled from the source release clock and actual player offsets are recorded in each marker.",
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18,
+              "backendMediaSeconds": 94.083
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24,
+              "backendMediaSeconds": 109.057
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19,
+              "backendMediaSeconds": 124.085
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2,
+              "backendMediaSeconds": 143.777
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2,
+              "backendMediaSeconds": 149.051
+            }
+          },
+          "backendEventsPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv.events.json",
+          "frontEventsPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv.events.json",
+          "backendCursorPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.cursor.json",
+          "frontCursorPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.cursor.json",
+          "clockOffsetsSeconds": [
+            -0.085,
+            -0.11,
+            -0.272,
+            -10.693,
+            -15.718
+          ]
+        }
+      },
+      "sharedGameRangeSeconds": [
+        170,
+        180
+      ],
+      "captureStatus": "captured_verified_localized",
+      "captureNote": "EN/JA use official localized SmartBP UI and reference-take recognition replay; shared Chinese input video. Language-specific OCR matching is not validated.",
+      "captureTrackFiles": {
+        "zh-CN": {
+          "backend": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+          "front": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+          "game": "../captures/validation/T-SMART-WGC-21-GAME.mkv"
+        },
+        "en-US": {
+          "backend": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+          "front": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+          "gameReference": "../captures/validation/T-SMART-WGC-29-EN-GAME.mkv"
+        },
+        "ja-JP": {
+          "backend": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+          "front": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+          "gameReference": "../captures/validation/T-SMART-WGC-32-JA-GAME.mkv (do not use after source 219.230s)"
+        },
+        "sharedGameSource": {
+          "path": "../../OBS-2026-02-28 22-30-48.mp4",
+          "sourceSeconds": [
+            170,
+            180
+          ]
+        }
+      }
     },
     {
       "id": "S19",
@@ -2336,9 +2744,9 @@
         "A13",
         "A14"
       ],
-      "takeId": "T-SMART-WGC-16",
+      "takeId": "T-SMART-WGC-29-EN",
       "takeIds": [
-        "T-SMART-WGC-16"
+        "T-SMART-WGC-29-EN"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
@@ -2347,12 +2755,154 @@
         50,
         90
       ],
-      "captureStatus": "captured_partial_review",
+      "captureStatus": "captured_verified_shared_source",
       "captureTrackRangesSeconds": {
-        "GAME": [
-          74.649,
-          114.649
+        "GAME_SOURCE": [
+          50,
+          90
         ]
+      },
+      "localeVariants": {
+        "en-US": {
+          "locale": "en-US",
+          "takeId": "T-SMART-WGC-29-EN",
+          "mode": "recognition-replay",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "backendPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+          "frontPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "sourceTimeline": "Use original source seconds in the source MP4; T29 GAME track is capture evidence/backup. Replay markers were triggered from the live source position and appear about 4.6–4.8 seconds after the reference threshold.",
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18,
+              "backendMediaSeconds": 89.938
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24,
+              "backendMediaSeconds": 104.763
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19,
+              "backendMediaSeconds": 119.81
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2,
+              "backendMediaSeconds": 139.501
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2,
+              "backendMediaSeconds": 144.787
+            }
+          },
+          "backendEventsPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv.events.json",
+          "frontEventsPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv.events.json",
+          "backendCursorPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.cursor.json",
+          "frontCursorPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.cursor.json"
+        },
+        "zh-CN": {
+          "locale": "zh-CN",
+          "takeId": "T-SMART-WGC-21",
+          "mode": "live-ocr",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2
+            }
+          }
+        },
+        "ja-JP": {
+          "locale": "ja-JP",
+          "takeId": "T-SMART-WGC-32-JA",
+          "mode": "recognition-replay",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "backendPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+          "frontPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "sourceTimeline": "Use original source seconds in the source MP4; JA GAME WGC take is not selected after its virtual player stalled at source 219.23 seconds. Replay events were scheduled from the source release clock and actual player offsets are recorded in each marker.",
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18,
+              "backendMediaSeconds": 94.083
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24,
+              "backendMediaSeconds": 109.057
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19,
+              "backendMediaSeconds": 124.085
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2,
+              "backendMediaSeconds": 143.777
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2,
+              "backendMediaSeconds": 149.051
+            }
+          },
+          "backendEventsPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv.events.json",
+          "frontEventsPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv.events.json",
+          "backendCursorPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.cursor.json",
+          "frontCursorPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.cursor.json",
+          "clockOffsetsSeconds": [
+            -0.085,
+            -0.11,
+            -0.272,
+            -10.693,
+            -15.718
+          ]
+        }
+      },
+      "sharedGameRangeSeconds": [
+        50,
+        90
+      ],
+      "captureTrackFiles": {
+        "sharedGameSource": {
+          "path": "../../OBS-2026-02-28 22-30-48.mp4",
+          "sourceSeconds": [
+            50,
+            90
+          ]
+        },
+        "wgcReference": {
+          "path": "../captures/validation/T-SMART-WGC-29-EN-GAME.mkv"
+        }
       }
     },
     {
@@ -2382,16 +2932,20 @@
       "stateId": "SMART-PRE",
       "assetIds": [
         "A01",
-        "A14"
+        "A14",
+        "A28",
+        "A29"
       ],
       "takeId": "T-SMART-WGC-21",
       "takeIds": [
-        "T-SMART-WGC-21"
+        "T-SMART-WGC-21",
+        "T-SMART-WGC-29-EN",
+        "T-SMART-WGC-32-JA"
       ],
       "captureInSeconds": 82.179,
       "captureOutSeconds": 97.179,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureStatus": "captured_partial_review",
+      "captureStatus": "captured_verified_localized_with_source_clock_note",
       "captureTrackRangesSeconds": {
         "BACKEND": [
           82.179,
@@ -2401,7 +2955,158 @@
       "captureCandidateSourceRangeSeconds": [
         180,
         195
-      ]
+      ],
+      "localeVariants": {
+        "en-US": {
+          "locale": "en-US",
+          "takeId": "T-SMART-WGC-29-EN",
+          "mode": "recognition-replay",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "backendPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+          "frontPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "sourceTimeline": "Use original source seconds in the source MP4; T29 GAME track is capture evidence/backup. Replay markers were triggered from the live source position and appear about 4.6–4.8 seconds after the reference threshold.",
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18,
+              "backendMediaSeconds": 89.938
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24,
+              "backendMediaSeconds": 104.763
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19,
+              "backendMediaSeconds": 119.81
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2,
+              "backendMediaSeconds": 139.501
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2,
+              "backendMediaSeconds": 144.787
+            }
+          },
+          "backendEventsPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv.events.json",
+          "frontEventsPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv.events.json",
+          "backendCursorPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.cursor.json",
+          "frontCursorPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.cursor.json"
+        },
+        "zh-CN": {
+          "locale": "zh-CN",
+          "takeId": "T-SMART-WGC-21",
+          "mode": "live-ocr",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2
+            }
+          }
+        },
+        "ja-JP": {
+          "locale": "ja-JP",
+          "takeId": "T-SMART-WGC-32-JA",
+          "mode": "recognition-replay",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "backendPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+          "frontPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "sourceTimeline": "Use original source seconds in the source MP4; JA GAME WGC take is not selected after its virtual player stalled at source 219.23 seconds. Replay events were scheduled from the source release clock and actual player offsets are recorded in each marker.",
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18,
+              "backendMediaSeconds": 94.083
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24,
+              "backendMediaSeconds": 109.057
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19,
+              "backendMediaSeconds": 124.085
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2,
+              "backendMediaSeconds": 143.777
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2,
+              "backendMediaSeconds": 149.051
+            }
+          },
+          "backendEventsPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv.events.json",
+          "frontEventsPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv.events.json",
+          "backendCursorPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.cursor.json",
+          "frontCursorPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.cursor.json",
+          "clockOffsetsSeconds": [
+            -0.085,
+            -0.11,
+            -0.272,
+            -10.693,
+            -15.718
+          ]
+        }
+      },
+      "sharedGameRangeSeconds": [
+        179.91,
+        194.85
+      ],
+      "captureTrackFiles": {
+        "zh-CN": {
+          "backend": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+          "front": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+          "game": "../captures/validation/T-SMART-WGC-21-GAME.mkv"
+        },
+        "en-US": {
+          "backend": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+          "front": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+          "gameReference": "../captures/validation/T-SMART-WGC-29-EN-GAME.mkv"
+        },
+        "ja-JP": {
+          "backend": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+          "front": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+          "gameReference": "../captures/validation/T-SMART-WGC-32-JA-GAME.mkv (do not use after source 219.230s)"
+        },
+        "sharedGameSource": {
+          "path": "../../OBS-2026-02-28 22-30-48.mp4",
+          "sourceTimeline": "use this MP4 sourceSeconds per localeVariants.referenceEventTimes; Chinese UI track is a WGC visual reference only"
+        }
+      }
     },
     {
       "id": "S21",
@@ -2431,11 +3136,15 @@
       "assetIds": [
         "A01",
         "A13",
-        "A14"
+        "A14",
+        "A28",
+        "A29"
       ],
       "takeId": "T-SMART-WGC-21",
       "takeIds": [
-        "T-SMART-WGC-21"
+        "T-SMART-WGC-21",
+        "T-SMART-WGC-29-EN",
+        "T-SMART-WGC-32-JA"
       ],
       "captureInSeconds": 83.536,
       "captureOutSeconds": 98.536,
@@ -2444,12 +3153,163 @@
         180,
         195
       ],
-      "captureStatus": "captured_partial_review",
+      "captureStatus": "captured_verified_localized_with_source_clock_note",
       "captureTrackRangesSeconds": {
         "GAME": [
           83.536,
           98.536
         ]
+      },
+      "localeVariants": {
+        "en-US": {
+          "locale": "en-US",
+          "takeId": "T-SMART-WGC-29-EN",
+          "mode": "recognition-replay",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "backendPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+          "frontPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "sourceTimeline": "Use original source seconds in the source MP4; T29 GAME track is capture evidence/backup. Replay markers were triggered from the live source position and appear about 4.6–4.8 seconds after the reference threshold.",
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18,
+              "backendMediaSeconds": 89.938
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24,
+              "backendMediaSeconds": 104.763
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19,
+              "backendMediaSeconds": 119.81
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2,
+              "backendMediaSeconds": 139.501
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2,
+              "backendMediaSeconds": 144.787
+            }
+          },
+          "backendEventsPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv.events.json",
+          "frontEventsPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv.events.json",
+          "backendCursorPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.cursor.json",
+          "frontCursorPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.cursor.json"
+        },
+        "zh-CN": {
+          "locale": "zh-CN",
+          "takeId": "T-SMART-WGC-21",
+          "mode": "live-ocr",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2
+            }
+          }
+        },
+        "ja-JP": {
+          "locale": "ja-JP",
+          "takeId": "T-SMART-WGC-32-JA",
+          "mode": "recognition-replay",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "backendPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+          "frontPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "sourceTimeline": "Use original source seconds in the source MP4; JA GAME WGC take is not selected after its virtual player stalled at source 219.23 seconds. Replay events were scheduled from the source release clock and actual player offsets are recorded in each marker.",
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18,
+              "backendMediaSeconds": 94.083
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24,
+              "backendMediaSeconds": 109.057
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19,
+              "backendMediaSeconds": 124.085
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2,
+              "backendMediaSeconds": 143.777
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2,
+              "backendMediaSeconds": 149.051
+            }
+          },
+          "backendEventsPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv.events.json",
+          "frontEventsPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv.events.json",
+          "backendCursorPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.cursor.json",
+          "frontCursorPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.cursor.json",
+          "clockOffsetsSeconds": [
+            -0.085,
+            -0.11,
+            -0.272,
+            -10.693,
+            -15.718
+          ]
+        }
+      },
+      "sharedGameRangeSeconds": [
+        179.91,
+        194.85
+      ],
+      "captureTrackFiles": {
+        "zh-CN": {
+          "backend": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+          "front": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+          "game": "../captures/validation/T-SMART-WGC-21-GAME.mkv"
+        },
+        "en-US": {
+          "backend": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+          "front": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+          "gameReference": "../captures/validation/T-SMART-WGC-29-EN-GAME.mkv"
+        },
+        "ja-JP": {
+          "backend": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+          "front": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+          "gameReference": "../captures/validation/T-SMART-WGC-32-JA-GAME.mkv (do not use after source 219.230s)"
+        },
+        "sharedGameSource": {
+          "path": "../../OBS-2026-02-28 22-30-48.mp4",
+          "sourceTimeline": "use this MP4 sourceSeconds per localeVariants.referenceEventTimes; Chinese UI track is a WGC visual reference only"
+        }
       }
     },
     {
@@ -2479,16 +3339,20 @@
       "stateId": "SMART-PRE",
       "assetIds": [
         "A01",
-        "A14"
+        "A14",
+        "A28",
+        "A29"
       ],
       "takeId": "T-SMART-WGC-21",
       "takeIds": [
-        "T-SMART-WGC-21"
+        "T-SMART-WGC-21",
+        "T-SMART-WGC-29-EN",
+        "T-SMART-WGC-32-JA"
       ],
       "captureInSeconds": 80.562,
       "captureOutSeconds": 95.562,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureStatus": "captured_partial_review",
+      "captureStatus": "captured_verified_localized_with_source_clock_note",
       "captureTrackRangesSeconds": {
         "FRONT": [
           80.562,
@@ -2498,7 +3362,158 @@
       "captureCandidateSourceRangeSeconds": [
         180,
         195
-      ]
+      ],
+      "localeVariants": {
+        "en-US": {
+          "locale": "en-US",
+          "takeId": "T-SMART-WGC-29-EN",
+          "mode": "recognition-replay",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "backendPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+          "frontPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "sourceTimeline": "Use original source seconds in the source MP4; T29 GAME track is capture evidence/backup. Replay markers were triggered from the live source position and appear about 4.6–4.8 seconds after the reference threshold.",
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18,
+              "backendMediaSeconds": 89.938
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24,
+              "backendMediaSeconds": 104.763
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19,
+              "backendMediaSeconds": 119.81
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2,
+              "backendMediaSeconds": 139.501
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2,
+              "backendMediaSeconds": 144.787
+            }
+          },
+          "backendEventsPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv.events.json",
+          "frontEventsPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv.events.json",
+          "backendCursorPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.cursor.json",
+          "frontCursorPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.cursor.json"
+        },
+        "zh-CN": {
+          "locale": "zh-CN",
+          "takeId": "T-SMART-WGC-21",
+          "mode": "live-ocr",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2
+            }
+          }
+        },
+        "ja-JP": {
+          "locale": "ja-JP",
+          "takeId": "T-SMART-WGC-32-JA",
+          "mode": "recognition-replay",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "backendPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+          "frontPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "sourceTimeline": "Use original source seconds in the source MP4; JA GAME WGC take is not selected after its virtual player stalled at source 219.23 seconds. Replay events were scheduled from the source release clock and actual player offsets are recorded in each marker.",
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18,
+              "backendMediaSeconds": 94.083
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24,
+              "backendMediaSeconds": 109.057
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19,
+              "backendMediaSeconds": 124.085
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2,
+              "backendMediaSeconds": 143.777
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2,
+              "backendMediaSeconds": 149.051
+            }
+          },
+          "backendEventsPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv.events.json",
+          "frontEventsPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv.events.json",
+          "backendCursorPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.cursor.json",
+          "frontCursorPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.cursor.json",
+          "clockOffsetsSeconds": [
+            -0.085,
+            -0.11,
+            -0.272,
+            -10.693,
+            -15.718
+          ]
+        }
+      },
+      "sharedGameRangeSeconds": [
+        179.91,
+        209.94
+      ],
+      "captureTrackFiles": {
+        "zh-CN": {
+          "backend": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+          "front": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+          "game": "../captures/validation/T-SMART-WGC-21-GAME.mkv"
+        },
+        "en-US": {
+          "backend": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+          "front": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+          "gameReference": "../captures/validation/T-SMART-WGC-29-EN-GAME.mkv"
+        },
+        "ja-JP": {
+          "backend": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+          "front": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+          "gameReference": "../captures/validation/T-SMART-WGC-32-JA-GAME.mkv (do not use after source 219.230s)"
+        },
+        "sharedGameSource": {
+          "path": "../../OBS-2026-02-28 22-30-48.mp4",
+          "sourceTimeline": "use this MP4 sourceSeconds per localeVariants.referenceEventTimes; Chinese UI track is a WGC visual reference only"
+        }
+      }
     },
     {
       "id": "S23",
@@ -2528,11 +3543,15 @@
       "assetIds": [
         "A01",
         "A13",
-        "A14"
+        "A14",
+        "A28",
+        "A29"
       ],
       "takeId": "T-SMART-WGC-21",
       "takeIds": [
-        "T-SMART-WGC-21"
+        "T-SMART-WGC-21",
+        "T-SMART-WGC-29-EN",
+        "T-SMART-WGC-32-JA"
       ],
       "captureInSeconds": 128.536,
       "captureOutSeconds": 136.536,
@@ -2541,12 +3560,163 @@
         225,
         233
       ],
-      "captureStatus": "captured_partial_review",
+      "captureStatus": "captured_verified_localized_with_source_clock_note",
       "captureTrackRangesSeconds": {
         "GAME": [
           128.536,
           136.536
         ]
+      },
+      "localeVariants": {
+        "en-US": {
+          "locale": "en-US",
+          "takeId": "T-SMART-WGC-29-EN",
+          "mode": "recognition-replay",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "backendPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+          "frontPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "sourceTimeline": "Use original source seconds in the source MP4; T29 GAME track is capture evidence/backup. Replay markers were triggered from the live source position and appear about 4.6–4.8 seconds after the reference threshold.",
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18,
+              "backendMediaSeconds": 89.938
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24,
+              "backendMediaSeconds": 104.763
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19,
+              "backendMediaSeconds": 119.81
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2,
+              "backendMediaSeconds": 139.501
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2,
+              "backendMediaSeconds": 144.787
+            }
+          },
+          "backendEventsPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv.events.json",
+          "frontEventsPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv.events.json",
+          "backendCursorPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.cursor.json",
+          "frontCursorPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.cursor.json"
+        },
+        "zh-CN": {
+          "locale": "zh-CN",
+          "takeId": "T-SMART-WGC-21",
+          "mode": "live-ocr",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2
+            }
+          }
+        },
+        "ja-JP": {
+          "locale": "ja-JP",
+          "takeId": "T-SMART-WGC-32-JA",
+          "mode": "recognition-replay",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "backendPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+          "frontPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "sourceTimeline": "Use original source seconds in the source MP4; JA GAME WGC take is not selected after its virtual player stalled at source 219.23 seconds. Replay events were scheduled from the source release clock and actual player offsets are recorded in each marker.",
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18,
+              "backendMediaSeconds": 94.083
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24,
+              "backendMediaSeconds": 109.057
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19,
+              "backendMediaSeconds": 124.085
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2,
+              "backendMediaSeconds": 143.777
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2,
+              "backendMediaSeconds": 149.051
+            }
+          },
+          "backendEventsPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv.events.json",
+          "frontEventsPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv.events.json",
+          "backendCursorPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.cursor.json",
+          "frontCursorPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.cursor.json",
+          "clockOffsetsSeconds": [
+            -0.085,
+            -0.11,
+            -0.272,
+            -10.693,
+            -15.718
+          ]
+        }
+      },
+      "sharedGameRangeSeconds": [
+        209.94,
+        229.92
+      ],
+      "captureTrackFiles": {
+        "zh-CN": {
+          "backend": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+          "front": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+          "game": "../captures/validation/T-SMART-WGC-21-GAME.mkv"
+        },
+        "en-US": {
+          "backend": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+          "front": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+          "gameReference": "../captures/validation/T-SMART-WGC-29-EN-GAME.mkv"
+        },
+        "ja-JP": {
+          "backend": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+          "front": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+          "gameReference": "../captures/validation/T-SMART-WGC-32-JA-GAME.mkv (do not use after source 219.230s)"
+        },
+        "sharedGameSource": {
+          "path": "../../OBS-2026-02-28 22-30-48.mp4",
+          "sourceTimeline": "use this MP4 sourceSeconds per localeVariants.referenceEventTimes; Chinese UI track is a WGC visual reference only"
+        }
       }
     },
     {
@@ -2576,16 +3746,20 @@
       "stateId": "SMART-FULL",
       "assetIds": [
         "A01",
-        "A14"
+        "A14",
+        "A28",
+        "A29"
       ],
       "takeId": "T-SMART-WGC-21",
       "takeIds": [
-        "T-SMART-WGC-21"
+        "T-SMART-WGC-21",
+        "T-SMART-WGC-29-EN",
+        "T-SMART-WGC-32-JA"
       ],
       "captureInSeconds": 129.182,
       "captureOutSeconds": 132.682,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureStatus": "captured_partial_review",
+      "captureStatus": "captured_verified_localized_with_source_clock_note",
       "captureTrackRangesSeconds": {
         "FRONT": [
           129.182,
@@ -2595,7 +3769,158 @@
       "captureCandidateSourceRangeSeconds": [
         228.62,
         232.12
-      ]
+      ],
+      "localeVariants": {
+        "en-US": {
+          "locale": "en-US",
+          "takeId": "T-SMART-WGC-29-EN",
+          "mode": "recognition-replay",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "backendPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+          "frontPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "sourceTimeline": "Use original source seconds in the source MP4; T29 GAME track is capture evidence/backup. Replay markers were triggered from the live source position and appear about 4.6–4.8 seconds after the reference threshold.",
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18,
+              "backendMediaSeconds": 89.938
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24,
+              "backendMediaSeconds": 104.763
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19,
+              "backendMediaSeconds": 119.81
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2,
+              "backendMediaSeconds": 139.501
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2,
+              "backendMediaSeconds": 144.787
+            }
+          },
+          "backendEventsPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv.events.json",
+          "frontEventsPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv.events.json",
+          "backendCursorPath": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.cursor.json",
+          "frontCursorPath": "../captures/validation/T-SMART-WGC-29-EN-FRONT.cursor.json"
+        },
+        "zh-CN": {
+          "locale": "zh-CN",
+          "takeId": "T-SMART-WGC-21",
+          "mode": "live-ocr",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2
+            }
+          }
+        },
+        "ja-JP": {
+          "locale": "ja-JP",
+          "takeId": "T-SMART-WGC-32-JA",
+          "mode": "recognition-replay",
+          "referenceTakeId": "T-SMART-WGC-21",
+          "backendPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+          "frontPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+          "gameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+          "gameSourceKind": "shared-original-Chinese-video",
+          "sourceStartSeconds": 170,
+          "sourceTimeline": "Use original source seconds in the source MP4; JA GAME WGC take is not selected after its virtual player stalled at source 219.23 seconds. Replay events were scheduled from the source release clock and actual player offsets are recorded in each marker.",
+          "referenceEventTimes": {
+            "source-179.91-bp-state": {
+              "sourceSeconds": 179.91,
+              "referenceCaptureSeconds": 82.18,
+              "backendMediaSeconds": 94.083
+            },
+            "source-194.85-survivor-talent": {
+              "sourceSeconds": 194.85,
+              "referenceCaptureSeconds": 97.24,
+              "backendMediaSeconds": 109.057
+            },
+            "source-209.94-hunter-pick": {
+              "sourceSeconds": 209.94,
+              "referenceCaptureSeconds": 112.19,
+              "backendMediaSeconds": 124.085
+            },
+            "source-229.92-hunter-character": {
+              "sourceSeconds": 229.92,
+              "referenceCaptureSeconds": 132.2,
+              "backendMediaSeconds": 143.777
+            },
+            "source-234.94-hunter-talent": {
+              "sourceSeconds": 234.94,
+              "referenceCaptureSeconds": 137.2,
+              "backendMediaSeconds": 149.051
+            }
+          },
+          "backendEventsPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv.events.json",
+          "frontEventsPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv.events.json",
+          "backendCursorPath": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.cursor.json",
+          "frontCursorPath": "../captures/validation/T-SMART-WGC-32-JA-FRONT.cursor.json",
+          "clockOffsetsSeconds": [
+            -0.085,
+            -0.11,
+            -0.272,
+            -10.693,
+            -15.718
+          ]
+        }
+      },
+      "sharedGameRangeSeconds": [
+        229.92,
+        234.94
+      ],
+      "captureTrackFiles": {
+        "zh-CN": {
+          "backend": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+          "front": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+          "game": "../captures/validation/T-SMART-WGC-21-GAME.mkv"
+        },
+        "en-US": {
+          "backend": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+          "front": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+          "gameReference": "../captures/validation/T-SMART-WGC-29-EN-GAME.mkv"
+        },
+        "ja-JP": {
+          "backend": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+          "front": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+          "gameReference": "../captures/validation/T-SMART-WGC-32-JA-GAME.mkv (do not use after source 219.230s)"
+        },
+        "sharedGameSource": {
+          "path": "../../OBS-2026-02-28 22-30-48.mp4",
+          "sourceTimeline": "use this MP4 sourceSeconds per localeVariants.referenceEventTimes; Chinese UI track is a WGC visual reference only"
+        }
+      }
     },
     {
       "id": "S25",
@@ -2627,13 +3952,26 @@
         "A15",
         "A25"
       ],
-      "takeId": "T-DESIGN",
+      "takeId": "T-DESIGN-BUILTIN-03",
       "takeIds": [
-        "T-DESIGN"
+        "T-DESIGN-BUILTIN-03"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          1.566,
+          22.634
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+          "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S26",
@@ -2664,13 +4002,26 @@
         "A01",
         "A15"
       ],
-      "takeId": "T-DESIGN",
+      "takeId": "T-DESIGN-BUILTIN-03",
       "takeIds": [
-        "T-DESIGN"
+        "T-DESIGN-BUILTIN-03"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          4.1,
+          6.588
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+          "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S27",
@@ -2701,13 +4052,26 @@
         "A01",
         "A15"
       ],
-      "takeId": "T-DESIGN",
+      "takeId": "T-DESIGN-BUILTIN-03",
       "takeIds": [
-        "T-DESIGN"
+        "T-DESIGN-BUILTIN-03"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          6.588,
+          14.0
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+          "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S28",
@@ -2738,13 +4102,26 @@
         "A01",
         "A15"
       ],
-      "takeId": "T-DESIGN",
+      "takeId": "T-DESIGN-BUILTIN-03",
       "takeIds": [
-        "T-DESIGN"
+        "T-DESIGN-BUILTIN-03"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          18.5,
+          22.634
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+          "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S29",
@@ -2782,7 +4159,19 @@
       "captureInSeconds": 0.88,
       "captureOutSeconds": 3.012,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureStatus": "captured_verified"
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          1.573,
+          6.4
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-ANIMATION-AUTO-19.mkv",
+          "events": "../captures/validation/T-ANIMATION-AUTO-19.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S30",
@@ -2820,7 +4209,19 @@
       "captureInSeconds": 3.012,
       "captureOutSeconds": 9.878,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureStatus": "captured_verified"
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          3.012,
+          5.708
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-ANIMATION-AUTO-19.mkv",
+          "events": "../captures/validation/T-ANIMATION-AUTO-19.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S31",
@@ -2858,7 +4259,19 @@
       "captureInSeconds": 9.878,
       "captureOutSeconds": 11.795,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureStatus": "captured_verified"
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          7.193,
+          9.878
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-ANIMATION-AUTO-19.mkv",
+          "events": "../captures/validation/T-ANIMATION-AUTO-19.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S32",
@@ -2896,7 +4309,19 @@
       "captureInSeconds": 11.795,
       "captureOutSeconds": 17.069,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureStatus": "captured_verified"
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          11.795,
+          17.069
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-ANIMATION-AUTO-19.mkv",
+          "events": "../captures/validation/T-ANIMATION-AUTO-19.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S33",
@@ -2928,13 +4353,26 @@
         "A12",
         "A17"
       ],
-      "takeId": "T-MAIN-FRONT",
+      "takeId": "T-BP-WGC-07",
       "takeIds": [
-        "T-MAIN-FRONT"
+        "T-BP-WGC-07"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "FRONT": [
+          34.859,
+          56.586
+        ]
+      },
+      "captureTrackFiles": {
+        "FRONT": {
+          "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+          "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S34",
@@ -2965,13 +4403,26 @@
         "A01",
         "A18"
       ],
-      "takeId": "T-PACKAGE",
+      "takeId": "T-PACKAGE-BUILTIN-09",
       "takeIds": [
-        "T-PACKAGE"
+        "T-PACKAGE-BUILTIN-09"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          9.873,
+          16.166
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv",
+          "events": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S35",
@@ -3002,13 +4453,26 @@
         "A01",
         "A18"
       ],
-      "takeId": "T-PACKAGE",
+      "takeId": "T-PACKAGE-BUILTIN-09",
       "takeIds": [
-        "T-PACKAGE"
+        "T-PACKAGE-BUILTIN-09"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          16.166,
+          18.593
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv",
+          "events": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S36",
@@ -3039,13 +4503,26 @@
         "A01",
         "A18"
       ],
-      "takeId": "T-PACKAGE",
+      "takeId": "T-PACKAGE-BUILTIN-09",
       "takeIds": [
-        "T-PACKAGE"
+        "T-PACKAGE-BUILTIN-09"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          3.728,
+          9.873
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv",
+          "events": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S37",
@@ -3077,13 +4554,26 @@
         "A18",
         "A12"
       ],
-      "takeId": "T-PACKAGE",
+      "takeId": "T-PACKAGE-BUILTIN-09",
       "takeIds": [
-        "T-PACKAGE"
+        "T-PACKAGE-BUILTIN-09"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          18.593,
+          21.5
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv",
+          "events": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S38",
@@ -3114,14 +4604,27 @@
         "A01",
         "A19"
       ],
-      "takeId": "T-SCORE",
+      "takeId": "T-SCORE-03",
       "takeIds": [
         "T-SCORE-03"
       ],
       "captureInSeconds": 3.0,
       "captureOutSeconds": 8.5,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureTrack": "BASE"
+      "captureTrack": "BASE",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BASE": [
+          3.131,
+          9.048
+        ]
+      },
+      "captureTrackFiles": {
+        "BASE": {
+          "path": "../captures/validation/T-SCORE-03-BASE.mkv",
+          "events": "../captures/validation/T-SCORE-03-BASE.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S39",
@@ -3152,14 +4655,27 @@
         "A01",
         "A19"
       ],
-      "takeId": "T-SCORE",
+      "takeId": "T-SCORE-03",
       "takeIds": [
         "T-SCORE-03"
       ],
       "captureInSeconds": 5.5,
       "captureOutSeconds": 16.0,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureTrack": "FRONT"
+      "captureTrack": "FRONT",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "FRONT": [
+          7.086,
+          16.017
+        ]
+      },
+      "captureTrackFiles": {
+        "FRONT": {
+          "path": "../captures/validation/T-SCORE-03-FRONT.mkv",
+          "events": "../captures/validation/T-SCORE-03-FRONT.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S40",
@@ -3205,7 +4721,21 @@
         "BACKEND": [
           4.036,
           37.47
+        ],
+        "SOURCE": [
+          0,
+          117.184
         ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-POST-WGC-03-BACKEND.mkv",
+          "events": "../captures/validation/T-POST-WGC-03-BACKEND.mkv.events.json"
+        },
+        "SOURCE": {
+          "path": "../captures/validation/T-POST-WGC-03-SOURCE.mkv",
+          "events": "../captures/validation/T-POST-WGC-03-SOURCE.mkv.events.json"
+        }
       }
     },
     {
@@ -3251,6 +4781,12 @@
           0.857,
           10.861
         ]
+      },
+      "captureTrackFiles": {
+        "FRONT": {
+          "path": "../captures/validation/T-POST-WGC-03-FRONT.mkv",
+          "events": "../captures/validation/T-POST-WGC-03-FRONT.mkv.events.json"
+        }
       }
     },
     {
@@ -3273,7 +4809,7 @@
       "composition": "已安装列表露Game Stopwatch和TeamJsonMaker；裁切避开Web Renderer",
       "softwareAction": "隔离配置预装并重启；真实列表标明内置，不把ExamplePlugin叫社区作品",
       "cursor": "显示，选Game Stopwatch",
-      "cameraAndContinuity": "选中条接其真实页面",
+      "cameraAndContinuity": "installed list quick insert; crop below the PromoCapture-only bridge card",
       "onScreenText": "",
       "stateInId": "PLUGINS",
       "stateOutId": "PLUGINS",
@@ -3282,13 +4818,26 @@
         "A01",
         "A22"
       ],
-      "takeId": "T-PLUGIN",
+      "takeId": "T-PLUGIN-WGC-02-ENABLE",
       "takeIds": [
-        "T-PLUGIN"
+        "T-PLUGIN-WGC-02-ENABLE"
       ],
-      "captureInSeconds": null,
-      "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "captureInSeconds": 7.0,
+      "captureOutSeconds": 18.0,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified_with_crop_note",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          7.0,
+          18.0
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-PLUGIN-WGC-02-ENABLE.mkv",
+          "events": "../captures/validation/T-PLUGIN-WGC-02-ENABLE.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S43",
@@ -3319,13 +4868,34 @@
         "A01",
         "A22"
       ],
-      "takeId": "T-PLUGIN",
+      "takeId": "T-PLUGIN-WGC-03",
       "takeIds": [
-        "T-PLUGIN"
+        "T-PLUGIN-WGC-03"
       ],
-      "captureInSeconds": null,
-      "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "captureInSeconds": 6.0,
+      "captureOutSeconds": 22.0,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          6.0,
+          22.0
+        ],
+        "FRONT": [
+          4.0,
+          25.0
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-PLUGIN-WGC-03-BACKEND.mkv",
+          "events": "../captures/validation/T-PLUGIN-WGC-03-BACKEND.mkv.events.json"
+        },
+        "FRONT": {
+          "path": "../captures/validation/T-PLUGIN-WGC-03-FRONT.mkv",
+          "events": "../captures/validation/T-PLUGIN-WGC-03-FRONT.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S44",
@@ -3347,7 +4917,7 @@
       "composition": "真实市场3DViewerIDV条目及作者paperwings、版本0.10.1、apiVersion 3.0.0.0与详情",
       "softwareAction": "访问现有插件市场，选3DViewerIDV（paperwings）打开详情；目录于2026-12-09已读取，采集时再核对版本；本阶段不安装、不生成3D输出",
       "cursor": "显示，列表点击详情",
-      "cameraAndContinuity": "与内置列表对应但保留来源差别；不虚构插件名或用内置替代社区",
+      "cameraAndContinuity": "real plugin-market list/3DViewerIDV entry; crop to the named entry and its author/version",
       "onScreenText": "",
       "stateInId": "PLUGINS",
       "stateOutId": "PLUGINS",
@@ -3356,13 +4926,26 @@
         "A01",
         "A23"
       ],
-      "takeId": "T-COMMUNITY",
+      "takeId": "T-PLUGIN-WGC-01-MARKET",
       "takeIds": [
-        "T-COMMUNITY"
+        "T-PLUGIN-WGC-01-MARKET"
       ],
-      "captureInSeconds": null,
-      "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "captureInSeconds": 6.0,
+      "captureOutSeconds": 22.0,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          6.0,
+          22.0
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-PLUGIN-WGC-01-MARKET.mkv",
+          "events": "../captures/validation/T-PLUGIN-WGC-01-MARKET.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S45",
@@ -3391,15 +4974,29 @@
       "stateId": "CLASSIC",
       "assetIds": [
         "A01",
-        "A24"
+        "A24",
+        "A19"
       ],
-      "takeId": "T-CLASSIC",
+      "takeId": "T-CLASSIC-WGC-01-EN-TOGGLE",
       "takeIds": [
-        "T-CLASSIC"
+        "T-CLASSIC-WGC-01-EN-TOGGLE"
       ],
-      "captureInSeconds": null,
-      "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "captureInSeconds": 2.0,
+      "captureOutSeconds": 14.0,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BACKEND": [
+          0,
+          15.067
+        ]
+      },
+      "captureTrackFiles": {
+        "BACKEND": {
+          "path": "../captures/validation/T-CLASSIC-WGC-01-EN-TOGGLE.mkv",
+          "events": "../captures/validation/T-CLASSIC-WGC-01-EN-TOGGLE.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S46",
@@ -3430,13 +5027,55 @@
         "A01",
         "A24"
       ],
-      "takeId": "T-CLASSIC",
+      "takeId": "T-CLASSIC-WGC-03-ZH-SHELL",
       "takeIds": [
-        "T-CLASSIC"
+        "T-CLASSIC-WGC-02-EN-SHELL",
+        "T-CLASSIC-WGC-03-ZH-SHELL",
+        "T-CLASSIC-WGC-04-JA-SHELL"
       ],
-      "captureInSeconds": null,
-      "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "captureInSeconds": 0.0,
+      "captureOutSeconds": 17.0,
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "en-US": [
+          0,
+          17.067
+        ],
+        "zh-CN": [
+          0,
+          16.967
+        ],
+        "ja-JP": [
+          0,
+          17.0
+        ]
+      },
+      "localeVariants": {
+        "en-US": {
+          "takeId": "T-CLASSIC-WGC-02-EN-SHELL",
+          "path": "../captures/validation/T-CLASSIC-WGC-02-EN-SHELL.mkv"
+        },
+        "zh-CN": {
+          "takeId": "T-CLASSIC-WGC-03-ZH-SHELL",
+          "path": "../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.mkv"
+        },
+        "ja-JP": {
+          "takeId": "T-CLASSIC-WGC-04-JA-SHELL",
+          "path": "../captures/validation/T-CLASSIC-WGC-04-JA-SHELL.mkv"
+        }
+      },
+      "captureTrackFiles": {
+        "en-US": {
+          "path": "../captures/validation/T-CLASSIC-WGC-02-EN-SHELL.mkv"
+        },
+        "zh-CN": {
+          "path": "../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.mkv"
+        },
+        "ja-JP": {
+          "path": "../captures/validation/T-CLASSIC-WGC-04-JA-SHELL.mkv"
+        }
+      }
     },
     {
       "id": "S47",
@@ -3465,15 +5104,29 @@
       "stateId": "MAIN-FULL",
       "assetIds": [
         "A01",
-        "A12"
+        "A12",
+        "A17"
       ],
-      "takeId": "T-MAIN-FRONT",
+      "takeId": "T-BP-WGC-07",
       "takeIds": [
-        "T-MAIN-FRONT"
+        "T-BP-WGC-07"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "FRONT": [
+          34.859,
+          54.102
+        ]
+      },
+      "captureTrackFiles": {
+        "FRONT": {
+          "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+          "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S48",
@@ -3511,7 +5164,20 @@
       "captureInSeconds": 11.55,
       "captureOutSeconds": 12.5,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureTrack": "FRONT"
+      "captureTrack": "FRONT",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "FRONT": [
+          5.831,
+          12.579
+        ]
+      },
+      "captureTrackFiles": {
+        "FRONT": {
+          "path": "../captures/validation/T-MAP-WGC-05-FRONT.mkv",
+          "events": "../captures/validation/T-MAP-WGC-05-FRONT.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S49",
@@ -3542,14 +5208,27 @@
         "A01",
         "A11"
       ],
-      "takeId": "T-TALENT",
+      "takeId": "T-TALENT-05",
       "takeIds": [
         "T-TALENT-05"
       ],
       "captureInSeconds": 7.3,
       "captureOutSeconds": 11.5,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureTrack": "BASE"
+      "captureTrack": "BASE",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "BASE": [
+          6.046,
+          6.699
+        ]
+      },
+      "captureTrackFiles": {
+        "BASE": {
+          "path": "../captures/validation/T-TALENT-05-BASE.mkv",
+          "events": "../captures/validation/T-TALENT-05-BASE.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S50",
@@ -3580,14 +5259,27 @@
         "A01",
         "A19"
       ],
-      "takeId": "T-SCORE",
+      "takeId": "T-SCORE-03",
       "takeIds": [
         "T-SCORE-03"
       ],
       "captureInSeconds": 9.0,
       "captureOutSeconds": 16.0,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
-      "captureTrack": "FRONT"
+      "captureTrack": "FRONT",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "FRONT": [
+          9.048,
+          16.017
+        ]
+      },
+      "captureTrackFiles": {
+        "FRONT": {
+          "path": "../captures/validation/T-SCORE-03-FRONT.mkv",
+          "events": "../captures/validation/T-SCORE-03-FRONT.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S51",
@@ -3617,15 +5309,29 @@
       "assetIds": [
         "A01",
         "A12",
-        "A18"
+        "A18",
+        "A17"
       ],
-      "takeId": "T-MAIN-FRONT",
+      "takeId": "T-MATCH-FULL-02",
       "takeIds": [
-        "T-MAIN-FRONT"
+        "T-MATCH-FULL-02"
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "captured_verified",
+      "captureTrackRangesSeconds": {
+        "FRONT": [
+          1.565,
+          13.716
+        ]
+      },
+      "captureTrackFiles": {
+        "FRONT": {
+          "path": "../captures/validation/T-MATCH-FULL-02-FRONT.mkv",
+          "events": "../captures/validation/T-MATCH-FULL-02-FRONT.mkv.events.json"
+        }
+      }
     },
     {
       "id": "S52",
@@ -3663,7 +5369,12 @@
       ],
       "captureInSeconds": null,
       "captureOutSeconds": null,
-      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺"
+      "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
+      "captureStatus": "planned_remotion_element",
+      "sourceAssetIds": [
+        "A02",
+        "A25"
+      ]
     }
   ]
 }

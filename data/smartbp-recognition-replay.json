@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "smartbp-replay-t21",
+  "sourceLocale": "zh-CN",
+  "referenceTakeId": "T-SMART-WGC-21",
+  "referenceBackendEvents": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv.events.json",
+  "sourceVideo": "../OBS-2026-02-28 22-30-48.mp4",
+  "sourceVideoStartSeconds": 170,
+  "sourceVideoEndSeconds": 388.949349,
+  "basis": "Actual Chinese live-OCR take business snapshots. Replay only the observed game-state and guidance transitions; no OCR text or confidence is synthesized.",
+  "events": [
+    {
+      "id": "source-179.91-bp-state",
+      "sourceSeconds": 179.91,
+      "referenceCaptureSeconds": 82.18,
+      "kind": "apply-bp-state",
+      "survivorBans": ["小说家.png", "昆虫学者.png", "入殓师.png", "祭司.png"],
+      "hunterBans": ["梦之女巫.png"],
+      "survivorPicks": ["心理学家.png", "守墓人.png", "机械师.png", "记者.png"],
+      "guidanceStep": 7,
+      "referenceState": "Game2SecondHalf / DistributeChara; four survivor picks, four survivor bans and one hunter ban are present in the source snapshot."
+    },
+    {
+      "id": "source-194.85-survivor-talent",
+      "sourceSeconds": 194.85,
+      "referenceCaptureSeconds": 97.24,
+      "kind": "guidance-step",
+      "guidanceStep": 8,
+      "referenceState": "Game2SecondHalf / PickSurTalent."
+    },
+    {
+      "id": "source-209.94-hunter-pick",
+      "sourceSeconds": 209.94,
+      "referenceCaptureSeconds": 112.19,
+      "kind": "guidance-step",
+      "guidanceStep": 9,
+      "referenceState": "Game2SecondHalf / PickHun."
+    },
+    {
+      "id": "source-229.92-hunter-character",
+      "sourceSeconds": 229.92,
+      "referenceCaptureSeconds": 132.20,
+      "kind": "hunter-pick",
+      "hunterPick": "厂长.png",
+      "referenceState": "Game2SecondHalf / PickHun; hunter snapshot first contains Factory."
+    },
+    {
+      "id": "source-234.94-hunter-talent",
+      "sourceSeconds": 234.94,
+      "referenceCaptureSeconds": 137.20,
+      "kind": "guidance-step",
+      "guidanceStep": 10,
+      "referenceState": "Game2SecondHalf / PickHunTalent."
+    }
+  ]
+}

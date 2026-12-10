@@ -1,6 +1,6 @@
 # PromoCapture
 
-Phase 2.1 开发中。实际采集规格按用户更新为 **1920×1080、60 FPS**。
+Phase 2.2实际采集与索引已完成，有限素材问题见 `Progress.md`。成片规格为 **1920×1080、60 FPS**；窗口素材保持原生尺寸和比例。
 
 工具、开发插件及配置只属于宣传片工程。软件源码仍来自相邻仓库；采集构建在 `.capture/runtime`，数据在 `.capture/environments/<context>`，录屏和截图将放在 `captures/`，均被 Git 忽略。
 
@@ -154,3 +154,12 @@ WGC可以像OBS窗口捕获一样针对单个已创建的HWND录制；PromoCaptu
 `T-SMART-WGC-17`从真实录像源0秒播放至388秒，三路独立WGC素材全部解码：GAME 1920×1080 H.264、466.417秒/23662帧/50.731FPS；BACKEND原生1010×800 FFV1/BGRA、466.400秒/25520帧/54.717FPS；builtin FRONT原生1440×810 FFV1/BGRA、463.617秒/24335帧/52.489FPS，抽样Alpha为0–255。每轨有WGC首帧时钟、`.events.json`、`.cursor.json`；后台事件侧车另有78个识别状态快照。三轨抽帧检查未见光标或Computer Use覆盖层。实际自动识别结束于Game2SecondHalf / PickHunTalent，存在求生者角色重复/错配；这条完整区间take属于诊断素材，不是无误识别母带，也不改动52镜时间轴。详情见`tools/PromoCapture/Progress.md`和`planning/AssetList.md`。
 
 角色分配诊断take `T-SMART-WGC-18`播放源录像0–约228秒，后台事件侧车每5秒保存限长SmartBP识别日志。日志显示约源110秒的低置信OCR杂字使角色槽位推断偏移；约源180秒识别回正确四名角色后，引导已进入角色分配锁定阶段，只执行一次交换，最终第三槽仍错误。三轨均为WGC HWND；本take尚未全片解码，只用于定位问题。未修改neo-bpsys主程序，详情见`Progress.md`和`planning/AssetList.json`。
+
+
+## SmartBP英日本地化录制
+
+EN/JA使用软件正式 `en_US` / `ja_JP` 本地化资源、同一中文OBS游戏录像及T-SMART-WGC-21中文版真实OCR识别事件。实际检查发现角色解析按活动语言的角色显示名匹配，所以中文OCR文字不能在EN/JA名称表中解析。未改正常发行版，也未伪造OCR文字、置信度或日志；隔离PromoBridge在真实SmartBP识别服务与业务应用之间，用稳定角色图片资源名重放参考业务事件，再由真实前台绑定和动画更新。
+
+`data/smartbp-recognition-replay.json`是事件数据。EN/JA场景记录 `recognition-replay`，不能宣传成对应语言游戏画面经过OCR验证。英文最终take为 `T-SMART-WGC-29-EN`，日文最终take为 `T-SMART-WGC-32-JA`。两份录制都以后台、builtin透明前台及输入游戏为独立WGC HWND轨，保留各轨 `.events.json` / `.cursor.json`。英/日游戏画面共用 `../../OBS-2026-02-28 22-30-48.mp4` 原片源时码，不重新采集游戏录像；日文GAME轨在源219.230秒后冻结，不能用于后段。事件时码、实际播放器偏差、媒体规格及镜头关联见 `planning/ShotList.json` 的S18–S24和 `planning/AssetList.json` A28/A29。
+
+使用前需按目标语言设置隔离环境 `Config.json` 的 `Language`，并保证当前Bridge已由隔离构建复制。不要在正式软件配置中开启演示回放。代表性有效take在素材索引中标注；不要覆盖它们。诊断take仅供故障分析。

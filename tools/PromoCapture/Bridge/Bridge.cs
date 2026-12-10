@@ -8,6 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using neo_bpsys_wpf.Core.Abstractions;
 using neo_bpsys_wpf.Core.Abstractions.Services;
+using neo_bpsys_wpf.Core.Enums;
 using neo_bpsys_wpf.Services.SmartBpModule;
 
 namespace PromoCapture.Bridge;
@@ -106,6 +107,58 @@ internal sealed class BridgeWorker(ISharedDataService shared,IGameGuidanceServic
                 if(shared.CurrentGame.HunPlayer.Member is { } hunterMember)hunterMember.GameId=sourceHunter.GameId;
                 shared.IsBo3Mode=false;
                 return new{prepared="SMART-PRE",format="BO5",progress=shared.CurrentGame.GameProgress.ToString(),home=shared.HomeTeam.Name,away=shared.AwayTeam.Name,sourcePlayerIds=sourceSurvivorIds.Append(sourceHunter.GameId).ToArray()};
+            case "smartbp-replay-apply-bp-state":
+            {
+                if(!guidance.IsGuidanceStarted)
+                {
+                    await guidance.StartGuidance(false);
+                    if(!guidance.IsGuidanceStarted)throw new InvalidOperationException("Could not start the native game guidance service for replay");
+                    shared.HomeTeam.GlobalBannedSurList[0]=CharacterByImage(shared.SurCharaDict,"咒术师.png");
+                    shared.HomeTeam.GlobalBannedSurList[1]=CharacterByImage(shared.SurCharaDict,"教授.png");
+                    shared.HomeTeam.GlobalBannedSurList[2]=CharacterByImage(shared.SurCharaDict,"逃脱大师.png");
+                    shared.HomeTeam.GlobalBannedSurList[3]=CharacterByImage(shared.SurCharaDict,"魔术师.png");
+                    shared.AwayTeam.GlobalBannedHunList[0]=CharacterByImage(shared.HunCharaDict,"喧嚣.png");
+                }
+                using var replay=JsonDocument.Parse(arg??throw new ArgumentNullException(nameof(arg)));
+                var payload=replay.RootElement;
+                var survivorBans=payload.GetProperty("survivorBans").EnumerateArray().Select(item=>item.GetString()!).ToArray();
+                var hunterBans=payload.GetProperty("hunterBans").EnumerateArray().Select(item=>item.GetString()!).ToArray();
+                var survivorPicks=payload.GetProperty("survivorPicks").EnumerateArray().Select(item=>item.GetString()!).ToArray();
+                if(survivorBans.Length!=4||hunterBans.Length!=1||survivorPicks.Length!=4)throw new InvalidDataException("Reference BP snapshot must contain 4/1 bans and four survivor picks");
+                for(var index=0;index<survivorBans.Length;index++)await selection.BanCharacterAsync(Camp.Sur,index,CharacterByImage(shared.SurCharaDict,survivorBans[index]),true);
+                await selection.BanCharacterAsync(Camp.Hun,0,CharacterByImage(shared.HunCharaDict,hunterBans[0]),true);
+                for(var index=0;index<survivorPicks.Length;index++)await selection.SelectSurvivorAsync(index,CharacterByImage(shared.SurCharaDict,survivorPicks[index]),true,false);
+                var targetStep=payload.GetProperty("guidanceStep").GetInt32();
+                await guidance.MoveToStepAsync(targetStep,false);
+                var snapshot=guidance.GetRuntimeSnapshot();
+                if(snapshot.CurrentStepIndex!=targetStep)throw new InvalidOperationException($"Native guidance replay landed on step {snapshot.CurrentStepIndex}, expected {targetStep}");
+                return new{eventId=payload.GetProperty("id").GetString(),referenceTakeId="T-SMART-WGC-21",appliedBy="ICharacterSelectionService + IGameGuidanceService",state=new{step=snapshot.CurrentStepIndex,action=snapshot.CurrentAction?.ToString(),survivorBans=shared.CurrentGame.CurrentSurBannedList.Select(character=>character?.ImageFileName).ToArray(),hunterBans=shared.CurrentGame.CurrentHunBannedList.Select(character=>character?.ImageFileName).ToArray(),survivorPicks=shared.CurrentGame.SurPlayerList.Select(player=>player.Character?.ImageFileName).ToArray()}};
+            }
+            case "smartbp-replay-move-guidance":
+            {
+                var targetStep=int.Parse(arg??throw new ArgumentNullException(nameof(arg)),System.Globalization.CultureInfo.InvariantCulture);
+                if(!guidance.IsGuidanceStarted)
+                {
+                    await guidance.StartGuidance(false);
+                    if(!guidance.IsGuidanceStarted)throw new InvalidOperationException("Native guidance could not resume during replay");
+                    shared.HomeTeam.GlobalBannedSurList[0]=CharacterByImage(shared.SurCharaDict,"咒术师.png");
+                    shared.HomeTeam.GlobalBannedSurList[1]=CharacterByImage(shared.SurCharaDict,"教授.png");
+                    shared.HomeTeam.GlobalBannedSurList[2]=CharacterByImage(shared.SurCharaDict,"逃脱大师.png");
+                    shared.HomeTeam.GlobalBannedSurList[3]=CharacterByImage(shared.SurCharaDict,"魔术师.png");
+                    shared.AwayTeam.GlobalBannedHunList[0]=CharacterByImage(shared.HunCharaDict,"喧嚣.png");
+                }
+                await guidance.MoveToStepAsync(targetStep,false);
+                var snapshot=guidance.GetRuntimeSnapshot();
+                if(snapshot.CurrentStepIndex!=targetStep)throw new InvalidOperationException($"Native guidance replay landed on step {snapshot.CurrentStepIndex}, expected {targetStep}");
+                return new{step=snapshot.CurrentStepIndex,action=snapshot.CurrentAction?.ToString()};
+            }
+            case "smartbp-replay-pick-hunter":
+            {
+                var payload=JsonDocument.Parse(arg??throw new ArgumentNullException(nameof(arg))).RootElement;
+                var asset=payload.GetProperty("hunterPick").GetString()!;
+                await selection.SelectHunterAsync(CharacterByImage(shared.HunCharaDict,asset),true,false);
+                return new{eventId=payload.GetProperty("id").GetString(),hunter=shared.CurrentGame.HunPlayer.Character?.ImageFileName};
+            }
             case "ui":
                 return Application.Current.Windows.Cast<Window>().Select(w=>new {title=w.Title,controls=Descendants(w).OfType<ComboBox>().Select(c=>new {c.Name,c.Text,selectedItem=Describe(c.SelectedItem),selectedValue=Describe(c.SelectedValue),dataContext=c.DataContext?.GetType().FullName,vmSelected=Describe(c.DataContext?.GetType().GetProperty("SelectedChara")?.GetValue(c.DataContext))}).ToArray()}).ToArray();
             case "windows":return Application.Current.Windows.Cast<Window>().Select(w=>new {w.Title,w.IsVisible,w.Visibility,w.Opacity,w.IsEnabled,w.WindowState,w.Left,w.Top,w.ActualWidth,w.ActualHeight}).ToArray();
@@ -154,5 +207,11 @@ internal sealed class BridgeWorker(ISharedDataService shared,IGameGuidanceServic
             var child=VisualTreeHelper.GetChild(root,i);yield return child;
             foreach(var descendant in Descendants(child))yield return descendant;
         }
+    }
+
+    private static neo_bpsys_wpf.Core.Models.Character CharacterByImage(IReadOnlyDictionary<string,neo_bpsys_wpf.Core.Models.Character> dictionary,string imageFileName)
+    {
+        var matches=dictionary.Values.Where(character=>StringComparer.OrdinalIgnoreCase.Equals(character.ImageFileName,imageFileName)).ToArray();
+        return matches.Length==1?matches[0]:throw new KeyNotFoundException($"Expected one character for stable image asset id '{imageFileName}', found {matches.Length}");
     }
 }

@@ -471,7 +471,7 @@ internal static class Program
 
     private static AutomationElement Window(UIA3Automation automation,int pid)
     {
-        var handle=new IntPtr(NativeInput.Windows(pid).Single(x=>x.Title is "后台管理" or "Backend" or "Classic Backend Shell").Handle);
+        var handle=new IntPtr(NativeInput.Windows(pid).Single(x=>UiSession.IsBackendTitle(x.Title)).Handle);
         return automation.FromHandle(handle);
     }
 

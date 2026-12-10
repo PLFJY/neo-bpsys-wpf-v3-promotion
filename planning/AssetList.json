@@ -1,8 +1,8 @@
 {
   "project": {
     "name": "neo-bpsys 宣传片 / Phase 1",
-    "date": "2026-12-09",
-    "status": "phase2.1_capture_validation_in_progress",
+    "date": "2026-12-10",
+    "status": "phase2.2_capture_complete_with_noted_limitations",
     "width": 1920,
     "height": 1080,
     "fps": 60,
@@ -18,12 +18,12 @@
       "rate": 1,
       "fadeOutSeconds": 0.8
     },
-    "scope": "仅策划；未初始化Remotion、未采集正式素材、未修改产品代码",
+    "scope": "Phase 2.2 source capture and indexing. Localized SmartBP uses official UI with recognition-event replay in isolated capture build; not locale-specific OCR validation.",
     "sourceCommits": {
       "software": "c96c04fd433a7abb2b880b353ae85dfaef732f93",
       "docs": "fce4ccac47061750d3a88efe083d851a2461acad"
     },
-    "revision": "Review 3",
+    "revision": "Review 4 · SmartBP EN/JA supplement",
     "shotCount": 52,
     "reviewChanges": "加入对局引导启动、人工下一步、计时/高亮与前台呼吸响应；保持MAIN阵容比分、SMART/POST语境及原曲连续区间。；主画幅按用户确认调整为1920×1080。"
   },
@@ -444,6 +444,10 @@
       "area": "WGC/OBS",
       "approach": "WindowCaptureService提供WGC/BitBlt帧与预览，不是1080p60编码器或alpha导出器；OBS独立窗口捕获/多路同步须实测；WebSocket仅启动停止和状态。",
       "status": "性能/透明链路待采集验证"
+    },
+    {
+      "scope": "SmartBP localized capture",
+      "finding": "方案B：英文/日文真实OCR可读中文文字，但角色名按当前语言CharacterList解析，故未映射结果无法正常应用。已在隔离PromoBridge中以稳定ImageFileName重放T21真实业务事件，保留真实UI/服务/前台；不改变发行行为，不构造OCR文本或置信度。"
     }
   ],
   "researchSources": [
@@ -1079,7 +1083,7 @@
       "name": "队伍导入主题色上下场母带",
       "category": 2,
       "type": "操作录屏",
-      "status": "partial_capture",
+      "status": "captured_verified",
       "shotIds": [
         "S02",
         "S03",
@@ -1120,8 +1124,22 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "captureEvidence": "captures/validation/T-TEAM-WGC-07-BASE.mkv; captures/validation/T-TEAM-WGC-07-FRONT.mkv",
-      "captureNote": "真实UI导入Wolves/Gr JSON、修改主队色值为#FF337FB9；Wolves三人上场/一人下场；Gr_mlx下场、Gr_Jin上场后恢复Gr_mlx。共享业务快照核验，事件文件记61项操作；同一次双轨WGC完整解码。BASE为全屏纯黑底WGC monitor 1920×1080 H.264，76.267秒、4345帧、平均56.971帧/秒；文件选择对话框抽帧确认完整显示且桌面未露出。FRONT为WGC HWND原生1440×810 FFV1/BGRA，75.917秒、4343帧、Alpha抽样范围0–255。光标未录入画面，独立轨迹4932点。采集采用最大60fps且不补重复帧，平均值不能表述为独立60fps；保留partial_capture供剪辑/必要时补采。"
+      "captureEvidence": "../captures/validation/T-TEAM-WGC-08-BASE.mkv; ../captures/validation/T-TEAM-WGC-08-FRONT.mkv; both .events.json and .cursor.json",
+      "captureNote": "Wolves/Gr JSON imports, actual theme color and player on/off actions verified in the event track; WGC monitor BASE 1920×1080 72.484s/4177 frames/57.627FPS and native transparent FRONT 1440×810 72.45s/4169/57.543FPS. Full decode passed, cursor excluded, events and trajectory sidecars retained. Use BASE for file picker and operation context, FRONT for color/lineup output.",
+      "takeId": "T-TEAM-WGC-08",
+      "captureStatus": "captured_verified",
+      "tracks": {
+        "BASE": {
+          "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+          "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+          "cursor": "../captures/validation/T-TEAM-WGC-08-BASE.cursor.json"
+        },
+        "FRONT": {
+          "path": "../captures/validation/T-TEAM-WGC-08-FRONT.mkv",
+          "events": "../captures/validation/T-TEAM-WGC-08-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-TEAM-WGC-08-FRONT.cursor.json"
+        }
+      }
     },
     {
       "id": "A09",
@@ -1923,7 +1941,7 @@
       "name": "内置BPUI原生前台动画",
       "category": 3,
       "type": "前台动画",
-      "status": "partial_capture",
+      "status": "captured_verified",
       "shotIds": [
         "S33",
         "S34",
@@ -1963,7 +1981,10 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "captureNote": "T-MATCH-FULL现有输出验证了builtin前台原生展示和WGC Alpha；需按此资产确认当时布局包并补原生变化动画的正式母带。"
+      "captureNote": "builtin transparent BP frontend recorded at native 1440×810 in a separate WGC HWND, FFV1/BGRA; full decode passed, Alpha sampled 0–255. Real role bans/picks produce frontend changes and score/lineup output. Combine with T-MATCH-FULL-02 for full-match hold; keep this file as dynamic transparent detail.",
+      "takeId": "T-BP-WGC-07-FRONT",
+      "captureStatus": "captured_verified",
+      "captureEvidence": "../captures/validation/T-BP-WGC-07-FRONT.mkv; ../captures/validation/T-MATCH-FULL-02-FRONT.mkv; independent .events.json and .cursor.json sidecars"
     },
     {
       "id": "A18",
@@ -2043,7 +2064,7 @@
       "name": "比分操作与输出母带",
       "category": 2,
       "type": "操作录屏/前台",
-      "status": "partial_capture",
+      "status": "captured_verified",
       "shotIds": [
         "S38",
         "S39",
@@ -2108,8 +2129,22 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "captureEvidence": "captures/validation/T-SCORE-03-BASE.mkv; captures/validation/T-SCORE-03-FRONT.mkv",
-      "captureNote": "ScoreV2局内三跑操作与前台3–1/W-D联动实录；经典模式镜头仍待采集。"
+      "captureEvidence": "../captures/validation/T-SCORE-03-BASE.mkv; ../captures/validation/T-SCORE-03-FRONT.mkv; respective events/cursor sidecars",
+      "captureNote": "ScoreV2 real three-run selection and actual frontend update verified: BASE 1920×1080 H.264 17.034s, FRONT 720×405 FFV1/BGRA 16.017s, full decode, cursor excluded and Alpha 0–255. Current minor score is Wolves 3–1 GR; major W/D remains Wolves 0/0 and GR 1/0 because this is only one half result. Classic mode is separately indexed in A24.",
+      "takeId": "T-SCORE-03",
+      "captureStatus": "captured_verified",
+      "tracks": {
+        "BASE": {
+          "path": "../captures/validation/T-SCORE-03-BASE.mkv",
+          "events": "../captures/validation/T-SCORE-03-BASE.mkv.events.json",
+          "cursor": "../captures/validation/T-SCORE-03-BASE.cursor.json"
+        },
+        "FRONT": {
+          "path": "../captures/validation/T-SCORE-03-FRONT.mkv",
+          "events": "../captures/validation/T-SCORE-03-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-SCORE-03-FRONT.cursor.json"
+        }
+      }
     },
     {
       "id": "A20",
@@ -2243,7 +2278,7 @@
       "name": "内置插件列表与秒表",
       "category": 2,
       "type": "操作录屏",
-      "status": "capture_pending",
+      "status": "captured_verified_with_crop_note",
       "shotIds": [
         "S42",
         "S43",
@@ -2281,6 +2316,15 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
+      },
+      "takeId": "T-PLUGIN-WGC-03",
+      "captureStatus": "captured_verified_with_crop_note",
+      "captureEvidence": "../captures/validation/T-PLUGIN-WGC-02-ENABLE.mkv; ../captures/validation/T-PLUGIN-WGC-03-BACKEND.mkv; ../captures/validation/T-PLUGIN-WGC-03-FRONT.mkv; associated .events.json and .cursor.json sidecars",
+      "captureNote": "Plugin installed list captured from the real management page; real Game Stopwatch runs and appears in builtin frontend. Full decode: 02 1010×800 20.884s/1243 frames; 03 backend 1010×800 53.117s/3166 frames; frontend 1404×1100 FFV1/BGRA 28s/1671 frames. Crop the PromoCapture Development Bridge row from installed-list shots; it exists only in isolated capture build. All video excludes cursor.",
+      "trackEvidence": {
+        "PLUGIN_LIST": "../captures/validation/T-PLUGIN-WGC-02-ENABLE.mkv",
+        "STOPWATCH_BACKEND": "../captures/validation/T-PLUGIN-WGC-03-BACKEND.mkv",
+        "STOPWATCH_FRONT": "../captures/validation/T-PLUGIN-WGC-03-FRONT.mkv"
       }
     },
     {
@@ -2288,7 +2332,7 @@
       "name": "3DViewerIDV社区条目与详情",
       "category": 5,
       "type": "社区目录/详情录屏",
-      "status": "source_confirmed_capture_pending",
+      "status": "captured_verified",
       "shotIds": [
         "S44"
       ],
@@ -2328,14 +2372,18 @@
       "userProvision": {
         "required": false,
         "description": "社区条目已定位，无需额外提供；用户可在Review中指定替换作品。"
-      }
+      },
+      "takeId": "T-PLUGIN-WGC-01-MARKET",
+      "captureStatus": "captured_verified",
+      "captureEvidence": "../captures/validation/T-PLUGIN-WGC-01-MARKET.mkv; associated .events.json and .cursor.json",
+      "captureNote": "Real plugin marketplace row shows 3DViewerIDV, v0.10.1, author paperwings, with English description. Single WGC HWND 1010×800, 25.067s/1500 frames, full decode; cursor not burned in. Capture details only; do not install or claim the community plugin runs."
     },
     {
       "id": "A24",
       "name": "经典模式开关与重启后平铺后台",
       "category": 2,
       "type": "操作录屏",
-      "status": "capture_pending",
+      "status": "captured_verified",
       "shotIds": [
         "S45",
         "S46"
@@ -2374,6 +2422,22 @@
       "userProvision": {
         "required": false,
         "description": "无需用户额外提供。"
+      },
+      "takeId": "T-CLASSIC-WGC-01-EN-TOGGLE",
+      "captureStatus": "captured_verified",
+      "captureEvidence": "../captures/validation/T-CLASSIC-WGC-01-EN-TOGGLE.mkv; ../captures/validation/T-CLASSIC-WGC-02-EN-SHELL.mkv; ../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.mkv; ../captures/validation/T-CLASSIC-WGC-04-JA-SHELL.mkv; each with .events.json and .cursor.json",
+      "captureNote": "Actual classic-mode toggle and restarted shell captured in EN/zh-CN/ja-JP. Toggle 1010×800/15.067s; shells 1280×760/17.067s, 16.967s and 17.000s. All full-decode verified and cursorExcluded; each shell displays the same Wolves–Gr Game 2 second-half state and score snapshot.",
+      "localeTakes": {
+        "en-US": {
+          "toggle": "T-CLASSIC-WGC-01-EN-TOGGLE",
+          "shell": "T-CLASSIC-WGC-02-EN-SHELL"
+        },
+        "zh-CN": {
+          "shell": "T-CLASSIC-WGC-03-ZH-SHELL"
+        },
+        "ja-JP": {
+          "shell": "T-CLASSIC-WGC-04-JA-SHELL"
+        }
       }
     },
     {
@@ -2508,6 +2572,277 @@
       "captureEvidence": "captures/validation/T-STARTUP-11.mkv; captures/validation/T-STARTUP-11.mkv.events.json; captures/validation/T-STARTUP-11.cursor.json",
       "takeId": "T-STARTUP-11",
       "captureNote": "WGC显示器在产品进程启动前开始采集，黑色底板隔离桌面；1920×1080 H.264，17.15秒，完整解码130帧。真实Splash切至默认1010×800后台；事件、轨迹以WGC首帧为0。Splash媒体3.45–4.50秒有55帧，平均间隔19.4ms、最大66ms；全片真实VFR，静止段不填重复帧，全片均值7.58帧/秒。无指针/桌面覆盖；脚本校验旧进程并正常关闭所启进程。仅为额外候选，不改52镜时间轴。隔离profile仅折叠更新提示，无业务代码改动。"
+    },
+    {
+      "category": 3,
+      "type": "本地化SmartBP操作录屏+透明前台WGC / 识别事件回放",
+      "shotIds": [
+        "S18",
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24"
+      ],
+      "windowOrPage": "SmartBP真实本地化后台、builtin BP前台、PROMO_SMARTBP_GAME_SOURCE输入窗口",
+      "initialState": "隔离MAIN运行配置；Wolves–Gr，Game2SecondHalf；队伍、禁选、地图和T21一致的比赛起点；EN/JA界面语言与中文OCR模型分离",
+      "operations": [
+        "使用MAIN隔离构建、builtin BPUI和正式本地化资源；队伍Wolves–Gr、Game2SecondHalf、月亮河公园及比赛快照引用T-SMART-WGC-21已核实结果",
+        "共享同一中文游戏录像OBS-2026-02-28 22-30-48.mp4，不翻译/重绘游戏内中文",
+        "回放只提交T21确认的角色禁选、角色选择及对局引导事件；通过真实ICharacterSelectionService与IGameGuidanceService更新业务状态",
+        "独立WGC HWND采集后台与透明builtin前台；关闭鼠标绘制，保留各轨.cursor.json与.events.json"
+      ],
+      "postConditions": "EN/JA是中文T21成功识别业务事件的本地化演示回放，不是英文/日文游戏画面的实际OCR验证；不合成识别文本、置信度或OCR日志。赛事前台状态来自真实业务服务和builtin绑定动画。",
+      "acquisition": {
+        "primary": "PromoCapture T-SMART隔离运行+Bridge对真实业务服务提交T21参考事件；WGC HWND分轨",
+        "sourcePaths": [
+          "tools/PromoCapture/Scenarios/SmartBpVideoScenario.cs",
+          "tools/PromoCapture/SmartBpVideoSourceWindow.cs",
+          "tools/PromoCapture/Bridge/Bridge.cs",
+          "data/smartbp-recognition-replay.json",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/Recognition/SmartBpAutoRecognitionCoordinator.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/Recognition/SmartBpDetectedOperationApplier.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Helpers/SmartBpLocalizationProvider.cs"
+        ],
+        "feasibility": "已实录并抽帧核验正式本地化WPF后台与builtin前台；SmartBP UI中的游戏预览允许中文画面；重放只针对隔离采集构建。"
+      },
+      "dependencyAssetIds": [
+        "A13",
+        "A14"
+      ],
+      "userProvision": {
+        "required": false,
+        "description": "复用已提供中文OBS游戏录像和T21真实识别结果，无需额外英/日游戏录像。"
+      },
+      "mode": "recognition-replay",
+      "referenceTakeId": "T-SMART-WGC-21",
+      "sharedGameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+      "sharedGameSourceRangeSeconds": [
+        170,
+        234.94
+      ],
+      "id": "A28",
+      "name": "SmartBP English UI event-replay take",
+      "status": "captured_verified",
+      "locale": "en-US",
+      "takeId": "T-SMART-WGC-29-EN",
+      "captureStatus": "captured_verified",
+      "captureNote": "正式英文SmartBP页面；builtin前台；WGC无光标、独立轨迹及事件侧车。5个业务事件由实际中文播放器位置触发，时码较T21参考阈值晚约4.6–4.8秒。GAME/BACKEND完整解码通过；FRONT全片解码通过；抽样Alpha范围0–255。",
+      "recording": "BACKEND 1080×810 BGRA；FRONT 1440×810 BGRA；GAME 1920×1080 H.264",
+      "captureEvidence": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv; ../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv; ../captures/validation/T-SMART-WGC-29-EN-GAME.mkv; ../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv.events.json; ../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv.events.json; ../captures/validation/T-SMART-WGC-29-EN-BACKEND.cursor.json; ../captures/validation/T-SMART-WGC-29-EN-FRONT.cursor.json",
+      "tracks": {
+        "BACKEND": {
+          "path": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+          "events": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.cursor.json"
+        },
+        "FRONT": {
+          "path": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+          "events": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-29-EN-FRONT.cursor.json"
+        },
+        "GAME": {
+          "path": "../captures/validation/T-SMART-WGC-29-EN-GAME.mkv",
+          "events": "../captures/validation/T-SMART-WGC-29-EN-GAME.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-29-EN-GAME.cursor.json",
+          "usage": "WGC参照备份；成片可直接引用共享原始MP4。"
+        }
+      },
+      "verifiedStreams": {
+        "GAME": {
+          "durationSeconds": 167.717,
+          "decodedFrames": 8389,
+          "meanDecodedFps": 50.019,
+          "size": "1920×1080",
+          "codec": "h264"
+        },
+        "BACKEND": {
+          "durationSeconds": 167.684,
+          "decodedFrames": 9109,
+          "meanDecodedFps": 54.322,
+          "size": "1080×810",
+          "codec": "ffv1/bgra"
+        },
+        "FRONT": {
+          "durationSeconds": 164.95,
+          "decodedFrames": 8502,
+          "meanDecodedFps": 51.543,
+          "size": "1440×810",
+          "codec": "ffv1/bgra"
+        }
+      },
+      "referenceEventTimeMap": {
+        "source-179.91-bp-state": {
+          "sourceSeconds": 179.91,
+          "backendMediaSeconds": 89.938,
+          "observedSourceSeconds": 184.5255166
+        },
+        "source-194.85-survivor-talent": {
+          "sourceSeconds": 194.85,
+          "backendMediaSeconds": 104.763,
+          "observedSourceSeconds": 199.6669997
+        },
+        "source-209.94-hunter-pick": {
+          "sourceSeconds": 209.94,
+          "backendMediaSeconds": 119.81,
+          "observedSourceSeconds": 214.7498279
+        },
+        "source-229.92-hunter-character": {
+          "sourceSeconds": 229.92,
+          "backendMediaSeconds": 139.501,
+          "observedSourceSeconds": 234.648991
+        },
+        "source-234.94-hunter-talent": {
+          "sourceSeconds": 234.94,
+          "backendMediaSeconds": 144.787,
+          "observedSourceSeconds": 239.6802424
+        }
+      },
+      "cursorIncluded": false,
+      "frontAlphaSampleRange": [
+        0,
+        255
+      ],
+      "visualCheck": "captures/screenshots contains reviewed localized SmartBP and native frontend frames."
+    },
+    {
+      "category": 3,
+      "type": "本地化SmartBP操作录屏+透明前台WGC / 识别事件回放",
+      "shotIds": [
+        "S18",
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24"
+      ],
+      "windowOrPage": "SmartBP真实本地化后台、builtin BP前台、PROMO_SMARTBP_GAME_SOURCE输入窗口",
+      "initialState": "隔离MAIN运行配置；Wolves–Gr，Game2SecondHalf；队伍、禁选、地图和T21一致的比赛起点；EN/JA界面语言与中文OCR模型分离",
+      "operations": [
+        "使用MAIN隔离构建、builtin BPUI和正式本地化资源；队伍Wolves–Gr、Game2SecondHalf、月亮河公园及比赛快照引用T-SMART-WGC-21已核实结果",
+        "共享同一中文游戏录像OBS-2026-02-28 22-30-48.mp4，不翻译/重绘游戏内中文",
+        "回放只提交T21确认的角色禁选、角色选择及对局引导事件；通过真实ICharacterSelectionService与IGameGuidanceService更新业务状态",
+        "独立WGC HWND采集后台与透明builtin前台；关闭鼠标绘制，保留各轨.cursor.json与.events.json"
+      ],
+      "postConditions": "EN/JA是中文T21成功识别业务事件的本地化演示回放，不是英文/日文游戏画面的实际OCR验证；不合成识别文本、置信度或OCR日志。赛事前台状态来自真实业务服务和builtin绑定动画。",
+      "acquisition": {
+        "primary": "PromoCapture T-SMART隔离运行+Bridge对真实业务服务提交T21参考事件；WGC HWND分轨",
+        "sourcePaths": [
+          "tools/PromoCapture/Scenarios/SmartBpVideoScenario.cs",
+          "tools/PromoCapture/SmartBpVideoSourceWindow.cs",
+          "tools/PromoCapture/Bridge/Bridge.cs",
+          "data/smartbp-recognition-replay.json",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/Recognition/SmartBpAutoRecognitionCoordinator.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Services/Recognition/SmartBpDetectedOperationApplier.cs",
+          "../../neo-bpsys-wpf/neo-bpsys-wpf.SmartBp.Module/Helpers/SmartBpLocalizationProvider.cs"
+        ],
+        "feasibility": "已实录并抽帧核验正式本地化WPF后台与builtin前台；SmartBP UI中的游戏预览允许中文画面；重放只针对隔离采集构建。"
+      },
+      "dependencyAssetIds": [
+        "A13",
+        "A14"
+      ],
+      "userProvision": {
+        "required": false,
+        "description": "复用已提供中文OBS游戏录像和T21真实识别结果，无需额外英/日游戏录像。"
+      },
+      "mode": "recognition-replay",
+      "referenceTakeId": "T-SMART-WGC-21",
+      "sharedGameSourcePath": "../../OBS-2026-02-28 22-30-48.mp4",
+      "sharedGameSourceRangeSeconds": [
+        170,
+        234.94
+      ],
+      "id": "A29",
+      "name": "SmartBP Japanese UI event-replay take",
+      "status": "captured_verified",
+      "locale": "ja-JP",
+      "takeId": "T-SMART-WGC-32-JA",
+      "captureStatus": "captured_verified_with_source_clock_note",
+      "captureNote": "正式日语SmartBP页面；builtin前台；三轨全片解码通过。WGC无光标，独立轨迹侧车无采样错误。五个参考事件由真实业务服务提交，后台/前台动画可用。",
+      "recording": "BACKEND 1080×810 BGRA；FRONT 1440×810 BGRA；GAME 1920×1080 H.264",
+      "captureEvidence": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv; ../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv; ../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv.events.json; ../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv.events.json; ../captures/validation/T-SMART-WGC-32-JA-BACKEND.cursor.json; ../captures/validation/T-SMART-WGC-32-JA-FRONT.cursor.json",
+      "tracks": {
+        "BACKEND": {
+          "path": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+          "events": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.cursor.json"
+        },
+        "FRONT": {
+          "path": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+          "events": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-32-JA-FRONT.cursor.json"
+        },
+        "GAME": {
+          "path": null,
+          "events": null,
+          "cursor": null,
+          "usage": "虚拟播放器在源219.230秒停住，后两个事件依释放时钟调度；sourceClockDelta为-10.693s/-15.718s，记录于事件侧车。不要使用此take的GAME轨；用共享原片对应源秒。"
+        }
+      },
+      "verifiedStreams": {
+        "GAME": {
+          "durationSeconds": 135.017,
+          "decodedFrames": 6938,
+          "meanDecodedFps": 51.386,
+          "size": "1920×1080",
+          "codec": "h264"
+        },
+        "BACKEND": {
+          "durationSeconds": 176.884,
+          "decodedFrames": 9864,
+          "meanDecodedFps": 55.765,
+          "size": "1080×810",
+          "codec": "ffv1/bgra"
+        },
+        "FRONT": {
+          "durationSeconds": 174.35,
+          "decodedFrames": 9371,
+          "meanDecodedFps": 53.748,
+          "size": "1440×810",
+          "codec": "ffv1/bgra"
+        }
+      },
+      "referenceEventTimeMap": {
+        "source-179.91-bp-state": {
+          "sourceSeconds": 179.91,
+          "backendMediaSeconds": 94.083,
+          "observedSourceSeconds": 179.841973,
+          "deltaSeconds": -0.085
+        },
+        "source-194.85-survivor-talent": {
+          "sourceSeconds": 194.85,
+          "backendMediaSeconds": 109.057,
+          "observedSourceSeconds": 194.8113314,
+          "deltaSeconds": -0.11
+        },
+        "source-209.94-hunter-pick": {
+          "sourceSeconds": 209.94,
+          "backendMediaSeconds": 124.085,
+          "observedSourceSeconds": 209.6871807,
+          "deltaSeconds": -0.272
+        },
+        "source-229.92-hunter-character": {
+          "sourceSeconds": 229.92,
+          "backendMediaSeconds": 143.777,
+          "observedSourceSeconds": 219.2300592,
+          "deltaSeconds": -10.693
+        },
+        "source-234.94-hunter-talent": {
+          "sourceSeconds": 234.94,
+          "backendMediaSeconds": 149.051,
+          "observedSourceSeconds": 219.2300592,
+          "deltaSeconds": -15.718
+        }
+      },
+      "cursorIncluded": false,
+      "frontAlphaSampleRange": [
+        0,
+        255
+      ],
+      "visualCheck": "captures/screenshots contains reviewed localized SmartBP and native frontend frames."
     }
   ],
   "communityPluginSelection": {
