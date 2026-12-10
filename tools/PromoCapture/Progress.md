@@ -288,3 +288,22 @@ Phase 2.1工具和录制能力说明仍在下方历史日志中。历史记录�
 - A22/A23/A24从旧的待采集标记改为已有真录制：内置Game Stopwatch列表与实际前台、真实社区市场3DViewerIDV作者/版本条目、以及经典模式切换和EN/zh-CN/ja-JP shell。插件列表镜头需裁掉隔离工具PromoCapture Development Bridge这一条；社区插件只拍真实市场资料，不承诺安装运行。
 - ShotList 52镜均已关联素材take或Phase 3视觉元素，并记录源时码/轨道文件；S52仍为Remotion尾板资产。AssetList、Storyboard和索引说明已同步。源视频、录屏、侧车、截图保持.gitignore排除。
 - 本次变更仅限宣传片仓库：`tools/PromoCapture`隔离采集脚本/Bridge、`data/smartbp-recognition-replay.json`和规划/进度文档。未改相邻neo-bpsys软件业务源码、用户文档或MotionDirection。
+
+
+## V13 制作迁移、真实立绘样片与中文粗剪（2026-12-10）
+
+- V13原稿 SHA-256 `43c677512bfd05719e78dd236814b1d1ed774200840eddd584bfe32673f73fe2` 与工作区 `review(3).html` 完全相同；D01–D30帧区间来自同基准提取JSON，60fps、`[0,5761)`、96.016667秒。已将 Chapter→Scene→Shot→Motion 迁入当前规划，旧N/S take证据、资产ID、英日历史矩阵和Windows Motion技术研究分别保留归档。
+- 新分镜、素材/三语轨道矩阵、V13中文/EN/JA画面文字和补录要求见 `planning/ShotList.json`、`planning/AssetList.json`、`planning/Storyboard.md`。音乐沿用推荐EDL，未更改；仍需人工听审。
+- 真实中文候选复用启动、导入/色盘、地图、BP/引导、ScoreV2、SmartBP OCR、赛后识别、Designer/节点、包管理、经典后台和前台素材。所有跨窗首帧时钟仍按各自 WGC ticks/event 对齐，不能直接用相同媒体秒。EN/JA SmartBP为真实业务事件回放而非外语OCR；经典shell三语已有。
+- 从隔离产品运行时取得杂技演员真实 `surHalf/杂技演员.png`（560×622）与`surBig/杂技演员.png`（554×724）。生成 `.capture/delivery/D12-D13-acrobat-alpha-prototype.mkv`：1920×1080、FFV1/BGRA、60fps、240帧/4秒；首帧Alpha实测0–255，保留透明区。起始/抬起/交接/落版/终点参考帧在同目录。它是按V13运动制作的真实立绘层技术样片，不含WPF背景clean plate，也不是最终过场素材；仍需补两张匹配clean plate及真实CutScene天赋输出轨。
+- 生成 `.capture/delivery/neo-bpsys-v3-zh-roughcut-v13.mp4`：960×540、60fps、5761帧/96.016667秒。30个镜头段源自本地中文真实录屏与已制作图形；7个尚缺完整镜头显示清楚的待补卡。`.capture/delivery/roughcut-source-report.json`记录每镜素材、真实PTS与仅供粗剪浏览的未核定片头源点。粗剪无音乐，未冒充正式成片。
+- D27插件段的独立矢量图层和D30文字尾板草稿分别为 `planning/PluginEcosystemV13.svg`、`planning/BrandEndcardV13.svg`，只作为后期图层，不冒充软件UI。
+
+### 仍需补录
+
+- PU01 / D26：隔离 MAIN-SCORE 上启用 ACS2SP，WGC单独录真实右侧前台；现有ACS2SP take是Game1空槽或带作者字。
+- PU02 / D03、D09、D21–D23、D29：英文/日文可读UI短动作与产品输出；沿用现有本地化SmartBP、经典模式，不录外语游戏源。
+- PU03 / D25：中文成功导入画面；复用已存在的中文导出与启用及英文完整管理操作。
+- PU04 / D04：四名选手依次点击上场；T-TEAM-WGC-08仅有换人/下场动作。
+- PU05 / D12–D14：临时布局副本隐藏杂技演员主图后，分别录主BP/CutScene clean plate；补后台天赋点击与过场输出的同步真实轨。
+- PU06 / D20：T-DESIGN-BUILTIN-03是Designer HWND录屏，从窗口已经打开后开始；需用真实主程序窗口补父窗点击和Windows原生开窗过程，必要时另录干净WGC参考轨。

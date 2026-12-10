@@ -1,0 +1,71 @@
+{
+  "schema": "neo-promo-review/1",
+  "base": "V12-6d4e2c9e70a5b31f",
+  "frameRate": 60,
+  "edits": [
+    {
+      "id": "mxhmbsxu-t8053b",
+      "layer": "team",
+      "start": 402,
+      "end": 564,
+      "ease": "smooth",
+      "keys": [
+        {
+          "frame": 441,
+          "values": {
+            "dx": 0,
+            "dy": 0,
+            "scale": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "z": 0,
+            "opacity": 1,
+            "font": 1,
+            "hidden": false,
+            "text": "选手管理"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mxhmfk4l-epp477",
+      "layer": "binding",
+      "start": 3504,
+      "end": 3630,
+      "ease": "smooth",
+      "keys": [
+        {
+          "frame": 3543,
+          "values": {
+            "dx": 0,
+            "dy": 0,
+            "scale": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "z": 0,
+            "opacity": 1,
+            "font": 1,
+            "hidden": false,
+            "text": "属性编辑"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": "mxhmemlh-1hs76q",
+      "start": 3543,
+      "end": 3543,
+      "text": "什么叫图层与数据绑定？我要的是两个镜头！\n1. 属性编辑，聚焦修改字号这种显而易见的属性\n2. 图层调整，聚焦左边拖拽图层之间的关系，那个你把它提到动画编辑器前面来",
+      "layer": "",
+      "pin": null,
+      "shot": "数据绑定"
+    }
+  ],
+  "added": [],
+  "lastFrame": 5264,
+  "pluginVariant": "C",
+  "summary": "# neo-bpsys V12 导演审阅\n基准：V12-6d4e2c9e70a5b31f · 60fps\n插件段方案：C\n\n## 批注\n- 59.05s · 数据绑定：什么叫图层与数据绑定？我要的是两个镜头！\n1. 属性编辑，聚焦修改字号这种显而易见的属性\n2. 图层调整，聚焦左边拖拽图层之间的关系，那个你把它提到动画编辑器前面来\n\n## 图层调整（相对原版）\n- team · 6.70–9.40s · smooth\n  - #441 / 7.35s：text=\"选手管理\"\n- binding · 58.40–60.50s · smooth\n  - #3543 / 59.05s：text=\"属性编辑\"\n\n## 新增文字",
+  "coordinateSystem": "960×540 composition pixels; numeric edits relative to V12; intervals half-open; notes inclusive"
+}

@@ -1,0 +1,320 @@
+{
+  "source": "director-v13.html",
+  "base": "V13-dbfc773368c8d3c9",
+  "fps": 60,
+  "durationFrames": 5761,
+  "chapters": [
+    [
+      0,
+      9.4,
+      "赛事配置"
+    ],
+    [
+      9.4,
+      22.52,
+      "地图与角色 BP"
+    ],
+    [
+      22.52,
+      36,
+      "前台呈现"
+    ],
+    [
+      36,
+      52.5,
+      "智慧 BP / 赛后"
+    ],
+    [
+      52.5,
+      67.8,
+      "设计器"
+    ],
+    [
+      67.8,
+      76.5,
+      "布局包"
+    ],
+    [
+      76.5,
+      84,
+      "插件 / 经典"
+    ],
+    [
+      84,
+      96.016667,
+      "结尾"
+    ]
+  ],
+  "shots": [
+    {
+      "id": "D01",
+      "startFrame": 0,
+      "endFrame": 120,
+      "startSeconds": 0,
+      "title": "启动",
+      "motion": "品牌 / Splash → 居中后台，不展示前台",
+      "assetHint": "T-STARTUP-11"
+    },
+    {
+      "id": "D02",
+      "startFrame": 120,
+      "endFrame": 270,
+      "startSeconds": 2,
+      "title": "JSON 导入",
+      "motion": "后台斜视选择 JSON，导入后回正；选手未上场",
+      "assetHint": "T-TEAM-WGC-08"
+    },
+    {
+      "id": "D03",
+      "startFrame": 270,
+      "endFrame": 402,
+      "startSeconds": 4.5,
+      "title": "主题色",
+      "motion": "后台色盘与空阵容前台同屏；拖动色盘，同步改变队伍主题色",
+      "assetHint": "T-TEAM-WGC-08"
+    },
+    {
+      "id": "D04",
+      "startFrame": 402,
+      "endFrame": 564,
+      "startSeconds": 6.7,
+      "title": "选手管理",
+      "motion": "保持双窗；逐个点击上场，选手名单逐个出现",
+      "assetHint": "T-TEAM-WGC-08"
+    },
+    {
+      "id": "D05",
+      "startFrame": 564,
+      "endFrame": 693,
+      "startSeconds": 9.4,
+      "title": "地图 BP",
+      "motion": "后台导航锚点不动；前台改为独立地图条",
+      "assetHint": "T-MAP-WGC-05"
+    },
+    {
+      "id": "D06",
+      "startFrame": 693,
+      "endFrame": 858,
+      "startSeconds": 11.55,
+      "title": "地图 → 主 BP",
+      "motion": "地图放大、整组上移；斜角中景后恢复双窗",
+      "assetHint": "T-MAP-WGC-05 / T-BP-WGC-07"
+    },
+    {
+      "id": "D07",
+      "startFrame": 858,
+      "endFrame": 936,
+      "startSeconds": 14.3,
+      "title": "对局引导",
+      "motion": "主 BP 左，后台右；真实引导状态",
+      "assetHint": "T-GUIDANCE-WGC-02"
+    },
+    {
+      "id": "D08",
+      "startFrame": 936,
+      "endFrame": 1026,
+      "startSeconds": 15.6,
+      "title": "禁用角色",
+      "motion": "从双窗进入当前/全局禁用近景，再沿前台表面下探至角色槽位",
+      "assetHint": "T-BP-WGC-07"
+    },
+    {
+      "id": "D09",
+      "startFrame": 1026,
+      "endFrame": 1209,
+      "startSeconds": 17.1,
+      "title": "拼音与选角",
+      "motion": "前两位首拼、后两位全拼；文字持续；JA/EN 按词表",
+      "assetHint": "T-BP-WGC-07"
+    },
+    {
+      "id": "D10",
+      "startFrame": 1209,
+      "endFrame": 1351,
+      "startSeconds": 20.15,
+      "title": "监管者待选",
+      "motion": "同级匹配至监管者空槽，展开更宽的槽位，保留后台检索",
+      "assetHint": "T-BP-WGC-07"
+    },
+    {
+      "id": "D11",
+      "startFrame": 1351,
+      "endFrame": 1470,
+      "startSeconds": 22.52,
+      "title": "Drop",
+      "motion": "原生歌剧演员入场后拉远至用户调整构图 X−135/Y−82/×0.76，延续下一镜",
+      "assetHint": "T-BP-WGC-07"
+    },
+    {
+      "id": "D12",
+      "startFrame": 1470,
+      "endFrame": 1530,
+      "startSeconds": 24.5,
+      "title": "立绘浮起",
+      "motion": "主图独立、解除 clip、旧板退向右",
+      "assetHint": "Clean Plate + HalfImage"
+    },
+    {
+      "id": "D13",
+      "startFrame": 1530,
+      "endFrame": 1650,
+      "startSeconds": 25.5,
+      "title": "跨越 / 落版",
+      "motion": "面部配准；新板入场；BigImage 落版",
+      "assetHint": "Clean Plate + BigImage"
+    },
+    {
+      "id": "D14",
+      "startFrame": 1650,
+      "endFrame": 1824,
+      "startSeconds": 27.5,
+      "title": "天赋特质",
+      "motion": "过场缩右、后台左入、整体下移留字",
+      "assetHint": "T-TALENT-05 + 过场补轨"
+    },
+    {
+      "id": "D15",
+      "startFrame": 1824,
+      "endFrame": 2160,
+      "startSeconds": 30.4,
+      "title": "ScoreV2",
+      "motion": "保留后台位置，过场右退、独立记分输出右入",
+      "assetHint": "T-SCORE-03"
+    },
+    {
+      "id": "D16",
+      "startFrame": 2160,
+      "endFrame": 2304,
+      "startSeconds": 36,
+      "title": "智慧 BP",
+      "motion": "文字独占 → 缩向左上，开关进入",
+      "assetHint": "T-SMART-WGC-21"
+    },
+    {
+      "id": "D17",
+      "startFrame": 2304,
+      "endFrame": 2646,
+      "startSeconds": 38.4,
+      "title": "游戏识别",
+      "motion": "游戏源/输出相互呼应，后台设置保持真实",
+      "assetHint": "T-SMART-WGC-21"
+    },
+    {
+      "id": "D18",
+      "startFrame": 2646,
+      "endFrame": 2850,
+      "startSeconds": 44.1,
+      "title": "自动应用",
+      "motion": "厂长入场；三窗口揭示，停稳",
+      "assetHint": "T-SMART-WGC-21"
+    },
+    {
+      "id": "D19",
+      "startFrame": 2850,
+      "endFrame": 3150,
+      "startSeconds": 47.5,
+      "title": "赛后数据",
+      "motion": "独立截图；全自动识别，剪去等待",
+      "assetHint": "T-POST-WGC-03"
+    },
+    {
+      "id": "D20",
+      "startFrame": 3150,
+      "endFrame": 3300,
+      "startSeconds": 52.5,
+      "title": "前台设计器",
+      "motion": "后台 X−93/Y−51/×0.78；点击打开 v3 设计器，Windows 原生窗口动效",
+      "assetHint": "T-DESIGN-BUILTIN-03"
+    },
+    {
+      "id": "D21",
+      "startFrame": 3300,
+      "endFrame": 3504,
+      "startSeconds": 55,
+      "title": "自由布局",
+      "motion": "斜向拖动角色控件，再拖缩放手柄",
+      "assetHint": "T-DESIGN-BUILTIN-03"
+    },
+    {
+      "id": "D22",
+      "startFrame": 3504,
+      "endFrame": 3630,
+      "startSeconds": 58.4,
+      "title": "属性编辑",
+      "motion": "聚焦队名字号 40→64；画布中的文本同步放大，保留属性列",
+      "assetHint": "T-DESIGN-BUILTIN-03 / 局部补录"
+    },
+    {
+      "id": "D23",
+      "startFrame": 3630,
+      "endFrame": 3768,
+      "startSeconds": 60.5,
+      "title": "图层调整",
+      "motion": "同一设计器向左侧图层列表移动，拖拽调整层级；保留画布",
+      "assetHint": "T-DESIGN-BUILTIN-03 / 局部补录"
+    },
+    {
+      "id": "D24",
+      "startFrame": 3768,
+      "endFrame": 4068,
+      "startSeconds": 62.8,
+      "title": "动画编辑器",
+      "motion": "完成图层调整后进入节点窗口；Delay 拖入及连接",
+      "assetHint": "T-ANIMATION-AUTO-19"
+    },
+    {
+      "id": "D25",
+      "startFrame": 4068,
+      "endFrame": 4320,
+      "startSeconds": 67.8,
+      "title": "布局包管理",
+      "motion": "导入、导出、启用，建立稳定双窗",
+      "assetHint": "T-PACKAGE / T-BPUI-SWITCH"
+    },
+    {
+      "id": "D26",
+      "startFrame": 4320,
+      "endFrame": 4590,
+      "startSeconds": 72,
+      "title": "三套布局",
+      "motion": "左侧依次启用，右侧同步更换；作者名在预览下方",
+      "assetHint": "builtin / IGL / ACS2SP (PU01)"
+    },
+    {
+      "id": "D27",
+      "startFrame": 4590,
+      "endFrame": 4860,
+      "startSeconds": 76.5,
+      "title": "插件生态",
+      "motion": "C · 用途图形依次出现、缩小归位、汇聚成完整构图",
+      "assetHint": "T-PLUGIN-WGC-02/03/01"
+    },
+    {
+      "id": "D28",
+      "startFrame": 4860,
+      "endFrame": 5040,
+      "startSeconds": 81,
+      "title": "经典模式",
+      "motion": "设置 → 重启后经典界面，明确剪辑",
+      "assetHint": "T-CLASSIC-WGC-01/02/03/04"
+    },
+    {
+      "id": "D29",
+      "startFrame": 5040,
+      "endFrame": 5430,
+      "startSeconds": 84,
+      "title": "完整赛事前台",
+      "motion": "回到 MAIN-SCORE，缓慢揭示完整阵容",
+      "assetHint": "T-MAIN-FULL-WGC-01-FRONT"
+    },
+    {
+      "id": "D30",
+      "startFrame": 5430,
+      "endFrame": 5761,
+      "startSeconds": 90.5,
+      "title": "品牌",
+      "motion": "前台收束，品牌与网址留屏",
+      "assetHint": "品牌图层"
+    }
+  ]
+}

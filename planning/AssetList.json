@@ -1,14 +1,14 @@
 {
   "project": {
-    "name": "neo-bpsys v3 final director plan",
-    "revision": "Final replan 2026-12-10",
-    "status": "review_ready_music_and_pickups_pending",
+    "name": "neo-bpsys v3 V13 production asset index",
+    "revision": "V13 production migration 2026-12-10",
+    "status": "production_readiness_with_local_pickups",
     "fps": 60,
     "width": 1920,
     "height": 1080,
     "durationFrames": 5761,
     "durationSeconds": 96.01666666666667,
-    "shotCount": 34,
+    "shotCount": 30,
     "locales": [
       "zh-CN",
       "en-US",
@@ -30,7 +30,9 @@
       "6": "后续Remotion元素"
     },
     "assetShotRelation": "shotIds含直接出镜与支持性依赖；直接入画以ShotList.assetIds为准",
-    "activeShotIds": "N01–N34; legacy S mappings retained only in history; source evidence takes remain valid"
+    "activeShotIds": "D01–D30 from V13; legacy N/S mappings remain in each asset as legacyShotIds and historical evidence",
+    "directorAuthority": "V13 HTML and extracted timeline JSON override previous visual order",
+    "timecodes": "actual per-source PTS only; unknown values remain null; cross-track alignment uses firstVideoFrameHostTicks/events"
   },
   "demoContexts": {
     "MAIN": {
@@ -691,7 +693,9 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "finalPlanUse": "reference_or_archive"
+      "finalPlanUse": "reference_or_archive",
+      "legacyShotIds": [],
+      "activeShotIds": []
     },
     {
       "id": "A02",
@@ -700,7 +704,7 @@
       "type": "透明静态资源",
       "status": "existing",
       "shotIds": [
-        "N34"
+        "D30"
       ],
       "windowOrPage": "品牌",
       "initialState": "现有图标",
@@ -727,7 +731,13 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D30"
+      ],
+      "activeShotIds": [
+        "D30"
+      ]
     },
     {
       "id": "A03",
@@ -735,7 +745,10 @@
       "category": 1,
       "type": "透明资源/静态图",
       "status": "existing",
-      "shotIds": [],
+      "shotIds": [
+        "D12",
+        "D13"
+      ],
       "windowOrPage": "资源字典",
       "initialState": "MAIN/SMART/POST所需角色均在当前角色列表",
       "operations": [
@@ -799,7 +812,15 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "finalPlanUse": "reference_or_archive"
+      "finalPlanUse": "reference_or_archive",
+      "legacyShotIds": [
+        "D12",
+        "D13"
+      ],
+      "activeShotIds": [
+        "D12",
+        "D13"
+      ]
     },
     {
       "id": "A04",
@@ -834,7 +855,9 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "finalPlanUse": "reference_or_archive"
+      "finalPlanUse": "reference_or_archive",
+      "legacyShotIds": [],
+      "activeShotIds": []
     },
     {
       "id": "A05",
@@ -843,7 +866,7 @@
       "type": "模拟赛事数据来源",
       "status": "existing",
       "shotIds": [
-        "N02"
+        "D02"
       ],
       "windowOrPage": "队伍配置",
       "initialState": "现有模板；名单不是历史比赛事实",
@@ -874,7 +897,13 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D02"
+      ],
+      "activeShotIds": [
+        "D02"
+      ]
     },
     {
       "id": "A06",
@@ -912,7 +941,9 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "finalPlanUse": "reference_or_archive"
+      "finalPlanUse": "reference_or_archive",
+      "legacyShotIds": [],
+      "activeShotIds": []
     },
     {
       "id": "A07",
@@ -947,7 +978,9 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "finalPlanUse": "reference_or_archive"
+      "finalPlanUse": "reference_or_archive",
+      "legacyShotIds": [],
+      "activeShotIds": []
     },
     {
       "id": "A08",
@@ -956,9 +989,9 @@
       "type": "操作录屏",
       "status": "captured_verified",
       "shotIds": [
-        "N02",
-        "N03",
-        "N04"
+        "D02",
+        "D03",
+        "D04"
       ],
       "windowOrPage": "TeamInfoPage与前台",
       "initialState": "MAIN-EMPTY；Gr文件及本地图片已准备",
@@ -1010,7 +1043,17 @@
           "cursor": "../captures/validation/T-TEAM-WGC-08-FRONT.cursor.json"
         }
       },
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "activeShotIds": [
+        "D02",
+        "D03",
+        "D04"
+      ]
     },
     {
       "id": "A09",
@@ -1019,7 +1062,8 @@
       "type": "操作录屏/前台动画",
       "status": "captured_verified",
       "shotIds": [
-        "N05"
+        "D05",
+        "D06"
       ],
       "windowOrPage": "地图禁选页与 MapV2Window 前台",
       "initialState": "隔离 MAIN-PRE：Game 2 下半、Wolves vs Gr、全局Ban和角色数据已就绪；重置地图 BP，尚无选图或地图禁用。",
@@ -1071,7 +1115,15 @@
         "description": "无需用户额外提供。"
       },
       "takeId": "T-MAP-WGC-05",
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D05",
+        "D06"
+      ],
+      "activeShotIds": [
+        "D05",
+        "D06"
+      ]
     },
     {
       "id": "A10",
@@ -1080,10 +1132,11 @@
       "type": "操作录屏/前台动画",
       "status": "captured_verified",
       "shotIds": [
-        "N06",
-        "N08",
-        "N09",
-        "N10"
+        "D06",
+        "D08",
+        "D09",
+        "D10",
+        "D11"
       ],
       "windowOrPage": "BP 主窗口（后台）与透明 BP 前台",
       "initialState": "隔离 MAIN-PRE：Wolves vs Gr、Game 2 下半、月亮河公园、四个全局求生者禁选及一个全局监管者禁选已就绪；当前禁选和角色槽位为空。",
@@ -1136,7 +1189,21 @@
         "description": "无需用户额外提供。"
       },
       "takeId": "T-BP-WGC-07",
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D06",
+        "D08",
+        "D09",
+        "D10",
+        "D11"
+      ],
+      "activeShotIds": [
+        "D06",
+        "D08",
+        "D09",
+        "D10",
+        "D11"
+      ]
     },
     {
       "id": "A11",
@@ -1145,7 +1212,7 @@
       "type": "操作录屏",
       "status": "captured_verified",
       "shotIds": [
-        "N07"
+        "D14"
       ],
       "windowOrPage": "TalentPage/TalentPicker",
       "initialState": "MAIN-TALENT-PRE；指定阵容与比分已齐，除杂技的膝跳反射/回光返照外其他天赋按演示预设启用",
@@ -1188,7 +1255,13 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D14"
+      ],
+      "activeShotIds": [
+        "D14"
+      ]
     },
     {
       "id": "A12",
@@ -1197,8 +1270,8 @@
       "type": "前台动画/静态停留",
       "status": "partial_capture",
       "shotIds": [
-        "N21",
-        "N33"
+        "D26",
+        "D29"
       ],
       "windowOrPage": "BpWindow、MapV2、Score窗口",
       "initialState": "MAIN-FULL；卡进入另从空位触发",
@@ -1236,7 +1309,15 @@
       },
       "captureEvidence": "captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv",
       "captureNote": "本轮新增核对：1440×810/15.300秒，完整指定阵容和MAIN-SCORE业务数据与T-SCORE-03一致；用于N21/N33。旧T-MATCH-FULL-02实际720×405，仅保留历史。",
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D26",
+        "D29"
+      ],
+      "activeShotIds": [
+        "D26",
+        "D29"
+      ]
     },
     {
       "id": "A13",
@@ -1244,11 +1325,7 @@
       "category": 4,
       "type": "真实游戏录像",
       "status": "existing",
-      "shotIds": [
-        "N24",
-        "N25",
-        "N26"
-      ],
+      "shotIds": [],
       "windowOrPage": "游戏源",
       "initialState": "与MAIN无关，SMART BO5下半",
       "operations": [
@@ -1279,7 +1356,9 @@
         "required": false,
         "description": "已提供；无需再提供同场完整比赛或游戏环境。"
       },
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [],
+      "activeShotIds": []
     },
     {
       "id": "A14",
@@ -1288,10 +1367,9 @@
       "type": "操作录屏/前台动画",
       "status": "usable_selected_role_recognition",
       "shotIds": [
-        "N24",
-        "N25",
-        "N26",
-        "N27"
+        "D16",
+        "D17",
+        "D18"
       ],
       "windowOrPage": "播放器、SmartBP设置/后台、BP前台",
       "initialState": "SMART-PRE；源已选，Provider可用，自动应用显式开启",
@@ -1645,7 +1723,17 @@
         }
       ],
       "finalPlanUse": "selected_existing",
-      "captureStatus": "T21_selected_role_BP_verified"
+      "captureStatus": "T21_selected_role_BP_verified",
+      "legacyShotIds": [
+        "D16",
+        "D17",
+        "D18"
+      ],
+      "activeShotIds": [
+        "D16",
+        "D17",
+        "D18"
+      ]
     },
     {
       "id": "A15",
@@ -1654,9 +1742,10 @@
       "type": "操作录屏",
       "status": "captured_verified",
       "shotIds": [
-        "N11",
-        "N12",
-        "N13"
+        "D20",
+        "D21",
+        "D22",
+        "D23"
       ],
       "windowOrPage": "FrontedDesignerWindow",
       "initialState": "隔离MAIN-FULL；活动包builtin；内置BpWindow Designer临时编辑会话",
@@ -1696,7 +1785,19 @@
       },
       "captureEvidence": "captures/validation/T-DESIGN-BUILTIN-03.mkv",
       "captureNote": "builtin Designer WGC单窗口FFV1/BGRA，1280×720，22.634秒，60FPS，完整解码。抽帧确认真实控件拖动选中态、吸附反馈、图层选中及完整绑定路径CurrentGame.SurPlayerList[0].PictureShown；真实拖宽属性面板后路径清晰可读。关闭时放弃临时修改，未保存布局。",
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D20",
+        "D21",
+        "D22",
+        "D23"
+      ],
+      "activeShotIds": [
+        "D20",
+        "D21",
+        "D22",
+        "D23"
+      ]
     },
     {
       "id": "A16",
@@ -1705,9 +1806,7 @@
       "type": "操作录屏/动画预览",
       "status": "captured_verified",
       "shotIds": [
-        "N14",
-        "N15",
-        "N16"
+        "D24"
       ],
       "windowOrPage": "行为编辑器/节点图",
       "initialState": "隔离MAIN-FULL；活动包builtin；内置BpWindow的CharacterSwapAsSource真实行为编辑会话",
@@ -1746,7 +1845,13 @@
       },
       "captureEvidence": "captures/validation/T-ANIMATION-AUTO-19.mkv; captures/validation/T-ANIMATION-AUTO-19.mkv.events.json; captures/validation/T-ANIMATION-AUTO-19.cursor.json",
       "captureNote": "新版时间基准录制。WGC HWND原生1280×760 FFV1/BGRA，20.934秒，1212帧完整解码，约57.896帧/秒。events和cursor以WGC首帧HostTicks为媒体零点；轨迹1273点、14动作。抽帧确认真实Delay拖拽、Parallel.Branch2→Delay.In连线及原生预览，无光标叠层。自动打开并关闭节点编辑器/Designer，放弃修改，未保存builtin布局。",
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D24"
+      ],
+      "activeShotIds": [
+        "D24"
+      ]
     },
     {
       "id": "A17",
@@ -1755,8 +1860,10 @@
       "type": "前台动画",
       "status": "captured_verified",
       "shotIds": [
-        "N09",
-        "N17"
+        "D09",
+        "D11",
+        "D12",
+        "D13"
       ],
       "windowOrPage": "经核验活动包为builtin的BpWindow",
       "initialState": "MAIN-FULL，builtin活动状态已核验",
@@ -1793,7 +1900,19 @@
       "takeId": "T-BP-WGC-07-FRONT",
       "captureStatus": "captured_verified",
       "captureEvidence": "../captures/validation/T-BP-WGC-07-FRONT.mkv; ../captures/validation/T-MATCH-FULL-02-FRONT.mkv; independent .events.json and .cursor.json sidecars",
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D09",
+        "D11",
+        "D12",
+        "D13"
+      ],
+      "activeShotIds": [
+        "D09",
+        "D11",
+        "D12",
+        "D13"
+      ]
     },
     {
       "id": "A18",
@@ -1802,10 +1921,7 @@
       "type": "操作录屏/前台输出",
       "status": "existing_EN_manager_ZH_export_switch_ZH_import_pickup",
       "shotIds": [
-        "N18",
-        "N19",
-        "N20",
-        "N22"
+        "D25"
       ],
       "windowOrPage": "FrontManagePage包管理",
       "initialState": "允许用户提供IGL/ACS2SP用于本地演示；导入/导出演示只用builtin派生包；三套输出同一MAIN-SCORE。",
@@ -1845,7 +1961,13 @@
       "creditPolicy": "作者名仅后期居中留白，IGL=安勒个德啊；ACS2SP=矢量工作室灯泡设计、林枫制作；原始录屏无署名；禁止上传包与解包资源",
       "captureEvidence": "captures/validation/T-PACKAGE-BUILTIN-09.mkv (EN); T-BPUI-SWITCH-01.mkv (ZH export); T-BPUI-SWITCH-03.mkv (ZH activation)",
       "captureNote": "英文T-PACKAGE-BUILTIN-09为完整干净窗口；中文T-BPUI-SWITCH-01导出、03激活可用，但中文成功导入缺口PU03；IGL同数据来自T-SCORE-03。",
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D25"
+      ],
+      "activeShotIds": [
+        "D25"
+      ]
     },
     {
       "id": "A19",
@@ -1854,9 +1976,8 @@
       "type": "操作录屏/前台",
       "status": "captured_verified",
       "shotIds": [
-        "N22",
-        "N28",
-        "N29"
+        "D15",
+        "D26"
       ],
       "windowOrPage": "ScorePage/BpWindow当前局比分区域",
       "initialState": "MAIN G1 GR胜；G2上半空、下半未记",
@@ -1931,7 +2052,15 @@
           "cursor": "../captures/validation/T-SCORE-03-FRONT.cursor.json"
         }
       },
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D15",
+        "D26"
+      ],
+      "activeShotIds": [
+        "D15",
+        "D26"
+      ]
     },
     {
       "id": "A20",
@@ -1940,7 +2069,7 @@
       "type": "游戏结算静态截图",
       "status": "existing",
       "shotIds": [
-        "N30"
+        "D19"
       ],
       "windowOrPage": "无缩放图像窗口",
       "initialState": "1920×1080原截图；蜘蛛/医生/入殓师/佣兵/木偶师",
@@ -1968,7 +2097,13 @@
         "required": false,
         "description": "已提供，无需额外游戏录像。"
       },
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D19"
+      ],
+      "activeShotIds": [
+        "D19"
+      ]
     },
     {
       "id": "A21",
@@ -1977,7 +2112,7 @@
       "type": "操作录屏/前台",
       "status": "partial",
       "shotIds": [
-        "N30"
+        "D19"
       ],
       "windowOrPage": "SmartBP赛后识别、GameDataWindow",
       "initialState": "POST-PRE角色匹配，数据空",
@@ -2019,7 +2154,13 @@
       "plannedTakeId": "T-POST-WGC-03",
       "takeId": "T-POST-WGC-03",
       "captureStatus": "captured_partial_review",
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D19"
+      ],
+      "activeShotIds": [
+        "D19"
+      ]
     },
     {
       "id": "A22",
@@ -2028,7 +2169,7 @@
       "type": "操作录屏",
       "status": "captured_verified_with_crop_note",
       "shotIds": [
-        "N31"
+        "D27"
       ],
       "windowOrPage": "PluginInstalledView/GameStopwatch",
       "initialState": "隔离配置预装内置插件并重启",
@@ -2072,7 +2213,13 @@
         "STOPWATCH_BACKEND": "../captures/validation/T-PLUGIN-WGC-03-BACKEND.mkv",
         "STOPWATCH_FRONT": "../captures/validation/T-PLUGIN-WGC-03-FRONT.mkv"
       },
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D27"
+      ],
+      "activeShotIds": [
+        "D27"
+      ]
     },
     {
       "id": "A23",
@@ -2081,7 +2228,7 @@
       "type": "社区目录/详情录屏",
       "status": "captured_verified",
       "shotIds": [
-        "N31"
+        "D27"
       ],
       "windowOrPage": "PluginMarketBrowseView/详情",
       "initialState": "2026-12-09默认目录已读取：3DViewerIDV，paperwings，0.10.1，apiVersion 3.0.0.0；尚未安装或验证运行",
@@ -2124,7 +2271,13 @@
       "captureStatus": "captured_verified",
       "captureEvidence": "../captures/validation/T-PLUGIN-WGC-01-MARKET.mkv; associated .events.json and .cursor.json",
       "captureNote": "Real plugin marketplace row shows 3DViewerIDV, v0.10.1, author paperwings, with English description. Single WGC HWND 1010×800, 25.067s/1500 frames, full decode; cursor not burned in. Capture details only; do not install or claim the community plugin runs.",
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D27"
+      ],
+      "activeShotIds": [
+        "D27"
+      ]
     },
     {
       "id": "A24",
@@ -2133,7 +2286,7 @@
       "type": "操作录屏",
       "status": "captured_verified",
       "shotIds": [
-        "N32"
+        "D28"
       ],
       "windowOrPage": "SettingPage/ClassicBackendWindow",
       "initialState": "MAIN-SCORE已独立保存",
@@ -2186,7 +2339,13 @@
           "shell": "T-CLASSIC-WGC-04-JA-SHELL"
         }
       },
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D28"
+      ],
+      "activeShotIds": [
+        "D28"
+      ]
     },
     {
       "id": "A25",
@@ -2195,7 +2354,7 @@
       "type": "后续Remotion元素",
       "status": "planned",
       "shotIds": [
-        "N34"
+        "D30"
       ],
       "windowOrPage": "16:9总画面",
       "initialState": "仅三处短标签和真实品牌尾板",
@@ -2224,7 +2383,13 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D30"
+      ],
+      "activeShotIds": [
+        "D30"
+      ]
     },
     {
       "id": "A26",
@@ -2232,7 +2397,9 @@
       "category": 2,
       "type": "操作录屏/前台原生呼吸动画",
       "status": "captured_verified",
-      "shotIds": [],
+      "shotIds": [
+        "D07"
+      ],
       "windowOrPage": "MainWindow上方对局引导控制/BP页面/BpWindow",
       "initialState": "MAIN-MAP；Game2SecondHalf，智慧BP自动识别关闭；当前Ban/Pick空，指定全局4/1齐，旧暂存记录清理后复核",
       "operations": [
@@ -2272,7 +2439,13 @@
       },
       "captureEvidence": "captures/validation/T-GUIDANCE-WGC-02-BASE.mkv; captures/validation/T-GUIDANCE-WGC-02-FRONT.mkv; captures/validation/T-GUIDANCE-WGC-02-BASE.mkv.events.json; captures/validation/T-GUIDANCE-WGC-02-BASE.cursor.json; captures/validation/T-GUIDANCE-WGC-02-FRONT.mkv.events.json; captures/validation/T-GUIDANCE-WGC-02-FRONT.cursor.json",
       "captureNote": "新版首帧时间基准WGC双轨实录，完整解码和抽帧通过。BASE后台原生1010×800 H.264，27.417秒/1555帧/56.717fps；FRONT builtin透明前台原生1440×810 FFV1/BGRA，27.334秒/1554帧/56.852fps。InfoBar真实出现2.753秒、关闭4.881秒，BanSur 6.213秒、BanHun 14.776秒、PickSur 20.114秒。前台相应事件1.423、3.551、4.883、13.446、18.784秒。各轨WGC首帧/HostTicks独立；轨迹光标不进入视频。InfoBar正常入场、停留、关闭退场；结束无残留。抽帧未见系统/Codex光标或其他覆盖。",
-      "finalPlanUse": "reference_or_archive"
+      "finalPlanUse": "reference_or_archive",
+      "legacyShotIds": [
+        "D07"
+      ],
+      "activeShotIds": [
+        "D07"
+      ]
     },
     {
       "id": "A27",
@@ -2281,7 +2454,7 @@
       "type": "WGC显示器启动录屏",
       "status": "partial_capture",
       "shotIds": [
-        "N01"
+        "D01"
       ],
       "windowOrPage": "neo-bpsys-wpf主窗口创建与加载动画",
       "initialState": "隔离STARTUP配置；WGC显示器录制已启动；全屏纯黑采集底板遮挡其它桌面内容",
@@ -2318,16 +2491,21 @@
       "captureEvidence": "captures/validation/T-STARTUP-11.mkv; captures/validation/T-STARTUP-11.mkv.events.json; captures/validation/T-STARTUP-11.cursor.json",
       "takeId": "T-STARTUP-11",
       "captureNote": "WGC显示器在产品进程启动前开始采集，黑色底板隔离桌面；1920×1080 H.264，17.15秒，完整解码130帧。真实Splash切至默认1010×800后台；事件、轨迹以WGC首帧为0。Splash媒体3.45–4.50秒有55帧，平均间隔19.4ms、最大66ms；全片真实VFR，静止段不填重复帧，全片均值7.58帧/秒。无指针/桌面覆盖；脚本校验旧进程并正常关闭所启进程。新策划用作N01。隔离profile仅折叠更新提示，无业务代码改动。",
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D01"
+      ],
+      "activeShotIds": [
+        "D01"
+      ]
     },
     {
       "category": 3,
       "type": "本地化SmartBP操作录屏+透明前台WGC / 识别事件回放",
       "shotIds": [
-        "N24",
-        "N25",
-        "N26",
-        "N27"
+        "D16",
+        "D17",
+        "D18"
       ],
       "windowOrPage": "SmartBP真实本地化后台、builtin BP前台、PROMO_SMARTBP_GAME_SOURCE输入窗口",
       "initialState": "隔离MAIN运行配置；Wolves–Gr，Game2SecondHalf；队伍、禁选、地图和T21一致的比赛起点；EN/JA界面语言与中文OCR模型分离",
@@ -2451,16 +2629,25 @@
         255
       ],
       "visualCheck": "captures/screenshots contains reviewed localized SmartBP and native frontend frames.",
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D16",
+        "D17",
+        "D18"
+      ],
+      "activeShotIds": [
+        "D16",
+        "D17",
+        "D18"
+      ]
     },
     {
       "category": 3,
       "type": "本地化SmartBP操作录屏+透明前台WGC / 识别事件回放",
       "shotIds": [
-        "N24",
-        "N25",
-        "N26",
-        "N27"
+        "D16",
+        "D17",
+        "D18"
       ],
       "windowOrPage": "SmartBP真实本地化后台、builtin BP前台、PROMO_SMARTBP_GAME_SOURCE输入窗口",
       "initialState": "隔离MAIN运行配置；Wolves–Gr，Game2SecondHalf；队伍、禁选、地图和T21一致的比赛起点；EN/JA界面语言与中文OCR模型分离",
@@ -2589,7 +2776,17 @@
         255
       ],
       "visualCheck": "captures/screenshots contains reviewed localized SmartBP and native frontend frames.",
-      "finalPlanUse": "selected_existing"
+      "finalPlanUse": "selected_existing",
+      "legacyShotIds": [
+        "D16",
+        "D17",
+        "D18"
+      ],
+      "activeShotIds": [
+        "D16",
+        "D17",
+        "D18"
+      ]
     },
     {
       "id": "A30",
@@ -2598,7 +2795,7 @@
       "type": "video",
       "status": "targeted_pickup_required",
       "shotIds": [
-        "N23"
+        "D26"
       ],
       "pickupId": "PU01",
       "paths": [],
@@ -2614,7 +2811,94 @@
           "author": "矢量工作室灯泡设计、林枫制作"
         }
       ],
-      "captureNote": "builtin N21和IGL N22现有中文输出已找到且业务数据一致；只补ACS2SP约8秒，不重录前两套。"
+      "captureNote": "builtin N21和IGL N22现有中文输出已找到且业务数据一致；只补ACS2SP约8秒，不重录前两套。",
+      "legacyShotIds": [
+        "D26"
+      ],
+      "activeShotIds": [
+        "D26"
+      ]
+    },
+    {
+      "id": "A31",
+      "name": "杂技演员真实HalfImage与BigImage",
+      "category": "local_extracted_product_artwork",
+      "type": "PNG with source alpha",
+      "status": "available_local; prototype_rendered; clean_plate_pending",
+      "shotIds": [
+        "D12",
+        "D13"
+      ],
+      "legacyShotIds": [
+        "D12",
+        "D13"
+      ],
+      "windowOrPage": "isolated runtime Resources/surHalf and surBig",
+      "initialState": "source art copied from isolated product runtime resources",
+      "operations": [
+        "use true HalfImage for D12",
+        "handoff to true BigImage for D13",
+        "retain alpha and native proportions"
+      ],
+      "recording": {
+        "localSourcePaths": [
+          ".capture/artifacts/bin/neo-bpsys-wpf/preview/Resources/surHalf/杂技演员.png",
+          ".capture/artifacts/bin/neo-bpsys-wpf/preview/Resources/surBig/杂技演员.png"
+        ],
+        "prototype": "../.capture/delivery/D12-D13-acrobat-alpha-prototype.mkv"
+      },
+      "acquisition": "local runtime resource extraction; no source media tracked",
+      "dependencyAssetIds": [
+        "A10",
+        "A17"
+      ],
+      "finalPlanUse": "portrait transition test only; separate from captured WPF footage",
+      "activeShotIds": [
+        "D12",
+        "D13"
+      ]
+    },
+    {
+      "id": "A32",
+      "name": "V13插件生态独立SVG",
+      "category": "postproduction_vector",
+      "type": "SVG",
+      "status": "ready_for_motion_integration",
+      "shotIds": [
+        "D27"
+      ],
+      "legacyShotIds": [
+        "D27"
+      ],
+      "recording": {
+        "path": "PluginEcosystemV13.svg"
+      },
+      "acquisition": "hand-authored vector; not product UI",
+      "finalPlanUse": "D27 only; animate sequential arrival, reduce to a cluster, then settle",
+      "activeShotIds": [
+        "D27"
+      ]
+    },
+    {
+      "id": "A33",
+      "name": "V13品牌尾板SVG",
+      "category": "postproduction_vector",
+      "type": "SVG",
+      "status": "draft_for_brand_visual_review",
+      "shotIds": [
+        "D30"
+      ],
+      "legacyShotIds": [
+        "D30"
+      ],
+      "recording": {
+        "path": "BrandEndcardV13.svg"
+      },
+      "acquisition": "hand-authored text-only end card using approved product name and URL",
+      "finalPlanUse": "D30; final type, spacing, and timing remain for motion integration",
+      "activeShotIds": [
+        "D30"
+      ]
     }
   ],
   "communityPluginSelection": {
@@ -2628,7 +2912,12 @@
     "repositoryUrl": "https://github.com/jefcrb/3DViewerIDV",
     "scope": "目录及详情展示；未安装、不承诺当前可运行3D输出"
   },
-  "finalPlanRevision": "2026-12-10",
+  "finalPlanRevision": {
+    "director": "V13-dbfc773368c8d3c9",
+    "timeline": "planning/legacy/director-v13-timeline.json",
+    "migration": "2026-12-10",
+    "activeShotIds": "D01–D30"
+  },
   "musicEdit": {
     "source": "../iMeiden - Destination.mp3",
     "sourceSha256": "a3156d124356c36636d5a599c5e9daf0bbdfd20167034bbc790e0d73b1006ca1",
@@ -2727,382 +3016,2378 @@
   "pickups": [
     {
       "id": "PU01",
-      "priority": "required_for_same_data_BPUI",
+      "priority": "high",
       "shots": [
-        "N23"
+        "D26"
       ],
-      "locales": [
-        "shared-author-credit; localize visible UI labels if package supports it"
-      ],
-      "rawDurationSeconds": 8,
-      "screen": "ACS2SP原生前台独立WGC约8秒",
-      "operations": "恢复与T-SCORE-03及T-MAIN-FULL-WGC-01一致的MAIN-SCORE快照，激活ACS2SP并稳定8秒；builtin和IGL中文已有同数据输出直接复用",
-      "verify": "每套核对Game2SecondHalf、BO3、全部指定Pick/Ban/global/map/3–1/W0D0/W1D0；不靠覆盖分数字段补齐",
-      "reason": "全部ACS现存输出抽样为Game1/空角色，部分CREDIT已烧作者；不用于同数据正式镜头。IGL采用已核验ScoreV2 720×405完整阵容，builtin采用1440×810的MAIN-FULL。",
-      "capture": "raw without author text; preserve alpha/PTS; no uploads; no new packages"
+      "scope": "Record ACS2SP output for the verified MAIN-SCORE snapshot; 8s clean FRONT capture; do not add credits into product video.",
+      "status": "required",
+      "obstruction": "No ACS2SP take shows the same fully populated MAIN-SCORE; current local takes are Game1/empty or contain baked credit."
     },
     {
       "id": "PU02",
-      "priority": "required_for_localized_visible_software",
+      "priority": "high",
       "shots": [
-        "N02",
-        "N03",
-        "N04",
-        "N05",
-        "N06",
-        "N07",
-        "N08",
-        "N09",
-        "N10",
-        "N11",
-        "N12",
-        "N13",
-        "N14",
-        "N15",
-        "N16",
-        "N17",
-        "N18",
-        "N19",
-        "N20",
-        "N21",
-        "N22",
-        "N28",
-        "N29",
-        "N30",
-        "N31",
-        "N33"
+        "D03",
+        "D09",
+        "D21",
+        "D22",
+        "D23",
+        "D29"
       ],
-      "locales": [
-        "en-US",
-        "ja-JP"
-      ],
-      "rawDurationSecondsPerLocale": {
-        "en-US": 100,
-        "ja-JP": 107
-      },
-      "operations": [
-        {
-          "screen": "队伍页与前台",
-          "rawSeconds": 18,
-          "action": "导入Wolves JSON，名单结果；颜色应用；Gr两成员一出一入"
-        },
-        {
-          "screen": "地图/角色/天赋页",
-          "rawSeconds": 18,
-          "action": "月亮河选禁状态→Acrobat或kyokugeishi+Space/Tab真实检索→左/右天赋点击→当前与全局Ban读帧"
-        },
-        {
-          "screen": "Designer/节点编辑器",
-          "rawSeconds": 26,
-          "action": "画布拖动→选图层/显示属性→应用图片绑定；拖入Delay→端口连接→原生预览，放弃临时修改"
-        },
-        {
-          "screen": "前台管理/三套输出",
-          "rawSeconds": {
-            "en-US": 8,
-            "ja-JP": 15
-          },
-          "action": "EN导出/导入/切回builtin直接复用干净完整的T-PACKAGE-BUILTIN-09；只补必要本地化同数据输出。JA补导出/导入/切换与输出。"
-        },
-        {
-          "screen": "比分/独立赛后OCR",
-          "rawSeconds": 18,
-          "action": "ScoreV2三跑与前台；复用指定截图真实识别。识别等待另留，不算18秒有效操作/结果段；失败不伪造英文日文OCR结果"
-        },
-        {
-          "screen": "插件/最终完整前台",
-          "rawSeconds": 12,
-          "action": "内置条目、实际秒表、已有社区详情及MAIN-SCORE完整前台；经典的现代参照EN/JA已经分别从英文包管理/日文SmartBP取得。"
-        }
-      ],
-      "reason": "实际296个视频已枚举，并抽查31条历史母带、当前代表帧与8条包输出。除SmartBP英日/经典三语外，发现T-PACKAGE-BUILTIN-09与08为英文；01导出与导入完整，可复用。其它可读本地化短片未确认成功take，仅补缺项。",
-      "fallback": "前台语言不可见的立绘/图标可共享；可读字段仍须本地化。OCR文字解析若不支持当前语言，保留中文真实OCR流程并明确来源，最终呈现决策留制作轮，不改主程序"
+      "scope": "EN/JA localized visible UI actions only; retain locale-specific real input strings and UI labels.",
+      "status": "required",
+      "obstruction": "Previously scoped 6 short groups per locale; no valid localized Designer/search/front-end takes indexed."
     },
     {
       "id": "PU03",
+      "priority": "normal",
       "shots": [
-        "N19"
+        "D25"
       ],
-      "locales": [
-        "zh-CN"
+      "scope": "Chinese package import-success local clip (~7s); reuse Chinese export and activation, reuse English complete import/export take.",
+      "status": "required",
+      "obstruction": "No verified successful Chinese import take."
+    },
+    {
+      "id": "PU04",
+      "priority": "high",
+      "shots": [
+        "D04"
       ],
-      "rawDurationSeconds": 7,
-      "screen": "中文前台管理导入对话框及成功列表",
-      "operations": "导入已有builtin派生示例包，记录真实确认与成功条目，前后各留约1秒；无须重做导出或激活",
-      "reason": "T-PACKAGE-BUILTIN-09实际是完整英文界面；中文T-BPUI-SWITCH-01只到导出，不含成功导入。中文导出与激活已有，不要求重录。"
+      "scope": "Chinese four-player sequential actual on-stage clicks and list outputs; paired BASE/FRONT if existing source cannot show both.",
+      "status": "required",
+      "obstruction": "T-TEAM-WGC-08 shows substitution/off-stage actions, not four sequential on-stage clicks."
+    },
+    {
+      "id": "PU05",
+      "priority": "high",
+      "shots": [
+        "D12",
+        "D13",
+        "D14"
+      ],
+      "scope": "True HalfImage/BigImage, source clean plates, and synchronized CutScene talent-output track; use isolated temporary profile/layout only.",
+      "status": "in_progress",
+      "obstruction": "Existing captures do not include matching hidden-character clean plates or a synced CutScene output."
+    },
+    {
+      "id": "PU06",
+      "priority": "normal",
+      "shots": [
+        "D20"
+      ],
+      "scope": "Record parent backend plus real click that opens v3 Designer and its native window animation, using a separate clean WGC display/reference track if needed.",
+      "status": "required",
+      "obstruction": "T-DESIGN-BUILTIN-03 is a Designer-HWND capture that starts after the window is already open; no parent-window click/entry transition was recorded."
     }
   ],
   "localizationMatrix": [
     {
-      "shotId": "N01",
+      "shotId": "D01",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "shared_splash_crop_only",
-        "ja-JP": "shared_splash_crop_only"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-STARTUP-11.mkv",
+              "sourceInSeconds": 3.3,
+              "sourceOutSeconds": 5.3,
+              "role": "primary",
+              "events": "../captures/validation/T-STARTUP-11.mkv.events.json",
+              "cursor": "../captures/validation/T-STARTUP-11.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "nativeSize": [
+                1920,
+                1080
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-STARTUP-11.mkv",
+              "sourceInSeconds": 3.3,
+              "sourceOutSeconds": 5.3
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-STARTUP-11.mkv",
+              "sourceInSeconds": 3.3,
+              "sourceOutSeconds": 5.3,
+              "role": "primary",
+              "events": "../captures/validation/T-STARTUP-11.mkv.events.json",
+              "cursor": "../captures/validation/T-STARTUP-11.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "nativeSize": [
+                1920,
+                1080
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-STARTUP-11.mkv",
+              "sourceInSeconds": 3.3,
+              "sourceOutSeconds": 5.3
+            }
+          ]
+        },
+        "ja-JP": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-STARTUP-11.mkv",
+              "sourceInSeconds": 3.3,
+              "sourceOutSeconds": 5.3,
+              "role": "primary",
+              "events": "../captures/validation/T-STARTUP-11.mkv.events.json",
+              "cursor": "../captures/validation/T-STARTUP-11.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "nativeSize": [
+                1920,
+                1080
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-STARTUP-11.mkv",
+              "sourceInSeconds": 3.3,
+              "sourceOutSeconds": 5.3
+            }
+          ]
+        }
       }
     },
     {
-      "shotId": "N02",
+      "shotId": "D02",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+              "sourceInSeconds": 3.2,
+              "sourceOutSeconds": 4.5,
+              "role": "primary",
+              "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+              "cursor": "../captures/validation/T-TEAM-WGC-08-BASE.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1920,
+                1080
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+              "sourceInSeconds": 10.8,
+              "sourceOutSeconds": 12.2,
+              "role": "primary",
+              "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+              "cursor": "../captures/validation/T-TEAM-WGC-08-BASE.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1920,
+                1080
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+              "sourceInSeconds": 21.2,
+              "sourceOutSeconds": 22.5,
+              "role": "primary",
+              "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+              "cursor": "../captures/validation/T-TEAM-WGC-08-BASE.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1920,
+                1080
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+              "sourceInSeconds": 3.2,
+              "sourceOutSeconds": 4.5
+            },
+            {
+              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+              "sourceInSeconds": 10.8,
+              "sourceOutSeconds": 12.2
+            },
+            {
+              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+              "sourceInSeconds": 21.2,
+              "sourceOutSeconds": 22.5
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N03",
+      "shotId": "D03",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+              "sourceInSeconds": 25.7,
+              "sourceOutSeconds": 27.2,
+              "role": "primary",
+              "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+              "cursor": "../captures/validation/T-TEAM-WGC-08-BASE.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1920,
+                1080
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-TEAM-WGC-08-FRONT.mkv",
+              "sourceInSeconds": 25,
+              "sourceOutSeconds": 26,
+              "role": "primary",
+              "events": "../captures/validation/T-TEAM-WGC-08-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-TEAM-WGC-08-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+              "sourceInSeconds": 25.7,
+              "sourceOutSeconds": 27.2
+            },
+            {
+              "path": "../captures/validation/T-TEAM-WGC-08-FRONT.mkv",
+              "sourceInSeconds": 25,
+              "sourceOutSeconds": 26
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N04",
+      "shotId": "D04",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N05",
+      "shotId": "D05",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv",
+              "sourceInSeconds": 6.9,
+              "sourceOutSeconds": 8.3,
+              "role": "primary",
+              "events": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MAP-WGC-05-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1010,
+                800
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-MAP-WGC-05-FRONT.mkv",
+              "sourceInSeconds": 6.2,
+              "sourceOutSeconds": 7.3,
+              "role": "primary",
+              "events": "../captures/validation/T-MAP-WGC-05-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MAP-WGC-05-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1270,
+                170
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv",
+              "sourceInSeconds": 6.9,
+              "sourceOutSeconds": 8.3
+            },
+            {
+              "path": "../captures/validation/T-MAP-WGC-05-FRONT.mkv",
+              "sourceInSeconds": 6.2,
+              "sourceOutSeconds": 7.3
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N06",
+      "shotId": "D06",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv",
+              "sourceInSeconds": 6.9,
+              "sourceOutSeconds": 8.3,
+              "role": "primary",
+              "events": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MAP-WGC-05-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1010,
+                800
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-MAP-WGC-05-FRONT.mkv",
+              "sourceInSeconds": 6.2,
+              "sourceOutSeconds": 7.3,
+              "role": "primary",
+              "events": "../captures/validation/T-MAP-WGC-05-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MAP-WGC-05-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1270,
+                170
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
+              "sourceInSeconds": 32.9,
+              "sourceOutSeconds": 36.9,
+              "role": "primary",
+              "events": "../captures/validation/T-BP-WGC-07-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-BP-WGC-07-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1010,
+                800
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv",
+              "sourceInSeconds": 6.9,
+              "sourceOutSeconds": 8.3
+            },
+            {
+              "path": "../captures/validation/T-MAP-WGC-05-FRONT.mkv",
+              "sourceInSeconds": 6.2,
+              "sourceOutSeconds": 7.3
+            },
+            {
+              "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
+              "sourceInSeconds": 32.9,
+              "sourceOutSeconds": 36.9
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N07",
+      "shotId": "D07",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N08",
+      "shotId": "D08",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
+              "sourceInSeconds": 22.9,
+              "sourceOutSeconds": 24.1,
+              "role": "primary",
+              "events": "../captures/validation/T-BP-WGC-07-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-BP-WGC-07-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1010,
+                800
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+              "sourceInSeconds": 57.2,
+              "sourceOutSeconds": 58.216667,
+              "role": "primary",
+              "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-BP-WGC-07-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
+              "sourceInSeconds": 22.9,
+              "sourceOutSeconds": 24.1
+            },
+            {
+              "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+              "sourceInSeconds": 57.2,
+              "sourceOutSeconds": 58.216667
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N09",
+      "shotId": "D09",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
+              "sourceInSeconds": 32.9,
+              "sourceOutSeconds": 36.9,
+              "role": "primary",
+              "events": "../captures/validation/T-BP-WGC-07-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-BP-WGC-07-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1010,
+                800
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
+              "sourceInSeconds": 32.9,
+              "sourceOutSeconds": 36.9
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N10",
+      "shotId": "D10",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+              "sourceInSeconds": 59,
+              "sourceOutSeconds": 61.9,
+              "role": "primary",
+              "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-BP-WGC-07-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+              "sourceInSeconds": 59,
+              "sourceOutSeconds": 61.9
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N11",
+      "shotId": "D11",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+              "sourceInSeconds": 53.8,
+              "sourceOutSeconds": 55.583333,
+              "role": "primary",
+              "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-BP-WGC-07-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+              "sourceInSeconds": 53.8,
+              "sourceOutSeconds": 55.583333
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N12",
+      "shotId": "D12",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N13",
+      "shotId": "D13",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N14",
+      "shotId": "D14",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-TALENT-05-BASE.mkv",
+              "sourceInSeconds": 5,
+              "sourceOutSeconds": 7.5,
+              "role": "primary",
+              "events": "../captures/validation/T-TALENT-05-BASE.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1920,
+                1080
+              ],
+              "clockKind": "legacy-no-first-frame-anchor"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-TALENT-05-BASE.mkv",
+              "sourceInSeconds": 5,
+              "sourceOutSeconds": 7.5
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N15",
+      "shotId": "D15",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-SCORE-03-BASE.mkv",
+              "sourceInSeconds": 5.8,
+              "sourceOutSeconds": 7.8,
+              "role": "primary",
+              "events": "../captures/validation/T-SCORE-03-BASE.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1920,
+                1080
+              ],
+              "clockKind": "legacy-no-first-frame-anchor"
+            },
+            {
+              "path": "../captures/validation/T-SCORE-03-FRONT.mkv",
+              "sourceInSeconds": 4.25,
+              "sourceOutSeconds": 6.25,
+              "role": "primary",
+              "events": "../captures/validation/T-SCORE-03-FRONT.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "nativeSize": [
+                720,
+                405
+              ],
+              "clockKind": "legacy-no-first-frame-anchor"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-SCORE-03-BASE.mkv",
+              "sourceInSeconds": 5.8,
+              "sourceOutSeconds": 7.8
+            },
+            {
+              "path": "../captures/validation/T-SCORE-03-FRONT.mkv",
+              "sourceInSeconds": 4.25,
+              "sourceOutSeconds": 6.25
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N16",
+      "shotId": "D16",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 176.5,
+              "sourceOutSeconds": 177.9,
+              "role": "game-source",
+              "selection": "shared_original_game",
+              "events": null,
+              "cursor": null
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+              "sourceInSeconds": 81.6,
+              "sourceOutSeconds": 82.6,
+              "role": "primary",
+              "events": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-21-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1010,
+                800
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+              "sourceInSeconds": 80.6,
+              "sourceOutSeconds": 82.2,
+              "role": "ban-output",
+              "events": "../captures/validation/T-SMART-WGC-21-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-21-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 176.5,
+              "sourceOutSeconds": 177.9
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+              "sourceInSeconds": 81.6,
+              "sourceOutSeconds": 82.6
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+              "sourceInSeconds": 80.6,
+              "sourceOutSeconds": 82.2
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 176.5,
+              "sourceOutSeconds": 177.9,
+              "role": "game-source",
+              "selection": "shared_original_game",
+              "events": null,
+              "cursor": null
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+              "sourceInSeconds": 89.438,
+              "sourceOutSeconds": 90.438,
+              "role": "primary",
+              "events": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+              "sourceInSeconds": 88.22026430000001,
+              "sourceOutSeconds": 89.8202643,
+              "role": "ban-output",
+              "events": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-29-EN-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "候选差值不是精确同步；以两轨首帧和业务事件重新校准",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 176.5,
+              "sourceOutSeconds": 177.9
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+              "sourceInSeconds": 89.438,
+              "sourceOutSeconds": 90.438
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+              "sourceInSeconds": 88.22026430000001,
+              "sourceOutSeconds": 89.8202643
+            }
+          ]
+        },
+        "ja-JP": {
+          "sourceTracks": [
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 176.5,
+              "sourceOutSeconds": 177.9,
+              "role": "game-source",
+              "selection": "shared_original_game",
+              "events": null,
+              "cursor": null
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+              "sourceInSeconds": 93.583,
+              "sourceOutSeconds": 94.583,
+              "role": "primary",
+              "events": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+              "sourceInSeconds": 92.3346787,
+              "sourceOutSeconds": 93.93467869999999,
+              "role": "ban-output",
+              "events": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-32-JA-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "候选差值不是精确同步；以两轨首帧和业务事件重新校准",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 176.5,
+              "sourceOutSeconds": 177.9
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+              "sourceInSeconds": 93.583,
+              "sourceOutSeconds": 94.583
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+              "sourceInSeconds": 92.3346787,
+              "sourceOutSeconds": 93.93467869999999
+            }
+          ]
+        }
       }
     },
     {
-      "shotId": "N17",
+      "shotId": "D17",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 176.5,
+              "sourceOutSeconds": 177.9,
+              "role": "game-source",
+              "selection": "shared_original_game",
+              "events": null,
+              "cursor": null
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+              "sourceInSeconds": 81.6,
+              "sourceOutSeconds": 82.6,
+              "role": "primary",
+              "events": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-21-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1010,
+                800
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+              "sourceInSeconds": 80.6,
+              "sourceOutSeconds": 82.2,
+              "role": "ban-output",
+              "events": "../captures/validation/T-SMART-WGC-21-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-21-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 179,
+              "sourceOutSeconds": 180.3,
+              "role": "game-source",
+              "selection": "shared_original_game",
+              "events": null,
+              "cursor": null
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+              "sourceInSeconds": 82.2,
+              "sourceOutSeconds": 82.8,
+              "role": "primary",
+              "events": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-21-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1010,
+                800
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+              "sourceInSeconds": 80.4,
+              "sourceOutSeconds": 83,
+              "role": "character-output",
+              "events": "../captures/validation/T-SMART-WGC-21-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-21-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 176.5,
+              "sourceOutSeconds": 177.9
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+              "sourceInSeconds": 81.6,
+              "sourceOutSeconds": 82.6
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+              "sourceInSeconds": 80.6,
+              "sourceOutSeconds": 82.2
+            },
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 179,
+              "sourceOutSeconds": 180.3
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+              "sourceInSeconds": 82.2,
+              "sourceOutSeconds": 82.8
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+              "sourceInSeconds": 80.4,
+              "sourceOutSeconds": 83
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 176.5,
+              "sourceOutSeconds": 177.9,
+              "role": "game-source",
+              "selection": "shared_original_game",
+              "events": null,
+              "cursor": null
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+              "sourceInSeconds": 89.438,
+              "sourceOutSeconds": 90.438,
+              "role": "primary",
+              "events": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+              "sourceInSeconds": 88.22026430000001,
+              "sourceOutSeconds": 89.8202643,
+              "role": "ban-output",
+              "events": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-29-EN-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "候选差值不是精确同步；以两轨首帧和业务事件重新校准",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 179,
+              "sourceOutSeconds": 180.3,
+              "role": "game-source",
+              "selection": "shared_original_game",
+              "events": null,
+              "cursor": null
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+              "sourceInSeconds": 89.638,
+              "sourceOutSeconds": 90.238,
+              "role": "primary",
+              "events": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+              "sourceInSeconds": 88.02026430000001,
+              "sourceOutSeconds": 90.6202643,
+              "role": "character-output",
+              "events": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-29-EN-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "候选差值不是精确同步；以两轨首帧和业务事件重新校准",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 176.5,
+              "sourceOutSeconds": 177.9
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+              "sourceInSeconds": 89.438,
+              "sourceOutSeconds": 90.438
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+              "sourceInSeconds": 88.22026430000001,
+              "sourceOutSeconds": 89.8202643
+            },
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 179,
+              "sourceOutSeconds": 180.3
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+              "sourceInSeconds": 89.638,
+              "sourceOutSeconds": 90.238
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+              "sourceInSeconds": 88.02026430000001,
+              "sourceOutSeconds": 90.6202643
+            }
+          ]
+        },
+        "ja-JP": {
+          "sourceTracks": [
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 176.5,
+              "sourceOutSeconds": 177.9,
+              "role": "game-source",
+              "selection": "shared_original_game",
+              "events": null,
+              "cursor": null
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+              "sourceInSeconds": 93.583,
+              "sourceOutSeconds": 94.583,
+              "role": "primary",
+              "events": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+              "sourceInSeconds": 92.3346787,
+              "sourceOutSeconds": 93.93467869999999,
+              "role": "ban-output",
+              "events": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-32-JA-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "候选差值不是精确同步；以两轨首帧和业务事件重新校准",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 179,
+              "sourceOutSeconds": 180.3,
+              "role": "game-source",
+              "selection": "shared_original_game",
+              "events": null,
+              "cursor": null
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+              "sourceInSeconds": 93.783,
+              "sourceOutSeconds": 94.383,
+              "role": "primary",
+              "events": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+              "sourceInSeconds": 92.1346787,
+              "sourceOutSeconds": 94.73467869999999,
+              "role": "character-output",
+              "events": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-32-JA-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "候选差值不是精确同步；以两轨首帧和业务事件重新校准",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 176.5,
+              "sourceOutSeconds": 177.9
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+              "sourceInSeconds": 93.583,
+              "sourceOutSeconds": 94.583
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+              "sourceInSeconds": 92.3346787,
+              "sourceOutSeconds": 93.93467869999999
+            },
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 179,
+              "sourceOutSeconds": 180.3
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+              "sourceInSeconds": 93.783,
+              "sourceOutSeconds": 94.383
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+              "sourceInSeconds": 92.1346787,
+              "sourceOutSeconds": 94.73467869999999
+            }
+          ]
+        }
       }
     },
     {
-      "shotId": "N18",
+      "shotId": "D18",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "existing_candidate",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 224,
+              "sourceOutSeconds": 225.3,
+              "role": "game-source",
+              "selection": "shared_original_game",
+              "events": null,
+              "cursor": null
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+              "sourceInSeconds": 131.5,
+              "sourceOutSeconds": 132.5,
+              "role": "primary",
+              "events": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-21-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1010,
+                800
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+              "sourceInSeconds": 130.2,
+              "sourceOutSeconds": 131.9,
+              "role": "primary",
+              "events": "../captures/validation/T-SMART-WGC-21-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-21-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+              "sourceInSeconds": 136.6,
+              "sourceOutSeconds": 139.4,
+              "role": "primary",
+              "events": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-21-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1010,
+                800
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 224,
+              "sourceOutSeconds": 225.3
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+              "sourceInSeconds": 131.5,
+              "sourceOutSeconds": 132.5
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+              "sourceInSeconds": 130.2,
+              "sourceOutSeconds": 131.9
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+              "sourceInSeconds": 136.6,
+              "sourceOutSeconds": 139.4
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 224,
+              "sourceOutSeconds": 225.3,
+              "role": "game-source",
+              "selection": "shared_original_game",
+              "events": null,
+              "cursor": null
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+              "sourceInSeconds": 139.001,
+              "sourceOutSeconds": 140.001,
+              "role": "primary",
+              "events": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+              "sourceInSeconds": 137.68326430000002,
+              "sourceOutSeconds": 139.3832643,
+              "role": "character-output",
+              "events": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-29-EN-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "候选差值不是精确同步；以两轨首帧和业务事件重新校准",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+              "sourceInSeconds": 144.4,
+              "sourceOutSeconds": 147.2,
+              "role": "primary",
+              "events": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+              "sourceInSeconds": 141.70000000000002,
+              "sourceOutSeconds": 144.5,
+              "role": "output",
+              "events": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-29-EN-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "候选差值不是精确同步；以两轨首帧和业务事件重新校准",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 224,
+              "sourceOutSeconds": 225.3
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+              "sourceInSeconds": 139.001,
+              "sourceOutSeconds": 140.001
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+              "sourceInSeconds": 137.68326430000002,
+              "sourceOutSeconds": 139.3832643
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-BACKEND.mkv",
+              "sourceInSeconds": 144.4,
+              "sourceOutSeconds": 147.2
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-29-EN-FRONT.mkv",
+              "sourceInSeconds": 141.70000000000002,
+              "sourceOutSeconds": 144.5
+            }
+          ]
+        },
+        "ja-JP": {
+          "sourceTracks": [
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 224,
+              "sourceOutSeconds": 225.3,
+              "role": "game-source",
+              "selection": "shared_original_game",
+              "events": null,
+              "cursor": null
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+              "sourceInSeconds": 143.277,
+              "sourceOutSeconds": 144.277,
+              "role": "primary",
+              "events": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+              "sourceInSeconds": 141.9286787,
+              "sourceOutSeconds": 143.6286787,
+              "role": "character-output",
+              "events": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-32-JA-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "候选差值不是精确同步；以两轨首帧和业务事件重新校准",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+              "sourceInSeconds": 148.7,
+              "sourceOutSeconds": 151.5,
+              "role": "primary",
+              "events": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+              "sourceInSeconds": 146.0,
+              "sourceOutSeconds": 148.8,
+              "role": "output",
+              "events": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-32-JA-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "候选差值不是精确同步；以两轨首帧和业务事件重新校准",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../../OBS-2026-02-28 22-30-48.mp4",
+              "sourceInSeconds": 224,
+              "sourceOutSeconds": 225.3
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+              "sourceInSeconds": 143.277,
+              "sourceOutSeconds": 144.277
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+              "sourceInSeconds": 141.9286787,
+              "sourceOutSeconds": 143.6286787
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+              "sourceInSeconds": 148.7,
+              "sourceOutSeconds": 151.5
+            },
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-FRONT.mkv",
+              "sourceInSeconds": 146.0,
+              "sourceOutSeconds": 148.8
+            }
+          ]
+        }
       }
     },
     {
-      "shotId": "N19",
+      "shotId": "D19",
       "locales": {
-        "zh-CN": "pickup_required",
-        "en-US": "existing_candidate",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../../Screenshot OBS-2026-10-10 21-09-53.png",
+              "role": "postgame-source",
+              "sourceInSeconds": null,
+              "sourceOutSeconds": null
+            },
+            {
+              "path": "../captures/validation/T-POST-WGC-03-BACKEND.mkv",
+              "sourceInSeconds": 3.8,
+              "sourceOutSeconds": 4.5,
+              "role": "primary",
+              "events": "../captures/validation/T-POST-WGC-03-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-POST-WGC-03-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1010,
+                800
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-POST-WGC-03-BACKEND.mkv",
+              "sourceInSeconds": 37.2,
+              "sourceOutSeconds": 38.5,
+              "role": "primary",
+              "events": "../captures/validation/T-POST-WGC-03-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-POST-WGC-03-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1010,
+                800
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-POST-WGC-03-FRONT.mkv",
+              "sourceInSeconds": 3,
+              "sourceOutSeconds": 4,
+              "role": "primary",
+              "events": "../captures/validation/T-POST-WGC-03-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-POST-WGC-03-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../../Screenshot OBS-2026-10-10 21-09-53.png",
+              "sourceInSeconds": null,
+              "sourceOutSeconds": null
+            },
+            {
+              "path": "../captures/validation/T-POST-WGC-03-BACKEND.mkv",
+              "sourceInSeconds": 3.8,
+              "sourceOutSeconds": 4.5
+            },
+            {
+              "path": "../captures/validation/T-POST-WGC-03-BACKEND.mkv",
+              "sourceInSeconds": 37.2,
+              "sourceOutSeconds": 38.5
+            },
+            {
+              "path": "../captures/validation/T-POST-WGC-03-FRONT.mkv",
+              "sourceInSeconds": 3,
+              "sourceOutSeconds": 4
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N20",
+      "shotId": "D20",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "existing_candidate",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+              "sourceInSeconds": 3.5,
+              "sourceOutSeconds": 7.5,
+              "role": "primary",
+              "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1280,
+                720
+              ],
+              "clockKind": "legacy-no-first-frame-anchor"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+              "sourceInSeconds": 3.5,
+              "sourceOutSeconds": 7.5
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N21",
+      "shotId": "D21",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+              "sourceInSeconds": 3.5,
+              "sourceOutSeconds": 7.5,
+              "role": "primary",
+              "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1280,
+                720
+              ],
+              "clockKind": "legacy-no-first-frame-anchor"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+              "sourceInSeconds": 3.5,
+              "sourceOutSeconds": 7.5
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N22",
+      "shotId": "D22",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+              "sourceInSeconds": 6.7,
+              "sourceOutSeconds": 7.7,
+              "role": "primary",
+              "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1280,
+                720
+              ],
+              "clockKind": "legacy-no-first-frame-anchor"
+            },
+            {
+              "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+              "sourceInSeconds": 19.5,
+              "sourceOutSeconds": 21.5,
+              "role": "primary",
+              "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1280,
+                720
+              ],
+              "clockKind": "legacy-no-first-frame-anchor"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+              "sourceInSeconds": 6.7,
+              "sourceOutSeconds": 7.7
+            },
+            {
+              "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+              "sourceInSeconds": 19.5,
+              "sourceOutSeconds": 21.5
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N23",
+      "shotId": "D23",
       "locales": {
-        "zh-CN": "pickup_required",
-        "en-US": "pickup_required",
-        "ja-JP": "pickup_required"
+        "zh-CN": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N24",
+      "shotId": "D24",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "existing_recognition_event_replay",
-        "ja-JP": "existing_recognition_event_replay"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-ANIMATION-AUTO-19.mkv",
+              "sourceInSeconds": 2.85,
+              "sourceOutSeconds": 5.85,
+              "role": "primary",
+              "events": "../captures/validation/T-ANIMATION-AUTO-19.mkv.events.json",
+              "cursor": "../captures/validation/T-ANIMATION-AUTO-19.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1280,
+                760
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-ANIMATION-AUTO-19.mkv",
+              "sourceInSeconds": 7,
+              "sourceOutSeconds": 10,
+              "role": "primary",
+              "events": "../captures/validation/T-ANIMATION-AUTO-19.mkv.events.json",
+              "cursor": "../captures/validation/T-ANIMATION-AUTO-19.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1280,
+                760
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-ANIMATION-AUTO-19.mkv",
+              "sourceInSeconds": 2.85,
+              "sourceOutSeconds": 5.85
+            },
+            {
+              "path": "../captures/validation/T-ANIMATION-AUTO-19.mkv",
+              "sourceInSeconds": 7,
+              "sourceOutSeconds": 10
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N25",
+      "shotId": "D25",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "existing_recognition_event_replay",
-        "ja-JP": "existing_recognition_event_replay"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-BPUI-SWITCH-01.mkv",
+              "sourceInSeconds": 8.5,
+              "sourceOutSeconds": 10.4,
+              "role": "primary",
+              "events": "../captures/validation/T-BPUI-SWITCH-01.mkv.events.json",
+              "cursor": "../captures/validation/T-BPUI-SWITCH-01.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "nativeSize": [
+                1620,
+                1215
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-BPUI-SWITCH-03.mkv",
+              "sourceInSeconds": 10.7,
+              "sourceOutSeconds": 11.5,
+              "role": "primary",
+              "events": "../captures/validation/T-BPUI-SWITCH-03.mkv.events.json",
+              "cursor": "../captures/validation/T-BPUI-SWITCH-03.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-BPUI-SWITCH-01.mkv",
+              "sourceInSeconds": 8.5,
+              "sourceOutSeconds": 10.4
+            },
+            {
+              "path": "../captures/validation/T-BPUI-SWITCH-03.mkv",
+              "sourceInSeconds": 10.7,
+              "sourceOutSeconds": 11.5
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv",
+              "sourceInSeconds": 8.3,
+              "sourceOutSeconds": 10.2,
+              "role": "primary",
+              "events": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "nativeSize": [
+                1280,
+                720
+              ],
+              "clockKind": "legacy-no-first-frame-anchor"
+            },
+            {
+              "path": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv",
+              "sourceInSeconds": 16.3,
+              "sourceOutSeconds": 17.9,
+              "role": "primary",
+              "events": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "nativeSize": [
+                1280,
+                720
+              ],
+              "clockKind": "legacy-no-first-frame-anchor"
+            },
+            {
+              "path": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv",
+              "sourceInSeconds": 6.2,
+              "sourceOutSeconds": 7,
+              "role": "primary",
+              "events": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "nativeSize": [
+                1280,
+                720
+              ],
+              "clockKind": "legacy-no-first-frame-anchor"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv",
+              "sourceInSeconds": 8.3,
+              "sourceOutSeconds": 10.2
+            },
+            {
+              "path": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv",
+              "sourceInSeconds": 16.3,
+              "sourceOutSeconds": 17.9
+            },
+            {
+              "path": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv",
+              "sourceInSeconds": 6.2,
+              "sourceOutSeconds": 7
+            }
+          ]
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N26",
+      "shotId": "D26",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "existing_recognition_event_replay",
-        "ja-JP": "existing_recognition_event_replay"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv",
+              "sourceInSeconds": 11.2,
+              "sourceOutSeconds": 12.3,
+              "role": "primary",
+              "events": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-SCORE-03-FRONT.mkv",
+              "sourceInSeconds": 11.2,
+              "sourceOutSeconds": 12.75,
+              "role": "primary",
+              "events": "../captures/validation/T-SCORE-03-FRONT.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "nativeSize": [
+                720,
+                405
+              ],
+              "clockKind": "legacy-no-first-frame-anchor"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv",
+              "sourceInSeconds": 11.2,
+              "sourceOutSeconds": 12.3
+            },
+            {
+              "path": "../captures/validation/T-SCORE-03-FRONT.mkv",
+              "sourceInSeconds": 11.2,
+              "sourceOutSeconds": 12.75
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N27",
+      "shotId": "D27",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "existing_recognition_event_replay",
-        "ja-JP": "existing_recognition_event_replay"
+        "zh-CN": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N28",
+      "shotId": "D28",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-SCORE-03-BASE.mkv",
+              "sourceInSeconds": 4,
+              "sourceOutSeconds": 4.6,
+              "role": "modern-backend-reference",
+              "events": "../captures/validation/T-SCORE-03-BASE.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "nativeSize": [
+                1920,
+                1080
+              ],
+              "clockKind": "legacy-no-first-frame-anchor"
+            },
+            {
+              "path": "../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.mkv",
+              "sourceInSeconds": 4,
+              "sourceOutSeconds": 6.4,
+              "role": "primary",
+              "events": "../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.mkv.events.json",
+              "cursor": "../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "nativeSize": [
+                1280,
+                760
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-SCORE-03-BASE.mkv",
+              "sourceInSeconds": 4,
+              "sourceOutSeconds": 4.6
+            },
+            {
+              "path": "../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.mkv",
+              "sourceInSeconds": 4,
+              "sourceOutSeconds": 6.4
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv",
+              "sourceInSeconds": 5.3,
+              "sourceOutSeconds": 5.9,
+              "role": "modern-backend-reference",
+              "events": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "nativeSize": [
+                1280,
+                720
+              ],
+              "clockKind": "legacy-no-first-frame-anchor"
+            },
+            {
+              "path": "../captures/validation/T-CLASSIC-WGC-02-EN-SHELL.mkv",
+              "sourceInSeconds": 4,
+              "sourceOutSeconds": 6.4,
+              "role": "primary",
+              "events": "../captures/validation/T-CLASSIC-WGC-02-EN-SHELL.mkv.events.json",
+              "cursor": "../captures/validation/T-CLASSIC-WGC-02-EN-SHELL.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "nativeSize": [
+                1280,
+                760
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv",
+              "sourceInSeconds": 5.3,
+              "sourceOutSeconds": 5.9
+            },
+            {
+              "path": "../captures/validation/T-CLASSIC-WGC-02-EN-SHELL.mkv",
+              "sourceInSeconds": 4,
+              "sourceOutSeconds": 6.4
+            }
+          ]
+        },
+        "ja-JP": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+              "sourceInSeconds": 151,
+              "sourceOutSeconds": 151.6,
+              "role": "modern-backend-reference",
+              "events": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-CLASSIC-WGC-04-JA-SHELL.mkv",
+              "sourceInSeconds": 4,
+              "sourceOutSeconds": 6.4,
+              "role": "primary",
+              "events": "../captures/validation/T-CLASSIC-WGC-04-JA-SHELL.mkv.events.json",
+              "cursor": "../captures/validation/T-CLASSIC-WGC-04-JA-SHELL.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "nativeSize": [
+                1280,
+                760
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
+              "sourceInSeconds": 151,
+              "sourceOutSeconds": 151.6
+            },
+            {
+              "path": "../captures/validation/T-CLASSIC-WGC-04-JA-SHELL.mkv",
+              "sourceInSeconds": 4,
+              "sourceOutSeconds": 6.4
+            }
+          ]
+        }
       }
     },
     {
-      "shotId": "N29",
+      "shotId": "D29",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv",
+              "sourceInSeconds": 5,
+              "sourceOutSeconds": 11.2,
+              "role": "primary",
+              "events": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv",
+              "sourceInSeconds": 5,
+              "sourceOutSeconds": 11.2
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     },
     {
-      "shotId": "N30",
+      "shotId": "D30",
       "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
-      }
-    },
-    {
-      "shotId": "N31",
-      "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
-      }
-    },
-    {
-      "shotId": "N32",
-      "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "existing_candidate",
-        "ja-JP": "existing_candidate"
-      }
-    },
-    {
-      "shotId": "N33",
-      "locales": {
-        "zh-CN": "existing_candidate",
-        "en-US": "targeted_localized_pickup_required",
-        "ja-JP": "targeted_localized_pickup_required"
-      }
-    },
-    {
-      "shotId": "N34",
-      "locales": {
-        "zh-CN": "planned_graphic",
-        "en-US": "planned_graphic",
-        "ja-JP": "planned_graphic"
+        "zh-CN": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
       }
     }
   ],
@@ -5187,6 +7472,2158 @@
   },
   "selectedTrackAudit": [
     {
+      "shotId": "D01",
+      "availability": "selected_existing_candidate",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-STARTUP-11.mkv",
+          "sourceInSeconds": 3.3,
+          "sourceOutSeconds": 5.3,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-STARTUP-11.mkv.events.json",
+          "cursor": "../captures/validation/T-STARTUP-11.cursor.json",
+          "nativeSize": [
+            1920,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D02",
+      "availability": "selected_existing_candidate",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+          "sourceInSeconds": 3.2,
+          "sourceOutSeconds": 4.5,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+          "cursor": "../captures/validation/T-TEAM-WGC-08-BASE.cursor.json",
+          "nativeSize": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+          "sourceInSeconds": 10.8,
+          "sourceOutSeconds": 12.2,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+          "cursor": "../captures/validation/T-TEAM-WGC-08-BASE.cursor.json",
+          "nativeSize": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+          "sourceInSeconds": 21.2,
+          "sourceOutSeconds": 22.5,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+          "cursor": "../captures/validation/T-TEAM-WGC-08-BASE.cursor.json",
+          "nativeSize": [
+            1920,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D03",
+      "availability": "partial_source_pickup_required",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+          "sourceInSeconds": 25.7,
+          "sourceOutSeconds": 27.2,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+          "cursor": "../captures/validation/T-TEAM-WGC-08-BASE.cursor.json",
+          "nativeSize": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "path": "../captures/validation/T-TEAM-WGC-08-FRONT.mkv",
+          "sourceInSeconds": 25,
+          "sourceOutSeconds": 26,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-TEAM-WGC-08-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-TEAM-WGC-08-FRONT.cursor.json",
+          "nativeSize": [
+            1440,
+            810
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D04",
+      "availability": "targeted_capture_required",
+      "tracks": []
+    },
+    {
+      "shotId": "D05",
+      "availability": "selected_existing_candidate",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv",
+          "sourceInSeconds": 6.9,
+          "sourceOutSeconds": 8.3,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-MAP-WGC-05-BACKEND.cursor.json",
+          "nativeSize": [
+            1010,
+            800
+          ]
+        },
+        {
+          "path": "../captures/validation/T-MAP-WGC-05-FRONT.mkv",
+          "sourceInSeconds": 6.2,
+          "sourceOutSeconds": 7.3,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-MAP-WGC-05-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MAP-WGC-05-FRONT.cursor.json",
+          "nativeSize": [
+            1270,
+            170
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D06",
+      "availability": "selected_existing_candidate",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv",
+          "sourceInSeconds": 6.9,
+          "sourceOutSeconds": 8.3,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-MAP-WGC-05-BACKEND.cursor.json",
+          "nativeSize": [
+            1010,
+            800
+          ]
+        },
+        {
+          "path": "../captures/validation/T-MAP-WGC-05-FRONT.mkv",
+          "sourceInSeconds": 6.2,
+          "sourceOutSeconds": 7.3,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-MAP-WGC-05-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MAP-WGC-05-FRONT.cursor.json",
+          "nativeSize": [
+            1270,
+            170
+          ]
+        },
+        {
+          "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
+          "sourceInSeconds": 32.9,
+          "sourceOutSeconds": 36.9,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-BP-WGC-07-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-BP-WGC-07-BACKEND.cursor.json",
+          "nativeSize": [
+            1010,
+            800
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D07",
+      "availability": "selected_existing_candidate",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-GUIDANCE-WGC-02-BASE.mkv",
+          "sourceInSeconds": null,
+          "sourceOutSeconds": null,
+          "role": "synchronized-reference",
+          "sync": "per-track firstVideoFrameHostTicks + event clock",
+          "events": null,
+          "cursor": null,
+          "nativeSize": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "path": "../captures/validation/T-GUIDANCE-WGC-02-FRONT.mkv",
+          "sourceInSeconds": null,
+          "sourceOutSeconds": null,
+          "role": "front-alpha",
+          "sync": "per-track firstVideoFrameHostTicks + event clock",
+          "events": null,
+          "cursor": null,
+          "nativeSize": [
+            1440,
+            810
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D08",
+      "availability": "selected_existing_candidate",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
+          "sourceInSeconds": 22.9,
+          "sourceOutSeconds": 24.1,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-BP-WGC-07-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-BP-WGC-07-BACKEND.cursor.json",
+          "nativeSize": [
+            1010,
+            800
+          ]
+        },
+        {
+          "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+          "sourceInSeconds": 57.2,
+          "sourceOutSeconds": 58.216667,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-BP-WGC-07-FRONT.cursor.json",
+          "nativeSize": [
+            1440,
+            810
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D09",
+      "availability": "partial_source_pickup_required",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
+          "sourceInSeconds": 32.9,
+          "sourceOutSeconds": 36.9,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-BP-WGC-07-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-BP-WGC-07-BACKEND.cursor.json",
+          "nativeSize": [
+            1010,
+            800
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D10",
+      "availability": "selected_existing_candidate",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+          "sourceInSeconds": 59,
+          "sourceOutSeconds": 61.9,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-BP-WGC-07-FRONT.cursor.json",
+          "nativeSize": [
+            1440,
+            810
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D11",
+      "availability": "selected_existing_candidate",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+          "sourceInSeconds": 53.8,
+          "sourceOutSeconds": 55.583333,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-BP-WGC-07-FRONT.cursor.json",
+          "nativeSize": [
+            1440,
+            810
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D12",
+      "availability": "targeted_capture_required",
+      "tracks": []
+    },
+    {
+      "shotId": "D13",
+      "availability": "targeted_capture_required",
+      "tracks": []
+    },
+    {
+      "shotId": "D14",
+      "availability": "targeted_capture_required",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-TALENT-05-BASE.mkv",
+          "sourceInSeconds": 5,
+          "sourceOutSeconds": 7.5,
+          "role": "primary",
+          "sync": "legacy-no-first-frame-anchor",
+          "events": "../captures/validation/T-TALENT-05-BASE.mkv.events.json",
+          "cursor": null,
+          "nativeSize": [
+            1920,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D15",
+      "availability": "selected_existing_candidate",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-SCORE-03-BASE.mkv",
+          "sourceInSeconds": 5.8,
+          "sourceOutSeconds": 7.8,
+          "role": "primary",
+          "sync": "legacy-no-first-frame-anchor",
+          "events": "../captures/validation/T-SCORE-03-BASE.mkv.events.json",
+          "cursor": null,
+          "nativeSize": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "path": "../captures/validation/T-SCORE-03-FRONT.mkv",
+          "sourceInSeconds": 4.25,
+          "sourceOutSeconds": 6.25,
+          "role": "primary",
+          "sync": "legacy-no-first-frame-anchor",
+          "events": "../captures/validation/T-SCORE-03-FRONT.mkv.events.json",
+          "cursor": null,
+          "nativeSize": [
+            720,
+            405
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D16",
+      "availability": "selected_existing_candidate",
+      "tracks": [
+        {
+          "path": "../../OBS-2026-02-28 22-30-48.mp4",
+          "sourceInSeconds": 176.5,
+          "sourceOutSeconds": 177.9,
+          "role": "game-source",
+          "sync": null,
+          "events": null,
+          "cursor": null,
+          "nativeSize": null
+        },
+        {
+          "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+          "sourceInSeconds": 81.6,
+          "sourceOutSeconds": 82.6,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-21-BACKEND.cursor.json",
+          "nativeSize": [
+            1010,
+            800
+          ]
+        },
+        {
+          "path": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+          "sourceInSeconds": 80.6,
+          "sourceOutSeconds": 82.2,
+          "role": "ban-output",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-SMART-WGC-21-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-21-FRONT.cursor.json",
+          "nativeSize": [
+            1440,
+            810
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D17",
+      "availability": "selected_existing_candidate",
+      "tracks": [
+        {
+          "path": "../../OBS-2026-02-28 22-30-48.mp4",
+          "sourceInSeconds": 176.5,
+          "sourceOutSeconds": 177.9,
+          "role": "game-source",
+          "sync": null,
+          "events": null,
+          "cursor": null,
+          "nativeSize": null
+        },
+        {
+          "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+          "sourceInSeconds": 81.6,
+          "sourceOutSeconds": 82.6,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-21-BACKEND.cursor.json",
+          "nativeSize": [
+            1010,
+            800
+          ]
+        },
+        {
+          "path": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+          "sourceInSeconds": 80.6,
+          "sourceOutSeconds": 82.2,
+          "role": "ban-output",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-SMART-WGC-21-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-21-FRONT.cursor.json",
+          "nativeSize": [
+            1440,
+            810
+          ]
+        },
+        {
+          "path": "../../OBS-2026-02-28 22-30-48.mp4",
+          "sourceInSeconds": 179,
+          "sourceOutSeconds": 180.3,
+          "role": "game-source",
+          "sync": null,
+          "events": null,
+          "cursor": null,
+          "nativeSize": null
+        },
+        {
+          "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+          "sourceInSeconds": 82.2,
+          "sourceOutSeconds": 82.8,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-21-BACKEND.cursor.json",
+          "nativeSize": [
+            1010,
+            800
+          ]
+        },
+        {
+          "path": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+          "sourceInSeconds": 80.4,
+          "sourceOutSeconds": 83,
+          "role": "character-output",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-SMART-WGC-21-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-21-FRONT.cursor.json",
+          "nativeSize": [
+            1440,
+            810
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D18",
+      "availability": "selected_existing_candidate",
+      "tracks": [
+        {
+          "path": "../../OBS-2026-02-28 22-30-48.mp4",
+          "sourceInSeconds": 224,
+          "sourceOutSeconds": 225.3,
+          "role": "game-source",
+          "sync": null,
+          "events": null,
+          "cursor": null,
+          "nativeSize": null
+        },
+        {
+          "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+          "sourceInSeconds": 131.5,
+          "sourceOutSeconds": 132.5,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-21-BACKEND.cursor.json",
+          "nativeSize": [
+            1010,
+            800
+          ]
+        },
+        {
+          "path": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+          "sourceInSeconds": 130.2,
+          "sourceOutSeconds": 131.9,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-SMART-WGC-21-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-21-FRONT.cursor.json",
+          "nativeSize": [
+            1440,
+            810
+          ]
+        },
+        {
+          "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+          "sourceInSeconds": 136.6,
+          "sourceOutSeconds": 139.4,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-21-BACKEND.cursor.json",
+          "nativeSize": [
+            1010,
+            800
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D19",
+      "availability": "selected_existing_candidate",
+      "tracks": [
+        {
+          "path": "../../Screenshot OBS-2026-10-10 21-09-53.png",
+          "sourceInSeconds": null,
+          "sourceOutSeconds": null,
+          "role": "postgame-source",
+          "sync": null,
+          "events": null,
+          "cursor": null,
+          "nativeSize": null
+        },
+        {
+          "path": "../captures/validation/T-POST-WGC-03-BACKEND.mkv",
+          "sourceInSeconds": 3.8,
+          "sourceOutSeconds": 4.5,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-POST-WGC-03-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-POST-WGC-03-BACKEND.cursor.json",
+          "nativeSize": [
+            1010,
+            800
+          ]
+        },
+        {
+          "path": "../captures/validation/T-POST-WGC-03-BACKEND.mkv",
+          "sourceInSeconds": 37.2,
+          "sourceOutSeconds": 38.5,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-POST-WGC-03-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-POST-WGC-03-BACKEND.cursor.json",
+          "nativeSize": [
+            1010,
+            800
+          ]
+        },
+        {
+          "path": "../captures/validation/T-POST-WGC-03-FRONT.mkv",
+          "sourceInSeconds": 3,
+          "sourceOutSeconds": 4,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-POST-WGC-03-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-POST-WGC-03-FRONT.cursor.json",
+          "nativeSize": [
+            1440,
+            810
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D20",
+      "availability": "partial_source_pickup_required",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+          "sourceInSeconds": 3.5,
+          "sourceOutSeconds": 7.5,
+          "role": "primary",
+          "sync": "legacy-no-first-frame-anchor",
+          "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
+          "cursor": null,
+          "nativeSize": [
+            1280,
+            720
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D21",
+      "availability": "partial_source_pickup_required",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+          "sourceInSeconds": 3.5,
+          "sourceOutSeconds": 7.5,
+          "role": "primary",
+          "sync": "legacy-no-first-frame-anchor",
+          "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
+          "cursor": null,
+          "nativeSize": [
+            1280,
+            720
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D22",
+      "availability": "targeted_capture_required",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+          "sourceInSeconds": 6.7,
+          "sourceOutSeconds": 7.7,
+          "role": "primary",
+          "sync": "legacy-no-first-frame-anchor",
+          "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
+          "cursor": null,
+          "nativeSize": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+          "sourceInSeconds": 19.5,
+          "sourceOutSeconds": 21.5,
+          "role": "primary",
+          "sync": "legacy-no-first-frame-anchor",
+          "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
+          "cursor": null,
+          "nativeSize": [
+            1280,
+            720
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D23",
+      "availability": "targeted_capture_required",
+      "tracks": []
+    },
+    {
+      "shotId": "D24",
+      "availability": "selected_existing_candidate",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-ANIMATION-AUTO-19.mkv",
+          "sourceInSeconds": 2.85,
+          "sourceOutSeconds": 5.85,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-ANIMATION-AUTO-19.mkv.events.json",
+          "cursor": "../captures/validation/T-ANIMATION-AUTO-19.cursor.json",
+          "nativeSize": [
+            1280,
+            760
+          ]
+        },
+        {
+          "path": "../captures/validation/T-ANIMATION-AUTO-19.mkv",
+          "sourceInSeconds": 7,
+          "sourceOutSeconds": 10,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-ANIMATION-AUTO-19.mkv.events.json",
+          "cursor": "../captures/validation/T-ANIMATION-AUTO-19.cursor.json",
+          "nativeSize": [
+            1280,
+            760
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D25",
+      "availability": "partial_source_pickup_required",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-BPUI-SWITCH-01.mkv",
+          "sourceInSeconds": 8.5,
+          "sourceOutSeconds": 10.4,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-BPUI-SWITCH-01.mkv.events.json",
+          "cursor": "../captures/validation/T-BPUI-SWITCH-01.cursor.json",
+          "nativeSize": [
+            1620,
+            1215
+          ]
+        },
+        {
+          "path": "../captures/validation/T-BPUI-SWITCH-03.mkv",
+          "sourceInSeconds": 10.7,
+          "sourceOutSeconds": 11.5,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-BPUI-SWITCH-03.mkv.events.json",
+          "cursor": "../captures/validation/T-BPUI-SWITCH-03.cursor.json",
+          "nativeSize": [
+            1080,
+            810
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D26",
+      "availability": "targeted_capture_required",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv",
+          "sourceInSeconds": 11.2,
+          "sourceOutSeconds": 12.3,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.cursor.json",
+          "nativeSize": [
+            1440,
+            810
+          ]
+        },
+        {
+          "path": "../captures/validation/T-SCORE-03-FRONT.mkv",
+          "sourceInSeconds": 11.2,
+          "sourceOutSeconds": 12.75,
+          "role": "primary",
+          "sync": "legacy-no-first-frame-anchor",
+          "events": "../captures/validation/T-SCORE-03-FRONT.mkv.events.json",
+          "cursor": null,
+          "nativeSize": [
+            720,
+            405
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D27",
+      "availability": "postproduction_element_ready",
+      "tracks": []
+    },
+    {
+      "shotId": "D28",
+      "availability": "selected_existing_candidate",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-SCORE-03-BASE.mkv",
+          "sourceInSeconds": 4,
+          "sourceOutSeconds": 4.6,
+          "role": "modern-backend-reference",
+          "sync": "legacy-no-first-frame-anchor",
+          "events": "../captures/validation/T-SCORE-03-BASE.mkv.events.json",
+          "cursor": null,
+          "nativeSize": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "path": "../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.mkv",
+          "sourceInSeconds": 4,
+          "sourceOutSeconds": 6.4,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.mkv.events.json",
+          "cursor": "../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.cursor.json",
+          "nativeSize": [
+            1280,
+            760
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D29",
+      "availability": "partial_source_pickup_required",
+      "tracks": [
+        {
+          "path": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv",
+          "sourceInSeconds": 5,
+          "sourceOutSeconds": 11.2,
+          "role": "primary",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.cursor.json",
+          "nativeSize": [
+            1440,
+            810
+          ]
+        }
+      ]
+    },
+    {
+      "shotId": "D30",
+      "availability": "postproduction_element_ready",
+      "tracks": []
+    }
+  ],
+  "finalStateDefinitions": {
+    "STARTUP": "真实Splash，软件业务数据尚未展示",
+    "MAIN-SETUP": "队伍配置独立母带；成员上下场用于示例，不要求连续完成后续阵容",
+    "MAIN-MAP": "BO3/Game2SecondHalf同局选图准备，Gr禁军工厂/圣心医院，Wolves选月亮河",
+    "MAIN-BP-PRE": "BO3/Game2SecondHalf手动BP；指定角色按镜头逐步写入；BP take当前与大比分都0–0",
+    "MAIN-TALENT-PRESET": "天赋功能独立预置，左/右真实点击；不展示或衔接其预置比分",
+    "MAIN-SCORE-PRE": "G1 Gr已胜，G2当前半场未录；小比分0–0，大比分W0D0/W1D0",
+    "MAIN-SCORE": "指定阵容/当前与全局禁用/月亮河；已记录G2三跑3–1，大比分W0D0/W1D0；布局可不显示所有字段",
+    "DESIGN": "独立HomeTeam/AwayTeam/幸运儿/厂长预览，临时编辑后放弃，不保存上屏",
+    "PACKAGE": "管理器演示builtin派生包导入导出及既有IGL/ACS2SP激活；独立于即时赛程",
+    "SMART": "独立BO5/Game2SecondHalf示例Wolves/Gr；源真实四求生/厂长；中文OCR、英日事件回放",
+    "POST-OCR-ROWS-WITH-HUNTER-ONLY-FRONT": "指定独立截图：后台5行OCR；前台仅监管者Gr统计，求生表为空",
+    "OTHER": "插件列表/秒表/市场真实演示",
+    "BRAND": "真实产品图标和三语描述后期层"
+  },
+  "v13ProductionStatus": {
+    "D01": {
+      "title": "启动",
+      "availability": "selected_existing_candidate",
+      "note": "已复核候选",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-STARTUP-11.mkv",
+          "sourceInSeconds": 3.3,
+          "sourceOutSeconds": 5.3,
+          "role": "primary",
+          "events": "../captures/validation/T-STARTUP-11.mkv.events.json",
+          "cursor": "../captures/validation/T-STARTUP-11.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+          "nativeSize": [
+            1920,
+            1080
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "pickupId": null
+    },
+    "D02": {
+      "title": "JSON 导入",
+      "availability": "selected_existing_candidate",
+      "note": "复用导入片段；核对JSON对话框画面",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+          "sourceInSeconds": 3.2,
+          "sourceOutSeconds": 4.5,
+          "role": "primary",
+          "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+          "cursor": "../captures/validation/T-TEAM-WGC-08-BASE.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1920,
+            1080
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+          "sourceInSeconds": 10.8,
+          "sourceOutSeconds": 12.2,
+          "role": "primary",
+          "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+          "cursor": "../captures/validation/T-TEAM-WGC-08-BASE.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1920,
+            1080
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+          "sourceInSeconds": 21.2,
+          "sourceOutSeconds": 22.5,
+          "role": "primary",
+          "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+          "cursor": "../captures/validation/T-TEAM-WGC-08-BASE.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1920,
+            1080
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "pickupId": null
+    },
+    "D03": {
+      "title": "主题色",
+      "availability": "partial_source_pickup_required",
+      "note": "既有拖动与前台候选，须核验空阵容配对",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+          "sourceInSeconds": 25.7,
+          "sourceOutSeconds": 27.2,
+          "role": "primary",
+          "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+          "cursor": "../captures/validation/T-TEAM-WGC-08-BASE.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1920,
+            1080
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-TEAM-WGC-08-FRONT.mkv",
+          "sourceInSeconds": 25,
+          "sourceOutSeconds": 26,
+          "role": "primary",
+          "events": "../captures/validation/T-TEAM-WGC-08-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-TEAM-WGC-08-FRONT.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "pickupId": "PU02"
+    },
+    "D04": {
+      "title": "选手管理",
+      "availability": "targeted_capture_required",
+      "note": "旧take是換人/下场，不满足逐个上场",
+      "sourceTracks": [],
+      "pickupId": "PU04"
+    },
+    "D05": {
+      "title": "地图 BP",
+      "availability": "selected_existing_candidate",
+      "note": "既有地图母带",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv",
+          "sourceInSeconds": 6.9,
+          "sourceOutSeconds": 8.3,
+          "role": "primary",
+          "events": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-MAP-WGC-05-BACKEND.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1010,
+            800
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-MAP-WGC-05-FRONT.mkv",
+          "sourceInSeconds": 6.2,
+          "sourceOutSeconds": 7.3,
+          "role": "primary",
+          "events": "../captures/validation/T-MAP-WGC-05-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MAP-WGC-05-FRONT.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1270,
+            170
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "pickupId": null
+    },
+    "D06": {
+      "title": "地图 → 主 BP",
+      "availability": "selected_existing_candidate",
+      "note": "地图与BP跨take匹配剪辑，保持业务状态说明",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv",
+          "sourceInSeconds": 6.9,
+          "sourceOutSeconds": 8.3,
+          "role": "primary",
+          "events": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-MAP-WGC-05-BACKEND.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1010,
+            800
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-MAP-WGC-05-FRONT.mkv",
+          "sourceInSeconds": 6.2,
+          "sourceOutSeconds": 7.3,
+          "role": "primary",
+          "events": "../captures/validation/T-MAP-WGC-05-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MAP-WGC-05-FRONT.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1270,
+            170
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
+          "sourceInSeconds": 32.9,
+          "sourceOutSeconds": 36.9,
+          "role": "primary",
+          "events": "../captures/validation/T-BP-WGC-07-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-BP-WGC-07-BACKEND.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1010,
+            800
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "pickupId": null
+    },
+    "D07": {
+      "title": "对局引导",
+      "availability": "selected_existing_candidate",
+      "note": "T-GUIDANCE-WGC-02可复用；补全取材入ShotList",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-GUIDANCE-WGC-02-BASE.mkv",
+          "sourceInSeconds": null,
+          "sourceOutSeconds": null,
+          "role": "synchronized-reference",
+          "sync": "per-track firstVideoFrameHostTicks + event clock",
+          "nativeSize": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "path": "../captures/validation/T-GUIDANCE-WGC-02-FRONT.mkv",
+          "sourceInSeconds": null,
+          "sourceOutSeconds": null,
+          "role": "front-alpha",
+          "sync": "per-track firstVideoFrameHostTicks + event clock",
+          "nativeSize": [
+            1440,
+            810
+          ]
+        }
+      ],
+      "pickupId": null
+    },
+    "D08": {
+      "title": "禁用角色",
+      "availability": "selected_existing_candidate",
+      "note": "使用指定阵容母带；不混淆全局禁用",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
+          "sourceInSeconds": 22.9,
+          "sourceOutSeconds": 24.1,
+          "role": "primary",
+          "events": "../captures/validation/T-BP-WGC-07-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-BP-WGC-07-BACKEND.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1010,
+            800
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+          "sourceInSeconds": 57.2,
+          "sourceOutSeconds": 58.216667,
+          "role": "primary",
+          "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-BP-WGC-07-FRONT.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "pickupId": null
+    },
+    "D09": {
+      "title": "拼音与选角",
+      "availability": "partial_source_pickup_required",
+      "note": "需复核候选实录输入串/提交事件",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
+          "sourceInSeconds": 32.9,
+          "sourceOutSeconds": 36.9,
+          "role": "primary",
+          "events": "../captures/validation/T-BP-WGC-07-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-BP-WGC-07-BACKEND.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1010,
+            800
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "pickupId": "PU02"
+    },
+    "D10": {
+      "title": "监管者待选",
+      "availability": "selected_existing_candidate",
+      "note": "已有歌剧演员待选/槽位片段",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+          "sourceInSeconds": 59,
+          "sourceOutSeconds": 61.9,
+          "role": "primary",
+          "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-BP-WGC-07-FRONT.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "pickupId": null
+    },
+    "D11": {
+      "title": "Drop",
+      "availability": "selected_existing_candidate",
+      "note": "取源1351帧附近，禁止模拟Swipe",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+          "sourceInSeconds": 53.8,
+          "sourceOutSeconds": 55.583333,
+          "role": "primary",
+          "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-BP-WGC-07-FRONT.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "pickupId": null
+    },
+    "D12": {
+      "title": "立绘浮起",
+      "availability": "targeted_capture_required",
+      "note": "需真实HalfImage及无角色clean plate",
+      "sourceTracks": [],
+      "pickupId": "PU05"
+    },
+    "D13": {
+      "title": "跨越 / 落版",
+      "availability": "targeted_capture_required",
+      "note": "BigImage尺寸/画布需实测；同姿态不合则用边缘遮挡切换",
+      "sourceTracks": [],
+      "pickupId": "PU05"
+    },
+    "D14": {
+      "title": "天赋特质",
+      "availability": "targeted_capture_required",
+      "note": "天赋母带现有；缺同步过场输出轨",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-TALENT-05-BASE.mkv",
+          "sourceInSeconds": 5,
+          "sourceOutSeconds": 7.5,
+          "role": "primary",
+          "events": "../captures/validation/T-TALENT-05-BASE.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1920,
+            1080
+          ],
+          "clockKind": "legacy-no-first-frame-anchor"
+        }
+      ],
+      "pickupId": "PU05"
+    },
+    "D15": {
+      "title": "ScoreV2",
+      "availability": "selected_existing_candidate",
+      "note": "按取帧确认可见输入/输出片段",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-SCORE-03-BASE.mkv",
+          "sourceInSeconds": 5.8,
+          "sourceOutSeconds": 7.8,
+          "role": "primary",
+          "events": "../captures/validation/T-SCORE-03-BASE.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1920,
+            1080
+          ],
+          "clockKind": "legacy-no-first-frame-anchor"
+        },
+        {
+          "path": "../captures/validation/T-SCORE-03-FRONT.mkv",
+          "sourceInSeconds": 4.25,
+          "sourceOutSeconds": 6.25,
+          "role": "primary",
+          "events": "../captures/validation/T-SCORE-03-FRONT.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+          "nativeSize": [
+            720,
+            405
+          ],
+          "clockKind": "legacy-no-first-frame-anchor"
+        }
+      ],
+      "pickupId": null
+    },
+    "D16": {
+      "title": "智慧 BP",
+      "availability": "selected_existing_candidate",
+      "note": "中英日UI已有本地素材",
+      "sourceTracks": [
+        {
+          "path": "../../OBS-2026-02-28 22-30-48.mp4",
+          "sourceInSeconds": 176.5,
+          "sourceOutSeconds": 177.9,
+          "role": "game-source",
+          "selection": "shared_original_game",
+          "events": null,
+          "cursor": null
+        },
+        {
+          "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+          "sourceInSeconds": 81.6,
+          "sourceOutSeconds": 82.6,
+          "role": "primary",
+          "events": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-21-BACKEND.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1010,
+            800
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+          "sourceInSeconds": 80.6,
+          "sourceOutSeconds": 82.2,
+          "role": "ban-output",
+          "events": "../captures/validation/T-SMART-WGC-21-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-21-FRONT.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "pickupId": null
+    },
+    "D17": {
+      "title": "游戏识别",
+      "availability": "selected_existing_candidate",
+      "note": "中文真实OCR、英日真实业务事件回放",
+      "sourceTracks": [
+        {
+          "path": "../../OBS-2026-02-28 22-30-48.mp4",
+          "sourceInSeconds": 176.5,
+          "sourceOutSeconds": 177.9,
+          "role": "game-source",
+          "selection": "shared_original_game",
+          "events": null,
+          "cursor": null
+        },
+        {
+          "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+          "sourceInSeconds": 81.6,
+          "sourceOutSeconds": 82.6,
+          "role": "primary",
+          "events": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-21-BACKEND.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1010,
+            800
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+          "sourceInSeconds": 80.6,
+          "sourceOutSeconds": 82.2,
+          "role": "ban-output",
+          "events": "../captures/validation/T-SMART-WGC-21-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-21-FRONT.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../../OBS-2026-02-28 22-30-48.mp4",
+          "sourceInSeconds": 179,
+          "sourceOutSeconds": 180.3,
+          "role": "game-source",
+          "selection": "shared_original_game",
+          "events": null,
+          "cursor": null
+        },
+        {
+          "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+          "sourceInSeconds": 82.2,
+          "sourceOutSeconds": 82.8,
+          "role": "primary",
+          "events": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-21-BACKEND.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1010,
+            800
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+          "sourceInSeconds": 80.4,
+          "sourceOutSeconds": 83,
+          "role": "character-output",
+          "events": "../captures/validation/T-SMART-WGC-21-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-21-FRONT.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "pickupId": null
+    },
+    "D18": {
+      "title": "自动应用",
+      "availability": "selected_existing_candidate",
+      "note": "保留独立BO5演示语境及规则末步限制",
+      "sourceTracks": [
+        {
+          "path": "../../OBS-2026-02-28 22-30-48.mp4",
+          "sourceInSeconds": 224,
+          "sourceOutSeconds": 225.3,
+          "role": "game-source",
+          "selection": "shared_original_game",
+          "events": null,
+          "cursor": null
+        },
+        {
+          "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+          "sourceInSeconds": 131.5,
+          "sourceOutSeconds": 132.5,
+          "role": "primary",
+          "events": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-21-BACKEND.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1010,
+            800
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-SMART-WGC-21-FRONT.mkv",
+          "sourceInSeconds": 130.2,
+          "sourceOutSeconds": 131.9,
+          "role": "primary",
+          "events": "../captures/validation/T-SMART-WGC-21-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-21-FRONT.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv",
+          "sourceInSeconds": 136.6,
+          "sourceOutSeconds": 139.4,
+          "role": "primary",
+          "events": "../captures/validation/T-SMART-WGC-21-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-SMART-WGC-21-BACKEND.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1010,
+            800
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "pickupId": null
+    },
+    "D19": {
+      "title": "赛后数据",
+      "availability": "selected_existing_candidate",
+      "note": "使用指定截图与真实有限结果",
+      "sourceTracks": [
+        {
+          "path": "../../Screenshot OBS-2026-10-10 21-09-53.png",
+          "role": "postgame-source",
+          "sourceInSeconds": null,
+          "sourceOutSeconds": null
+        },
+        {
+          "path": "../captures/validation/T-POST-WGC-03-BACKEND.mkv",
+          "sourceInSeconds": 3.8,
+          "sourceOutSeconds": 4.5,
+          "role": "primary",
+          "events": "../captures/validation/T-POST-WGC-03-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-POST-WGC-03-BACKEND.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1010,
+            800
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-POST-WGC-03-BACKEND.mkv",
+          "sourceInSeconds": 37.2,
+          "sourceOutSeconds": 38.5,
+          "role": "primary",
+          "events": "../captures/validation/T-POST-WGC-03-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-POST-WGC-03-BACKEND.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1010,
+            800
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-POST-WGC-03-FRONT.mkv",
+          "sourceInSeconds": 3,
+          "sourceOutSeconds": 4,
+          "role": "primary",
+          "events": "../captures/validation/T-POST-WGC-03-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-POST-WGC-03-FRONT.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "pickupId": null
+    },
+    "D20": {
+      "title": "前台设计器",
+      "availability": "partial_source_pickup_required",
+      "note": "T-DESIGN-BUILTIN-03仅从Designer窗口已打开后开始；没有父窗点击与原生开窗过程",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+          "sourceInSeconds": 3.5,
+          "sourceOutSeconds": 7.5,
+          "role": "primary",
+          "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1280,
+            720
+          ],
+          "clockKind": "legacy-no-first-frame-anchor"
+        }
+      ],
+      "pickupId": "PU06"
+    },
+    "D21": {
+      "title": "自由布局",
+      "availability": "partial_source_pickup_required",
+      "note": "既有拖动可复用；是否录到resize需核查",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+          "sourceInSeconds": 3.5,
+          "sourceOutSeconds": 7.5,
+          "role": "primary",
+          "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1280,
+            720
+          ],
+          "clockKind": "legacy-no-first-frame-anchor"
+        }
+      ],
+      "pickupId": "PU02"
+    },
+    "D22": {
+      "title": "属性编辑",
+      "availability": "targeted_capture_required",
+      "note": "现有材料重心是绑定；字号操作需补录",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+          "sourceInSeconds": 6.7,
+          "sourceOutSeconds": 7.7,
+          "role": "primary",
+          "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1280,
+            720
+          ],
+          "clockKind": "legacy-no-first-frame-anchor"
+        },
+        {
+          "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
+          "sourceInSeconds": 19.5,
+          "sourceOutSeconds": 21.5,
+          "role": "primary",
+          "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1280,
+            720
+          ],
+          "clockKind": "legacy-no-first-frame-anchor"
+        }
+      ],
+      "pickupId": "PU02"
+    },
+    "D23": {
+      "title": "图层调整",
+      "availability": "targeted_capture_required",
+      "note": "旧素材仅证实选中图层，排序变化需补录",
+      "sourceTracks": [],
+      "pickupId": "PU02"
+    },
+    "D24": {
+      "title": "动画编辑器",
+      "availability": "selected_existing_candidate",
+      "note": "复用T-ANIMATION-AUTO-19真实鼠标录制",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-ANIMATION-AUTO-19.mkv",
+          "sourceInSeconds": 2.85,
+          "sourceOutSeconds": 5.85,
+          "role": "primary",
+          "events": "../captures/validation/T-ANIMATION-AUTO-19.mkv.events.json",
+          "cursor": "../captures/validation/T-ANIMATION-AUTO-19.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1280,
+            760
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-ANIMATION-AUTO-19.mkv",
+          "sourceInSeconds": 7,
+          "sourceOutSeconds": 10,
+          "role": "primary",
+          "events": "../captures/validation/T-ANIMATION-AUTO-19.mkv.events.json",
+          "cursor": "../captures/validation/T-ANIMATION-AUTO-19.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1280,
+            760
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "pickupId": null
+    },
+    "D25": {
+      "title": "布局包管理",
+      "availability": "partial_source_pickup_required",
+      "note": "中文导入PU03；英文完整管理已有",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-BPUI-SWITCH-01.mkv",
+          "sourceInSeconds": 8.5,
+          "sourceOutSeconds": 10.4,
+          "role": "primary",
+          "events": "../captures/validation/T-BPUI-SWITCH-01.mkv.events.json",
+          "cursor": "../captures/validation/T-BPUI-SWITCH-01.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+          "nativeSize": [
+            1620,
+            1215
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-BPUI-SWITCH-03.mkv",
+          "sourceInSeconds": 10.7,
+          "sourceOutSeconds": 11.5,
+          "role": "primary",
+          "events": "../captures/validation/T-BPUI-SWITCH-03.mkv.events.json",
+          "cursor": "../captures/validation/T-BPUI-SWITCH-03.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+          "nativeSize": [
+            1080,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "pickupId": "PU03"
+    },
+    "D26": {
+      "title": "三套布局",
+      "availability": "targeted_capture_required",
+      "note": "builtin/IGL已核同数据；ACS2SP仍需同数据实录",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv",
+          "sourceInSeconds": 11.2,
+          "sourceOutSeconds": 12.3,
+          "role": "primary",
+          "events": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-SCORE-03-FRONT.mkv",
+          "sourceInSeconds": 11.2,
+          "sourceOutSeconds": 12.75,
+          "role": "primary",
+          "events": "../captures/validation/T-SCORE-03-FRONT.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+          "nativeSize": [
+            720,
+            405
+          ],
+          "clockKind": "legacy-no-first-frame-anchor"
+        }
+      ],
+      "pickupId": "PU01"
+    },
+    "D27": {
+      "title": "插件生态",
+      "availability": "postproduction_element_ready",
+      "note": "V13独立SVG图形层已制作；尚待整合到最终合成",
+      "sourceTracks": [],
+      "pickupId": null
+    },
+    "D28": {
+      "title": "经典模式",
+      "availability": "selected_existing_candidate",
+      "note": "三语经典shell已有",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-SCORE-03-BASE.mkv",
+          "sourceInSeconds": 4,
+          "sourceOutSeconds": 4.6,
+          "role": "modern-backend-reference",
+          "events": "../captures/validation/T-SCORE-03-BASE.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+          "nativeSize": [
+            1920,
+            1080
+          ],
+          "clockKind": "legacy-no-first-frame-anchor"
+        },
+        {
+          "path": "../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.mkv",
+          "sourceInSeconds": 4,
+          "sourceOutSeconds": 6.4,
+          "role": "primary",
+          "events": "../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.mkv.events.json",
+          "cursor": "../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+          "nativeSize": [
+            1280,
+            760
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "pickupId": null
+    },
+    "D29": {
+      "title": "完整赛事前台",
+      "availability": "partial_source_pickup_required",
+      "note": "优先1440×810 builtin前台",
+      "sourceTracks": [
+        {
+          "path": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv",
+          "sourceInSeconds": 5,
+          "sourceOutSeconds": 11.2,
+          "role": "primary",
+          "events": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "pickupId": "PU02"
+    },
+    "D30": {
+      "title": "品牌",
+      "availability": "postproduction_element_ready",
+      "note": "简洁尾板SVG已制作；待结合真实品牌视觉核对",
+      "sourceTracks": [],
+      "pickupId": null
+    }
+  },
+  "productionPickups": [
+    {
+      "id": "PU01",
+      "priority": "high",
+      "shots": [
+        "D26"
+      ],
+      "scope": "Record ACS2SP output for the verified MAIN-SCORE snapshot; 8s clean FRONT capture; do not add credits into product video.",
+      "status": "required",
+      "obstruction": "No ACS2SP take shows the same fully populated MAIN-SCORE; current local takes are Game1/empty or contain baked credit."
+    },
+    {
+      "id": "PU02",
+      "priority": "high",
+      "shots": [
+        "D03",
+        "D09",
+        "D21",
+        "D22",
+        "D23",
+        "D29"
+      ],
+      "scope": "EN/JA localized visible UI actions only; retain locale-specific real input strings and UI labels.",
+      "status": "required",
+      "obstruction": "Previously scoped 6 short groups per locale; no valid localized Designer/search/front-end takes indexed."
+    },
+    {
+      "id": "PU03",
+      "priority": "normal",
+      "shots": [
+        "D25"
+      ],
+      "scope": "Chinese package import-success local clip (~7s); reuse Chinese export and activation, reuse English complete import/export take.",
+      "status": "required",
+      "obstruction": "No verified successful Chinese import take."
+    },
+    {
+      "id": "PU04",
+      "priority": "high",
+      "shots": [
+        "D04"
+      ],
+      "scope": "Chinese four-player sequential actual on-stage clicks and list outputs; paired BASE/FRONT if existing source cannot show both.",
+      "status": "required",
+      "obstruction": "T-TEAM-WGC-08 shows substitution/off-stage actions, not four sequential on-stage clicks."
+    },
+    {
+      "id": "PU05",
+      "priority": "high",
+      "shots": [
+        "D12",
+        "D13",
+        "D14"
+      ],
+      "scope": "True HalfImage/BigImage, source clean plates, and synchronized CutScene talent-output track; use isolated temporary profile/layout only.",
+      "status": "in_progress",
+      "obstruction": "Existing captures do not include matching hidden-character clean plates or a synced CutScene output."
+    },
+    {
+      "id": "PU06",
+      "priority": "normal",
+      "shots": [
+        "D20"
+      ],
+      "scope": "Record parent backend plus real click that opens v3 Designer and its native window animation, using a separate clean WGC display/reference track if needed.",
+      "status": "required",
+      "obstruction": "T-DESIGN-BUILTIN-03 is a Designer-HWND capture that starts after the window is already open; no parent-window click/entry transition was recorded."
+    }
+  ],
+  "artworkSource": {
+    "id": "A31",
+    "name": "Acrobat HalfImage/BigImage from isolated local runtime resources",
+    "status": "available_local_extraction_pending_visual_review",
+    "paths": [
+      ".capture/artifacts/bin/neo-bpsys-wpf/preview/Resources/surHalf/杂技演员.png",
+      ".capture/artifacts/bin/neo-bpsys-wpf/preview/Resources/surBig/杂技演员.png"
+    ],
+    "use": "D12–D13 only; actual product artwork, not UI footage; keep extracted art local"
+  },
+  "legacyLocalizationMatrix": [
+    {
+      "shotId": "N01",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "shared_splash_crop_only",
+        "ja-JP": "shared_splash_crop_only"
+      }
+    },
+    {
+      "shotId": "N02",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N03",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N04",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N05",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N06",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N07",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N08",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N09",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N10",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N11",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N12",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N13",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N14",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N15",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N16",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N17",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N18",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "existing_candidate",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N19",
+      "locales": {
+        "zh-CN": "pickup_required",
+        "en-US": "existing_candidate",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N20",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "existing_candidate",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N21",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N22",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N23",
+      "locales": {
+        "zh-CN": "pickup_required",
+        "en-US": "pickup_required",
+        "ja-JP": "pickup_required"
+      }
+    },
+    {
+      "shotId": "N24",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "existing_recognition_event_replay",
+        "ja-JP": "existing_recognition_event_replay"
+      }
+    },
+    {
+      "shotId": "N25",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "existing_recognition_event_replay",
+        "ja-JP": "existing_recognition_event_replay"
+      }
+    },
+    {
+      "shotId": "N26",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "existing_recognition_event_replay",
+        "ja-JP": "existing_recognition_event_replay"
+      }
+    },
+    {
+      "shotId": "N27",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "existing_recognition_event_replay",
+        "ja-JP": "existing_recognition_event_replay"
+      }
+    },
+    {
+      "shotId": "N28",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N29",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N30",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N31",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N32",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "existing_candidate",
+        "ja-JP": "existing_candidate"
+      }
+    },
+    {
+      "shotId": "N33",
+      "locales": {
+        "zh-CN": "existing_candidate",
+        "en-US": "targeted_localized_pickup_required",
+        "ja-JP": "targeted_localized_pickup_required"
+      }
+    },
+    {
+      "shotId": "N34",
+      "locales": {
+        "zh-CN": "planned_graphic",
+        "en-US": "planned_graphic",
+        "ja-JP": "planned_graphic"
+      }
+    }
+  ],
+  "legacySelectedTrackAudit": [
+    {
       "path": "../captures/validation/T-ANIMATION-AUTO-19.mkv",
       "durationSeconds": 20.934,
       "streams": [
@@ -5842,19 +10279,112 @@
       "verification": "ffprobe + selected static frames/events; not a new complete decode"
     }
   ],
-  "finalStateDefinitions": {
-    "STARTUP": "真实Splash，软件业务数据尚未展示",
-    "MAIN-SETUP": "队伍配置独立母带；成员上下场用于示例，不要求连续完成后续阵容",
-    "MAIN-MAP": "BO3/Game2SecondHalf同局选图准备，Gr禁军工厂/圣心医院，Wolves选月亮河",
-    "MAIN-BP-PRE": "BO3/Game2SecondHalf手动BP；指定角色按镜头逐步写入；BP take当前与大比分都0–0",
-    "MAIN-TALENT-PRESET": "天赋功能独立预置，左/右真实点击；不展示或衔接其预置比分",
-    "MAIN-SCORE-PRE": "G1 Gr已胜，G2当前半场未录；小比分0–0，大比分W0D0/W1D0",
-    "MAIN-SCORE": "指定阵容/当前与全局禁用/月亮河；已记录G2三跑3–1，大比分W0D0/W1D0；布局可不显示所有字段",
-    "DESIGN": "独立HomeTeam/AwayTeam/幸运儿/厂长预览，临时编辑后放弃，不保存上屏",
-    "PACKAGE": "管理器演示builtin派生包导入导出及既有IGL/ACS2SP激活；独立于即时赛程",
-    "SMART": "独立BO5/Game2SecondHalf示例Wolves/Gr；源真实四求生/厂长；中文OCR、英日事件回放",
-    "POST-OCR-ROWS-WITH-HUNTER-ONLY-FRONT": "指定独立截图：后台5行OCR；前台仅监管者Gr统计，求生表为空",
-    "OTHER": "插件列表/秒表/市场真实演示",
-    "BRAND": "真实产品图标和三语描述后期层"
-  }
+  "legacyPickups": [
+    {
+      "id": "PU01",
+      "priority": "required_for_same_data_BPUI",
+      "shots": [
+        "N23"
+      ],
+      "locales": [
+        "shared-author-credit; localize visible UI labels if package supports it"
+      ],
+      "rawDurationSeconds": 8,
+      "screen": "ACS2SP原生前台独立WGC约8秒",
+      "operations": "恢复与T-SCORE-03及T-MAIN-FULL-WGC-01一致的MAIN-SCORE快照，激活ACS2SP并稳定8秒；builtin和IGL中文已有同数据输出直接复用",
+      "verify": "每套核对Game2SecondHalf、BO3、全部指定Pick/Ban/global/map/3–1/W0D0/W1D0；不靠覆盖分数字段补齐",
+      "reason": "全部ACS现存输出抽样为Game1/空角色，部分CREDIT已烧作者；不用于同数据正式镜头。IGL采用已核验ScoreV2 720×405完整阵容，builtin采用1440×810的MAIN-FULL。",
+      "capture": "raw without author text; preserve alpha/PTS; no uploads; no new packages"
+    },
+    {
+      "id": "PU02",
+      "priority": "required_for_localized_visible_software",
+      "shots": [
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14",
+        "N15",
+        "N16",
+        "N17",
+        "N18",
+        "N19",
+        "N20",
+        "N21",
+        "N22",
+        "N28",
+        "N29",
+        "N30",
+        "N31",
+        "N33"
+      ],
+      "locales": [
+        "en-US",
+        "ja-JP"
+      ],
+      "rawDurationSecondsPerLocale": {
+        "en-US": 100,
+        "ja-JP": 107
+      },
+      "operations": [
+        {
+          "screen": "队伍页与前台",
+          "rawSeconds": 18,
+          "action": "导入Wolves JSON，名单结果；颜色应用；Gr两成员一出一入"
+        },
+        {
+          "screen": "地图/角色/天赋页",
+          "rawSeconds": 18,
+          "action": "月亮河选禁状态→Acrobat或kyokugeishi+Space/Tab真实检索→左/右天赋点击→当前与全局Ban读帧"
+        },
+        {
+          "screen": "Designer/节点编辑器",
+          "rawSeconds": 26,
+          "action": "画布拖动→选图层/显示属性→应用图片绑定；拖入Delay→端口连接→原生预览，放弃临时修改"
+        },
+        {
+          "screen": "前台管理/三套输出",
+          "rawSeconds": {
+            "en-US": 8,
+            "ja-JP": 15
+          },
+          "action": "EN导出/导入/切回builtin直接复用干净完整的T-PACKAGE-BUILTIN-09；只补必要本地化同数据输出。JA补导出/导入/切换与输出。"
+        },
+        {
+          "screen": "比分/独立赛后OCR",
+          "rawSeconds": 18,
+          "action": "ScoreV2三跑与前台；复用指定截图真实识别。识别等待另留，不算18秒有效操作/结果段；失败不伪造英文日文OCR结果"
+        },
+        {
+          "screen": "插件/最终完整前台",
+          "rawSeconds": 12,
+          "action": "内置条目、实际秒表、已有社区详情及MAIN-SCORE完整前台；经典的现代参照EN/JA已经分别从英文包管理/日文SmartBP取得。"
+        }
+      ],
+      "reason": "实际296个视频已枚举，并抽查31条历史母带、当前代表帧与8条包输出。除SmartBP英日/经典三语外，发现T-PACKAGE-BUILTIN-09与08为英文；01导出与导入完整，可复用。其它可读本地化短片未确认成功take，仅补缺项。",
+      "fallback": "前台语言不可见的立绘/图标可共享；可读字段仍须本地化。OCR文字解析若不支持当前语言，保留中文真实OCR流程并明确来源，最终呈现决策留制作轮，不改主程序"
+    },
+    {
+      "id": "PU03",
+      "shots": [
+        "N19"
+      ],
+      "locales": [
+        "zh-CN"
+      ],
+      "rawDurationSeconds": 7,
+      "screen": "中文前台管理导入对话框及成功列表",
+      "operations": "导入已有builtin派生示例包，记录真实确认与成功条目，前后各留约1秒；无须重做导出或激活",
+      "reason": "T-PACKAGE-BUILTIN-09实际是完整英文界面；中文T-BPUI-SWITCH-01只到导出，不含成功导入。中文导出与激活已有，不要求重录。"
+    }
+  ]
 }

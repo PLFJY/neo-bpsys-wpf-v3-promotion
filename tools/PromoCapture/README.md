@@ -1,6 +1,6 @@
 # PromoCapture
 
-> 当前导演方案：见 [最终策划摘要](../../planning/FinalPlanSummary.md)。2026-12-10重构为第二次Build/Drop/原曲自然结尾，34镜约96秒；本页后续采集记录包含旧S编号，仅作历史素材索引。当前BPUI范围为builtin、IGL、ACS2SP，包与媒体只留本地；补录以planning/AssetList为准。
+> 当前制作基准：经审阅定稿的V13，D01–D30、96.016667秒；逐镜操作与来源见[ShotList](../../planning/ShotList.json)及[素材/补录索引](../../planning/AssetList.md)。本页旧S/N编号只作为历史take证据，不代表当前视觉顺序。BPUI包含builtin、IGL、ACS2SP；包、媒体和侧车留本地。
 
 
 Phase 2.2实际采集与索引已完成，有限素材问题见 `Progress.md`。成片规格为 **1920×1080、60 FPS**；窗口素材保持原生尺寸和比例。

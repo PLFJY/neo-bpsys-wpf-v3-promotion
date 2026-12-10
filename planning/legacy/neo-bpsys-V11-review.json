@@ -1,0 +1,70 @@
+{
+  "schema": "neo-promo-review/1",
+  "base": "V11-f24a4e1777df5e79",
+  "frameRate": 60,
+  "edits": [
+    {
+      "id": "mxhlspj3-sj3u54",
+      "layer": "credit",
+      "start": 4320,
+      "end": 4590,
+      "ease": "smooth",
+      "keys": [
+        {
+          "frame": 4453,
+          "values": {
+            "dx": 0,
+            "dy": 0,
+            "scale": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "z": 0,
+            "opacity": 1,
+            "font": 1,
+            "hidden": false,
+            "text": "制作：安勒个德啊"
+          }
+        },
+        {
+          "frame": 4537,
+          "values": {
+            "dx": 0,
+            "dy": 0,
+            "scale": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "z": 0,
+            "opacity": 1,
+            "font": 1,
+            "hidden": false,
+            "text": "制作：安勒个德啊 / 制作：矢量工作室灯泡、林枫"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": "mxhkkk3s-hjasxk",
+      "start": 356,
+      "end": 356,
+      "text": "主题色这里可以让右边的前台出来了，而且这里演示的是那个 colorpicker 的色盘，这样展示右边也有变化",
+      "layer": "",
+      "pin": null,
+      "shot": "主题色"
+    },
+    {
+      "id": "mxhm0g0d-2d838z",
+      "start": 4597,
+      "end": 4597,
+      "text": "这里重新设计，太呆板了，你多出几套方案给我来选",
+      "layer": "",
+      "pin": null,
+      "shot": "插件生态"
+    }
+  ],
+  "added": [],
+  "lastFrame": 4772,
+  "summary": "# neo-bpsys V11 导演审阅\n基准：V11-f24a4e1777df5e79 · 60fps\n\n## 批注\n- 5.93s · 主题色：主题色这里可以让右边的前台出来了，而且这里演示的是那个 colorpicker 的色盘，这样展示右边也有变化\n- 76.62s · 插件生态：这里重新设计，太呆板了，你多出几套方案给我来选\n\n## 图层调整（相对原版）\n- credit · 72.00–76.50s · smooth\n  - #4453 / 74.22s：text=\"制作：安勒个德啊\"\n  - #4537 / 75.62s：text=\"制作：安勒个德啊 / 制作：矢量工作室灯泡、林枫\"\n\n## 新增文字",
+  "coordinateSystem": "960×540 composition pixels; numeric edits relative to V11; intervals half-open; notes inclusive"
+}

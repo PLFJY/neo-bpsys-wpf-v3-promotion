@@ -1,11 +1,34 @@
-# neo-bpsys PromoCapture
+# neo-bpsys v3 Promo Production
 
-> 当前导演方案：见 [最终策划摘要](planning/FinalPlanSummary.md)。2026-12-10重构为第二次Build/Drop/原曲自然结尾，34镜约96秒；本页后续采集记录包含旧S编号，仅作历史素材索引。当前BPUI范围为builtin、IGL、ACS2SP，包与媒体只留本地；补录以planning/AssetList为准。
+> 当前制作基准：经审阅定稿的 V13。当前分镜不再沿用旧N/S视觉顺序。
 
+- [制作摘要](planning/FinalPlanSummary.md)
+- [D01–D30逐镜分镜](planning/Storyboard.md)
+- [机器分镜与D镜素材/Locale轨道](planning/ShotList.json)
+- [素材与补录清单](planning/AssetList.md) / [JSON索引](planning/AssetList.json)
+- [Windows Motion研究与D镜应用](planning/MotionDirection.md)
+- [V13导演预演](planning/legacy/director-v13.html) · [60fps时间轴](planning/legacy/director-v13-timeline.json)
+- [采集工具使用](tools/PromoCapture/README.md) · [采集进度与证据](tools/PromoCapture/Progress.md)
 
-这是 neo-bpsys 第五人格赛事导播系统宣传片的独立采集工程。Phase 2.2素材采集与镜头索引已整理；WGC原生窗口素材在后期进入1920×1080画布。不会修改相邻的neo-bpsys软件与用户文档仓库。
+`captures/` 与 `.capture/` 为本地媒体区，已忽略。宣传仓库提交仅包含轻量规划/索引；媒体、音乐、BPUI及解包资源不上传。
 
-## 采集原则
+## 工程约定
+
+工程约定
+
+工程约定
+
+工程约定
+
+工程约定
+
+工程约定
+
+工程约定
+
+工程约定
+
+采集原则
 
 - 视频采集统一使用 FFmpeg Windows Graphics Capture（WGC）。按 HWND 录独立窗口；只有启动前尚无 HWND、或需要同时包含独立弹窗的操作参考轨时才录 WGC 显示器源。
 - 正常素材保持软件实际创建的窗口尺寸、比例和布局。1920×1080、60 FPS 是宣传片成片规格；素材后期按比例进入成片画布。

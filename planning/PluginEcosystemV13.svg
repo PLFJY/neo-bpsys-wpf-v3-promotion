@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">插件生态图形层</title>
+  <desc id="desc">比赛计时、队伍 JSON、后台保持游戏运行与自定义三维画面四个功能节点。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#26343c"/><stop offset="1" stop-color="#162128"/></linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11" fill="none" stroke="#9bb6c2" stroke-width="1.5"/></marker>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <g fill="none" stroke="#9bb6c2" stroke-width="2" opacity=".75" marker-end="url(#arrow)">
+    <path d="M300 310 C510 310 535 430 710 480"/><path d="M760 310 C860 310 900 400 960 475"/>
+    <path d="M1160 310 C1060 310 1020 400 960 475"/><path d="M1620 310 C1410 310 1385 430 1210 480"/>
+  </g>
+  <g font-family="Microsoft YaHei,Segoe UI,sans-serif" text-anchor="middle" fill="#eef3f5">
+    <g transform="translate(150 180)"><rect width="300" height="250" rx="10" fill="#26343c" stroke="#637985"/><circle cx="150" cy="92" r="38" fill="none" stroke="#d6e1e5" stroke-width="4"/><path d="M150 68v26l20 13M137 43h26" stroke="#d6e1e5" stroke-width="4" fill="none" stroke-linecap="round"/><text x="150" y="190" font-size="30">比赛计时</text></g>
+    <g transform="translate(610 180)"><rect width="300" height="250" rx="10" fill="#26343c" stroke="#637985"/><path d="M104 62h92v82h-92zM124 84h52M124 104h52M124 124h35" fill="none" stroke="#d6e1e5" stroke-width="4"/><text x="150" y="190" font-size="30">队伍 JSON</text></g>
+    <g transform="translate(1010 180)"><rect width="300" height="250" rx="10" fill="#26343c" stroke="#637985"/><rect x="99" y="57" width="102" height="78" rx="4" fill="none" stroke="#d6e1e5" stroke-width="4"/><path d="M114 116l20-22 17 15 14-18 21 25M92 145h116" fill="none" stroke="#d6e1e5" stroke-width="4"/><text x="150" y="190" font-size="28">后台保持游戏运行</text></g>
+    <g transform="translate(1470 180)"><rect width="300" height="250" rx="10" fill="#26343c" stroke="#637985"/><path d="m150 52 48 27v55l-48 27-48-27V79zM102 79l48 28 48-28M150 107v54" fill="none" stroke="#d6e1e5" stroke-width="4"/><text x="150" y="205" font-size="28">自定义 3D 画面</text></g>
+    <g><rect x="700" y="485" width="520" height="270" rx="12" fill="#31434d" stroke="#c7d6dc" stroke-width="2"/><path d="m960 535 95 55v75l-95 55-95-55v-75zM865 590l95 56 95-56M960 646v74" fill="none" stroke="#dce7eb" stroke-width="4"/><text x="960" y="790" font-size="26" fill="#c6d4d9">neo-bpsys 插件</text></g>
+  </g>
+</svg>

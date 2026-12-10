@@ -1,0 +1,182 @@
+{
+  "schema": "neo-promo-review/1",
+  "base": "V10-79fbf71ff89ade53",
+  "frameRate": 60,
+  "edits": [
+    {
+      "id": "mxhjuhln-9q4js2",
+      "layer": "front",
+      "start": 1351,
+      "end": 1470,
+      "ease": "smooth",
+      "keys": [
+        {
+          "frame": 1450,
+          "values": {
+            "dx": -135,
+            "dy": -82,
+            "scale": 0.76,
+            "yaw": 0,
+            "pitch": 0,
+            "z": 0,
+            "opacity": 1,
+            "font": 1,
+            "hidden": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "mxhjysmw-rkoyjy",
+      "layer": "postsub",
+      "start": 2850,
+      "end": 3150,
+      "ease": "smooth",
+      "keys": [
+        {
+          "frame": 3051,
+          "values": {
+            "dx": 0,
+            "dy": 0,
+            "scale": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "z": 0,
+            "opacity": 1,
+            "font": 1,
+            "hidden": false,
+            "text": "全自动识别"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mxhjzxhq-3jvyj2",
+      "layer": "back",
+      "start": 3150,
+      "end": 3300,
+      "ease": "smooth",
+      "keys": [
+        {
+          "frame": 3162,
+          "values": {
+            "dx": -93,
+            "dy": -51,
+            "scale": 0.78,
+            "yaw": 0,
+            "pitch": 0,
+            "z": 0,
+            "opacity": 1,
+            "font": 1,
+            "hidden": false
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": "mxhjku7m-jko6pw",
+      "start": 0,
+      "end": 0,
+      "text": "这部分先不展示前台，因为导入之后前台还没有反应，先让后台居中，然后斜一下选择 json，再回正",
+      "layer": "",
+      "pin": null,
+      "shot": "启动"
+    },
+    {
+      "id": "mxhjlib9-r889l9",
+      "start": 168,
+      "end": 168,
+      "text": "注意：这里还没有上场的角色",
+      "layer": "",
+      "pin": null,
+      "shot": "JSON 导入"
+    },
+    {
+      "id": "mxhjpt4t-t12nvh",
+      "start": 339,
+      "end": 339,
+      "text": "这里不要用下场，我那个按钮展示的不是状态，而是操作，所以这里你点击了是让角色上场，所以要改成点击点击选手让他们依次上场",
+      "layer": "",
+      "pin": null,
+      "shot": "主题色"
+    },
+    {
+      "id": "mxhjslf2-4ekm22",
+      "start": 533,
+      "end": 533,
+      "text": "这里前两个用首拼检索，后两个用全拼检索；日语用假名罗马音首拼、全拼同理，英语不用管拼音的部分",
+      "layer": "",
+      "pin": null,
+      "shot": "上下场"
+    },
+    {
+      "id": "mxhjt0yb-qkf5gq",
+      "start": 1046,
+      "end": 1046,
+      "text": "上面那个拼音检索的字留在上面别消失那么快",
+      "layer": "",
+      "pin": null,
+      "shot": "拼音与选角"
+    },
+    {
+      "id": "mxhjzkll-gppxzq",
+      "start": 3051,
+      "end": 3051,
+      "text": "这里一看就没按照 ui-humanizer 来，上什么价值？",
+      "layer": "postsub",
+      "pin": null,
+      "shot": "赛后数据"
+    },
+    {
+      "id": "mxhk39zg-uibigk",
+      "start": 3162,
+      "end": 3162,
+      "text": "这里我们要的是用鼠标点击“打开 v3 设计器”，然后 v3 编辑器的窗口按照 Windows 的默认窗口打开动效打开就好，反正也会覆盖掉后台窗口的 UI，不用强行上转场",
+      "layer": "back",
+      "pin": null,
+      "shot": "前台设计器"
+    },
+    {
+      "id": "mxhk7nw4-qduz2m",
+      "start": 3355,
+      "end": 3355,
+      "text": "这个地方不要演示的是平移，斜着平移然后缩放",
+      "layer": "design",
+      "pin": null,
+      "shot": "自由布局"
+    },
+    {
+      "id": "mxhk8g6o-tcgzg8",
+      "start": 3956,
+      "end": 3956,
+      "text": "这个预览没有必要，还不如换成展示拖拽调整图层的展示",
+      "layer": "",
+      "pin": null,
+      "shot": "预览"
+    },
+    {
+      "id": "mxhk9qgu-wtcsfd",
+      "start": 4225,
+      "end": 4225,
+      "text": "下一个镜头不要放大，直接保持这个样子，左边点击切换多个布局包，右边画面跟着变，然后布局包的作者名放到前台窗口预览的下方位置",
+      "layer": "",
+      "pin": null,
+      "shot": "布局包管理"
+    },
+    {
+      "id": "mxhkb0rj-huypk0",
+      "start": 4753,
+      "end": 4753,
+      "text": "插件生态不要单窗口了，用类似快闪展示目前有哪些插件就好了，注意不是直接的名字，而是用途",
+      "layer": "",
+      "pin": null,
+      "shot": "插件生态"
+    }
+  ],
+  "added": [],
+  "lastFrame": 4753,
+  "summary": "# neo-bpsys V10 导演审阅\n基准：V10-79fbf71ff89ade53 · 60fps\n\n## 批注\n- 0.00s · 启动：这部分先不展示前台，因为导入之后前台还没有反应，先让后台居中，然后斜一下选择 json，再回正\n- 2.80s · JSON 导入：注意：这里还没有上场的角色\n- 5.65s · 主题色：这里不要用下场，我那个按钮展示的不是状态，而是操作，所以这里你点击了是让角色上场，所以要改成点击点击选手让他们依次上场\n- 8.88s · 上下场：这里前两个用首拼检索，后两个用全拼检索；日语用假名罗马音首拼、全拼同理，英语不用管拼音的部分\n- 17.43s · 拼音与选角：上面那个拼音检索的字留在上面别消失那么快\n- 50.85s · 赛后数据 · postsub：这里一看就没按照 ui-humanizer 来，上什么价值？\n- 52.70s · 前台设计器 · 后台窗口：这里我们要的是用鼠标点击“打开 v3 设计器”，然后 v3 编辑器的窗口按照 Windows 的默认窗口打开动效打开就好，反正也会覆盖掉后台窗口的 UI，不用强行上转场\n- 55.92s · 自由布局 · 前台设计器：这个地方不要演示的是平移，斜着平移然后缩放\n- 65.93s · 预览：这个预览没有必要，还不如换成展示拖拽调整图层的展示\n- 70.42s · 布局包管理：下一个镜头不要放大，直接保持这个样子，左边点击切换多个布局包，右边画面跟着变，然后布局包的作者名放到前台窗口预览的下方位置\n- 79.22s · 插件生态：插件生态不要单窗口了，用类似快闪展示目前有哪些插件就好了，注意不是直接的名字，而是用途\n\n## 图层调整（相对原版）\n- 主 BP / 前台 · 22.52–24.50s · smooth\n  - #1450 / 24.17s：横移 X=-135；纵移 Y=-82；缩放 ×=0.76\n- postsub · 47.50–52.50s · smooth\n  - #3051 / 50.85s：text=\"全自动识别\"\n- 后台窗口 · 52.50–55.00s · smooth\n  - #3162 / 52.70s：横移 X=-93；纵移 Y=-51；缩放 ×=0.78\n\n## 新增文字",
+  "coordinateSystem": "960×540 composition pixels; numeric edits relative to V10; intervals half-open; notes inclusive"
+}
