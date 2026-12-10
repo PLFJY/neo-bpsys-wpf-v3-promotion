@@ -165,7 +165,7 @@ internal static class PackageScenario
     private static void ConfirmDialog(int pid)=>InvokeDialogButton(pid,WaitDialog(pid),true);
 
     private static NativeInput.WindowInfo WaitDialog(int pid)=>UiSession.Wait(()=>NativeInput.Windows(pid)
-        .Where(window=>window.Title is "提示" or "Tips" or "Package already exists")
+        .Where(window=>window.Title is "提示" or "Tips" or "Package already exists" or "布局包已存在")
         .OrderByDescending(window=>window.Handle)
         .FirstOrDefault(),"package confirmation dialog",15000);
 

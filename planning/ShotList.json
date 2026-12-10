@@ -130,8 +130,9 @@
         "D26"
       ],
       "scope": "Record ACS2SP output for the verified MAIN-SCORE snapshot; 8s clean FRONT capture; do not add credits into product video.",
-      "status": "required",
-      "obstruction": "No ACS2SP take shows the same fully populated MAIN-SCORE; current local takes are Game1/empty or contain baked credit."
+      "status": "captured_verified",
+      "obstruction": "同MAIN-SCORE的ACS2SP输出与builtin→IGL→ACS2SP管理器/前台同步双轨已录核；EN/JA布局界面和V13指定前台作者署名仍缺。ACS2SP manifest Author“矢量工作室”、本地文件名作者与V13文字不一致；不改名或加覆盖层。",
+      "result": "T-PACKAGE-ACS2SP-MAIN-SCORE-PU01-01.mkv (1440x810); synchronized trio in T-PACKAGE-LAYOUT-TRIO-PU01-03-MANAGER/FRONT.mkv."
     },
     {
       "id": "PU02",
@@ -154,9 +155,9 @@
       "shots": [
         "D25"
       ],
-      "scope": "Chinese package import-success local clip (~7s); reuse Chinese export and activation, reuse English complete import/export take.",
-      "status": "required",
-      "obstruction": "No verified successful Chinese import take."
+      "scope": "Chinese builtin-derived export/import-success source segments totaling 4.2s in V13 D25; the English full manager take remains reusable.",
+      "status": "captured_verified",
+      "result": "captures/validation/T-PACKAGE-ZH-PU03-03.mkv：builtin派生包真实导出与导入成功；WGC cursorIncluded=false。"
     },
     {
       "id": "PU04",
@@ -164,9 +165,9 @@
       "shots": [
         "D04"
       ],
-      "scope": "Chinese four-player sequential actual on-stage clicks and list outputs; paired BASE/FRONT if existing source cannot show both.",
-      "status": "required",
-      "obstruction": "T-TEAM-WGC-08 shows substitution/off-stage actions, not four sequential on-stage clicks."
+      "scope": "Use verified four-step on-field actions from T-TEAM-WGC-08; four real action snippets fit V13 D04 2.7s with hard cuts.",
+      "status": "captured_verified",
+      "result": "T-TEAM-WGC-08-BASE.mkv has four member-on-field events at 29.670, 33.010, 36.615, 39.644s; corresponding frontend names appear sequentially."
     },
     {
       "id": "PU05",
@@ -651,13 +652,216 @@
       ],
       "businessState": "MAIN-SETUP",
       "openingComposition": "保持双窗；逐个点击上场，选手名单逐个出现",
-      "softwareAction": "稳定双窗；依次真实点击四名选手上场，名单逐个出现；按钮按动作剪辑。",
-      "sources": [],
+      "softwareAction": "按事件时钟从真实四次上场操作取四个短段；每段保留名单行状态与前台名单对应变化，剪去等待，不叠加光标。",
+      "sources": [
+        {
+          "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+          "sourceInSeconds": 29.520325900000003,
+          "sourceOutSeconds": 30.186992600000004,
+          "role": "primary-sequence-segment",
+          "timelineInSeconds": 0.0,
+          "timelineOutSeconds": 0.6666667,
+          "reviewFrames": 20,
+          "action": "member-on-field",
+          "member": "Wolves_487",
+          "eventMediaSeconds": 29.6703259,
+          "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "T-TEAM-WGC-08 real four-step on-field event; monitor WGC cursorIncluded=false. Hard-cut waiting while retaining the UI row and corresponding front roster name.",
+          "nativeSize": [
+            1920,
+            1080
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+          "sourceInSeconds": 32.8600968,
+          "sourceOutSeconds": 33.5267635,
+          "role": "primary-sequence-segment",
+          "timelineInSeconds": 0.6666667,
+          "timelineOutSeconds": 1.3333334,
+          "reviewFrames": 20,
+          "action": "member-on-field",
+          "member": "Wolves_Jelly",
+          "eventMediaSeconds": 33.0100968,
+          "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "T-TEAM-WGC-08 real four-step on-field event; monitor WGC cursorIncluded=false. Hard-cut waiting while retaining the UI row and corresponding front roster name.",
+          "nativeSize": [
+            1920,
+            1080
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+          "sourceInSeconds": 36.464773900000004,
+          "sourceOutSeconds": 37.131440500000004,
+          "role": "primary-sequence-segment",
+          "timelineInSeconds": 1.3333334,
+          "timelineOutSeconds": 2.0,
+          "reviewFrames": 20,
+          "action": "member-on-field",
+          "member": "Wolves_XMX",
+          "eventMediaSeconds": 36.6147739,
+          "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "T-TEAM-WGC-08 real four-step on-field event; monitor WGC cursorIncluded=false. Hard-cut waiting while retaining the UI row and corresponding front roster name.",
+          "nativeSize": [
+            1920,
+            1080
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+          "sourceInSeconds": 39.4940105,
+          "sourceOutSeconds": 40.194010500000005,
+          "role": "primary-sequence-segment",
+          "timelineInSeconds": 2.0,
+          "timelineOutSeconds": 2.7,
+          "reviewFrames": 21,
+          "action": "member-on-field",
+          "member": "Wolves_DKing",
+          "eventMediaSeconds": 39.6440105,
+          "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "T-TEAM-WGC-08 real four-step on-field event; monitor WGC cursorIncluded=false. Hard-cut waiting while retaining the UI row and corresponding front roster name.",
+          "nativeSize": [
+            1920,
+            1080
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
       "localeTracks": {
         "zh-CN": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+              "sourceInSeconds": 29.520325900000003,
+              "sourceOutSeconds": 30.186992600000004,
+              "role": "primary-sequence-segment",
+              "timelineInSeconds": 0.0,
+              "timelineOutSeconds": 0.6666667,
+              "reviewFrames": 20,
+              "action": "member-on-field",
+              "member": "Wolves_487",
+              "eventMediaSeconds": 29.6703259,
+              "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "T-TEAM-WGC-08 real four-step on-field event; monitor WGC cursorIncluded=false. Hard-cut waiting while retaining the UI row and corresponding front roster name.",
+              "nativeSize": [
+                1920,
+                1080
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+              "sourceInSeconds": 32.8600968,
+              "sourceOutSeconds": 33.5267635,
+              "role": "primary-sequence-segment",
+              "timelineInSeconds": 0.6666667,
+              "timelineOutSeconds": 1.3333334,
+              "reviewFrames": 20,
+              "action": "member-on-field",
+              "member": "Wolves_Jelly",
+              "eventMediaSeconds": 33.0100968,
+              "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "T-TEAM-WGC-08 real four-step on-field event; monitor WGC cursorIncluded=false. Hard-cut waiting while retaining the UI row and corresponding front roster name.",
+              "nativeSize": [
+                1920,
+                1080
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+              "sourceInSeconds": 36.464773900000004,
+              "sourceOutSeconds": 37.131440500000004,
+              "role": "primary-sequence-segment",
+              "timelineInSeconds": 1.3333334,
+              "timelineOutSeconds": 2.0,
+              "reviewFrames": 20,
+              "action": "member-on-field",
+              "member": "Wolves_XMX",
+              "eventMediaSeconds": 36.6147739,
+              "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "T-TEAM-WGC-08 real four-step on-field event; monitor WGC cursorIncluded=false. Hard-cut waiting while retaining the UI row and corresponding front roster name.",
+              "nativeSize": [
+                1920,
+                1080
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+              "sourceInSeconds": 39.4940105,
+              "sourceOutSeconds": 40.194010500000005,
+              "role": "primary-sequence-segment",
+              "timelineInSeconds": 2.0,
+              "timelineOutSeconds": 2.7,
+              "reviewFrames": 21,
+              "action": "member-on-field",
+              "member": "Wolves_DKing",
+              "eventMediaSeconds": 39.6440105,
+              "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
+              "cursor": null,
+              "selection": "candidate_trim_within_verified_take",
+              "note": "T-TEAM-WGC-08 real four-step on-field event; monitor WGC cursorIncluded=false. Hard-cut waiting while retaining the UI row and corresponding front roster name.",
+              "nativeSize": [
+                1920,
+                1080
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "review_existing_source",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+              "sourceInSeconds": 29.520325900000003,
+              "sourceOutSeconds": 30.186992600000004,
+              "member": "Wolves_487",
+              "timelineInSeconds": 0.0,
+              "timelineOutSeconds": 0.6666667
+            },
+            {
+              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+              "sourceInSeconds": 32.8600968,
+              "sourceOutSeconds": 33.5267635,
+              "member": "Wolves_Jelly",
+              "timelineInSeconds": 0.6666667,
+              "timelineOutSeconds": 1.3333334
+            },
+            {
+              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+              "sourceInSeconds": 36.464773900000004,
+              "sourceOutSeconds": 37.131440500000004,
+              "member": "Wolves_XMX",
+              "timelineInSeconds": 1.3333334,
+              "timelineOutSeconds": 2.0
+            },
+            {
+              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
+              "sourceInSeconds": 39.4940105,
+              "sourceOutSeconds": 40.194010500000005,
+              "member": "Wolves_DKing",
+              "timelineInSeconds": 2.0,
+              "timelineOutSeconds": 2.7
+            }
+          ]
         },
         "en-US": {
           "sourceTracks": [],
@@ -683,8 +887,8 @@
         "zh-CN": "选手管理"
       },
       "pickupId": "PU04",
-      "availability": "targeted_capture_required",
-      "availabilityNote": "旧take是換人/下场，不满足逐个上场",
+      "availability": "available_local",
+      "availabilityNote": "T-TEAM-WGC-08事件及前台名单帧核实四名选手依次上场；4段真实按钮状态/名单更新硬切进2.7秒V13镜头，无需PU04重录。EN/JA可读UI仍列在PU02。",
       "continuity": {
         "previous": "D03",
         "next": "D05",
@@ -3200,6 +3404,33 @@
             720
           ],
           "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-DESIGN-V13-PARENT-08-DESIGNER.mkv",
+          "sourceInSeconds": 1.5,
+          "sourceOutSeconds": 9.5,
+          "role": "designer-window-clean-stable-supplement",
+          "events": "../captures/validation/T-DESIGN-V13-PARENT-08-DESIGNER.mkv.events.json",
+          "cursor": "../captures/validation/T-DESIGN-V13-PARENT-08-DESIGNER.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "Clean WGC capture of the actual Designer HWND, cursor excluded. Stable-state supplement only; the separate parent-window monitor take was contaminated by the computer-use pointer and is rejected.",
+          "nativeSize": [
+            1280,
+            720
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "rejectedCandidates": [
+        {
+          "path": "../captures/validation/T-DESIGN-V13-PARENT-08.mkv",
+          "events": "../captures/validation/T-DESIGN-V13-PARENT-08.mkv.events.json",
+          "cursor": "../captures/validation/T-DESIGN-V13-PARENT-08.cursor.json",
+          "reason": "The monitor recording contains the computer-use injected cursor in the image; cursor sidecar records the click at source PTS 18.293s, screen x=747 y=489. Do not use the video or derived crops.",
+          "doesNotProve": [
+            "clean parent-window click",
+            "usable native open transition"
+          ]
         }
       ],
       "localeTracks": {
@@ -3257,7 +3488,7 @@
       },
       "pickupId": "PU06",
       "availability": "partial_source_pickup_required",
-      "availabilityNote": "T-DESIGN-V13-01提供真实Designer窗口画面；仍缺父窗口点击与窗口首次出现过程。",
+      "availabilityNote": "T-DESIGN-V13-01及T-DESIGN-V13-PARENT-08-DESIGNER提供真实、无光标的Designer稳定画面。PARENT-08显示器轨及其裁切因包含computer-use注入光标而全部拒收；PU06仍缺干净父窗点击与Windows原生开窗过程。",
       "continuity": {
         "previous": "D19",
         "next": "D21",
@@ -3706,32 +3937,32 @@
       ],
       "businessState": "PACKAGE",
       "openingComposition": "导入、导出、启用，建立稳定双窗",
-      "softwareAction": "同一稳定双窗呈现导入/导出/启用；真实成功状态，不把不同语言take误作同步。",
+      "softwareAction": "同一稳定管理器内展示builtin派生包真实导出与导入成功；不把单窗素材写成并行前台，也不以其它包冒充导入示例。",
       "sources": [
         {
-          "path": "../captures/validation/T-BPUI-SWITCH-01.mkv",
-          "sourceInSeconds": 8.5,
-          "sourceOutSeconds": 10.4,
+          "path": "../captures/validation/T-PACKAGE-ZH-PU03-03.mkv",
+          "sourceInSeconds": 10.4,
+          "sourceOutSeconds": 11.8,
           "role": "primary",
-          "events": "../captures/validation/T-BPUI-SWITCH-01.mkv.events.json",
-          "cursor": "../captures/validation/T-BPUI-SWITCH-01.cursor.json",
+          "events": "../captures/validation/T-PACKAGE-ZH-PU03-03.mkv.events.json",
+          "cursor": null,
           "selection": "candidate_trim_within_verified_take",
-          "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+          "note": "真实窗口WGC；cursorIncluded=false。builtin派生副本的成功状态；不选取或呈现IGL/ACS2SP用户示例包。导出成功提示后留稳定列表。",
           "nativeSize": [
-            1620,
-            1215
+            1080,
+            810
           ],
           "clockKind": "wgc-first-video-frame-monotonic-clock"
         },
         {
-          "path": "../captures/validation/T-BPUI-SWITCH-03.mkv",
-          "sourceInSeconds": 10.7,
-          "sourceOutSeconds": 11.5,
+          "path": "../captures/validation/T-PACKAGE-ZH-PU03-03.mkv",
+          "sourceInSeconds": 18.3,
+          "sourceOutSeconds": 21.1,
           "role": "primary",
-          "events": "../captures/validation/T-BPUI-SWITCH-03.mkv.events.json",
-          "cursor": "../captures/validation/T-BPUI-SWITCH-03.cursor.json",
+          "events": "../captures/validation/T-PACKAGE-ZH-PU03-03.mkv.events.json",
+          "cursor": null,
           "selection": "candidate_trim_within_verified_take",
-          "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+          "note": "真实窗口WGC；cursorIncluded=false。builtin派生副本的成功状态；不选取或呈现IGL/ACS2SP用户示例包。导入成功条目后恢复并确认builtin活动。",
           "nativeSize": [
             1080,
             810
@@ -3743,29 +3974,29 @@
         "zh-CN": {
           "sourceTracks": [
             {
-              "path": "../captures/validation/T-BPUI-SWITCH-01.mkv",
-              "sourceInSeconds": 8.5,
-              "sourceOutSeconds": 10.4,
+              "path": "../captures/validation/T-PACKAGE-ZH-PU03-03.mkv",
+              "sourceInSeconds": 10.4,
+              "sourceOutSeconds": 11.8,
               "role": "primary",
-              "events": "../captures/validation/T-BPUI-SWITCH-01.mkv.events.json",
-              "cursor": "../captures/validation/T-BPUI-SWITCH-01.cursor.json",
+              "events": "../captures/validation/T-PACKAGE-ZH-PU03-03.mkv.events.json",
+              "cursor": null,
               "selection": "candidate_trim_within_verified_take",
-              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "note": "真实窗口WGC；cursorIncluded=false。builtin派生副本的成功状态；不选取或呈现IGL/ACS2SP用户示例包。导出成功提示后留稳定列表。",
               "nativeSize": [
-                1620,
-                1215
+                1080,
+                810
               ],
               "clockKind": "wgc-first-video-frame-monotonic-clock"
             },
             {
-              "path": "../captures/validation/T-BPUI-SWITCH-03.mkv",
-              "sourceInSeconds": 10.7,
-              "sourceOutSeconds": 11.5,
+              "path": "../captures/validation/T-PACKAGE-ZH-PU03-03.mkv",
+              "sourceInSeconds": 18.3,
+              "sourceOutSeconds": 21.1,
               "role": "primary",
-              "events": "../captures/validation/T-BPUI-SWITCH-03.mkv.events.json",
-              "cursor": "../captures/validation/T-BPUI-SWITCH-03.cursor.json",
+              "events": "../captures/validation/T-PACKAGE-ZH-PU03-03.mkv.events.json",
+              "cursor": null,
               "selection": "candidate_trim_within_verified_take",
-              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "note": "真实窗口WGC；cursorIncluded=false。builtin派生副本的成功状态；不选取或呈现IGL/ACS2SP用户示例包。导入成功条目后恢复并确认builtin活动。",
               "nativeSize": [
                 1080,
                 810
@@ -3776,14 +4007,14 @@
           "status": "review_existing_source",
           "timecodeRanges": [
             {
-              "path": "../captures/validation/T-BPUI-SWITCH-01.mkv",
-              "sourceInSeconds": 8.5,
-              "sourceOutSeconds": 10.4
+              "path": "../captures/validation/T-PACKAGE-ZH-PU03-03.mkv",
+              "sourceInSeconds": 10.4,
+              "sourceOutSeconds": 11.8
             },
             {
-              "path": "../captures/validation/T-BPUI-SWITCH-03.mkv",
-              "sourceInSeconds": 10.7,
-              "sourceOutSeconds": 11.5
+              "path": "../captures/validation/T-PACKAGE-ZH-PU03-03.mkv",
+              "sourceInSeconds": 18.3,
+              "sourceOutSeconds": 21.1
             }
           ]
         },
@@ -3876,7 +4107,7 @@
       },
       "pickupId": "PU03",
       "availability": "partial_source_pickup_required",
-      "availabilityNote": "中文导入PU03；英文完整管理已有",
+      "availabilityNote": "中文builtin派生包导出/导入PU03已录并核；英文管理操作沿用T-PACKAGE-BUILTIN-09；日文管理界面及并行前台输出仍未录。",
       "continuity": {
         "previous": "D24",
         "next": "D26",
@@ -3899,88 +4130,195 @@
       "assetIds": [
         "A12",
         "A19",
-        "A30"
+        "A30",
+        "A18"
       ],
       "businessState": "MAIN-SCORE",
-      "openingComposition": "左侧依次启用，右侧同步更换；作者名在预览下方",
+      "openingComposition": "左侧真实布局包管理器；右侧同一MAIN-SCORE前台。三套布局逐一启用并在相同时钟的前台轨中显示真实结果。",
       "softwareAction": "左侧管理器依次启用builtin→IGL→ACS2SP；右侧同一MAIN数据同步更换，署名在预览下方。",
       "sources": [
         {
-          "path": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv",
-          "sourceInSeconds": 11.2,
-          "sourceOutSeconds": 12.3,
-          "role": "primary",
-          "events": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv.events.json",
-          "cursor": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.cursor.json",
-          "selection": "candidate_trim_within_verified_take",
-          "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+          "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-MANAGER.mkv",
+          "sourceInSeconds": 3.0,
+          "sourceOutSeconds": 13.5,
+          "role": "manager",
+          "events": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-MANAGER.mkv.events.json",
+          "cursor": null,
+          "selection": "captured_verified_take",
+          "note": "管理器真实界面连续选择并确认 builtin→IGL→ACS2SP；每个布局切点由真实窗口可见状态复核。独立 WGC 窗口 capture.cursorIncluded=false；ACS2SP manifest Author“矢量工作室”与V13预期署名不同，原前台未见署名，禁止伪造或改名。",
+          "nativeSize": [
+            1080,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock",
+          "timebaseMediaZeroHostTicks": 99461165491,
+          "segments": [
+            {
+              "layoutState": "builtin",
+              "sourceInSeconds": 3.0,
+              "sourceOutSeconds": 4.5,
+              "timelineInSeconds": 0.0,
+              "timelineOutSeconds": 1.5
+            },
+            {
+              "layoutState": "IGL",
+              "sourceInSeconds": 8.0,
+              "sourceOutSeconds": 9.5,
+              "timelineInSeconds": 1.5,
+              "timelineOutSeconds": 3.0
+            },
+            {
+              "layoutState": "ACS2SP",
+              "sourceInSeconds": 12.0,
+              "sourceOutSeconds": 13.5,
+              "timelineInSeconds": 3.0,
+              "timelineOutSeconds": 4.5
+            }
+          ]
+        },
+        {
+          "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-FRONT.mkv",
+          "sourceInSeconds": 3.0,
+          "sourceOutSeconds": 13.5,
+          "role": "front",
+          "events": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-FRONT.mkv.events.json",
+          "cursor": null,
+          "selection": "captured_verified_take",
+          "note": "同采集窗口时钟的真实 MAIN-SCORE 前台依次展示 builtin→IGL→ACS2SP；四名Wolves角色、Gr、G2下半场比分及地图未改。独立 WGC 窗口 capture.cursorIncluded=false。",
           "nativeSize": [
             1440,
             810
           ],
-          "clockKind": "wgc-first-video-frame-monotonic-clock"
-        },
-        {
-          "path": "../captures/validation/T-SCORE-03-FRONT.mkv",
-          "sourceInSeconds": 11.2,
-          "sourceOutSeconds": 12.75,
-          "role": "primary",
-          "events": "../captures/validation/T-SCORE-03-FRONT.mkv.events.json",
-          "cursor": null,
-          "selection": "candidate_trim_within_verified_take",
-          "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
-          "nativeSize": [
-            720,
-            405
-          ],
-          "clockKind": "legacy-no-first-frame-anchor"
+          "clockKind": "wgc-first-video-frame-monotonic-clock",
+          "timebaseMediaZeroHostTicks": 99461170098,
+          "segments": [
+            {
+              "layoutState": "builtin",
+              "sourceInSeconds": 3.0,
+              "sourceOutSeconds": 4.5,
+              "timelineInSeconds": 0.0,
+              "timelineOutSeconds": 1.5
+            },
+            {
+              "layoutState": "IGL",
+              "sourceInSeconds": 8.0,
+              "sourceOutSeconds": 9.5,
+              "timelineInSeconds": 1.5,
+              "timelineOutSeconds": 3.0
+            },
+            {
+              "layoutState": "ACS2SP",
+              "sourceInSeconds": 12.0,
+              "sourceOutSeconds": 13.5,
+              "timelineInSeconds": 3.0,
+              "timelineOutSeconds": 4.5
+            }
+          ]
         }
       ],
       "localeTracks": {
         "zh-CN": {
           "sourceTracks": [
             {
-              "path": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv",
-              "sourceInSeconds": 11.2,
-              "sourceOutSeconds": 12.3,
-              "role": "primary",
-              "events": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv.events.json",
-              "cursor": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.cursor.json",
-              "selection": "candidate_trim_within_verified_take",
-              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-MANAGER.mkv",
+              "sourceInSeconds": 3.0,
+              "sourceOutSeconds": 13.5,
+              "role": "manager",
+              "events": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-MANAGER.mkv.events.json",
+              "cursor": null,
+              "selection": "captured_verified_take",
+              "note": "管理器真实界面连续选择并确认 builtin→IGL→ACS2SP；每个布局切点由真实窗口可见状态复核。独立 WGC 窗口 capture.cursorIncluded=false。",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 99461165491,
+              "segments": [
+                {
+                  "layoutState": "builtin",
+                  "sourceInSeconds": 3.0,
+                  "sourceOutSeconds": 4.5,
+                  "timelineInSeconds": 0.0,
+                  "timelineOutSeconds": 1.5
+                },
+                {
+                  "layoutState": "IGL",
+                  "sourceInSeconds": 8.0,
+                  "sourceOutSeconds": 9.5,
+                  "timelineInSeconds": 1.5,
+                  "timelineOutSeconds": 3.0
+                },
+                {
+                  "layoutState": "ACS2SP",
+                  "sourceInSeconds": 12.0,
+                  "sourceOutSeconds": 13.5,
+                  "timelineInSeconds": 3.0,
+                  "timelineOutSeconds": 4.5
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-FRONT.mkv",
+              "sourceInSeconds": 3.0,
+              "sourceOutSeconds": 13.5,
+              "role": "front",
+              "events": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-FRONT.mkv.events.json",
+              "cursor": null,
+              "selection": "captured_verified_take",
+              "note": "同采集窗口时钟的真实 MAIN-SCORE 前台依次展示 builtin→IGL→ACS2SP；四名Wolves角色、Gr、G2下半场比分及地图未改。独立 WGC 窗口 capture.cursorIncluded=false。",
               "nativeSize": [
                 1440,
                 810
               ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            },
-            {
-              "path": "../captures/validation/T-SCORE-03-FRONT.mkv",
-              "sourceInSeconds": 11.2,
-              "sourceOutSeconds": 12.75,
-              "role": "primary",
-              "events": "../captures/validation/T-SCORE-03-FRONT.mkv.events.json",
-              "cursor": null,
-              "selection": "candidate_trim_within_verified_take",
-              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
-              "nativeSize": [
-                720,
-                405
-              ],
-              "clockKind": "legacy-no-first-frame-anchor"
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 99461170098,
+              "segments": [
+                {
+                  "layoutState": "builtin",
+                  "sourceInSeconds": 3.0,
+                  "sourceOutSeconds": 4.5,
+                  "timelineInSeconds": 0.0,
+                  "timelineOutSeconds": 1.5
+                },
+                {
+                  "layoutState": "IGL",
+                  "sourceInSeconds": 8.0,
+                  "sourceOutSeconds": 9.5,
+                  "timelineInSeconds": 1.5,
+                  "timelineOutSeconds": 3.0
+                },
+                {
+                  "layoutState": "ACS2SP",
+                  "sourceInSeconds": 12.0,
+                  "sourceOutSeconds": 13.5,
+                  "timelineInSeconds": 3.0,
+                  "timelineOutSeconds": 4.5
+                }
+              ]
             }
           ],
-          "status": "review_existing_source",
+          "status": "captured_verified",
           "timecodeRanges": [
             {
-              "path": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv",
-              "sourceInSeconds": 11.2,
-              "sourceOutSeconds": 12.3
+              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-MANAGER.mkv",
+              "sourceInSeconds": 3.0,
+              "sourceOutSeconds": 13.5,
+              "cuts": [
+                3.0,
+                8.0,
+                12.0
+              ]
             },
             {
-              "path": "../captures/validation/T-SCORE-03-FRONT.mkv",
-              "sourceInSeconds": 11.2,
-              "sourceOutSeconds": 12.75
+              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-FRONT.mkv",
+              "sourceInSeconds": 3.0,
+              "sourceOutSeconds": 13.5,
+              "cuts": [
+                3.0,
+                8.0,
+                12.0
+              ]
             }
           ]
         },
@@ -3995,7 +4333,7 @@
           "timecodeRanges": []
         }
       },
-      "closingComposition": "ACS2SP同一MAIN-SCORE输出及后期署名位置可用。",
+      "closingComposition": "ACS2SP同MAIN-SCORE完整阵容与比分稳定可读；不新增、覆盖或重绘作者署名。",
       "motion": {
         "recipe": "B",
         "anchor": "three-layouts",
@@ -4010,8 +4348,8 @@
         "ja-JP": "制作：安勒个德啊 / 矢量工作室灯泡、林枫"
       },
       "pickupId": "PU01",
-      "availability": "targeted_capture_required",
-      "availabilityNote": "builtin/IGL已核同数据；ACS2SP仍需同数据实录",
+      "availability": "partial_source_pickup_required",
+      "availabilityNote": "中文隔离MAIN-SCORE管理器与前台已按 builtin→IGL→ACS2SP同步双轨实录；仍缺EN/JA布局输出，因此三语交付状态保留局部补录。；另有本地包署名与V13署名文案不一致：manifest/文件名作者信息保留原样，真实ACS2SP前台未见V13要求的署名位置，不后期伪造。",
       "continuity": {
         "previous": "D25",
         "next": "D27",

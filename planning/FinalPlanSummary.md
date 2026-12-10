@@ -17,11 +17,11 @@
 
 ## 已复用的中文真实母带
 
-启动Splash、JSON导入、色盘、地图与主BP、引导、禁用/角色选择、天赋、智慧BP中文真实OCR、ScoreV2、赛后有限识别、Designer自由拖动、动画节点、包管理、经典模式、完整前台均有本地真实录屏或素材候选。D12–D14需新增真实立绘 clean plate/过场输出联动；D04逐个上场、D22字号、D23图层重排、D26 ACS2SP同数据、PU03中文导入和PU02英日可读UI仍有缺口。素材缺口与补录阻碍逐项保留在 ShotList/AssetList。
+启动Splash、JSON导入、色盘、地图与主BP、引导、禁用/角色选择、天赋、智慧BP中文真实OCR、ScoreV2、赛后有限识别、Designer自由拖动、动画节点、包管理、经典模式、完整前台均有本地真实录屏或素材候选。D04四次真实上场、D25中文builtin派生包导入成功及D26 ACS2SP同MAIN-SCORE前台已核；D12–D14仍缺真实立绘clean plate/过场输出联动；D22字号、D23图层重排、D26 EN/JA布局和V13指定前台署名、PU02英日可读UI，以及D25日文管理UI/并行前台输出仍有缺口。素材缺口与补录阻碍逐项保留在 ShotList/AssetList。
 
 ## 本地制作结果
 
-真实素材粗剪及立绘转场小样放在被忽略的 `.capture/delivery/`；不会将媒体、音频、BPUI、解包素材、采集轨或事件/光标侧车提交。粗剪以实际镜头和明确缺口卡构成，不冒充正式成片或三语版本。
+中文真实素材粗剪 `.capture/delivery/neo-bpsys-v3-zh-roughcut-v13-with-music.mp4`（960×540/60fps/96.016667s，含现有EDL候选音乐）及静音参考 `.capture/delivery/neo-bpsys-v3-zh-roughcut-v13.mp4`；立绘Alpha转场小样 `.capture/delivery/D12-D13-acrobat-alpha-prototype.mkv`（1920×1080 BGRA/60fps/4s）。粗剪30镜、5张标注缺口卡，D26为真实同步双窗段；均留在Git忽略目录。音乐是否顺畅仍待人工试听，音频/媒体/BPUI/解包素材/采集轨/侧车均不提交。粗剪不是正式成片或三语版本。
 
 ## 约束
 

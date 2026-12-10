@@ -29,10 +29,10 @@
 
 ### D04 选手管理 · 6.700–9.400s / [402,564)
 
-- 画面/动作：稳定双窗；依次真实点击四名选手上场，名单逐个出现；按钮按动作剪辑。
+- 画面/动作：稳定双窗；依次真实点击四名选手上场，名单逐个出现。T-TEAM-WGC-08事件表此前被误读；这里使用已核对的四个真实上场事件，后续替换/下场不拼进本镜。
 - Motion：J；锚点 `roster-list`；构图按V13：保持双窗；逐个点击上场，选手名单逐个出现
-- 真实来源：无已核定源时码
-- 三语/素材：targeted_capture_required；旧take是換人/下场，不满足逐个上场；PU04
+- 真实来源：`T-TEAM-WGC-08-BASE.mkv`事件PTS 29.670/33.010/36.615/39.644s（Wolves_487/Jelly/XMX/DKing）；同屏WGC真实前台名单与UI按钮状态对应，cursorIncluded=false。
+- 三语/素材：中文来源已核，四段硬切进入D04的2.7秒；无需PU04重录。EN/JA可读界面另计PU02。
 
 ## 地图与角色 BP · 9.400–22.520s
 
@@ -186,17 +186,17 @@
 
 ### D25 布局包管理 · 67.800–72.000s / [4068,4320)
 
-- 画面/动作：同一稳定双窗呈现导入/导出/启用；真实成功状态，不把不同语言take误作同步。
+- 画面/动作：沿用V13包管理段落。现有中文PU03真实源是管理器单窗，呈现builtin派生包的导出/导入成功；双窗输出联动不在此take内，不通过后期伪造。
 - Motion：B；锚点 `package-manager`；构图按V13：导入、导出、启用，建立稳定双窗
-- 真实来源：`T-BPUI-SWITCH-01.mkv` 8.5–10.4s；`T-BPUI-SWITCH-03.mkv` 10.7–11.5s
-- 三语/素材：partial_source_pickup_required；中文导入PU03；英文完整管理已有；PU03
+- 真实来源：中文 `T-PACKAGE-ZH-PU03-03.mkv` 10.4–11.8s（builtin派生包导出成功）与18.3–21.1s（导入成功、恢复builtin）；英文完整管理沿用 `T-PACKAGE-BUILTIN-09.mkv`。窗口WGC不含光标；不将 `T-BPUI-SWITCH-03` 的IGL/ACS2SP切换误作D25。
+- 三语/素材：中文PU03已录核；英文管理已有；日文管理UI与并行前台输出仍缺。粗剪按两段中文真实PTS拼接，保留D25的4.2秒V13时长。
 
 ### D26 三套布局 · 72.000–76.500s / [4320,4590)
 
 - 画面/动作：左侧管理器依次启用builtin→IGL→ACS2SP；右侧同一MAIN数据同步更换，署名在预览下方。
 - Motion：B；锚点 `three-layouts`；构图按V13：左侧依次启用，右侧同步更换；作者名在预览下方
-- 真实来源：`T-MAIN-FULL-WGC-01-FRONT.mkv` 11.2–12.3s；`T-SCORE-03-FRONT.mkv` 11.2–12.75s
-- 三语/素材：targeted_capture_required；builtin/IGL已核同数据；ACS2SP仍需同数据实录；PU01
+- 真实来源：`T-PACKAGE-LAYOUT-TRIO-PU01-03-MANAGER.mkv` 与 `...-FRONT.mkv` 同步窗口轨，源首帧HostTicks相差0.46ms；以媒体PTS 3.0–4.5s（builtin）、8.0–9.5s（IGL）、12.0–13.5s（ACS2SP）三组源段左右并置。原始稳定ACS2SP独立镜头另见 `T-PACKAGE-ACS2SP-MAIN-SCORE-PU01-01.mkv` 1.0–5.5s。两路WGC均cursorIncluded=false。
+- 三语/素材：PU01已完成中文管理器/前台同数据三布局联动；shot仍partial_source_pickup_required，仅因EN/JA可读布局输出未录。粗剪使用同步配对源分段，不叠加作者署名。V13要求“制作：安勒个德啊”与“制作：矢量工作室灯泡、林枫”；本地包名分别为`igal_3-安勒个德啊.bpui`与`acs2sp_ui_1.0-矢量工作室灯泡设计、林枫制作.bpui`，而ACS2SP的manifest Author仅为“矢量工作室”，真实前台没有显示V13署名位置。保持软件画面原样，不改名或后期伪造署名，需后续决定可见署名素材。
 
 ## 插件 / 经典 · 76.500–84.000s
 

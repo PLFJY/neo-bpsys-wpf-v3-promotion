@@ -313,3 +313,35 @@ Phase 2.1工具和录制能力说明仍在下方历史日志中。历史记录�
 - 将现有 `MAIN` profile 完整复制到 `.capture/environments/MAIN-V13-PU06`，从隔离runtime启动真实 neo-bpsys WPF，并使用已存在的 `T-DESIGN-AUTO` 操作和 WGC 工具链；没有修改主程序或采集工具。场景结束后 Designer 按现有流程关闭并放弃布局临时修改。
 - 新take `captures/validation/T-DESIGN-V13-01.mkv`：1280×720 FFV1/BGRA、60fps、22.784秒/1287帧；`.events.json`及独立`.cursor.json`齐全，正式画面不烧录光标。事件记录真实SurPick0控件拖动4.158–6.639秒及既有数据绑定20.650秒。代表帧确认真实前台Designer UI。
 - ShotList现用1.5–1.6秒Designer可见帧作为D20局部候选、4.1–6.7秒真实拖动作为D21候选，依各轨 WGC 首帧和事件时钟同步。此take在Designer窗口已出现后才开始采集，没有父后台点击/原生开窗过程，也无resize手柄事件，故D20仍缺 PU06、D21仍缺 resize；不将这些动作记为已完成。
+- 并行录制的显示器参考轨 `T-DESIGN-V13-PARENT-02.mkv` 已抽查起始、操作中和结尾帧：画面只有后台管理主窗，且整屏包含Codex桌面/侧栏，没有Designer原生窗口出现过程；因此拒绝进入镜头映射，也不作裁切掩盖。该WGC轨仅保留在忽略的validation目录作为失败采集证据。隔离实例已关闭，原`MAIN` profile未触碰；PU06仍需能同时看见后台点击与Designer原生出现的干净窗口录制。
+
+## D20补录光标污染复核（2026-12-10）
+
+- `T-DESIGN-V13-PARENT-08.mkv`曾由显示器WGC录到真实后台页、CUA按钮点击及Designer弹出，但屏幕像素中的指针是Computer Use注入光标，不是实体鼠标指针。cursor侧车在媒体18.293秒记录点击（屏幕坐标747,489）。整条显示器轨以及派生的`D20-clean-parent-open-v1.mp4`、`D20-native-open-v2.mp4`全部拒绝用于镜头或粗剪；不能因点击事件存在而忽略画面指针污染。
+- 同一会话的`T-DESIGN-V13-PARENT-08-DESIGNER.mkv`是独立真实Designer HWND WGC：1280×720、60fps、10.9秒、`cursorIncluded=false`，无桌面背景/光标，可用作D20稳定态补充。它开始于窗口已打开后，不含父页点击或原生开窗，因此PU06仍未完成。
+- 隔离进程PID 14144已通过现有关闭流程退出，没有保存布局修改；`MAIN` profile未改。交付只引用上述clean HWND轨；所有录屏和预览仍在Git忽略目录。
+
+## PU03 / D25 中文builtin派生包成功导入（2026-12-11）
+
+- 从独立 `PACKAGE-V13-PU03` profile 启动真实中文后台管理器；列表核验无 `igal_3_bpui`、`acs2sp_ui_1.0`，只使用应用内置布局方案复制得到的 `user-layout-scheme-15`。执行创建副本、恢复builtin、导出、导入同PackageId并确认替换、取消激活、确认导入条目及builtin最终活动；未触碰MAIN profile。
+- 最终take `captures/validation/T-PACKAGE-ZH-PU03-03.mkv`：FFV1/BGRA，1080×810、60fps、24.267秒；窗口WGC `cursorIncluded=false`；events/cursor sidecar齐全。导出成功事件mediaPTS 10.601s；导入确认18.149s、成功条目18.149s、builtin恢复20.140s、场景结束22.174s。D25中文两段取10.4–11.8s与18.3–21.1s，合计4.2秒。只有隔离profile里生成的`.bpui`留在ignored validation目录，不提交。
+- 初次尝试曾运行过期PromoCapture二进制，事件标注旧的IGL/ACS2SP工作流，素材拒收；更新工具后遇到本地化弹窗标题“布局包已存在”，仅补充该标题识别再重录。第二次不完整take停在重复包确认，不使用。工具源码只改 `WaitDialog` 的中文标题匹配。
+- 复核发现旧 `T-BPUI-SWITCH-01`画面可见ACS2SP/IGL示例包，旧 `T-BPUI-SWITCH-03`的事件确实执行了IGL/ACS2SP激活，因此D25不再引用它们；按V13把后者留给D26实际布局切换。D25中文粗剪改为只用上述builtin派生包真实动作。窗口本身没有并行前台输出，日本语包管理器UI仍缺；PU03解决的是中文导入成功素材。
+
+## D04 / PU04 复核既有四人上场事件（2026-12-11）
+
+- 对照T-TEAM-WGC-08两轨事件JSON与帧接点，确认原始记录已依次点击Wolves_487、Wolves_Jelly、Wolves_XMX、Wolves_DKing上场。BASE事件PTS为29.670/33.010/36.615/39.644s；FRONT媒体时钟分别为28.286/31.626/35.231/38.260s，首帧HostTicks可解释差值；前台名单从1名到4名依次出现。此前“仅替换/下场”结论错误，PU04不需补录。
+- D04仅162帧/2.7秒，粗剪从四次真实状态变化各取短段并硬切，保留后台按钮行与同步前台名单；不叠加光标。52.739s之后DKing下场属于另一动作，不纳入D04。
+
+## PU01 / D26 ACS2SP同MAIN-SCORE真实前台（2026-12-11）
+
+- 在隔离副本 `.capture/environments/MAIN-V13-PU01` 复用MAIN-SCORE业务状态，使用PromoCapture UIA启用本地ACS2SP包；截图核到四名Wolves角色、Gr、月亮河公园、第二局下半场、3–1及W0D0/W1D0。作者字仅为布局自身作者信息，没有后期烧录。
+- 以目标HWND `BP 主窗口` 独立WGC采集 `captures/validation/T-PACKAGE-ACS2SP-MAIN-SCORE-PU01-01.mkv`：1440×810 FFV1/BGRA、60fps、10.984s文件；窗口采集元数据 `cursorIncluded=false`，稳定段PTS 1.0–5.5s供D26剪辑；事件与光标采样侧车保留，媒体不入Git。未使用Computer Use。
+- 已在隔离副本恢复并核实活动包为 `内置布局方案 (builtin)` 后关闭进程。ShotList/AssetList新增同数据终态源，该次验证先补足同数据ACS2SP稳定输出；后续同步三布局补录见本节之后的追加记录。
+
+## PU01追加 / D26三布局同步双窗实录（2026-12-11）
+
+- 在相同隔离副本与MAIN-SCORE数据下，PromoCapture操作布局包管理器真实选择并确认 builtin→IGL→ACS2SP→builtin；同时分别对后台HWND与前台HWND做WGC窗口采集，未使用Computer Use。管理器源 `T-PACKAGE-LAYOUT-TRIO-PU01-03-MANAGER.mkv` 为1080×810，前台源 `...-FRONT.mkv` 为1440×810，均FFV1/BGRA 60fps、events/cursor sidecar齐全、capture.cursorIncluded=false。
+- 两路媒体零点HostTicks分别99461165491与99461170098，相差0.4607ms；对照代表帧，builtin前台稳定3.0–4.5s、IGL 8.0–9.5s、ACS2SP 12.0–13.5s，管理器所选/活动状态与前台输出一致。D26 roughcut按V13左右双窗并置，每段1.5s，源分段与两轨零点同步信息写入 `.capture/delivery/roughcut-source-report.json`。
+- 结束时隔离实例活动包恢复为 `内置布局方案 (builtin)`，再关闭；原MAIN profile未触碰。PU01中文三套布局同步画面已完成验证；D26仍标partial，仅因EN/JA本地化布局轨未录。
+- 署名核对：V13预期显示“制作：安勒个德啊”与“制作：矢量工作室灯泡、林枫”；ACS2SP本地包名为`acs2sp_ui_1.0-矢量工作室灯泡设计、林枫制作.bpui`、manifest Author为“矢量工作室”，实际前台未显示该署名。按真实画面约束不改包名、不制作覆盖层，标为署名素材缺口。
