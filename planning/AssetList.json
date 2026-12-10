@@ -8066,13 +8066,13 @@
       "availability": "partial_source_pickup_required",
       "tracks": [
         {
-          "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
-          "sourceInSeconds": 3.5,
-          "sourceOutSeconds": 7.5,
-          "role": "primary",
-          "sync": "legacy-no-first-frame-anchor",
-          "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
-          "cursor": null,
+          "path": "../captures/validation/T-DESIGN-V13-01.mkv",
+          "sourceInSeconds": 1.5,
+          "sourceOutSeconds": 1.6,
+          "role": "designer-window-stable",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-DESIGN-V13-01.mkv.events.json",
+          "cursor": "../captures/validation/T-DESIGN-V13-01.cursor.json",
           "nativeSize": [
             1280,
             720
@@ -8085,13 +8085,13 @@
       "availability": "partial_source_pickup_required",
       "tracks": [
         {
-          "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
-          "sourceInSeconds": 3.5,
-          "sourceOutSeconds": 7.5,
-          "role": "primary",
-          "sync": "legacy-no-first-frame-anchor",
-          "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
-          "cursor": null,
+          "path": "../captures/validation/T-DESIGN-V13-01.mkv",
+          "sourceInSeconds": 4.1,
+          "sourceOutSeconds": 6.7,
+          "role": "designer-canvas-drag",
+          "sync": "wgc-first-video-frame-monotonic-clock",
+          "events": "../captures/validation/T-DESIGN-V13-01.mkv.events.json",
+          "cursor": "../captures/validation/T-DESIGN-V13-01.cursor.json",
           "nativeSize": [
             1280,
             720
@@ -8991,22 +8991,22 @@
     "D20": {
       "title": "前台设计器",
       "availability": "partial_source_pickup_required",
-      "note": "T-DESIGN-BUILTIN-03仅从Designer窗口已打开后开始；没有父窗点击与原生开窗过程",
+      "note": "T-DESIGN-V13-01提供真实Designer窗口画面；仍缺父窗口点击与窗口首次出现过程。",
       "sourceTracks": [
         {
-          "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
-          "sourceInSeconds": 3.5,
-          "sourceOutSeconds": 7.5,
-          "role": "primary",
-          "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
-          "cursor": null,
+          "path": "../captures/validation/T-DESIGN-V13-01.mkv",
+          "sourceInSeconds": 1.5,
+          "sourceOutSeconds": 1.6,
+          "role": "designer-window-stable",
+          "events": "../captures/validation/T-DESIGN-V13-01.mkv.events.json",
+          "cursor": "../captures/validation/T-DESIGN-V13-01.cursor.json",
           "selection": "candidate_trim_within_verified_take",
-          "note": "",
+          "note": "Visible Designer window; parent-window click and native opening motion are absent from this take.",
           "nativeSize": [
             1280,
             720
           ],
-          "clockKind": "legacy-no-first-frame-anchor"
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
         }
       ],
       "pickupId": "PU06"
@@ -9014,22 +9014,22 @@
     "D21": {
       "title": "自由布局",
       "availability": "partial_source_pickup_required",
-      "note": "既有拖动可复用；是否录到resize需核查",
+      "note": "T-DESIGN-V13-01录到真实控件拖动；事件侧车没有resize手柄操作。",
       "sourceTracks": [
         {
-          "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
-          "sourceInSeconds": 3.5,
-          "sourceOutSeconds": 7.5,
-          "role": "primary",
-          "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
-          "cursor": null,
+          "path": "../captures/validation/T-DESIGN-V13-01.mkv",
+          "sourceInSeconds": 4.1,
+          "sourceOutSeconds": 6.7,
+          "role": "designer-canvas-drag",
+          "events": "../captures/validation/T-DESIGN-V13-01.mkv.events.json",
+          "cursor": "../captures/validation/T-DESIGN-V13-01.cursor.json",
           "selection": "candidate_trim_within_verified_take",
-          "note": "",
+          "note": "Real layer drag event 4.158–6.639s; no resize-handle action recorded.",
           "nativeSize": [
             1280,
             720
           ],
-          "clockKind": "legacy-no-first-frame-anchor"
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
         }
       ],
       "pickupId": "PU02"

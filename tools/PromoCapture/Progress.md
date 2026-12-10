@@ -307,3 +307,9 @@ Phase 2.1工具和录制能力说明仍在下方历史日志中。历史记录�
 - PU04 / D04：四名选手依次点击上场；T-TEAM-WGC-08仅有换人/下场动作。
 - PU05 / D12–D14：临时布局副本隐藏杂技演员主图后，分别录主BP/CutScene clean plate；补后台天赋点击与过场输出的同步真实轨。
 - PU06 / D20：T-DESIGN-BUILTIN-03是Designer HWND录屏，从窗口已经打开后开始；需用真实主程序窗口补父窗点击和Windows原生开窗过程，必要时另录干净WGC参考轨。
+
+## D20/D21 Designer隔离复录（2026-12-10）
+
+- 将现有 `MAIN` profile 完整复制到 `.capture/environments/MAIN-V13-PU06`，从隔离runtime启动真实 neo-bpsys WPF，并使用已存在的 `T-DESIGN-AUTO` 操作和 WGC 工具链；没有修改主程序或采集工具。场景结束后 Designer 按现有流程关闭并放弃布局临时修改。
+- 新take `captures/validation/T-DESIGN-V13-01.mkv`：1280×720 FFV1/BGRA、60fps、22.784秒/1287帧；`.events.json`及独立`.cursor.json`齐全，正式画面不烧录光标。事件记录真实SurPick0控件拖动4.158–6.639秒及既有数据绑定20.650秒。代表帧确认真实前台Designer UI。
+- ShotList现用1.5–1.6秒Designer可见帧作为D20局部候选、4.1–6.7秒真实拖动作为D21候选，依各轨 WGC 首帧和事件时钟同步。此take在Designer窗口已出现后才开始采集，没有父后台点击/原生开窗过程，也无resize手柄事件，故D20仍缺 PU06、D21仍缺 resize；不将这些动作记为已完成。
