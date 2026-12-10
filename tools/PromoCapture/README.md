@@ -36,9 +36,9 @@ dotnet run --project tools/PromoCapture -- screenshot <PID> captures/screenshots
 
 `capture-check`用于显示器WGC链路验证，窗口保留原尺寸。视频采集统一使用FFmpeg Windows Graphics Capture（WGC）：独立窗口传HWND，启动底片和多窗口操作参考轨传`monitor_idx`显示器源。没有DXGI/DDA或GDI视频录制分支。
 
-`capture-window`和带目标HWND的Scenario走FFmpeg `gfxcapture` / Windows Graphics Capture（WGC），单独捕获窗口并以FFV1/BGRA保留Alpha；startup及需要同时看见后台操作/独立前台的BASE轨走WGC显示器源。显示器轨先铺满纯黑WPF底板，再将产品窗口置于其上，桌面、Codex界面与通知不会进入画面。窗口和显示器WGC均禁用系统光标；正式操作只使用PromoCapture自身的SendInput或产品UIA。实际鼠标动作单独写入`.cursor.json`，后期可重新设计并合成，不会烘焙到视频。
+`capture-window`和带目标HWND的Scenario走FFmpeg `gfxcapture` / Windows Graphics Capture（WGC），单独捕获窗口并以FFV1/BGRA保留Alpha；startup及需要同时看见后台操作/独立前台的BASE轨走WGC显示器源。多窗口参考轨可以铺纯黑WPF底板，但窗口层级与透明窗口可能让桌面透出，必须抽帧核验；`T-MAP-WGC-04`已证实该风险。正式产品画面优先使用独立HWND轨，显示器轨只在画面实际核验通过后作可用参考。窗口和显示器WGC均禁用系统光标；正式操作只使用PromoCapture自身的SendInput或产品UIA。实际鼠标动作单独写入`.cursor.json`，后期可重新设计并合成，不会烘焙到视频。
 
-WGC窗口捕获与OBS窗口捕获一样指定一个已经创建的窗口HWND，能够独立录制透明前台；它不要求额外虚拟显示器。启动动画发生在目标窗口创建之前，所以`T-STARTUP`用显示器WGC先开录，再启动隔离的真实neo-bpsys进程；全屏黑底遮住其它桌面内容，产品使用原生默认窗口大小，保留实际启动动画。本阶段没有制作临时WPF仿制启动Demo，也没有把动画手工贴进视频。多窗口操作场景用黑底WGC显示器轨记录操作上下文，同时分别录制后台和透明前台HWND轨，后期按事件时间轴组合；只有需要捕获独立系统文件框等窗口时才保留显示器参考轨。
+WGC窗口捕获与OBS窗口捕获一样指定一个已经创建的窗口HWND，能够独立录制透明前台；它不要求额外虚拟显示器。启动动画发生在目标窗口创建之前，所以`T-STARTUP`用显示器WGC先开录，再启动隔离的真实neo-bpsys进程；已核验的启动候选呈现黑底、真实产品Splash和默认窗口。本阶段没有制作临时WPF仿制启动Demo，也没有把动画手工贴进视频。多窗口操作场景分别录制后台和透明前台HWND轨，后期按各轨事件/首帧时间轴组合。若某个系统文件框或Popup不在目标HWND内，另录它自身HWND；需要显示器补录时先抽帧确认画面干净。
 
 每段视频写入同名`.cursor.json`。轨迹采样目标间隔约8ms，Windows调度下实测约60–65次/秒；记录系统鼠标屏幕坐标、目标窗口客户区坐标、按钮位、光标句柄、当前前台HWND与目标范围。鼠标按下/抬起、点击/双击、滚轮/拖拽以及UIA InvokePattern操作另作事件记录。事件、轨迹和视频共享单调时钟；FFmpeg `showinfo`捕获第一帧真实WGC主机时钟，该帧作为媒体0秒。首条`-progress`仅保留为诊断数据。每条WGC轨有独立首帧、启动时钟和UTC，配对分轨按`firstVideoFrameHostTicks`及事件时钟换算，不直接比较不同文件的媒体秒。首帧之前发生的操作可显示负媒体秒；动画帧率依实际PTS检查，不以60fps容器标称值代替。
 

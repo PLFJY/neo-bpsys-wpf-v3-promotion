@@ -37,6 +37,15 @@ dotnet tools/PromoCapture/bin/Debug/net10.0-windows/PromoCapture.dll scenario T-
 dotnet tools/PromoCapture/bin/Debug/net10.0-windows/PromoCapture.dll startup-capture .capture/runtime/neo-bpsys-wpf.exe .capture/environments/MAIN captures/validation/T-STARTUP.mkv 16
 ```
 
+SmartBP三轨复采（先启动隔离SMART profile并使用命令返回的PID）：
+
+```powershell
+dotnet tools/PromoCapture/bin/Debug/net10.0-windows/PromoCapture.dll launch .capture/runtime/neo-bpsys-wpf.exe .capture/environments/SMART
+dotnet tools/PromoCapture/bin/Debug/net10.0-windows/PromoCapture.dll scenario T-SMART <PID> .capture/environments/SMART "E:\_PersonalStuff\ASG\bpsys\OBS-2026-02-28 22-30-48.mp4" 170 60 captures/validation/T-SMART-WGC-XX
+```
+
+该Scenario分别创建/捕获真实视频源、SmartBP后台和builtin前台HWND；更换take编号，保留全轨，不要覆盖已录媒体。
+
 不要覆盖已存在的采集文件；每次采集使用新的 take 文件名。`captures/validation/`、`.capture/`和媒体输出均由 `.gitignore` 排除。
 
 ## 已验证的自动动画采集
@@ -62,9 +71,9 @@ dotnet tools/PromoCapture/bin/Debug/net10.0-windows/PromoCapture.dll startup-cap
 
 ## SmartBP WGC代表性验证
 
-SmartBP 最新完整链路候选为`T-SMART-WGC-13`。真实比赛MP4在100秒处待命；SmartBP的WGC输入捕获、Paddle OCR及全流程自动识别确认后才放行播放。真实游戏源、后台、builtin赛事前台分别由独立WGC HWND录制，保留1920×1080、1010×800、1440×810原生尺寸与前台Alpha。三轨完整解码：GAME 11771/236.650秒/49.740FPS，BACKEND 13016/236.550秒/55.024FPS，FRONT 12045/233.017秒/51.692FPS。引导推进到`PickHunTalent`并识别厂长；角色应用仍重复心理学家、漏排记者。较早起录和显式GameId诊断`T-SMART-WGC-16`也无法解决错位。两次均无光标或Computer Use覆盖层，真实鼠标轨迹保留在侧车；A14只作部分可用链路验证，不代表目标阵容、全388.95秒覆盖或无误识别。动态捕获帧率低于60，没有插帧或填充重复帧。
+SmartBP三路素材始终使用独立WGC HWND：真实游戏源1920×1080、后台1010×800、builtin透明赛事前台1440×810均保留原生大小/比例；启动动画因Splash出现前没有窗口HWND，才采用进程启动前已开始的WGC显示器捕获。没有建立虚拟显示器或用临时WPF Demo仿制启动画面。SmartBP最新有效局部候选为`T-SMART-WGC-19`，从真实比赛录像源170秒开始播放至约234.35秒。三轨全片解码：GAME 7482帧/141.050秒/53.045FPS，BACKEND 7826帧/141.150秒/55.445FPS，FRONT 7325帧/135.534秒/54.045FPS；前台BGRA的Alpha抽样为0–255。后台源179.72秒快照识别并应用心理学家、守墓人、机械师、记者，源229.58秒识别厂长；抽帧确认真实游戏阶段及builtin前台角色入场。视频抽帧没有系统/Codex指针或点击覆盖层，真实操作的坐标与动作分别记录在每轨`.cursor.json`及`.events.json`。游标轨迹采样约55.89/59.32/60.74Hz，三路的媒体零点略有偏移，剪辑应按各自首帧共享单调时钟对齐。动态帧率低于60，没有插帧或CFR填充重复帧。
 
-该源录像只覆盖真实比赛的一段局部，识别出的角色/队员与宣传片指定阵容不完全一致，因此A14仍标为`partial_capture`，不能作为目标阵容的正式成片素材。`T-SMART-WGC-17`已按源录像0–388秒跑完三轨WGC采集并全片解码，仍在PickHunTalent停住且角色映射错误，作为完整源区间诊断；它不替换52镜时间轴。`T-SMART-WGC-18`前225秒诊断日志进一步显示：PickSur早期出现低置信OCR杂字，自动选角阶段把心理学家/守墓人错放一槽；稍后OCR识别回正确名单时，引导已进入锁定分配阶段，只执行了一次守墓人交换。该问题位于SmartBP识别/应用流程，未改相邻软件源码。其余失败/历史take见[Progress.md](tools/PromoCapture/Progress.md)和[AssetList.md](planning/AssetList.md)。演示用OCR模型只复制到被忽略的SMART隔离profile。
+`T-SMART-WGC-19`在引导PickHun附近结束，不覆盖后续天赋、整局或赛后识别；源录像阵容也不是指定的宣传赛阵容，A14仍标为`partial_capture`。S20–S24现使用它作真实局部镜头候选，S23/S24只表达猎手阶段与前台真实结果。此前`T-SMART-WGC-13/16/17/18`保留为历史/诊断；T17覆盖全源区间但映射有误，T18用于定位OCR错槽问题。没有改相邻软件源码。各take路径/抽帧时间/帧率和有效状态见[AssetList.md](planning/AssetList.md)与[Progress.md](tools/PromoCapture/Progress.md)；演示用OCR模型只复制到Git忽略的SMART隔离profile。
 
 ## 赛后 OCR 三轨
 

@@ -1,6 +1,6 @@
 namespace PromoCapture;
 
-/// <summary>Black WGC monitor underlay that hides unrelated desktop content; source windows remain native-sized.</summary>
+/// <summary>Stages native-size windows over a black matte for optional WGC monitor references; visually verify the composite.</summary>
 internal sealed class CaptureStage : IDisposable
 {
     private readonly IntPtr backend,front;

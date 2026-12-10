@@ -280,3 +280,13 @@
   dotnet tools/PromoCapture/bin/Debug/net10.0-windows/PromoCapture.dll scenario T-BP <PID> .capture/environments/MAIN captures/validation/T-BP-WGC-XX
   ```
 - `dotnet build tools/PromoCapture/PromoCapture.csproj --no-restore`成功，0警告、0错误。未修改或提交相邻neo-bpsys-wpf/文档仓库；正式母带与大型媒体仍在Git忽略目录。
+
+
+## 全WGC采集路径及SmartBP局部素材复核（2026-12-10）
+
+- 依用户要求，所有视频采集都走FFmpeg WGC。已有产品窗口各自按HWND独立录制，含透明赛事前台的BGRA/Alpha；Splash窗口创建前没有可捕获HWND，`T-STARTUP-11`在进程启动前使用WGC显示器源，录制真实产品启动过程并保留默认后台窗口尺寸。无需虚拟显示器，也没有用临时WPF Demo复刻/拼贴启动动画。显示器捕获只用于该启动窗口前阶段及必要的桌面上下文参考素材；其它普通产品素材优先独立HWND。
+- `T-SMART-WGC-19`从真实录像 `E:\_PersonalStuff\ASG\bpsys\OBS-2026-02-28 22-30-48.mp4` 源170秒待命，等WGC输入和全流程识别启动后才放行，最终源时钟到234.35秒。游戏源、后台、builtin赛事前台分别由独立WGC HWND捕获，不把多窗口桌面压平。媒体与事件/轨迹都以各自WGC首帧为零点并保存共享单调时钟，源播放放行媒体时码分别为76.390/75.001/73.380秒；不能直接使用跨轨相同媒体秒同步。
+- 全片解码成功并逐轨抽帧。GAME为1920×1080 H.264、141.050秒、7482帧、53.045FPS；BACKEND为原生1010×800 FFV1/BGRA、141.150秒、7826帧、55.445FPS；FRONT为原生1440×810 FFV1/BGRA、135.534秒、7325帧、54.045FPS，单帧Alpha抽样范围0–255。动态实际帧率低于60，不插帧、不CFR补重复帧掩盖采集速度。
+- 目视GAME媒体85/135秒、BACKEND媒体85/120/135秒、FRONT媒体85/120/132/134秒。没有Windows鼠标、Codex Computer Use指针、点击提示、其它覆盖层或调试标记。真实交互仍由PromoCapture SendInput/UIA进行，侧车分别记录34个动作与7883/8373/8233个轨迹样本（55.89/59.32/60.74Hz），包括屏幕/录制区域坐标和各HWND的首帧时钟。
+- BACKEND源179.72秒快照认出的四名角色为心理学家、守墓人、机械师、记者；之后引导从DistributeChara经过求生天赋到PickHun，源229.58秒识别厂长。FRONT源约228.6秒抽帧有四名求生者和厂长入场；GAME后段画面进入监管者天赋阶段。全段没有走完后续天赋/比赛/赛后识别，宣传片指定阵容也与该真实录像不同，因此A14保留`partial_capture`。S20–S24切换至T19分轨新候选，精确剪点仍需后续逐帧挑选；未改现有52镜时长。
+- A14/AssetList、S20–S24 ShotList与Storyboard以及根README现包含准确路径、原生尺寸、帧率、Alpha、共享时钟、游标侧车及限制。采集媒体继续在Git忽略路径。本次没有修改neo-bpsys-wpf或用户文档仓库。

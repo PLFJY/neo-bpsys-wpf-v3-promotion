@@ -2373,7 +2373,7 @@
       },
       "function": "智慧BP自动应用",
       "composition": "真实后台禁用槽与小预览同框，确认手远离控件",
-      "softwareAction": "与上镜同次回放，取OCR完成→角色服务自动应用，不手点补齐冒充自动",
+      "softwareAction": "SMART识别源录像禁选并自动写入后台。源179.72秒状态首次快照确认正确四人角色和当前禁用；拍摄手离开控件。精确剪点仍在区间内逐帧选取。",
       "cursor": "后台鼠标静止在空白区",
       "cameraAndContinuity": "允许跳掉等待；识别耗时以连续母带为证据",
       "onScreenText": "",
@@ -2384,20 +2384,24 @@
         "A01",
         "A14"
       ],
-      "takeId": "T-SMART-WGC-16",
+      "takeId": "T-SMART-WGC-19",
       "takeIds": [
-        "T-SMART-WGC-16"
+        "T-SMART-WGC-19"
       ],
-      "captureInSeconds": null,
-      "captureOutSeconds": null,
+      "captureInSeconds": 85.01,
+      "captureOutSeconds": 100.05,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
       "captureStatus": "captured_partial_review",
       "captureTrackRangesSeconds": {
         "BACKEND": [
-          73.206,
-          253.206
+          85.01,
+          100.05
         ]
-      }
+      },
+      "captureCandidateSourceRangeSeconds": [
+        180,
+        195
+      ]
     },
     {
       "id": "S21",
@@ -2417,7 +2421,7 @@
       },
       "function": "智慧BP游戏源",
       "composition": "心理学家/守墓人选择区域，保留原有名字",
-      "softwareAction": "约80–175秒选人段找一次可辨确认，不重绘游戏名字",
+      "softwareAction": "游戏输入源的真实求生者选择过程；取源约180–195秒，确保游戏画面与后台同轴。源鼠标是视频源内容，不另外烘焙桌面指针。",
       "cursor": "保留源鼠标",
       "cameraAndContinuity": "选人动作直切后台实际变化",
       "onScreenText": "",
@@ -2429,22 +2433,22 @@
         "A13",
         "A14"
       ],
-      "takeId": "T-SMART-WGC-16",
+      "takeId": "T-SMART-WGC-19",
       "takeIds": [
-        "T-SMART-WGC-16"
+        "T-SMART-WGC-19"
       ],
-      "captureInSeconds": null,
-      "captureOutSeconds": null,
+      "captureInSeconds": 86.39,
+      "captureOutSeconds": 101.39,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
       "captureCandidateSourceRangeSeconds": [
-        80,
-        175
+        180,
+        195
       ],
       "captureStatus": "captured_partial_review",
       "captureTrackRangesSeconds": {
         "GAME": [
-          104.649,
-          199.649
+          86.39,
+          101.39
         ]
       }
     },
@@ -2466,7 +2470,7 @@
       },
       "function": "智慧BP与前台动画",
       "composition": "后台槽位→前台对应卡，最后四人齐",
-      "softwareAction": "同次识别先后处理心理学家、守墓人、机械师、记者；可把等待分段剪去；GameId映射先核实",
+      "softwareAction": "builtin前台同一同步区间展示心理学家、守墓人、机械师、记者的实际队员对应。后台快照源179.72秒首次确认四角色；精确前台原生动画剪点待逐帧确定。",
       "cursor": "后台鼠标不动，前台隐藏",
       "cameraAndContinuity": "重复两次短动作对照后留完整输出；不把多个状态合成瞬间一键",
       "onScreenText": "",
@@ -2477,20 +2481,24 @@
         "A01",
         "A14"
       ],
-      "takeId": "T-SMART-WGC-16",
+      "takeId": "T-SMART-WGC-19",
       "takeIds": [
-        "T-SMART-WGC-16"
+        "T-SMART-WGC-19"
       ],
-      "captureInSeconds": null,
-      "captureOutSeconds": null,
+      "captureInSeconds": 83.38,
+      "captureOutSeconds": 98.38,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
       "captureStatus": "captured_partial_review",
       "captureTrackRangesSeconds": {
         "FRONT": [
-          71.557,
-          251.557
+          83.38,
+          98.38
         ]
-      }
+      },
+      "captureCandidateSourceRangeSeconds": [
+        180,
+        195
+      ]
     },
     {
       "id": "S23",
@@ -2510,7 +2518,7 @@
       },
       "function": "智慧BP游戏源",
       "composition": "厂长从未选择变为已选择",
-      "softwareAction": "约210–230秒段逐帧找厂长确认；不能拿225秒静帧冒充已锁定变化",
+      "softwareAction": "游戏录像进入监管者确认/天赋阶段的真实画面。与后台源229.58秒厂长识别快照对应；此镜仅表现源画面，不宣称此后整局自动推进。",
       "cursor": "保留源鼠标",
       "cameraAndContinuity": "与下一镜同一次确认，硬切",
       "onScreenText": "",
@@ -2522,22 +2530,22 @@
         "A13",
         "A14"
       ],
-      "takeId": "T-SMART-WGC-13",
+      "takeId": "T-SMART-WGC-19",
       "takeIds": [
-        "T-SMART-WGC-13"
+        "T-SMART-WGC-19"
       ],
-      "captureInSeconds": null,
-      "captureOutSeconds": null,
+      "captureInSeconds": 131.39,
+      "captureOutSeconds": 139.39,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
       "captureCandidateSourceRangeSeconds": [
-        210,
-        230
+        225,
+        233
       ],
       "captureStatus": "captured_partial_review",
       "captureTrackRangesSeconds": {
         "GAME": [
-          193.97,
-          213.97
+          131.39,
+          139.39
         ]
       }
     },
@@ -2559,7 +2567,7 @@
       },
       "function": "智慧BP",
       "composition": "厂长真实入场与四求生同框，画面不出现手动确认",
-      "softwareAction": "自动提交厂长，前台原生动画完成；天赋手工步骤不包装成OCR",
+      "softwareAction": "builtin透明前台显示四名求生者及厂长真实入场；抽帧可见前台动画。范围短，剪辑时逐帧核对入场完成点，不掩盖引导停在PickHun附近。",
       "cursor": "隐藏",
       "cameraAndContinuity": "短完整停留，切设计器大窗口；示例队名保持可辨",
       "onScreenText": "",
@@ -2570,20 +2578,24 @@
         "A01",
         "A14"
       ],
-      "takeId": "T-SMART-WGC-13",
+      "takeId": "T-SMART-WGC-19",
       "takeIds": [
-        "T-SMART-WGC-13"
+        "T-SMART-WGC-19"
       ],
-      "captureInSeconds": null,
-      "captureOutSeconds": null,
+      "captureInSeconds": 132,
+      "captureOutSeconds": 135.5,
       "playbackPolicy": "关键输入、拖拽、节点连接与原生动画1倍速；等待可跳剪，保留连续母带；不作识别速度承诺",
       "captureStatus": "captured_partial_review",
       "captureTrackRangesSeconds": {
         "FRONT": [
-          190.87,
-          210.87
+          132,
+          135.5
         ]
-      }
+      },
+      "captureCandidateSourceRangeSeconds": [
+        228.62,
+        232.12
+      ]
     },
     {
       "id": "S25",

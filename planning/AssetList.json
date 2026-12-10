@@ -1494,8 +1494,8 @@
         "required": false,
         "description": "无需用户额外提供。"
       },
-      "captureEvidence": "captures/validation/T-SMART-WGC-13-GAME.mkv; captures/validation/T-SMART-WGC-13-GAME.mkv.events.json; captures/validation/T-SMART-WGC-13-GAME.cursor.json; captures/validation/T-SMART-WGC-13-BACKEND.mkv; captures/validation/T-SMART-WGC-13-BACKEND.mkv.events.json; captures/validation/T-SMART-WGC-13-BACKEND.cursor.json; captures/validation/T-SMART-WGC-13-FRONT.mkv; captures/validation/T-SMART-WGC-13-FRONT.mkv.events.json; captures/validation/T-SMART-WGC-13-FRONT.cursor.json; captures/validation/T-SMART-WGC-16-GAME.mkv; captures/validation/T-SMART-WGC-16-GAME.mkv.events.json; captures/validation/T-SMART-WGC-16-GAME.cursor.json; captures/validation/T-SMART-WGC-16-BACKEND.mkv; captures/validation/T-SMART-WGC-16-BACKEND.mkv.events.json; captures/validation/T-SMART-WGC-16-BACKEND.cursor.json; captures/validation/T-SMART-WGC-16-FRONT.mkv; captures/validation/T-SMART-WGC-16-FRONT.mkv.events.json; captures/validation/T-SMART-WGC-16-FRONT.cursor.json",
-      "captureNote": "当前最佳SmartBP链路候选T-SMART-WGC-13从源录像100秒播放150秒：GAME 1920×1080 H.264，236.650秒/11771帧/49.740fps；BACKEND原生1010×800 FFV1/BGRA，236.550秒/13016帧/55.024fps；FRONT原生1440×810 FFV1/BGRA，233.017秒/12045帧/51.692fps。三轨全片解码通过、独立WGC首帧侧车，识别实际推进至Game2SecondHalf/PickHunTalent并识别厂长，但玩家名单仍显示心理学家×2、守墓人、机械师，与原画面对应和指定阵容不符。T-SMART-WGC-16从源50秒连续录至230秒，三轨也全解码；补入视频内可见GameId后角色错位仍在，最终停PickHun。两次均无光标/覆盖层；动态帧率低于60。只作链路部分验证，不能声称目标阵容、全388.95秒覆盖或识别无误。",
+      "captureEvidence": "captures/validation/T-SMART-WGC-13-GAME.mkv; captures/validation/T-SMART-WGC-13-GAME.mkv.events.json; captures/validation/T-SMART-WGC-13-GAME.cursor.json; captures/validation/T-SMART-WGC-13-BACKEND.mkv; captures/validation/T-SMART-WGC-13-BACKEND.mkv.events.json; captures/validation/T-SMART-WGC-13-BACKEND.cursor.json; captures/validation/T-SMART-WGC-13-FRONT.mkv; captures/validation/T-SMART-WGC-13-FRONT.mkv.events.json; captures/validation/T-SMART-WGC-13-FRONT.cursor.json; captures/validation/T-SMART-WGC-16-GAME.mkv; captures/validation/T-SMART-WGC-16-GAME.mkv.events.json; captures/validation/T-SMART-WGC-16-GAME.cursor.json; captures/validation/T-SMART-WGC-16-BACKEND.mkv; captures/validation/T-SMART-WGC-16-BACKEND.mkv.events.json; captures/validation/T-SMART-WGC-16-BACKEND.cursor.json; captures/validation/T-SMART-WGC-16-FRONT.mkv; captures/validation/T-SMART-WGC-16-FRONT.mkv.events.json; captures/validation/T-SMART-WGC-16-FRONT.cursor.json; captures/validation/T-SMART-WGC-19-GAME.mkv; captures/validation/T-SMART-WGC-19-GAME.mkv.events.json; captures/validation/T-SMART-WGC-19-GAME.cursor.json; captures/validation/T-SMART-WGC-19-BACKEND.mkv; captures/validation/T-SMART-WGC-19-BACKEND.mkv.events.json; captures/validation/T-SMART-WGC-19-BACKEND.cursor.json; captures/validation/T-SMART-WGC-19-FRONT.mkv; captures/validation/T-SMART-WGC-19-FRONT.mkv.events.json; captures/validation/T-SMART-WGC-19-FRONT.cursor.json",
+      "captureNote": "最新局部SmartBP候选T-SMART-WGC-19从真实录像源170秒播放至约234.35秒；三条独立WGC轨全片解码并目视抽帧。GAME 1920×1080 H.264，141.050秒/7482帧/53.045FPS；BACKEND原生1010×800 FFV1/BGRA，141.150秒/7826帧/55.445FPS；builtin FRONT原生1440×810 FFV1/BGRA，135.534秒/7325帧/54.045FPS，Alpha抽样0–255。各轨有独立首帧时间基准、events及cursor侧车；记录34个动作，游标采样55.89/59.32/60.74Hz，视频均未包含鼠标图像。源179.72秒时后台的四个角色为心理学家、守墓人、机械师、记者；源229.58秒识别到厂长，前台出现真实原生入场。流程止于PickHun附近，未覆盖后续天赋、整局或赛后识别，故仍是partial_capture。动态帧率低于60，不插帧或填充重复帧。T13/T16/T17/T18保持历史或诊断分类。",
       "diagnosticTakes": [
         {
           "takeId": "T-SMART-WGC-17",
@@ -1590,7 +1590,82 @@
           "recognitionFinding": "源约109.9秒时OCR将置信度0.14的‘华车’杂字并入四槽角色行，导致解析器回退并将心理学家/守墓人错放一槽；源约180秒恢复正确角色和ID行后，GameGuidance已进入锁定的DistributeChara阶段，只执行SwapSurvivors source=2 target=1，最终第三槽仍为心理学家。未修改主程序代码。45条限长日志/状态快照保存在BACKEND事件侧车。"
         }
       ],
-      "takeId": "T-SMART-WGC-13"
+      "takeId": "T-SMART-WGC-13",
+      "verifiedPartialTakes": [
+        {
+          "takeId": "T-SMART-WGC-19",
+          "status": "verified_partial_role_mapping",
+          "source": "OBS-2026-02-28 22-30-48.mp4",
+          "sourceIntervalSeconds": [
+            170,
+            234.35
+          ],
+          "playbackReleasedAtMediaSeconds": {
+            "GAME": 76.39,
+            "BACKEND": 75.001,
+            "FRONT": 73.38
+          },
+          "playbackReleasedAtUtc": "2026-12-10T08:52:35.783+08:00",
+          "tracks": [
+            {
+              "file": "captures/validation/T-SMART-WGC-19-GAME.mkv",
+              "capture": "WGC HWND",
+              "resolution": "1920x1080",
+              "codec": "H.264",
+              "durationSeconds": 141.05,
+              "decodedFrames": 7482,
+              "observedFps": 53.045,
+              "cursorIncluded": false,
+              "cursorSamples": 7883,
+              "cursorSampleRateHz": 55.89,
+              "cursorActions": 34,
+              "mediaZeroHostTicks": 1288015161571,
+              "firstFrameAfterFfmpegMs": 620.312,
+              "cursorSidecar": "captures/validation/T-SMART-WGC-19-GAME.cursor.json",
+              "eventsSidecar": "captures/validation/T-SMART-WGC-19-GAME.mkv.events.json"
+            },
+            {
+              "file": "captures/validation/T-SMART-WGC-19-BACKEND.mkv",
+              "capture": "WGC HWND",
+              "resolution": "1010x800",
+              "codec": "FFV1/BGRA",
+              "durationSeconds": 141.15,
+              "decodedFrames": 7826,
+              "observedFps": 55.445,
+              "cursorIncluded": false,
+              "cursorSamples": 8373,
+              "cursorSampleRateHz": 59.32,
+              "cursorActions": 34,
+              "mediaZeroHostTicks": 1288029043756,
+              "firstFrameAfterFfmpegMs": 437.392,
+              "cursorSidecar": "captures/validation/T-SMART-WGC-19-BACKEND.cursor.json",
+              "eventsSidecar": "captures/validation/T-SMART-WGC-19-BACKEND.mkv.events.json"
+            },
+            {
+              "file": "captures/validation/T-SMART-WGC-19-FRONT.mkv",
+              "capture": "WGC HWND",
+              "resolution": "1440x810",
+              "codec": "FFV1/BGRA",
+              "durationSeconds": 135.534,
+              "decodedFrames": 7325,
+              "observedFps": 54.045,
+              "alphaSampleRange": [
+                0,
+                255
+              ],
+              "cursorIncluded": false,
+              "cursorSamples": 8233,
+              "cursorSampleRateHz": 60.74,
+              "cursorActions": 34,
+              "mediaZeroHostTicks": 1288045293924,
+              "firstFrameAfterFfmpegMs": 487.984,
+              "cursorSidecar": "captures/validation/T-SMART-WGC-19-FRONT.cursor.json",
+              "eventsSidecar": "captures/validation/T-SMART-WGC-19-FRONT.mkv.events.json"
+            }
+          ],
+          "result": "三路WGC完整解码并抽帧核验无系统鼠标、Codex Computer Use光标、点击覆盖层或调试标记；后台在源179.72秒识别并应用心理学家、守墓人、机械师、记者，源229.58秒识别到厂长；引导到PickHun，未完成后续天赋/整场/赛后识别。builtin前台出现四名求生者和厂长原生入场；前台Alpha抽样0–255。动态解码帧率约53.0–55.4，低于60FPS母版目标，不插帧/CFR伪装。有效局部候选，不代表整局全自动无误。"
+        }
+      ]
     },
     {
       "id": "A15",
