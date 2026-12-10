@@ -71,9 +71,9 @@ dotnet tools/PromoCapture/bin/Debug/net10.0-windows/PromoCapture.dll scenario T-
 
 ## SmartBP WGC代表性验证
 
-SmartBP三路素材始终使用独立WGC HWND：真实游戏源1920×1080、后台1010×800、builtin透明赛事前台1440×810均保留原生大小/比例；启动动画因Splash出现前没有窗口HWND，才采用进程启动前已开始的WGC显示器捕获。没有建立虚拟显示器或用临时WPF Demo仿制启动画面。SmartBP最新有效局部候选为`T-SMART-WGC-19`，从真实比赛录像源170秒开始播放至约234.35秒。三轨全片解码：GAME 7482帧/141.050秒/53.045FPS，BACKEND 7826帧/141.150秒/55.445FPS，FRONT 7325帧/135.534秒/54.045FPS；前台BGRA的Alpha抽样为0–255。后台源179.72秒快照识别并应用心理学家、守墓人、机械师、记者，源229.58秒识别厂长；抽帧确认真实游戏阶段及builtin前台角色入场。视频抽帧没有系统/Codex指针或点击覆盖层，真实操作的坐标与动作分别记录在每轨`.cursor.json`及`.events.json`。游标轨迹采样约55.89/59.32/60.74Hz，三路的媒体零点略有偏移，剪辑应按各自首帧共享单调时钟对齐。动态帧率低于60，没有插帧或CFR填充重复帧。
+SmartBP三路素材始终使用独立WGC HWND：真实游戏源1920×1080、后台1010×800、builtin透明赛事前台1440×810均保留原生大小/比例；启动动画因Splash出现前没有窗口HWND，才采用进程启动前已开始的WGC显示器捕获。没有建立虚拟显示器或用临时WPF Demo仿制启动画面。SmartBP当前最长有效区间为`T-SMART-WGC-21`，从真实比赛录像源170秒播放到源388.949秒。三轨全片解码：GAME 16090帧/295.250秒/54.496FPS，BACKEND 16711帧/295.384秒/56.574FPS，FRONT 16133帧/292.650秒/55.127FPS；前台BGRA的Alpha抽样为0–255。44组同步快照的四人映射保持心理学家、守墓人、机械师、记者，监管者厂长；源234.87秒进入Game 2下半规则配置的最后引导动作PickHunTalent；抽帧确认真实游戏阶段及builtin前台角色入场。视频抽帧没有系统/Codex指针或点击覆盖层，真实操作的坐标与动作分别记录在每轨`.cursor.json`及`.events.json`。游标轨迹采样约57.96/60.07/61.56Hz，三路的媒体零点略有偏移，剪辑应按各自首帧共享单调时钟对齐。动态帧率低于60，没有插帧或CFR填充重复帧。
 
-`T-SMART-WGC-19`在引导PickHun附近结束，不覆盖后续天赋、整局或赛后识别；源录像阵容也不是指定的宣传赛阵容，A14仍标为`partial_capture`。S20–S24现使用它作真实局部镜头候选，S23/S24只表达猎手阶段与前台真实结果。此前`T-SMART-WGC-13/16/17/18`保留为历史/诊断；T17覆盖全源区间但映射有误，T18用于定位OCR错槽问题。没有改相邻软件源码。各take路径/抽帧时间/帧率和有效状态见[AssetList.md](planning/AssetList.md)与[Progress.md](tools/PromoCapture/Progress.md)；演示用OCR模型只复制到Git忽略的SMART隔离profile。
+`T-SMART-WGC-21`覆盖用户录像剩余170–388.949秒，SmartBP抵达规则末步PickHunTalent；源388秒（文件时长388.949秒）仍在对局中，无结算画面，不覆盖后续天赋、整局或赛后识别；源录像阵容也不是指定的宣传赛阵容，A14仍标为`partial_capture`。S20–S24现使用它作真实局部镜头候选，S23/S24只表达猎手阶段与前台真实结果。较短`T-SMART-WGC-19/20`及此前`T-SMART-WGC-13/16/17/18`保留为前版/诊断；T17覆盖全源区间但映射有误，T18用于定位OCR错槽问题。没有改相邻软件源码。各take路径/抽帧时间/帧率和有效状态见[AssetList.md](planning/AssetList.md)与[Progress.md](tools/PromoCapture/Progress.md)；演示用OCR模型只复制到Git忽略的SMART隔离profile。
 
 ## 赛后 OCR 三轨
 
