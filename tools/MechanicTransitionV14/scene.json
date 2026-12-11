@@ -1,0 +1,39 @@
+{
+  "fps": 60,
+  "size": [1920, 1080],
+  "transition": [1470, 1650],
+  "review": [1440, 1824],
+  "focalLength": 3000,
+  "textureAnchor": [205, 110],
+  "bp": {"center": [690, 376], "width": 1337.6},
+  "cutscene": {"closeWidth": 2500, "wideWidth": 1760, "wideCenter": [960, 540]},
+  "focus": {"zoom": 2.5, "screenAnchor": [764, 340]},
+  "tracks": {
+    "focus": [[1470, 0], [1503, 1]],
+    "lift": [[1503, 0], [1530, 1]],
+    "oldExit": [[1528, 0], [1579, 1300]],
+    "newEnter": [[1530, -1300], [1580, 0]],
+    "characterScale": [[1544, 0], [1600, 1]],
+    "targetCrop": [[1557, 0], [1608, 1]],
+    "land": [[1582, 0], [1612, 1]],
+    "wide": [[1612, 0], [1650, 1]],
+    "cameraYaw": [[1503, 0], [1530, -9], [1582, -9], [1612, 0]],
+    "cameraPitch": [[1503, 0], [1530, -3.5], [1582, -3.5], [1612, 0]]
+  },
+  "characterDepth": 170,
+  "shadow": {"opacity": 0.24, "lightSlope": [0.12, 0.18], "softness": 0.045},
+  "d14": {
+    "front": "captures/validation/T-MRC-TALENT-04-FRONT.mkv",
+    "backend": "captures/validation/T-MRC-TALENT-04-BASE.mkv",
+    "baseSourceIn": 7.0,
+    "frontSourceIn": 5.2511119,
+    "alignment": "Same UTC click events: BASE mediaSeconds - FRONT mediaSeconds = 1.7488881s; verified visually. The main index's ms label is incorrect.",
+    "frontCenter": [1460, 624],
+    "frontWidth": 840,
+    "backendCenter": [488, 624],
+    "backendWidth": 860,
+    "frontMove": [1650, 1692],
+    "backendEnter": [1659, 1695],
+    "downshift": [1674, 1695]
+  }
+}

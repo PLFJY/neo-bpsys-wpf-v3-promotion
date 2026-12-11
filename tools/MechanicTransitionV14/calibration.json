@@ -1,0 +1,79 @@
+{
+  "bigToHalf": {
+    "scale": 1.716006385435939,
+    "translate": [
+      -195.50621672040893,
+      -24.034427100782466
+    ],
+    "rotation": 0
+  },
+  "siftMatches": 630,
+  "inliers": 621,
+  "inlierMedianErrorPx": 0.12139637099484309,
+  "regionChecks": {
+    "mechanic-head": {
+      "inliers": 208,
+      "medianErrorHalfPx": 0.11212440565788523
+    },
+    "mechanic-body": {
+      "inliers": 327,
+      "medianErrorHalfPx": 0.11584848380122911
+    },
+    "puppet-head": {
+      "inliers": 72,
+      "medianErrorHalfPx": 0.12365643949238073
+    },
+    "puppet-arm": {
+      "inliers": 26,
+      "medianErrorHalfPx": 0.14583236436896146
+    },
+    "remote-and-joystick": {
+      "inliers": 112,
+      "medianErrorHalfPx": 0.12766817924616058
+    }
+  },
+  "endpoints": {
+    "bp": {
+      "bigToNative": {
+        "scale": 0.44420531000000024,
+        "translate": [
+          -52.931000000000054,
+          609.436
+        ]
+      },
+      "visibleClip": [
+        0,
+        616,
+        141,
+        777
+      ],
+      "minificationSigmaSourcePx": 0.7,
+      "clipRgbMeanAbsError255": 0.9213837863236568,
+      "clipRgbP99AbsError255": 7.0,
+      "wholeFrameRgbMeanAbsError255": 0.017932384545038867,
+      "loss": 5.154886093805544e-05,
+      "foreground": "Clean plate retains name strip, dividers, icons; actor clipped to measured native image viewport."
+    },
+    "cutscene": {
+      "bigToNative": {
+        "scale": 1.0038900000000002,
+        "translate": [
+          -98.066,
+          110.0416
+        ]
+      },
+      "visibleClip": [
+        0,
+        110,
+        360,
+        420
+      ],
+      "minificationSigmaSourcePx": 0,
+      "clipRgbMeanAbsError255": 0.17742831541218637,
+      "clipRgbP99AbsError255": 2.0,
+      "wholeFrameRgbMeanAbsError255": 0.01697616598079561,
+      "loss": 3.2236866900348105e-06,
+      "foreground": "Clean plate retains name strip, dividers, icons; actor clipped to measured native image viewport."
+    }
+  }
+}

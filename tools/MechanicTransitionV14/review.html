@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V14 机械师转场审阅</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171c21;color:#e7ecef;font:14px system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1440px;margin:auto;padding:20px}h1{font-size:19px;font-weight:600;margin:0 0 16px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#111}nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+button,select{background:#28343d;border:1px solid #596b77;color:inherit;border-radius:5px;padding:8px 12px;font:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:2px solid #a4c6da;outline-offset:3px}output{font-variant-numeric:tabular-nums;margin-left:auto}
+p{color:#b6c4cd;line-height:1.6}a{color:#b6d3e5}label{display:flex;align-items:center;gap:8px}input{width:100%;accent-color:#b6d3e5}
+</style>
+<main>
+<h1>V14 · 机械师浮起、跨画布与落版</h1>
+<video id="video" controls preload="auto" src="review-D11-D14-1920x1080-60.mp4"></video>
+<nav aria-label="镜头定位">
+<button data-frame="1440">D11 末态</button><button data-frame="1470">D12 推近</button>
+<button data-frame="1503">浮起</button><button data-frame="1530">D13 跨画布</button>
+<button data-frame="1582">落版</button><button data-frame="1650">D14 双窗</button>
+</nav>
+<input id="seek" type="range" min="1440" max="1823" value="1440" step="1" aria-label="母版帧">
+<nav aria-label="播放控制">
+<button id="play">播放 / 暂停</button><button id="prev">前一帧</button><button id="next">后一帧</button>
+<label>速度 <select id="speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></label>
+<label><input id="loop" type="checkbox" style="width:auto">循环</label><output id="time"></output>
+</nav>
+<p>1920×1080 · 60fps · 主体 [1470,1650)。D11 为已定构图的末态保持，D14 为真实天赋双轨。视频不带音乐。<br>
+端点对照：<a href="bp-endpoint-comparison.png">BP</a> · <a href="cutscene-endpoint-comparison.png">CutScene</a> · <a href="registration-initial.png">立绘配准</a> · <a href="transition-D12-D13-1920x1080-60.mp4">仅转场视频</a></p>
+</main>
+<script>
+const v=document.getElementById('video'),seek=document.getElementById('seek'),time=document.getElementById('time');
+const master=()=>Math.max(1440,Math.min(1823,Math.round(v.currentTime*60)+1440));
+function go(frame){v.pause();v.currentTime=(Number(frame)-1440)/60;update()}
+function update(){const f=master();seek.value=f;time.textContent=`#${f} · ${(f/60).toFixed(3)}s`;if(!v.paused)requestAnimationFrame(update)}
+document.querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>go(b.dataset.frame));
+seek.oninput=()=>go(seek.value);document.getElementById('prev').onclick=()=>go(master()-1);document.getElementById('next').onclick=()=>go(master()+1);
+document.getElementById('play').onclick=()=>v.paused?v.play():v.pause();document.getElementById('speed').onchange=e=>v.playbackRate=Number(e.target.value);
+document.getElementById('loop').onchange=e=>v.loop=e.target.checked;
+v.addEventListener('play',update);v.addEventListener('seeked',update);v.addEventListener('loadedmetadata',update);update();
+</script>
+</html>
