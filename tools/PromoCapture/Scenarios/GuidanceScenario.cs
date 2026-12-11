@@ -7,10 +7,13 @@ internal static class GuidanceScenario
 {
     public static void Run(int pid,string output,string contextRoot)
     {
+        var profileName=Path.GetFileName(contextRoot.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar));
+        var isMrc=profileName.StartsWith("MAIN-MRC",StringComparison.OrdinalIgnoreCase);
+        var preState=isMrc?"MAIN-MRC-PRE":"MAIN-PRE";
         output=Path.GetFullPath(output);
         var backendOutput=output+"-BASE.mkv";
         var frontOutput=output+"-FRONT.mkv";
-        BridgeClient.Call(contextRoot,"prepare","MAIN-PRE");
+        BridgeClient.Call(contextRoot,"prepare",preState);
         using var ui=new UiSession(pid);ui.FormatBo3();ui.RequireBuiltInLayoutActive();
         if(!NativeInput.Windows(pid).Any(w=>w.Title=="BP 主窗口"))ui.OpenFront("BP 主窗口");
         // Leave package management before the promo take so the community
@@ -29,7 +32,7 @@ internal static class GuidanceScenario
         recording.Mark("scenario",setup);frontRecording.Mark("scenario",setup);
         // Recreate the approved state while the recorders are live so the
         // product's own NewGame InfoBar entrance animation is captured.
-        BridgeClient.Call(contextRoot,"prepare","MAIN-PRE");
+        BridgeClient.Call(contextRoot,"prepare",preState);
         ui.WaitForInfoBarCloseButton();
         recording.Mark("new-game-infobar-open",new{message="新对局已创建",closeButton="CloseButton"});
         frontRecording.Mark("new-game-infobar-open",new{message="新对局已创建"});

@@ -365,3 +365,14 @@ Phase 2.1工具和录制能力说明仍在下方历史日志中。历史记录�
 - 英文有效take `T-TEAM-PU02-EN-03`、日文有效take `T-TEAM-PU02-JA-02` 均完成json-teams-and-colors-verified、home-theme-color-applied及scenario-complete。后台1080×810与透明前台1440×810均为WGC FFV1/BGRA，60fps，`cursorIncluded=false`；输入文件选择器有独立窗口轨。
 - D03用英文后台PTS 27.1–28.6 / 前台25.5512–27.0512；日文后台26.8–28.3 / 前台25.3483–26.8483。源轨分别按firstVideoFrameHostTicks和home-theme-color-applied事件对齐。画面显示空阵容的队伍主题色反馈，匹配V13镜头。
 - EN前一条残片只完成颜色后在中文上/下场标签处中止，JA前一条在日文重复页签处中止；失败素材归档，不用于分镜。仍缺D09拼音/名字查找、D21 resize、D22字号、D23图层重排与D29多语MAIN-SCORE前台。
+
+
+## V14 MAIN-MRC 迁移与三语复采（2026-12-11）
+
+- 归档V14导演HTML与提取后的30镜/8章时间轴；核对D01–D30帧区间仍为[0,5761)、60fps。只变更MAIN阵容为官方MRC示例与SurPick0机械师，Wolves profile/媒体/日志仍保留为历史。
+- 新profile `MAIN-MRC`、`MAIN-MRC-EN`、`MAIN-MRC-JA`和`MAIN-MRC-TRANSITION`。三语T-TEAM有效take为`T-MRC-TEAM-04`、`T-MRC-TEAM-EN-03`、`T-MRC-TEAM-JA-01`；事件侧车核验色盘色相真实拖动/恢复#FF3F4581、MRC/Gr导入及四名队员真实上场。EN-02固定屏幕偏移失败take不选用。色盘popup是独立WPF窗口，事件有效但popup视频未独立采集。
+- 中文MRC BP `T-MRC-BP-02`、引导`T-MRC-GUIDANCE-01`、ScoreV2 `T-MRC-SCORE-01`及完整前台`T-MRC-MAIN-FULL-01`均为真实产品WGC/SendInput，配套事件/光标sidecar。英文完整前台有效take`T-MRC-MAIN-FULL-EN-04`、日文`T-MRC-MAIN-FULL-JA-02`，同MRC 3–1终态。T-MATCH-FULL新增三语标题/按钮识别；不改正式软件。
+- `T-MRC-TALENT-04`、`T-MRC-TALENT-EN-02`、`T-MRC-TALENT-JA-01`当前有效D14：先真实点击机械师膝跳与回光，再独立WGC录CutSceneWindow与后台HWND，均为MRC 0–0；首帧时钟差zh 1.749ms/en 1.266ms/ja 1.542ms。迁移诊断`T-MRC-TALENT-03` FRONT实际是BP Main Window，保存但不视为D14来源。
+- 真实机械师Half/Big PNG原尺寸、RGBA/alpha/hash、原生主BP/CutScene帧、仅清空SurPick0目标图的Clean Plate v2及当前WPF布局/DPI已准备，详情见`planning/MechanicTransitionAssetsV14.md`；最终运动实现另行负责。
+- 新版zh粗剪静音/候选音乐版在`.capture/delivery/neo-bpsys-v3-zh-roughcut-v14-mrc-{silent,with-music}.mp4`，960×540、60/1、5761帧、96.016667秒。主BP/天赋/Score与完整前台使用MRC实录；D12/13、D26、D28是明示占位；D22/23沿用已有明示缺口。D27 SVG已校正，不使用箭头/中央汇聚盒。音乐依旧待人耳审听。
+- 还缺D03 popup独立画面、D07–D11英日、D15英日专用ScoreV2操作、D26 MRC三语同步布局双窗、D28不含旧MAIN的Classic实录，以及D22/23真实Designer操作。逐镜状态见`planning/V14MrcMigration.md`与ShotList；媒体和sidecar始终留在忽略目录。

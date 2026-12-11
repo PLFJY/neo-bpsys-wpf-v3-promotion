@@ -1,9 +1,9 @@
 {
   "schemaVersion": 4,
   "project": {
-    "name": "V13 locked director plan → production breakdown",
-    "revision": "V13 production migration 2026-12-10",
-    "status": "production_breakdown_local_rough_cut_and_targeted_pickups",
+    "name": "V14 locked director plan → MRC production breakdown",
+    "revision": "V14-MRC-mechanic-01 migration 2026-12-11",
+    "status": "MRC localized pickups, mechanic asset handoff and zh rough cut",
     "fps": 60,
     "width": 1920,
     "height": 1080,
@@ -16,12 +16,12 @@
       "ja-JP"
     ],
     "noVoiceover": true,
-    "replaces": "N01–N34 replaced by V13 D01–D30; prior N/S mappings preserved as source evidence in AssetList and Git history"
+    "replaces": "V13 D01–D30 visual design remains frozen; only MAIN team/SurPick0 assets migrated. Original Wolves sources retained in legacySources and historical indexes."
   },
   "conventions": {
     "frames": "60fps; D intervals half-open; source PTS remain source-specific",
     "paths": "relative to planning/",
-    "directorAuthority": "planning/legacy/director-v13.html and director-v13-timeline.json; do not replan; local evidence may adjust only trim and visual details",
+    "directorAuthority": "planning/legacy/director-v14-mrc.html and director-v14-mrc-timeline.json; V14 is a MAIN data/asset revision of frozen V13 camera, motion, chapters and music.",
     "sources": "each track retains native dimensions, source time or null, WGC first-frame/event synchronization, sidecars; null is unknown",
     "locales": "zh-CN/en-US/ja-JP share D timeline; localeTracks identify captured local UI or missing pickup; Chinese source may be shared only for non-language-dependent material",
     "motion": "V13 exact choreography and Windows Motion references; camera/crop/anchor per shot",
@@ -359,6 +359,172 @@
       "softwareAction": "后台斜视；真实文件选择/JSON导入后回正，名单未上场；省略等待。",
       "sources": [
         {
+          "path": "../captures/validation/T-MRC-TEAM-04-BACKEND.mkv",
+          "sourceInSeconds": 3.15,
+          "sourceOutSeconds": 5.65,
+          "role": "primary",
+          "events": "../captures/validation/T-MRC-TEAM-04-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-MRC-TEAM-04-BACKEND.cursor.json",
+          "selection": "captured_verified_take",
+          "note": "",
+          "nativeSize": [
+            1080,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "localeTracks": {
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-TEAM-04-BACKEND.mkv",
+              "sourceInSeconds": 3.15,
+              "sourceOutSeconds": 5.65,
+              "role": "primary",
+              "events": "../captures/validation/T-MRC-TEAM-04-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-04-BACKEND.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-TEAM-04-BACKEND.mkv",
+              "sourceInSeconds": 3.15,
+              "sourceOutSeconds": 5.65
+            }
+          ],
+          "workflowTake": "T-MRC-TEAM-04"
+        },
+        "en-US": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-TEAM-EN-03-BACKEND.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85,
+              "role": "workflow",
+              "events": "../captures/validation/T-MRC-TEAM-EN-03-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-EN-03-BACKEND.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "完整真实工作流；根据事件及轨道首帧时钟取段。",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-EN-03-FRONT.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85,
+              "role": "workflow",
+              "events": "../captures/validation/T-MRC-TEAM-EN-03-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-EN-03-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "完整真实工作流；WGC透明前台。",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-TEAM-EN-03-BACKEND.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-EN-03-FRONT.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85
+            }
+          ],
+          "workflowTake": "T-MRC-TEAM-EN-03"
+        },
+        "ja-JP": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-TEAM-JA-01-BACKEND.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85,
+              "role": "workflow",
+              "events": "../captures/validation/T-MRC-TEAM-JA-01-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-JA-01-BACKEND.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "完整真实工作流；根据事件及轨道首帧时钟取段。",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-JA-01-FRONT.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85,
+              "role": "workflow",
+              "events": "../captures/validation/T-MRC-TEAM-JA-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-JA-01-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "完整真实工作流；WGC透明前台。",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-TEAM-JA-01-BACKEND.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-JA-01-FRONT.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85
+            }
+          ],
+          "workflowTake": "T-MRC-TEAM-JA-01"
+        }
+      },
+      "closingComposition": "真实导入成功后的队伍页；名单尚未上场。",
+      "motion": {
+        "recipe": "C",
+        "anchor": "file-dialog",
+        "camera": "1920x1080 composition; maintain source aspect; no default move during real UI action",
+        "cursor": "use corresponding sidecar, transformed by same crop; hide when no sidecar",
+        "layering": "keep WPF capture as native visual; separate character artwork only in D12–D13",
+        "handoff": null
+      },
+      "onScreenText": {
+        "zh-CN": null,
+        "en-US": null,
+        "ja-JP": null
+      },
+      "pickupId": null,
+      "availability": "captured_verified_take",
+      "availabilityNote": "zh 实录；EN T-MRC-TEAM-EN-03；JA T-MRC-TEAM-JA-01。三语真实导入MRC/Gr。",
+      "continuity": {
+        "previous": "D01",
+        "next": "D03",
+        "match": "use chapter/scene match cut; preserve stated independent business snapshots"
+      },
+      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes",
+      "legacySources": [
+        {
           "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
           "sourceInSeconds": 3.2,
           "sourceOutSeconds": 4.5,
@@ -403,109 +569,7 @@
           ],
           "clockKind": "wgc-first-video-frame-monotonic-clock"
         }
-      ],
-      "localeTracks": {
-        "zh-CN": {
-          "sourceTracks": [
-            {
-              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
-              "sourceInSeconds": 3.2,
-              "sourceOutSeconds": 4.5,
-              "role": "primary",
-              "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
-              "cursor": "../captures/validation/T-TEAM-WGC-08-BASE.cursor.json",
-              "selection": "candidate_trim_within_verified_take",
-              "note": "",
-              "nativeSize": [
-                1920,
-                1080
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            },
-            {
-              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
-              "sourceInSeconds": 10.8,
-              "sourceOutSeconds": 12.2,
-              "role": "primary",
-              "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
-              "cursor": "../captures/validation/T-TEAM-WGC-08-BASE.cursor.json",
-              "selection": "candidate_trim_within_verified_take",
-              "note": "",
-              "nativeSize": [
-                1920,
-                1080
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            },
-            {
-              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
-              "sourceInSeconds": 21.2,
-              "sourceOutSeconds": 22.5,
-              "role": "primary",
-              "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
-              "cursor": "../captures/validation/T-TEAM-WGC-08-BASE.cursor.json",
-              "selection": "candidate_trim_within_verified_take",
-              "note": "",
-              "nativeSize": [
-                1920,
-                1080
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            }
-          ],
-          "status": "review_existing_source",
-          "timecodeRanges": [
-            {
-              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
-              "sourceInSeconds": 3.2,
-              "sourceOutSeconds": 4.5
-            },
-            {
-              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
-              "sourceInSeconds": 10.8,
-              "sourceOutSeconds": 12.2
-            },
-            {
-              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
-              "sourceInSeconds": 21.2,
-              "sourceOutSeconds": 22.5
-            }
-          ]
-        },
-        "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
-        },
-        "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
-        }
-      },
-      "closingComposition": "真实导入成功后的队伍页；名单尚未上场。",
-      "motion": {
-        "recipe": "C",
-        "anchor": "file-dialog",
-        "camera": "1920x1080 composition; maintain source aspect; no default move during real UI action",
-        "cursor": "use corresponding sidecar, transformed by same crop; hide when no sidecar",
-        "layering": "keep WPF capture as native visual; separate character artwork only in D12–D13",
-        "handoff": null
-      },
-      "onScreenText": {
-        "zh-CN": null,
-        "en-US": null,
-        "ja-JP": null
-      },
-      "pickupId": null,
-      "availability": "selected_existing_candidate",
-      "availabilityNote": "复用导入片段；核对JSON对话框画面",
-      "continuity": {
-        "previous": "D01",
-        "next": "D03",
-        "match": "use chapter/scene match cut; preserve stated independent business snapshots"
-      },
-      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes"
+      ]
     },
     {
       "id": "D03",
@@ -526,6 +590,170 @@
       "openingComposition": "后台色盘与空阵容前台同屏；拖动色盘，同步改变队伍主题色",
       "softwareAction": "同屏后台色盘与空阵容前台；真实拖动并等主题色反馈，按事件时钟对齐。",
       "sources": [
+        {
+          "path": "../captures/validation/T-MRC-TEAM-04-BACKEND.mkv",
+          "sourceInSeconds": 30.9,
+          "sourceOutSeconds": 33.1,
+          "role": "primary",
+          "events": "../captures/validation/T-MRC-TEAM-04-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-MRC-TEAM-04-BACKEND.cursor.json",
+          "selection": "captured_verified_take",
+          "note": "",
+          "nativeSize": [
+            1080,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "localeTracks": {
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-TEAM-04-BACKEND.mkv",
+              "sourceInSeconds": 30.9,
+              "sourceOutSeconds": 33.1,
+              "role": "primary",
+              "events": "../captures/validation/T-MRC-TEAM-04-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-04-BACKEND.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "captured_partial",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-TEAM-04-BACKEND.mkv",
+              "sourceInSeconds": 30.9,
+              "sourceOutSeconds": 33.1
+            }
+          ],
+          "workflowTake": "T-MRC-TEAM-04"
+        },
+        "en-US": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-TEAM-EN-03-BACKEND.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85,
+              "role": "workflow",
+              "events": "../captures/validation/T-MRC-TEAM-EN-03-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-EN-03-BACKEND.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "完整真实工作流；根据事件及轨道首帧时钟取段。",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-EN-03-FRONT.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85,
+              "role": "workflow",
+              "events": "../captures/validation/T-MRC-TEAM-EN-03-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-EN-03-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "完整真实工作流；WGC透明前台。",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-TEAM-EN-03-BACKEND.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-EN-03-FRONT.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85
+            }
+          ],
+          "workflowTake": "T-MRC-TEAM-EN-03"
+        },
+        "ja-JP": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-TEAM-JA-01-BACKEND.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85,
+              "role": "workflow",
+              "events": "../captures/validation/T-MRC-TEAM-JA-01-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-JA-01-BACKEND.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "完整真实工作流；根据事件及轨道首帧时钟取段。",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-JA-01-FRONT.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85,
+              "role": "workflow",
+              "events": "../captures/validation/T-MRC-TEAM-JA-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-JA-01-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "完整真实工作流；WGC透明前台。",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-TEAM-JA-01-BACKEND.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-JA-01-FRONT.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85
+            }
+          ],
+          "workflowTake": "T-MRC-TEAM-JA-01"
+        }
+      },
+      "closingComposition": "前台仍是空阵容，队色更新已在对应动作后可见。",
+      "motion": {
+        "recipe": "D",
+        "anchor": "team-color",
+        "camera": "1920x1080 composition; maintain source aspect; no default move during real UI action",
+        "cursor": "use corresponding sidecar, transformed by same crop; hide when no sidecar",
+        "layering": "keep WPF capture as native visual; separate character artwork only in D12–D13",
+        "handoff": null
+      },
+      "onScreenText": {
+        "zh-CN": "队伍主题色"
+      },
+      "pickupId": "PU02",
+      "availability": "captured_partial",
+      "availabilityNote": "中/英/日均完成真实PortableColorPicker色相拖动及品牌色恢复；侧车核验颜色变化。popup为独立WPF窗口，take未单录popup HWND，主后台只呈现色板反馈。",
+      "continuity": {
+        "previous": "D02",
+        "next": "D04",
+        "match": "use chapter/scene match cut; preserve stated independent business snapshots"
+      },
+      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes",
+      "legacySources": [
         {
           "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
           "sourceInSeconds": 25.7,
@@ -616,171 +844,7 @@
           ],
           "clockKind": "wgc-first-video-frame-monotonic-clock"
         }
-      ],
-      "localeTracks": {
-        "zh-CN": {
-          "sourceTracks": [
-            {
-              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
-              "sourceInSeconds": 25.7,
-              "sourceOutSeconds": 27.2,
-              "role": "primary",
-              "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
-              "cursor": "../captures/validation/T-TEAM-WGC-08-BASE.cursor.json",
-              "selection": "candidate_trim_within_verified_take",
-              "note": "",
-              "nativeSize": [
-                1920,
-                1080
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            },
-            {
-              "path": "../captures/validation/T-TEAM-WGC-08-FRONT.mkv",
-              "sourceInSeconds": 25,
-              "sourceOutSeconds": 26,
-              "role": "primary",
-              "events": "../captures/validation/T-TEAM-WGC-08-FRONT.mkv.events.json",
-              "cursor": "../captures/validation/T-TEAM-WGC-08-FRONT.cursor.json",
-              "selection": "candidate_trim_within_verified_take",
-              "note": "",
-              "nativeSize": [
-                1440,
-                810
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            }
-          ],
-          "status": "review_existing_source",
-          "timecodeRanges": [
-            {
-              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
-              "sourceInSeconds": 25.7,
-              "sourceOutSeconds": 27.2
-            },
-            {
-              "path": "../captures/validation/T-TEAM-WGC-08-FRONT.mkv",
-              "sourceInSeconds": 25,
-              "sourceOutSeconds": 26
-            }
-          ]
-        },
-        "en-US": {
-          "sourceTracks": [
-            {
-              "path": "../captures/validation/T-TEAM-PU02-EN-03-BACKEND.mkv",
-              "sourceInSeconds": 27.1,
-              "sourceOutSeconds": 28.6,
-              "role": "backend",
-              "events": "../captures/validation/T-TEAM-PU02-EN-03-BACKEND.mkv.events.json",
-              "cursor": null,
-              "selection": "candidate_trim_within_verified_take",
-              "note": "本地化界面中的真实队伍JSON导入及主题色反馈；WGC cursorIncluded=false。与FRONT按firstVideoFrameHostTicks和home-theme-color-applied事件对齐。",
-              "nativeSize": [
-                1080,
-                810
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            },
-            {
-              "path": "../captures/validation/T-TEAM-PU02-EN-03-FRONT.mkv",
-              "sourceInSeconds": 25.5512,
-              "sourceOutSeconds": 27.0512,
-              "role": "frontend",
-              "events": "../captures/validation/T-TEAM-PU02-EN-03-FRONT.mkv.events.json",
-              "cursor": null,
-              "selection": "candidate_trim_within_verified_take",
-              "note": "真实1440×810透明前台显示导入的空阵容与主题色；WGC cursorIncluded=false，与BACKEND按firstVideoFrameHostTicks同步。",
-              "nativeSize": [
-                1440,
-                810
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            }
-          ],
-          "status": "captured_verified",
-          "timecodeRanges": [
-            {
-              "path": "../captures/validation/T-TEAM-PU02-EN-03-BACKEND.mkv",
-              "sourceInSeconds": 27.1,
-              "sourceOutSeconds": 28.6
-            },
-            {
-              "path": "../captures/validation/T-TEAM-PU02-EN-03-FRONT.mkv",
-              "sourceInSeconds": 25.5512,
-              "sourceOutSeconds": 27.0512
-            }
-          ]
-        },
-        "ja-JP": {
-          "sourceTracks": [
-            {
-              "path": "../captures/validation/T-TEAM-PU02-JA-02-BACKEND.mkv",
-              "sourceInSeconds": 26.8,
-              "sourceOutSeconds": 28.3,
-              "role": "backend",
-              "events": "../captures/validation/T-TEAM-PU02-JA-02-BACKEND.mkv.events.json",
-              "cursor": null,
-              "selection": "candidate_trim_within_verified_take",
-              "note": "本地化界面中的真实队伍JSON导入及主题色反馈；WGC cursorIncluded=false。与FRONT按firstVideoFrameHostTicks和home-theme-color-applied事件对齐。",
-              "nativeSize": [
-                1080,
-                810
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            },
-            {
-              "path": "../captures/validation/T-TEAM-PU02-JA-02-FRONT.mkv",
-              "sourceInSeconds": 25.3483,
-              "sourceOutSeconds": 26.8483,
-              "role": "frontend",
-              "events": "../captures/validation/T-TEAM-PU02-JA-02-FRONT.mkv.events.json",
-              "cursor": null,
-              "selection": "candidate_trim_within_verified_take",
-              "note": "真实1440×810透明前台显示导入的空阵容与主题色；WGC cursorIncluded=false，与BACKEND按firstVideoFrameHostTicks同步。",
-              "nativeSize": [
-                1440,
-                810
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            }
-          ],
-          "status": "captured_verified",
-          "timecodeRanges": [
-            {
-              "path": "../captures/validation/T-TEAM-PU02-JA-02-BACKEND.mkv",
-              "sourceInSeconds": 26.8,
-              "sourceOutSeconds": 28.3
-            },
-            {
-              "path": "../captures/validation/T-TEAM-PU02-JA-02-FRONT.mkv",
-              "sourceInSeconds": 25.3483,
-              "sourceOutSeconds": 26.8483
-            }
-          ]
-        }
-      },
-      "closingComposition": "前台仍是空阵容，队色更新已在对应动作后可见。",
-      "motion": {
-        "recipe": "D",
-        "anchor": "team-color",
-        "camera": "1920x1080 composition; maintain source aspect; no default move during real UI action",
-        "cursor": "use corresponding sidecar, transformed by same crop; hide when no sidecar",
-        "layering": "keep WPF capture as native visual; separate character artwork only in D12–D13",
-        "handoff": null
-      },
-      "onScreenText": {
-        "zh-CN": "队伍主题色"
-      },
-      "pickupId": "PU02",
-      "availability": "partial_source_pickup_required",
-      "availabilityNote": "既有拖动与前台候选，须核验空阵容配对",
-      "continuity": {
-        "previous": "D02",
-        "next": "D04",
-        "match": "use chapter/scene match cut; preserve stated independent business snapshots"
-      },
-      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes"
+      ]
     },
     {
       "id": "D04",
@@ -801,6 +865,298 @@
       "openingComposition": "保持双窗；逐个点击上场，选手名单逐个出现",
       "softwareAction": "按事件时钟从真实四次上场操作取四个短段；每段保留名单行状态与前台名单对应变化，剪去等待，不叠加光标。",
       "sources": [
+        {
+          "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
+          "sourceInSeconds": 36.8,
+          "sourceOutSeconds": 37.474999999999994,
+          "role": "primary-sequence-segment",
+          "events": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MRC-TEAM-04-FRONT.cursor.json",
+          "selection": "captured_verified_take",
+          "note": "四个真实前台上场事件，按事件先后硬切，保留每段成员名。",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock",
+          "member": "MRC_XiaoD",
+          "timelineInSeconds": 0,
+          "timelineOutSeconds": 0.675
+        },
+        {
+          "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
+          "sourceInSeconds": 40.45,
+          "sourceOutSeconds": 41.125,
+          "role": "primary-sequence-segment",
+          "events": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MRC-TEAM-04-FRONT.cursor.json",
+          "selection": "captured_verified_take",
+          "note": "四个真实前台上场事件，按事件先后硬切，保留每段成员名。",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock",
+          "member": "MRC_HuaC",
+          "timelineInSeconds": 0.675,
+          "timelineOutSeconds": 1.35
+        },
+        {
+          "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
+          "sourceInSeconds": 44.0,
+          "sourceOutSeconds": 44.675,
+          "role": "primary-sequence-segment",
+          "events": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MRC-TEAM-04-FRONT.cursor.json",
+          "selection": "captured_verified_take",
+          "note": "四个真实前台上场事件，按事件先后硬切，保留每段成员名。",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock",
+          "member": "MRC_Nanako",
+          "timelineInSeconds": 1.35,
+          "timelineOutSeconds": 2.0250000000000004
+        },
+        {
+          "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
+          "sourceInSeconds": 47.7,
+          "sourceOutSeconds": 48.375,
+          "role": "primary-sequence-segment",
+          "events": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MRC-TEAM-04-FRONT.cursor.json",
+          "selection": "captured_verified_take",
+          "note": "四个真实前台上场事件，按事件先后硬切，保留每段成员名。",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock",
+          "member": "MRC_XiaoX",
+          "timelineInSeconds": 2.025,
+          "timelineOutSeconds": 2.7
+        }
+      ],
+      "localeTracks": {
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
+              "sourceInSeconds": 36.8,
+              "sourceOutSeconds": 37.474999999999994,
+              "role": "primary-sequence-segment",
+              "events": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-04-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "四个真实前台上场事件，按事件先后硬切，保留每段成员名。",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "member": "MRC_XiaoD",
+              "timelineInSeconds": 0,
+              "timelineOutSeconds": 0.675
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
+              "sourceInSeconds": 40.45,
+              "sourceOutSeconds": 41.125,
+              "role": "primary-sequence-segment",
+              "events": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-04-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "四个真实前台上场事件，按事件先后硬切，保留每段成员名。",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "member": "MRC_HuaC",
+              "timelineInSeconds": 0.675,
+              "timelineOutSeconds": 1.35
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
+              "sourceInSeconds": 44.0,
+              "sourceOutSeconds": 44.675,
+              "role": "primary-sequence-segment",
+              "events": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-04-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "四个真实前台上场事件，按事件先后硬切，保留每段成员名。",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "member": "MRC_Nanako",
+              "timelineInSeconds": 1.35,
+              "timelineOutSeconds": 2.0250000000000004
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
+              "sourceInSeconds": 47.7,
+              "sourceOutSeconds": 48.375,
+              "role": "primary-sequence-segment",
+              "events": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-04-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "四个真实前台上场事件，按事件先后硬切，保留每段成员名。",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "member": "MRC_XiaoX",
+              "timelineInSeconds": 2.025,
+              "timelineOutSeconds": 2.7
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
+              "sourceInSeconds": 36.8,
+              "sourceOutSeconds": 37.474999999999994
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
+              "sourceInSeconds": 40.45,
+              "sourceOutSeconds": 41.125
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
+              "sourceInSeconds": 44.0,
+              "sourceOutSeconds": 44.675
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
+              "sourceInSeconds": 47.7,
+              "sourceOutSeconds": 48.375
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-TEAM-EN-03-BACKEND.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85,
+              "role": "workflow",
+              "events": "../captures/validation/T-MRC-TEAM-EN-03-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-EN-03-BACKEND.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "完整真实工作流；根据事件及轨道首帧时钟取段。",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-EN-03-FRONT.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85,
+              "role": "workflow",
+              "events": "../captures/validation/T-MRC-TEAM-EN-03-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-EN-03-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "完整真实工作流；WGC透明前台。",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-TEAM-EN-03-BACKEND.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-EN-03-FRONT.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85
+            }
+          ],
+          "workflowTake": "T-MRC-TEAM-EN-03"
+        },
+        "ja-JP": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-TEAM-JA-01-BACKEND.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85,
+              "role": "workflow",
+              "events": "../captures/validation/T-MRC-TEAM-JA-01-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-JA-01-BACKEND.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "完整真实工作流；根据事件及轨道首帧时钟取段。",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-JA-01-FRONT.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85,
+              "role": "workflow",
+              "events": "../captures/validation/T-MRC-TEAM-JA-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-JA-01-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "完整真实工作流；WGC透明前台。",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-TEAM-JA-01-BACKEND.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-JA-01-FRONT.mkv",
+              "sourceInSeconds": 0,
+              "sourceOutSeconds": 85
+            }
+          ],
+          "workflowTake": "T-MRC-TEAM-JA-01"
+        }
+      },
+      "closingComposition": "四名指定选手均处于上场状态，名单显示完整。",
+      "motion": {
+        "recipe": "J",
+        "anchor": "roster-list",
+        "camera": "1920x1080 composition; maintain source aspect; no default move during real UI action",
+        "cursor": "use corresponding sidecar, transformed by same crop; hide when no sidecar",
+        "layering": "keep WPF capture as native visual; separate character artwork only in D12–D13",
+        "handoff": null
+      },
+      "onScreenText": {
+        "zh-CN": "选手管理"
+      },
+      "pickupId": "PU04",
+      "availability": "captured_verified_take",
+      "availabilityNote": "zh D04 2.7秒四次真实MRC上场逐段硬切；EN/JA T-TEAM完整三语实录已完成。",
+      "continuity": {
+        "previous": "D03",
+        "next": "D05",
+        "match": "use chapter/scene match cut; preserve stated independent business snapshots"
+      },
+      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes",
+      "legacySources": [
         {
           "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
           "sourceInSeconds": 29.520325900000003,
@@ -885,163 +1241,7 @@
           ],
           "clockKind": "wgc-first-video-frame-monotonic-clock"
         }
-      ],
-      "localeTracks": {
-        "zh-CN": {
-          "sourceTracks": [
-            {
-              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
-              "sourceInSeconds": 29.520325900000003,
-              "sourceOutSeconds": 30.186992600000004,
-              "role": "primary-sequence-segment",
-              "timelineInSeconds": 0.0,
-              "timelineOutSeconds": 0.6666667,
-              "reviewFrames": 20,
-              "action": "member-on-field",
-              "member": "Wolves_487",
-              "eventMediaSeconds": 29.6703259,
-              "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
-              "cursor": null,
-              "selection": "candidate_trim_within_verified_take",
-              "note": "T-TEAM-WGC-08 real four-step on-field event; monitor WGC cursorIncluded=false. Hard-cut waiting while retaining the UI row and corresponding front roster name.",
-              "nativeSize": [
-                1920,
-                1080
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            },
-            {
-              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
-              "sourceInSeconds": 32.8600968,
-              "sourceOutSeconds": 33.5267635,
-              "role": "primary-sequence-segment",
-              "timelineInSeconds": 0.6666667,
-              "timelineOutSeconds": 1.3333334,
-              "reviewFrames": 20,
-              "action": "member-on-field",
-              "member": "Wolves_Jelly",
-              "eventMediaSeconds": 33.0100968,
-              "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
-              "cursor": null,
-              "selection": "candidate_trim_within_verified_take",
-              "note": "T-TEAM-WGC-08 real four-step on-field event; monitor WGC cursorIncluded=false. Hard-cut waiting while retaining the UI row and corresponding front roster name.",
-              "nativeSize": [
-                1920,
-                1080
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            },
-            {
-              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
-              "sourceInSeconds": 36.464773900000004,
-              "sourceOutSeconds": 37.131440500000004,
-              "role": "primary-sequence-segment",
-              "timelineInSeconds": 1.3333334,
-              "timelineOutSeconds": 2.0,
-              "reviewFrames": 20,
-              "action": "member-on-field",
-              "member": "Wolves_XMX",
-              "eventMediaSeconds": 36.6147739,
-              "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
-              "cursor": null,
-              "selection": "candidate_trim_within_verified_take",
-              "note": "T-TEAM-WGC-08 real four-step on-field event; monitor WGC cursorIncluded=false. Hard-cut waiting while retaining the UI row and corresponding front roster name.",
-              "nativeSize": [
-                1920,
-                1080
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            },
-            {
-              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
-              "sourceInSeconds": 39.4940105,
-              "sourceOutSeconds": 40.194010500000005,
-              "role": "primary-sequence-segment",
-              "timelineInSeconds": 2.0,
-              "timelineOutSeconds": 2.7,
-              "reviewFrames": 21,
-              "action": "member-on-field",
-              "member": "Wolves_DKing",
-              "eventMediaSeconds": 39.6440105,
-              "events": "../captures/validation/T-TEAM-WGC-08-BASE.mkv.events.json",
-              "cursor": null,
-              "selection": "candidate_trim_within_verified_take",
-              "note": "T-TEAM-WGC-08 real four-step on-field event; monitor WGC cursorIncluded=false. Hard-cut waiting while retaining the UI row and corresponding front roster name.",
-              "nativeSize": [
-                1920,
-                1080
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            }
-          ],
-          "status": "review_existing_source",
-          "timecodeRanges": [
-            {
-              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
-              "sourceInSeconds": 29.520325900000003,
-              "sourceOutSeconds": 30.186992600000004,
-              "member": "Wolves_487",
-              "timelineInSeconds": 0.0,
-              "timelineOutSeconds": 0.6666667
-            },
-            {
-              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
-              "sourceInSeconds": 32.8600968,
-              "sourceOutSeconds": 33.5267635,
-              "member": "Wolves_Jelly",
-              "timelineInSeconds": 0.6666667,
-              "timelineOutSeconds": 1.3333334
-            },
-            {
-              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
-              "sourceInSeconds": 36.464773900000004,
-              "sourceOutSeconds": 37.131440500000004,
-              "member": "Wolves_XMX",
-              "timelineInSeconds": 1.3333334,
-              "timelineOutSeconds": 2.0
-            },
-            {
-              "path": "../captures/validation/T-TEAM-WGC-08-BASE.mkv",
-              "sourceInSeconds": 39.4940105,
-              "sourceOutSeconds": 40.194010500000005,
-              "member": "Wolves_DKing",
-              "timelineInSeconds": 2.0,
-              "timelineOutSeconds": 2.7
-            }
-          ]
-        },
-        "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
-        },
-        "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
-        }
-      },
-      "closingComposition": "四名指定选手均处于上场状态，名单显示完整。",
-      "motion": {
-        "recipe": "J",
-        "anchor": "roster-list",
-        "camera": "1920x1080 composition; maintain source aspect; no default move during real UI action",
-        "cursor": "use corresponding sidecar, transformed by same crop; hide when no sidecar",
-        "layering": "keep WPF capture as native visual; separate character artwork only in D12–D13",
-        "handoff": null
-      },
-      "onScreenText": {
-        "zh-CN": "选手管理"
-      },
-      "pickupId": "PU04",
-      "availability": "available_local",
-      "availabilityNote": "T-TEAM-WGC-08事件及前台名单帧核实四名选手依次上场；4段真实按钮状态/名单更新硬切进2.7秒V13镜头，无需PU04重录。EN/JA可读UI仍列在PU02。",
-      "continuity": {
-        "previous": "D03",
-        "next": "D05",
-        "match": "use chapter/scene match cut; preserve stated independent business snapshots"
-      },
-      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes"
+      ]
     },
     {
       "id": "D05",
@@ -1195,6 +1395,85 @@
       "softwareAction": "地图条放大并上移揭示主BP；斜角中景后复原生双窗，后台锚点稳定。",
       "sources": [
         {
+          "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
+          "sourceInSeconds": 1,
+          "sourceOutSeconds": 3.75,
+          "role": "primary",
+          "events": "../captures/validation/T-MRC-BP-02-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MRC-BP-02-FRONT.cursor.json",
+          "selection": "captured_verified_take",
+          "note": "MRC原生主BP新底板；D05纯地图独立素材不受队伍影响。",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "localeTracks": {
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
+              "sourceInSeconds": 1,
+              "sourceOutSeconds": 3.75,
+              "role": "primary",
+              "events": "../captures/validation/T-MRC-BP-02-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-BP-02-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "MRC原生主BP新底板；D05纯地图独立素材不受队伍影响。",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
+              "sourceInSeconds": 1,
+              "sourceOutSeconds": 3.75
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
+      },
+      "closingComposition": "主BP画面完整揭示，后台/前台回到双窗关系。",
+      "motion": {
+        "recipe": "B",
+        "anchor": "map-to-bp",
+        "camera": "1920x1080 composition; maintain source aspect; no default move during real UI action",
+        "cursor": "use corresponding sidecar, transformed by same crop; hide when no sidecar",
+        "layering": "keep WPF capture as native visual; separate character artwork only in D12–D13",
+        "handoff": null
+      },
+      "onScreenText": {
+        "zh-CN": null,
+        "en-US": null,
+        "ja-JP": null
+      },
+      "pickupId": null,
+      "availability": "captured_verified_take",
+      "availabilityNote": "MRC原生主BP新底板；D05纯地图独立素材不受队伍影响。",
+      "continuity": {
+        "previous": "D05",
+        "next": "D07",
+        "match": "use chapter/scene match cut; preserve stated independent business snapshots"
+      },
+      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes",
+      "legacySources": [
+        {
           "path": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv",
           "sourceInSeconds": 6.9,
           "sourceOutSeconds": 8.3,
@@ -1239,109 +1518,7 @@
           ],
           "clockKind": "wgc-first-video-frame-monotonic-clock"
         }
-      ],
-      "localeTracks": {
-        "zh-CN": {
-          "sourceTracks": [
-            {
-              "path": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv",
-              "sourceInSeconds": 6.9,
-              "sourceOutSeconds": 8.3,
-              "role": "primary",
-              "events": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv.events.json",
-              "cursor": "../captures/validation/T-MAP-WGC-05-BACKEND.cursor.json",
-              "selection": "candidate_trim_within_verified_take",
-              "note": "",
-              "nativeSize": [
-                1010,
-                800
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            },
-            {
-              "path": "../captures/validation/T-MAP-WGC-05-FRONT.mkv",
-              "sourceInSeconds": 6.2,
-              "sourceOutSeconds": 7.3,
-              "role": "primary",
-              "events": "../captures/validation/T-MAP-WGC-05-FRONT.mkv.events.json",
-              "cursor": "../captures/validation/T-MAP-WGC-05-FRONT.cursor.json",
-              "selection": "candidate_trim_within_verified_take",
-              "note": "",
-              "nativeSize": [
-                1270,
-                170
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            },
-            {
-              "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
-              "sourceInSeconds": 32.9,
-              "sourceOutSeconds": 36.9,
-              "role": "primary",
-              "events": "../captures/validation/T-BP-WGC-07-BACKEND.mkv.events.json",
-              "cursor": "../captures/validation/T-BP-WGC-07-BACKEND.cursor.json",
-              "selection": "candidate_trim_within_verified_take",
-              "note": "",
-              "nativeSize": [
-                1010,
-                800
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            }
-          ],
-          "status": "review_existing_source",
-          "timecodeRanges": [
-            {
-              "path": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv",
-              "sourceInSeconds": 6.9,
-              "sourceOutSeconds": 8.3
-            },
-            {
-              "path": "../captures/validation/T-MAP-WGC-05-FRONT.mkv",
-              "sourceInSeconds": 6.2,
-              "sourceOutSeconds": 7.3
-            },
-            {
-              "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
-              "sourceInSeconds": 32.9,
-              "sourceOutSeconds": 36.9
-            }
-          ]
-        },
-        "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
-        },
-        "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
-        }
-      },
-      "closingComposition": "主BP画面完整揭示，后台/前台回到双窗关系。",
-      "motion": {
-        "recipe": "B",
-        "anchor": "map-to-bp",
-        "camera": "1920x1080 composition; maintain source aspect; no default move during real UI action",
-        "cursor": "use corresponding sidecar, transformed by same crop; hide when no sidecar",
-        "layering": "keep WPF capture as native visual; separate character artwork only in D12–D13",
-        "handoff": null
-      },
-      "onScreenText": {
-        "zh-CN": null,
-        "en-US": null,
-        "ja-JP": null
-      },
-      "pickupId": null,
-      "availability": "selected_existing_candidate",
-      "availabilityNote": "地图与BP跨take匹配剪辑，保持业务状态说明",
-      "continuity": {
-        "previous": "D05",
-        "next": "D07",
-        "match": "use chapter/scene match cut; preserve stated independent business snapshots"
-      },
-      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes"
+      ]
     },
     {
       "id": "D07",
@@ -1363,33 +1540,48 @@
       "softwareAction": "主BP左、后台右；真实引导计时/高亮，按HostTicks校两窗。",
       "sources": [
         {
-          "path": "../captures/validation/T-GUIDANCE-WGC-02-BASE.mkv",
-          "sourceInSeconds": null,
-          "sourceOutSeconds": null,
-          "role": "synchronized-reference",
-          "sync": "per-track firstVideoFrameHostTicks + event clock",
-          "nativeSize": [
-            1920,
-            1080
-          ]
-        },
-        {
-          "path": "../captures/validation/T-GUIDANCE-WGC-02-FRONT.mkv",
-          "sourceInSeconds": null,
-          "sourceOutSeconds": null,
-          "role": "front-alpha",
-          "sync": "per-track firstVideoFrameHostTicks + event clock",
+          "path": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.mkv",
+          "sourceInSeconds": 1,
+          "sourceOutSeconds": 2.3,
+          "role": "primary",
+          "events": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.cursor.json",
+          "selection": "captured_verified_take",
+          "note": "MRC引导真实前台；快照核验G2下半与月亮河公园。",
           "nativeSize": [
             1440,
             810
-          ]
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
         }
       ],
       "localeTracks": {
         "zh-CN": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.mkv",
+              "sourceInSeconds": 1,
+              "sourceOutSeconds": 2.3,
+              "role": "primary",
+              "events": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "MRC引导真实前台；快照核验G2下半与月亮河公园。",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.mkv",
+              "sourceInSeconds": 1,
+              "sourceOutSeconds": 2.3
+            }
+          ]
         },
         "en-US": {
           "sourceTracks": [],
@@ -1415,14 +1607,38 @@
         "zh-CN": "对局引导"
       },
       "pickupId": null,
-      "availability": "selected_existing_candidate",
-      "availabilityNote": "T-GUIDANCE-WGC-02可复用；补全取材入ShotList",
+      "availability": "captured_verified_take",
+      "availabilityNote": "MRC引导真实前台；快照核验G2下半与月亮河公园。",
       "continuity": {
         "previous": "D06",
         "next": "D08",
         "match": "use chapter/scene match cut; preserve stated independent business snapshots"
       },
-      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes"
+      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes",
+      "legacySources": [
+        {
+          "path": "../captures/validation/T-GUIDANCE-WGC-02-BASE.mkv",
+          "sourceInSeconds": null,
+          "sourceOutSeconds": null,
+          "role": "synchronized-reference",
+          "sync": "per-track firstVideoFrameHostTicks + event clock",
+          "nativeSize": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "path": "../captures/validation/T-GUIDANCE-WGC-02-FRONT.mkv",
+          "sourceInSeconds": null,
+          "sourceOutSeconds": null,
+          "role": "front-alpha",
+          "sync": "per-track firstVideoFrameHostTicks + event clock",
+          "nativeSize": [
+            1440,
+            810
+          ]
+        }
+      ]
     },
     {
       "id": "D08",
@@ -1443,6 +1659,83 @@
       "openingComposition": "从双窗进入当前/全局禁用近景，再沿前台表面下探至角色槽位",
       "softwareAction": "区分当前与全局禁用；由同一前台面下探至角色槽，保持可读。",
       "sources": [
+        {
+          "path": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.mkv",
+          "sourceInSeconds": 2.5,
+          "sourceOutSeconds": 4,
+          "role": "primary",
+          "events": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.cursor.json",
+          "selection": "captured_verified_take",
+          "note": "同一引导take真实禁用前台；业务快照核验当前与全局禁用。",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "localeTracks": {
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.mkv",
+              "sourceInSeconds": 2.5,
+              "sourceOutSeconds": 4,
+              "role": "primary",
+              "events": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "同一引导take真实禁用前台；业务快照核验当前与全局禁用。",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.mkv",
+              "sourceInSeconds": 2.5,
+              "sourceOutSeconds": 4
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
+      },
+      "closingComposition": "当前禁用与全局禁用清晰可读，焦点落在角色槽位。",
+      "motion": {
+        "recipe": "B",
+        "anchor": "ban-lists",
+        "camera": "1920x1080 composition; maintain source aspect; no default move during real UI action",
+        "cursor": "use corresponding sidecar, transformed by same crop; hide when no sidecar",
+        "layering": "keep WPF capture as native visual; separate character artwork only in D12–D13",
+        "handoff": null
+      },
+      "onScreenText": {
+        "zh-CN": "当前禁用 / 全局禁用"
+      },
+      "pickupId": null,
+      "availability": "captured_verified_take",
+      "availabilityNote": "同一引导take真实禁用前台；业务快照核验当前与全局禁用。",
+      "continuity": {
+        "previous": "D07",
+        "next": "D09",
+        "match": "use chapter/scene match cut; preserve stated independent business snapshots"
+      },
+      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes",
+      "legacySources": [
         {
           "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
           "sourceInSeconds": 22.9,
@@ -1473,87 +1766,7 @@
           ],
           "clockKind": "wgc-first-video-frame-monotonic-clock"
         }
-      ],
-      "localeTracks": {
-        "zh-CN": {
-          "sourceTracks": [
-            {
-              "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
-              "sourceInSeconds": 22.9,
-              "sourceOutSeconds": 24.1,
-              "role": "primary",
-              "events": "../captures/validation/T-BP-WGC-07-BACKEND.mkv.events.json",
-              "cursor": "../captures/validation/T-BP-WGC-07-BACKEND.cursor.json",
-              "selection": "candidate_trim_within_verified_take",
-              "note": "",
-              "nativeSize": [
-                1010,
-                800
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            },
-            {
-              "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
-              "sourceInSeconds": 57.2,
-              "sourceOutSeconds": 58.216667,
-              "role": "primary",
-              "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json",
-              "cursor": "../captures/validation/T-BP-WGC-07-FRONT.cursor.json",
-              "selection": "candidate_trim_within_verified_take",
-              "note": "",
-              "nativeSize": [
-                1440,
-                810
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            }
-          ],
-          "status": "review_existing_source",
-          "timecodeRanges": [
-            {
-              "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
-              "sourceInSeconds": 22.9,
-              "sourceOutSeconds": 24.1
-            },
-            {
-              "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
-              "sourceInSeconds": 57.2,
-              "sourceOutSeconds": 58.216667
-            }
-          ]
-        },
-        "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
-        },
-        "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
-        }
-      },
-      "closingComposition": "当前禁用与全局禁用清晰可读，焦点落在角色槽位。",
-      "motion": {
-        "recipe": "B",
-        "anchor": "ban-lists",
-        "camera": "1920x1080 composition; maintain source aspect; no default move during real UI action",
-        "cursor": "use corresponding sidecar, transformed by same crop; hide when no sidecar",
-        "layering": "keep WPF capture as native visual; separate character artwork only in D12–D13",
-        "handoff": null
-      },
-      "onScreenText": {
-        "zh-CN": "当前禁用 / 全局禁用"
-      },
-      "pickupId": null,
-      "availability": "selected_existing_candidate",
-      "availabilityNote": "使用指定阵容母带；不混淆全局禁用",
-      "continuity": {
-        "previous": "D07",
-        "next": "D09",
-        "match": "use chapter/scene match cut; preserve stated independent business snapshots"
-      },
-      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes"
+      ]
     },
     {
       "id": "D09",
@@ -1576,17 +1789,17 @@
       "softwareAction": "前两名中文首拼、后两名全拼；EN用英文名、JA用词表罗马音；真实提交与前台同步。",
       "sources": [
         {
-          "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
-          "sourceInSeconds": 32.9,
-          "sourceOutSeconds": 36.9,
+          "path": "../captures/validation/T-MRC-BP-02-BACKEND.mkv",
+          "sourceInSeconds": 33.5,
+          "sourceOutSeconds": 36.55,
           "role": "primary",
-          "events": "../captures/validation/T-BP-WGC-07-BACKEND.mkv.events.json",
-          "cursor": "../captures/validation/T-BP-WGC-07-BACKEND.cursor.json",
-          "selection": "candidate_trim_within_verified_take",
-          "note": "",
+          "events": "../captures/validation/T-MRC-BP-02-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-MRC-BP-02-BACKEND.cursor.json",
+          "selection": "captured_verified_take",
+          "note": "MRC拼音搜索及选择事件；实际中日英词表已核。",
           "nativeSize": [
-            1010,
-            800
+            1080,
+            810
           ],
           "clockKind": "wgc-first-video-frame-monotonic-clock"
         }
@@ -1595,27 +1808,27 @@
         "zh-CN": {
           "sourceTracks": [
             {
-              "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
-              "sourceInSeconds": 32.9,
-              "sourceOutSeconds": 36.9,
+              "path": "../captures/validation/T-MRC-BP-02-BACKEND.mkv",
+              "sourceInSeconds": 33.5,
+              "sourceOutSeconds": 36.55,
               "role": "primary",
-              "events": "../captures/validation/T-BP-WGC-07-BACKEND.mkv.events.json",
-              "cursor": "../captures/validation/T-BP-WGC-07-BACKEND.cursor.json",
-              "selection": "candidate_trim_within_verified_take",
-              "note": "",
+              "events": "../captures/validation/T-MRC-BP-02-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-BP-02-BACKEND.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "MRC拼音搜索及选择事件；实际中日英词表已核。",
               "nativeSize": [
-                1010,
-                800
+                1080,
+                810
               ],
               "clockKind": "wgc-first-video-frame-monotonic-clock"
             }
           ],
-          "status": "review_existing_source",
+          "status": "captured_verified_take",
           "timecodeRanges": [
             {
-              "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
-              "sourceInSeconds": 32.9,
-              "sourceOutSeconds": 36.9
+              "path": "../captures/validation/T-MRC-BP-02-BACKEND.mkv",
+              "sourceInSeconds": 33.5,
+              "sourceOutSeconds": 36.55
             }
           ]
         },
@@ -1645,14 +1858,31 @@
         "ja-JP": "ローマ字検索"
       },
       "pickupId": "PU02",
-      "availability": "partial_source_pickup_required",
-      "availabilityNote": "需复核候选实录输入串/提交事件",
+      "availability": "captured_verified_take",
+      "availabilityNote": "MRC拼音搜索及选择事件；实际中日英词表已核。",
       "continuity": {
         "previous": "D08",
         "next": "D10",
         "match": "use chapter/scene match cut; preserve stated independent business snapshots"
       },
-      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes"
+      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes",
+      "legacySources": [
+        {
+          "path": "../captures/validation/T-BP-WGC-07-BACKEND.mkv",
+          "sourceInSeconds": 32.9,
+          "sourceOutSeconds": 36.9,
+          "role": "primary",
+          "events": "../captures/validation/T-BP-WGC-07-BACKEND.mkv.events.json",
+          "cursor": "../captures/validation/T-BP-WGC-07-BACKEND.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1010,
+            800
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ]
     },
     {
       "id": "D10",
@@ -1674,14 +1904,14 @@
       "softwareAction": "同级匹配至监管者槽；展开宽槽并保留后台检索。",
       "sources": [
         {
-          "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
-          "sourceInSeconds": 59,
-          "sourceOutSeconds": 61.9,
+          "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
+          "sourceInSeconds": 45.4,
+          "sourceOutSeconds": 47.7667,
           "role": "primary",
-          "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json",
-          "cursor": "../captures/validation/T-BP-WGC-07-FRONT.cursor.json",
-          "selection": "candidate_trim_within_verified_take",
-          "note": "",
+          "events": "../captures/validation/T-MRC-BP-02-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MRC-BP-02-FRONT.cursor.json",
+          "selection": "captured_verified_take",
+          "note": "MRC空/待选角色槽前台；按HostTicks与事件校时。",
           "nativeSize": [
             1440,
             810
@@ -1693,14 +1923,14 @@
         "zh-CN": {
           "sourceTracks": [
             {
-              "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
-              "sourceInSeconds": 59,
-              "sourceOutSeconds": 61.9,
+              "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
+              "sourceInSeconds": 45.4,
+              "sourceOutSeconds": 47.7667,
               "role": "primary",
-              "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json",
-              "cursor": "../captures/validation/T-BP-WGC-07-FRONT.cursor.json",
-              "selection": "candidate_trim_within_verified_take",
-              "note": "",
+              "events": "../captures/validation/T-MRC-BP-02-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-BP-02-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "MRC空/待选角色槽前台；按HostTicks与事件校时。",
               "nativeSize": [
                 1440,
                 810
@@ -1708,12 +1938,12 @@
               "clockKind": "wgc-first-video-frame-monotonic-clock"
             }
           ],
-          "status": "review_existing_source",
+          "status": "captured_verified_take",
           "timecodeRanges": [
             {
-              "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
-              "sourceInSeconds": 59,
-              "sourceOutSeconds": 61.9
+              "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
+              "sourceInSeconds": 45.4,
+              "sourceOutSeconds": 47.7667
             }
           ]
         },
@@ -1743,14 +1973,31 @@
         "ja-JP": null
       },
       "pickupId": null,
-      "availability": "selected_existing_candidate",
-      "availabilityNote": "已有歌剧演员待选/槽位片段",
+      "availability": "captured_verified_take",
+      "availabilityNote": "MRC空/待选角色槽前台；按HostTicks与事件校时。",
       "continuity": {
         "previous": "D09",
         "next": "D11",
         "match": "use chapter/scene match cut; preserve stated independent business snapshots"
       },
-      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes"
+      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes",
+      "legacySources": [
+        {
+          "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+          "sourceInSeconds": 59,
+          "sourceOutSeconds": 61.9,
+          "role": "primary",
+          "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-BP-WGC-07-FRONT.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ]
     },
     {
       "id": "D11",
@@ -1773,14 +2020,14 @@
       "softwareAction": "歌剧演员原生入场；随后按 V13 调整 X−135/Y−82/×0.76 拉远，准确接D12。",
       "sources": [
         {
-          "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
-          "sourceInSeconds": 53.8,
-          "sourceOutSeconds": 55.583333,
+          "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
+          "sourceInSeconds": 52.2,
+          "sourceOutSeconds": 54.1833,
           "role": "primary",
-          "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json",
-          "cursor": "../captures/validation/T-BP-WGC-07-FRONT.cursor.json",
-          "selection": "candidate_trim_within_verified_take",
-          "note": "",
+          "events": "../captures/validation/T-MRC-BP-02-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MRC-BP-02-FRONT.cursor.json",
+          "selection": "captured_verified_take",
+          "note": "歌剧演员原生选择；后期保留V13 X−135/Y−82/×0.76。",
           "nativeSize": [
             1440,
             810
@@ -1792,14 +2039,14 @@
         "zh-CN": {
           "sourceTracks": [
             {
-              "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
-              "sourceInSeconds": 53.8,
-              "sourceOutSeconds": 55.583333,
+              "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
+              "sourceInSeconds": 52.2,
+              "sourceOutSeconds": 54.1833,
               "role": "primary",
-              "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json",
-              "cursor": "../captures/validation/T-BP-WGC-07-FRONT.cursor.json",
-              "selection": "candidate_trim_within_verified_take",
-              "note": "",
+              "events": "../captures/validation/T-MRC-BP-02-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-BP-02-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "歌剧演员原生选择；后期保留V13 X−135/Y−82/×0.76。",
               "nativeSize": [
                 1440,
                 810
@@ -1807,12 +2054,12 @@
               "clockKind": "wgc-first-video-frame-monotonic-clock"
             }
           ],
-          "status": "review_existing_source",
+          "status": "captured_verified_take",
           "timecodeRanges": [
             {
-              "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
-              "sourceInSeconds": 53.8,
-              "sourceOutSeconds": 55.583333
+              "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
+              "sourceInSeconds": 52.2,
+              "sourceOutSeconds": 54.1833
             }
           ]
         },
@@ -1842,14 +2089,31 @@
         "ja-JP": null
       },
       "pickupId": null,
-      "availability": "selected_existing_candidate",
-      "availabilityNote": "取源1351帧附近，禁止模拟Swipe",
+      "availability": "captured_verified_take",
+      "availabilityNote": "歌剧演员原生选择；后期保留V13 X−135/Y−82/×0.76。",
       "continuity": {
         "previous": "D10",
         "next": "D12",
         "match": "use chapter/scene match cut; preserve stated independent business snapshots"
       },
-      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes"
+      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes",
+      "legacySources": [
+        {
+          "path": "../captures/validation/T-BP-WGC-07-FRONT.mkv",
+          "sourceInSeconds": 53.8,
+          "sourceOutSeconds": 55.583333,
+          "role": "primary",
+          "events": "../captures/validation/T-BP-WGC-07-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-BP-WGC-07-FRONT.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ]
     },
     {
       "id": "D12",
@@ -1868,7 +2132,7 @@
         "A17",
         "A31"
       ],
-      "businessState": "MAIN-BP-PRE",
+      "businessState": "MAIN-MRC / SurPick0=Mechanic; BP and CutScene references at same 0–0 state",
       "openingComposition": "主图独立、解除 clip、旧板退向右",
       "softwareAction": "半身立绘留在原槽位放大，逐步解裁并沿Z浮起；角色为独立透明层。",
       "sources": [],
@@ -1904,8 +2168,8 @@
         "ja-JP": null
       },
       "pickupId": "PU05",
-      "availability": "targeted_capture_required",
-      "availabilityNote": "需真实HalfImage及无角色clean plate",
+      "availability": "assets_prepared_animation_deferred",
+      "availabilityNote": "真实机械师RGBA HalfImage/BigImage、匹配0–0 BP/CutScene原生参考与Clean Plate、状态快照、布局/DPI/hash见planning/MechanicTransitionAssetsV14.md。最终浮起/跨越/落版留独立任务。",
       "continuity": {
         "previous": "D11",
         "next": "D13",
@@ -1930,7 +2194,7 @@
         "A17",
         "A31"
       ],
-      "businessState": "MAIN-BP-PRE",
+      "businessState": "MAIN-MRC / SurPick0=Mechanic; BP and CutScene references at same 0–0 state",
       "openingComposition": "面部配准；新板入场；BigImage 落版",
       "softwareAction": "旧板右退、新板左入；面部特征配准，悬浮时切换HalfImage→BigImage，再恢复原生裁切落版。",
       "sources": [],
@@ -1966,8 +2230,8 @@
         "ja-JP": null
       },
       "pickupId": "PU05",
-      "availability": "targeted_capture_required",
-      "availabilityNote": "BigImage尺寸/画布需实测；同姿态不合则用边缘遮挡切换",
+      "availability": "assets_prepared_animation_deferred",
+      "availabilityNote": "真实机械师RGBA HalfImage/BigImage、匹配0–0 BP/CutScene原生参考与Clean Plate、状态快照、布局/DPI/hash见planning/MechanicTransitionAssetsV14.md。最终浮起/跨越/落版留独立任务。",
       "continuity": {
         "previous": "D12",
         "next": "D14",
@@ -1990,63 +2254,197 @@
       "assetIds": [
         "A11"
       ],
-      "businessState": "MAIN-TALENT-PRESET",
+      "businessState": "MAIN-MRC, slot 0 Mechanic, KneeJerkReflex + BorrowedTime selected, MRC 0–0 / Gr 0–0 minor, major MRC W0D0 / Gr W1D0",
       "openingComposition": "过场缩右、后台左入、整体下移留字",
       "softwareAction": "后台与CutScene分层；左膝跳、右回光按真实点击先后变化；上方文字，整体下移。",
       "sources": [
         {
-          "path": "../captures/validation/T-TALENT-05-BASE.mkv",
-          "sourceInSeconds": 5,
-          "sourceOutSeconds": 7.5,
-          "role": "primary",
-          "events": "../captures/validation/T-TALENT-05-BASE.mkv.events.json",
-          "cursor": null,
-          "selection": "candidate_trim_within_verified_take",
-          "note": "",
+          "path": "../captures/validation/T-MRC-TALENT-04-BASE.mkv",
+          "sourceInSeconds": 4.8,
+          "sourceOutSeconds": 7.7,
+          "role": "synchronized-backend",
+          "events": "../captures/validation/T-MRC-TALENT-04-BASE.mkv.events.json",
+          "cursor": "../captures/validation/T-MRC-TALENT-04-BASE.cursor.json",
+          "selection": "captured_verified_take",
+          "note": "zh-CN MRC/XiaoD Mechanic, 0-0; actual CutSceneWindow front with talents selected; synchronized to backend by HostTicks.",
           "nativeSize": [
-            1920,
-            1080
+            1080,
+            810
           ],
-          "clockKind": "legacy-no-first-frame-anchor"
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        },
+        {
+          "path": "../captures/validation/T-MRC-TALENT-04-FRONT.mkv",
+          "sourceInSeconds": 4.8,
+          "sourceOutSeconds": 7.7,
+          "role": "synchronized-frontend",
+          "events": "../captures/validation/T-MRC-TALENT-04-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MRC-TALENT-04-FRONT.cursor.json",
+          "selection": "captured_verified_take",
+          "note": "zh-CN MRC/XiaoD Mechanic, 0-0; actual CutSceneWindow front with talents selected; synchronized to backend by HostTicks.",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
         }
       ],
       "localeTracks": {
         "zh-CN": {
           "sourceTracks": [
             {
-              "path": "../captures/validation/T-TALENT-05-BASE.mkv",
-              "sourceInSeconds": 5,
-              "sourceOutSeconds": 7.5,
-              "role": "primary",
-              "events": "../captures/validation/T-TALENT-05-BASE.mkv.events.json",
-              "cursor": null,
-              "selection": "candidate_trim_within_verified_take",
-              "note": "",
+              "path": "../captures/validation/T-MRC-TALENT-04-BASE.mkv",
+              "sourceInSeconds": 4.8,
+              "sourceOutSeconds": 7.7,
+              "role": "synchronized-backend",
+              "events": "../captures/validation/T-MRC-TALENT-04-BASE.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TALENT-04-BASE.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "zh-CN MRC/XiaoD Mechanic, 0-0; actual CutSceneWindow front with talents selected; synchronized to backend by HostTicks.",
               "nativeSize": [
-                1920,
-                1080
+                1080,
+                810
               ],
-              "clockKind": "legacy-no-first-frame-anchor"
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-MRC-TALENT-04-FRONT.mkv",
+              "sourceInSeconds": 4.8,
+              "sourceOutSeconds": 7.7,
+              "role": "synchronized-frontend",
+              "events": "../captures/validation/T-MRC-TALENT-04-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TALENT-04-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "zh-CN MRC/XiaoD Mechanic, 0-0; actual CutSceneWindow front with talents selected; synchronized to backend by HostTicks.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
             }
           ],
-          "status": "review_existing_source",
+          "status": "captured_verified_take",
           "timecodeRanges": [
             {
-              "path": "../captures/validation/T-TALENT-05-BASE.mkv",
-              "sourceInSeconds": 5,
-              "sourceOutSeconds": 7.5
+              "path": "../captures/validation/T-MRC-TALENT-04-BASE.mkv",
+              "sourceInSeconds": 4.8,
+              "sourceOutSeconds": 7.7
+            },
+            {
+              "path": "../captures/validation/T-MRC-TALENT-04-FRONT.mkv",
+              "sourceInSeconds": 4.8,
+              "sourceOutSeconds": 7.7
             }
-          ]
+          ],
+          "firstFrameHostTicks": {
+            "base": 520105460453,
+            "front": 520122949394,
+            "frontMinusBaseMs": 1.7488941
+          }
         },
         "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-TALENT-EN-02-BASE.mkv",
+              "sourceInSeconds": 4.8,
+              "sourceOutSeconds": 7.7,
+              "role": "synchronized-backend",
+              "events": "../captures/validation/T-MRC-TALENT-EN-02-BASE.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TALENT-EN-02-BASE.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "en-US MRC/XiaoD Mechanic, 0-0; actual CutSceneWindow front with talents selected; synchronized to backend by HostTicks.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-MRC-TALENT-EN-02-FRONT.mkv",
+              "sourceInSeconds": 4.8,
+              "sourceOutSeconds": 7.7,
+              "role": "synchronized-frontend",
+              "events": "../captures/validation/T-MRC-TALENT-EN-02-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TALENT-EN-02-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "en-US MRC/XiaoD Mechanic, 0-0; actual CutSceneWindow front with talents selected; synchronized to backend by HostTicks.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-TALENT-EN-02-BASE.mkv",
+              "sourceInSeconds": 4.8,
+              "sourceOutSeconds": 7.7
+            },
+            {
+              "path": "../captures/validation/T-MRC-TALENT-EN-02-FRONT.mkv",
+              "sourceInSeconds": 4.8,
+              "sourceOutSeconds": 7.7
+            }
+          ],
+          "firstFrameHostTicks": {
+            "base": 522217697515,
+            "front": 522230353554,
+            "frontMinusBaseMs": 1.2656039
+          }
         },
         "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-TALENT-JA-01-BASE.mkv",
+              "sourceInSeconds": 4.8,
+              "sourceOutSeconds": 7.7,
+              "role": "synchronized-backend",
+              "events": "../captures/validation/T-MRC-TALENT-JA-01-BASE.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TALENT-JA-01-BASE.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "ja-JP MRC/XiaoD Mechanic, 0-0; actual CutSceneWindow front with talents selected; synchronized to backend by HostTicks.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-MRC-TALENT-JA-01-FRONT.mkv",
+              "sourceInSeconds": 4.8,
+              "sourceOutSeconds": 7.7,
+              "role": "synchronized-frontend",
+              "events": "../captures/validation/T-MRC-TALENT-JA-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TALENT-JA-01-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "ja-JP MRC/XiaoD Mechanic, 0-0; actual CutSceneWindow front with talents selected; synchronized to backend by HostTicks.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-TALENT-JA-01-BASE.mkv",
+              "sourceInSeconds": 4.8,
+              "sourceOutSeconds": 7.7
+            },
+            {
+              "path": "../captures/validation/T-MRC-TALENT-JA-01-FRONT.mkv",
+              "sourceInSeconds": 4.8,
+              "sourceOutSeconds": 7.7
+            }
+          ],
+          "firstFrameHostTicks": {
+            "base": 523036257437,
+            "front": 523051672936,
+            "frontMinusBaseMs": 1.5415499
+          }
         }
       },
       "closingComposition": "过场天赋选择结果与后台左、右点击同步完成。",
@@ -2064,14 +2462,31 @@
         "ja-JP": "ゲームと同じ配置"
       },
       "pickupId": "PU05",
-      "availability": "targeted_capture_required",
-      "availabilityNote": "天赋母带现有；缺同步过场输出轨",
+      "availability": "captured_verified_take",
+      "availabilityNote": "三语真实MAIN-MRC机械师天赋与CutScene双轨已补。前台HWND为CutSceneWindow，非普通BP前台；同状态0–0，事件核验膝跳与回光。",
       "continuity": {
         "previous": "D13",
         "next": "D15",
         "match": "use chapter/scene match cut; preserve stated independent business snapshots"
       },
-      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes"
+      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes",
+      "legacySources": [
+        {
+          "path": "../captures/validation/T-TALENT-05-BASE.mkv",
+          "sourceInSeconds": 5,
+          "sourceOutSeconds": 7.5,
+          "role": "primary",
+          "events": "../captures/validation/T-TALENT-05-BASE.mkv.events.json",
+          "cursor": null,
+          "selection": "candidate_trim_within_verified_take",
+          "note": "",
+          "nativeSize": [
+            1920,
+            1080
+          ],
+          "clockKind": "legacy-no-first-frame-anchor"
+        }
+      ]
     },
     {
       "id": "D15",
@@ -2092,6 +2507,85 @@
       "openingComposition": "保留后台位置，过场右退、独立记分输出右入",
       "softwareAction": "后台留位，过场右退、真实ScoreV2输出右入；读数为0–0→3–1及大比分。",
       "sources": [
+        {
+          "path": "../captures/validation/T-MRC-SCORE-01-FRONT.mkv",
+          "sourceInSeconds": 7.8,
+          "sourceOutSeconds": 13.4,
+          "role": "primary",
+          "events": "../captures/validation/T-MRC-SCORE-01-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MRC-SCORE-01-FRONT.cursor.json",
+          "selection": "captured_verified_take",
+          "note": "MRC ScoreV2三跑后3–1真实前台；系列分W0D0 / W1D0。",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ],
+      "localeTracks": {
+        "zh-CN": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-SCORE-01-FRONT.mkv",
+              "sourceInSeconds": 7.8,
+              "sourceOutSeconds": 13.4,
+              "role": "primary",
+              "events": "../captures/validation/T-MRC-SCORE-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-SCORE-01-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "MRC ScoreV2三跑后3–1真实前台；系列分W0D0 / W1D0。",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-SCORE-01-FRONT.mkv",
+              "sourceInSeconds": 7.8,
+              "sourceOutSeconds": 13.4
+            }
+          ]
+        },
+        "en-US": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        },
+        "ja-JP": {
+          "sourceTracks": [],
+          "status": "needs_localized_capture",
+          "timecodeRanges": []
+        }
+      },
+      "closingComposition": "ScoreV2输出3–1与Wolves W0D0/Gr W1D0。",
+      "motion": {
+        "recipe": "B",
+        "anchor": "score-output",
+        "camera": "1920x1080 composition; maintain source aspect; no default move during real UI action",
+        "cursor": "use corresponding sidecar, transformed by same crop; hide when no sidecar",
+        "layering": "keep WPF capture as native visual; separate character artwork only in D12–D13",
+        "handoff": null
+      },
+      "onScreenText": {
+        "zh-CN": "ScoreV2",
+        "en-US": "ScoreV2",
+        "ja-JP": "ScoreV2"
+      },
+      "pickupId": null,
+      "availability": "captured_verified_take",
+      "availabilityNote": "MRC ScoreV2三跑后3–1真实前台；系列分W0D0 / W1D0。",
+      "continuity": {
+        "previous": "D14",
+        "next": "D16",
+        "match": "use chapter/scene match cut; preserve stated independent business snapshots"
+      },
+      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes",
+      "legacySources": [
         {
           "path": "../captures/validation/T-SCORE-03-BASE.mkv",
           "sourceInSeconds": 5.8,
@@ -2122,89 +2616,7 @@
           ],
           "clockKind": "legacy-no-first-frame-anchor"
         }
-      ],
-      "localeTracks": {
-        "zh-CN": {
-          "sourceTracks": [
-            {
-              "path": "../captures/validation/T-SCORE-03-BASE.mkv",
-              "sourceInSeconds": 5.8,
-              "sourceOutSeconds": 7.8,
-              "role": "primary",
-              "events": "../captures/validation/T-SCORE-03-BASE.mkv.events.json",
-              "cursor": null,
-              "selection": "candidate_trim_within_verified_take",
-              "note": "",
-              "nativeSize": [
-                1920,
-                1080
-              ],
-              "clockKind": "legacy-no-first-frame-anchor"
-            },
-            {
-              "path": "../captures/validation/T-SCORE-03-FRONT.mkv",
-              "sourceInSeconds": 4.25,
-              "sourceOutSeconds": 6.25,
-              "role": "primary",
-              "events": "../captures/validation/T-SCORE-03-FRONT.mkv.events.json",
-              "cursor": null,
-              "selection": "candidate_trim_within_verified_take",
-              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
-              "nativeSize": [
-                720,
-                405
-              ],
-              "clockKind": "legacy-no-first-frame-anchor"
-            }
-          ],
-          "status": "review_existing_source",
-          "timecodeRanges": [
-            {
-              "path": "../captures/validation/T-SCORE-03-BASE.mkv",
-              "sourceInSeconds": 5.8,
-              "sourceOutSeconds": 7.8
-            },
-            {
-              "path": "../captures/validation/T-SCORE-03-FRONT.mkv",
-              "sourceInSeconds": 4.25,
-              "sourceOutSeconds": 6.25
-            }
-          ]
-        },
-        "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
-        },
-        "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
-        }
-      },
-      "closingComposition": "ScoreV2输出3–1与Wolves W0D0/Gr W1D0。",
-      "motion": {
-        "recipe": "B",
-        "anchor": "score-output",
-        "camera": "1920x1080 composition; maintain source aspect; no default move during real UI action",
-        "cursor": "use corresponding sidecar, transformed by same crop; hide when no sidecar",
-        "layering": "keep WPF capture as native visual; separate character artwork only in D12–D13",
-        "handoff": null
-      },
-      "onScreenText": {
-        "zh-CN": "ScoreV2",
-        "en-US": "ScoreV2",
-        "ja-JP": "ScoreV2"
-      },
-      "pickupId": null,
-      "availability": "selected_existing_candidate",
-      "availabilityNote": "按取帧确认可见输入/输出片段",
-      "continuity": {
-        "previous": "D14",
-        "next": "D16",
-        "match": "use chapter/scene match cut; preserve stated independent business snapshots"
-      },
-      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes"
+      ]
     },
     {
       "id": "D16",
@@ -4355,191 +4767,12 @@
       "businessState": "MAIN-SCORE",
       "openingComposition": "左侧真实布局包管理器；右侧同一MAIN-SCORE前台。三套布局逐一启用并在相同时钟的前台轨中显示真实结果。",
       "softwareAction": "左侧管理器依次启用builtin→IGL→ACS2SP；右侧同一MAIN数据同步更换，署名在预览下方。",
-      "sources": [
-        {
-          "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-MANAGER.mkv",
-          "sourceInSeconds": 3.0,
-          "sourceOutSeconds": 13.5,
-          "role": "manager",
-          "events": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-MANAGER.mkv.events.json",
-          "cursor": null,
-          "selection": "captured_verified_take",
-          "note": "管理器真实界面连续选择并确认 builtin→IGL→ACS2SP；每个布局切点由真实窗口可见状态复核。独立 WGC 窗口 capture.cursorIncluded=false；ACS2SP manifest Author“矢量工作室”与V13预期署名不同，原前台未见署名，禁止伪造或改名。",
-          "nativeSize": [
-            1080,
-            810
-          ],
-          "clockKind": "wgc-first-video-frame-monotonic-clock",
-          "timebaseMediaZeroHostTicks": 99461165491,
-          "segments": [
-            {
-              "layoutState": "builtin",
-              "sourceInSeconds": 3.0,
-              "sourceOutSeconds": 4.5,
-              "timelineInSeconds": 0.0,
-              "timelineOutSeconds": 1.5
-            },
-            {
-              "layoutState": "IGL",
-              "sourceInSeconds": 8.0,
-              "sourceOutSeconds": 9.5,
-              "timelineInSeconds": 1.5,
-              "timelineOutSeconds": 3.0
-            },
-            {
-              "layoutState": "ACS2SP",
-              "sourceInSeconds": 12.0,
-              "sourceOutSeconds": 13.5,
-              "timelineInSeconds": 3.0,
-              "timelineOutSeconds": 4.5
-            }
-          ]
-        },
-        {
-          "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-FRONT.mkv",
-          "sourceInSeconds": 3.0,
-          "sourceOutSeconds": 13.5,
-          "role": "front",
-          "events": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-FRONT.mkv.events.json",
-          "cursor": null,
-          "selection": "captured_verified_take",
-          "note": "同采集窗口时钟的真实 MAIN-SCORE 前台依次展示 builtin→IGL→ACS2SP；四名Wolves角色、Gr、G2下半场比分及地图未改。独立 WGC 窗口 capture.cursorIncluded=false。",
-          "nativeSize": [
-            1440,
-            810
-          ],
-          "clockKind": "wgc-first-video-frame-monotonic-clock",
-          "timebaseMediaZeroHostTicks": 99461170098,
-          "segments": [
-            {
-              "layoutState": "builtin",
-              "sourceInSeconds": 3.0,
-              "sourceOutSeconds": 4.5,
-              "timelineInSeconds": 0.0,
-              "timelineOutSeconds": 1.5
-            },
-            {
-              "layoutState": "IGL",
-              "sourceInSeconds": 8.0,
-              "sourceOutSeconds": 9.5,
-              "timelineInSeconds": 1.5,
-              "timelineOutSeconds": 3.0
-            },
-            {
-              "layoutState": "ACS2SP",
-              "sourceInSeconds": 12.0,
-              "sourceOutSeconds": 13.5,
-              "timelineInSeconds": 3.0,
-              "timelineOutSeconds": 4.5
-            }
-          ]
-        }
-      ],
+      "sources": [],
       "localeTracks": {
         "zh-CN": {
-          "sourceTracks": [
-            {
-              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-MANAGER.mkv",
-              "sourceInSeconds": 3.0,
-              "sourceOutSeconds": 13.5,
-              "role": "manager",
-              "events": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-MANAGER.mkv.events.json",
-              "cursor": null,
-              "selection": "captured_verified_take",
-              "note": "管理器真实界面连续选择并确认 builtin→IGL→ACS2SP；每个布局切点由真实窗口可见状态复核。独立 WGC 窗口 capture.cursorIncluded=false。",
-              "nativeSize": [
-                1080,
-                810
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock",
-              "timebaseMediaZeroHostTicks": 99461165491,
-              "segments": [
-                {
-                  "layoutState": "builtin",
-                  "sourceInSeconds": 3.0,
-                  "sourceOutSeconds": 4.5,
-                  "timelineInSeconds": 0.0,
-                  "timelineOutSeconds": 1.5
-                },
-                {
-                  "layoutState": "IGL",
-                  "sourceInSeconds": 8.0,
-                  "sourceOutSeconds": 9.5,
-                  "timelineInSeconds": 1.5,
-                  "timelineOutSeconds": 3.0
-                },
-                {
-                  "layoutState": "ACS2SP",
-                  "sourceInSeconds": 12.0,
-                  "sourceOutSeconds": 13.5,
-                  "timelineInSeconds": 3.0,
-                  "timelineOutSeconds": 4.5
-                }
-              ]
-            },
-            {
-              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-FRONT.mkv",
-              "sourceInSeconds": 3.0,
-              "sourceOutSeconds": 13.5,
-              "role": "front",
-              "events": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-FRONT.mkv.events.json",
-              "cursor": null,
-              "selection": "captured_verified_take",
-              "note": "同采集窗口时钟的真实 MAIN-SCORE 前台依次展示 builtin→IGL→ACS2SP；四名Wolves角色、Gr、G2下半场比分及地图未改。独立 WGC 窗口 capture.cursorIncluded=false。",
-              "nativeSize": [
-                1440,
-                810
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock",
-              "timebaseMediaZeroHostTicks": 99461170098,
-              "segments": [
-                {
-                  "layoutState": "builtin",
-                  "sourceInSeconds": 3.0,
-                  "sourceOutSeconds": 4.5,
-                  "timelineInSeconds": 0.0,
-                  "timelineOutSeconds": 1.5
-                },
-                {
-                  "layoutState": "IGL",
-                  "sourceInSeconds": 8.0,
-                  "sourceOutSeconds": 9.5,
-                  "timelineInSeconds": 1.5,
-                  "timelineOutSeconds": 3.0
-                },
-                {
-                  "layoutState": "ACS2SP",
-                  "sourceInSeconds": 12.0,
-                  "sourceOutSeconds": 13.5,
-                  "timelineInSeconds": 3.0,
-                  "timelineOutSeconds": 4.5
-                }
-              ]
-            }
-          ],
-          "status": "captured_verified",
-          "timecodeRanges": [
-            {
-              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-MANAGER.mkv",
-              "sourceInSeconds": 3.0,
-              "sourceOutSeconds": 13.5,
-              "cuts": [
-                3.0,
-                8.0,
-                12.0
-              ]
-            },
-            {
-              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-FRONT.mkv",
-              "sourceInSeconds": 3.0,
-              "sourceOutSeconds": 13.5,
-              "cuts": [
-                3.0,
-                8.0,
-                12.0
-              ]
-            }
-          ]
+          "sourceTracks": [],
+          "status": "localized_pickup_required",
+          "timecodeRanges": []
         },
         "en-US": {
           "sourceTracks": [
@@ -4767,14 +5000,94 @@
         "ja-JP": "制作：安勒个德啊 / 矢量工作室灯泡、林枫"
       },
       "pickupId": "PU01",
-      "availability": "partial_source_pickup_required",
-      "availabilityNote": "中文/英文三布局管理器与同数据前台均有同步真实录制；日文UI版本亦有同步轨，但用户包名称/说明保留原文并带日文准确性提示，列为部分本地化；ACS2SP前台未显示V13要求的作者署名位置，且署名文字与本地包名/manifest不同，不后期伪造。",
+      "availability": "localized_pickup_required",
+      "availabilityNote": "V13三语布局take为Wolves旧MAIN；必须在MAIN-MRC-SCORE补录三语同状态同步双窗。粗剪用明确缺口卡，不混用旧前台。",
       "continuity": {
         "previous": "D25",
         "next": "D27",
         "match": "use chapter/scene match cut; preserve stated independent business snapshots"
       },
-      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes"
+      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes",
+      "legacySources": [
+        {
+          "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-MANAGER.mkv",
+          "sourceInSeconds": 3.0,
+          "sourceOutSeconds": 13.5,
+          "role": "manager",
+          "events": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-MANAGER.mkv.events.json",
+          "cursor": null,
+          "selection": "captured_verified_take",
+          "note": "管理器真实界面连续选择并确认 builtin→IGL→ACS2SP；每个布局切点由真实窗口可见状态复核。独立 WGC 窗口 capture.cursorIncluded=false；ACS2SP manifest Author“矢量工作室”与V13预期署名不同，原前台未见署名，禁止伪造或改名。",
+          "nativeSize": [
+            1080,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock",
+          "timebaseMediaZeroHostTicks": 99461165491,
+          "segments": [
+            {
+              "layoutState": "builtin",
+              "sourceInSeconds": 3.0,
+              "sourceOutSeconds": 4.5,
+              "timelineInSeconds": 0.0,
+              "timelineOutSeconds": 1.5
+            },
+            {
+              "layoutState": "IGL",
+              "sourceInSeconds": 8.0,
+              "sourceOutSeconds": 9.5,
+              "timelineInSeconds": 1.5,
+              "timelineOutSeconds": 3.0
+            },
+            {
+              "layoutState": "ACS2SP",
+              "sourceInSeconds": 12.0,
+              "sourceOutSeconds": 13.5,
+              "timelineInSeconds": 3.0,
+              "timelineOutSeconds": 4.5
+            }
+          ]
+        },
+        {
+          "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-FRONT.mkv",
+          "sourceInSeconds": 3.0,
+          "sourceOutSeconds": 13.5,
+          "role": "front",
+          "events": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU01-03-FRONT.mkv.events.json",
+          "cursor": null,
+          "selection": "captured_verified_take",
+          "note": "同采集窗口时钟的真实 MAIN-SCORE 前台依次展示 builtin→IGL→ACS2SP；四名Wolves角色、Gr、G2下半场比分及地图未改。独立 WGC 窗口 capture.cursorIncluded=false。",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock",
+          "timebaseMediaZeroHostTicks": 99461170098,
+          "segments": [
+            {
+              "layoutState": "builtin",
+              "sourceInSeconds": 3.0,
+              "sourceOutSeconds": 4.5,
+              "timelineInSeconds": 0.0,
+              "timelineOutSeconds": 1.5
+            },
+            {
+              "layoutState": "IGL",
+              "sourceInSeconds": 8.0,
+              "sourceOutSeconds": 9.5,
+              "timelineInSeconds": 1.5,
+              "timelineOutSeconds": 3.0
+            },
+            {
+              "layoutState": "ACS2SP",
+              "sourceInSeconds": 12.0,
+              "sourceOutSeconds": 13.5,
+              "timelineInSeconds": 3.0,
+              "timelineOutSeconds": 4.5
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "D27",
@@ -5046,8 +5359,8 @@
         "ja-JP": "クラシックモード"
       },
       "pickupId": null,
-      "availability": "selected_existing_candidate",
-      "availabilityNote": "三语经典shell已有",
+      "availability": "locale_source_capture_blocked",
+      "availabilityNote": "三语Classic shell仍保留；T-SCORE-03 backend可见旧Wolves MAIN，V14下已标记superseded，需核验干净取景或补录。",
       "continuity": {
         "previous": "D27",
         "next": "D29",
@@ -5075,14 +5388,14 @@
       "softwareAction": "完整MAIN-SCORE原生前台缓慢揭示；0–0与3–1快照不伪连续。",
       "sources": [
         {
-          "path": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv",
-          "sourceInSeconds": 5,
-          "sourceOutSeconds": 11.2,
+          "path": "../captures/validation/T-MRC-MAIN-FULL-01-FRONT.mkv",
+          "sourceInSeconds": 3,
+          "sourceOutSeconds": 9.5,
           "role": "primary",
-          "events": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv.events.json",
-          "cursor": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.cursor.json",
-          "selection": "candidate_trim_within_verified_take",
-          "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+          "events": "../captures/validation/T-MRC-MAIN-FULL-01-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MRC-MAIN-FULL-01-FRONT.cursor.json",
+          "selection": "captured_verified_take",
+          "note": "中文MRC完整原生builtin赛事前台；英日待补。",
           "nativeSize": [
             1440,
             810
@@ -5094,14 +5407,14 @@
         "zh-CN": {
           "sourceTracks": [
             {
-              "path": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv",
-              "sourceInSeconds": 5,
-              "sourceOutSeconds": 11.2,
+              "path": "../captures/validation/T-MRC-MAIN-FULL-01-FRONT.mkv",
+              "sourceInSeconds": 3,
+              "sourceOutSeconds": 9.5,
               "role": "primary",
-              "events": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv.events.json",
-              "cursor": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.cursor.json",
-              "selection": "candidate_trim_within_verified_take",
-              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "events": "../captures/validation/T-MRC-MAIN-FULL-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-MAIN-FULL-01-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "中文MRC完整原生builtin赛事前台；英日待补。",
               "nativeSize": [
                 1440,
                 810
@@ -5109,24 +5422,68 @@
               "clockKind": "wgc-first-video-frame-monotonic-clock"
             }
           ],
-          "status": "review_existing_source",
+          "status": "captured_verified_take",
           "timecodeRanges": [
             {
-              "path": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv",
-              "sourceInSeconds": 5,
-              "sourceOutSeconds": 11.2
+              "path": "../captures/validation/T-MRC-MAIN-FULL-01-FRONT.mkv",
+              "sourceInSeconds": 3,
+              "sourceOutSeconds": 9.5
             }
           ]
         },
         "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-MAIN-FULL-EN-04-FRONT.mkv",
+              "sourceInSeconds": 3.0,
+              "sourceOutSeconds": 9.5,
+              "role": "primary",
+              "events": "../captures/validation/T-MRC-MAIN-FULL-EN-04-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-MAIN-FULL-EN-04-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "WGC localized full MRC foreground; snapshot verifies MRC lineup, Opera Singer, map and 3-1 score.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-MAIN-FULL-EN-04-FRONT.mkv",
+              "sourceInSeconds": 3.0,
+              "sourceOutSeconds": 9.5
+            }
+          ]
         },
         "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-MAIN-FULL-JA-02-FRONT.mkv",
+              "sourceInSeconds": 3.0,
+              "sourceOutSeconds": 9.5,
+              "role": "primary",
+              "events": "../captures/validation/T-MRC-MAIN-FULL-JA-02-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-MAIN-FULL-JA-02-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "WGC localized full MRC foreground; snapshot verifies MRC lineup, Opera Singer, map and 3-1 score.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-MAIN-FULL-JA-02-FRONT.mkv",
+              "sourceInSeconds": 3.0,
+              "sourceOutSeconds": 9.5
+            }
+          ]
         }
       },
       "closingComposition": "完整MAIN赛事前台与指定阵容停稳。",
@@ -5144,14 +5501,31 @@
         "ja-JP": null
       },
       "pickupId": "PU02",
-      "availability": "partial_source_pickup_required",
-      "availabilityNote": "优先1440×810 builtin前台",
+      "availability": "captured_verified_take",
+      "availabilityNote": "中文MRC完整原生builtin赛事前台；英日待补。",
       "continuity": {
         "previous": "D28",
         "next": "D30",
         "match": "use chapter/scene match cut; preserve stated independent business snapshots"
       },
-      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes"
+      "editPolicy": "select visible actions by real events and representative frames; hard-cut waiting; do not time-compress whole takes",
+      "legacySources": [
+        {
+          "path": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv",
+          "sourceInSeconds": 5,
+          "sourceOutSeconds": 11.2,
+          "role": "primary",
+          "events": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.mkv.events.json",
+          "cursor": "../captures/validation/T-MAIN-FULL-WGC-01-FRONT.cursor.json",
+          "selection": "candidate_trim_within_verified_take",
+          "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+          "nativeSize": [
+            1440,
+            810
+          ],
+          "clockKind": "wgc-first-video-frame-monotonic-clock"
+        }
+      ]
     },
     {
       "id": "D30",

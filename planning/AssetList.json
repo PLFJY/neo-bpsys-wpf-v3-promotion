@@ -1,8 +1,8 @@
 {
   "project": {
-    "name": "neo-bpsys v3 V13 production asset index",
-    "revision": "V13 production migration 2026-12-10",
-    "status": "production_readiness_with_local_pickups",
+    "name": "neo-bpsys v3 V14 MRC production asset index",
+    "revision": "V14-MRC-mechanic-01 migration 2026-12-11",
+    "status": "MRC zh/en/ja team captures complete; D14 and D29 localized captures complete; remaining pickups listed below",
     "fps": 60,
     "width": 1920,
     "height": 1080,
@@ -31,46 +31,46 @@
     },
     "assetShotRelation": "shotIds含直接出镜与支持性依赖；直接入画以ShotList.assetIds为准",
     "activeShotIds": "D01–D30 from V13; legacy N/S mappings remain in each asset as legacyShotIds and historical evidence",
-    "directorAuthority": "V13 HTML and extracted timeline JSON override previous visual order",
+    "directorAuthority": "V14-MRC review/timeline overrides MAIN assets; V13 camera, motion, chapters and music remain frozen.",
     "timecodes": "actual per-source PTS only; unknown values remain null; cross-track alignment uses firstVideoFrameHostTicks/events"
   },
   "demoContexts": {
     "MAIN": {
       "id": "MAIN",
-      "label": "指定阵容展示",
+      "label": "当前 MAIN-MRC 演示阵容",
       "seriesContext": "系列赛模式BO3，当前第2局下半（用户称BO2下半）；不是把系列赛设为两局制",
       "progress": "Game2SecondHalf",
-      "homeTeam": "Wolves",
+      "homeTeam": "MRC",
       "awayTeam": "Gr",
-      "survivorTeam": "Wolves",
+      "survivorTeam": "MRC",
       "hunterTeam": "Gr",
       "teamSourcePaths": [
-        "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/Examples/队伍信息导入示例-Wolves.json",
+        "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/Examples/队伍信息导入示例-MRC.json",
         "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/Examples/队伍信息导入示例-GR.json"
       ],
       "teamColors": {
-        "Wolves": "#FF4892A1",
+        "MRC": "#FF3F4581",
         "Gr": "#FFD98098"
       },
       "survivorSlots": [
         {
           "index": 0,
-          "member": "Wolves_487",
-          "character": "杂技演员"
+          "member": "MRC_XiaoD",
+          "character": "机械师"
         },
         {
           "index": 1,
-          "member": "Wolves_Jelly",
+          "member": "MRC_HuaC",
           "character": "空军"
         },
         {
           "index": 2,
-          "member": "Wolves_XMX",
+          "member": "MRC_Nanako",
           "character": "大副"
         },
         {
           "index": 3,
-          "member": "Wolves_DKing",
+          "member": "MRC_XiaoX",
           "character": "气象学家"
         }
       ],
@@ -79,7 +79,7 @@
         "member": "Gr_mlx",
         "character": "歌剧演员"
       },
-      "rosterPolicy": "沿用仓库示例名单，仅作展示排位，不宣称真实历史场次或当前战队名单；GR第二监管Gr_Jin用于下场→上场演示后恢复Gr_mlx。",
+      "rosterPolicy": "使用仓库官方MRC示例前四名作为演示顺序；MRC_Red替补；非历史对局声明。",
       "survivorCurrentBans": [
         "先知",
         "古董商",
@@ -101,13 +101,13 @@
       "map": {
         "name": "月亮河公园",
         "enum": "MoonlitRiverPark",
-        "operationTeam": "Wolves",
+        "operationTeam": "MRC",
         "mapBpDemonstration": "T-MAP-WGC-05：Gr禁军工厂/圣心医院，Wolves选月亮河；同局准备蒙太奇，不在下半重新启动地图引导。"
       },
       "talents": {
-        "杂技演员": [
-          "BorrowedTime",
-          "KneeJerkReflex"
+        "机械师": [
+          "KneeJerkReflex",
+          "BorrowedTime"
         ],
         "空军": [
           "BorrowedTime",
@@ -126,15 +126,15 @@
           "TrumpCard"
         ],
         "hunterTrait": "Blink",
-        "note": "仅天赋功能演示预设；MAIN全貌T-MAIN-FULL-WGC-01与ScoreV2实录对应talent字段为false，不强制所有镜头都已选择这些预设。"
+        "note": "以状态快照为准；T-MRC-TALENT-03前台残留Wolves头像，已拒作MRC镜头。"
       },
       "score": {
         "small": {
-          "Wolves": 3,
+          "MRC": 3,
           "Gr": 1
         },
         "major": {
-          "Wolves": {
+          "MRC": {
             "W": 0,
             "D": 0
           },
@@ -143,9 +143,9 @@
             "D": 0
           }
         },
-        "interpretation": "用户指定小比分与大比分保留；BP录入前与独立ScoreV2录入后的实际快照分开。",
+        "interpretation": "MRC vs Gr: 当前小比分3–1；系列比分MRC W0D0 / Gr W1D0，来自明确选定的G2下半演示状态。",
         "initialization": "ScoreV2标准模式：G1上半狼求生1:3、下半GR求生2:2，G1狼3:5负，故大比分0:1；G2上半不填结果，G2下半狼求生三跑3:1。G2只存在一个半场结果时不结算整局大比分；这是独立展示快照，不补写虚构的第二局上半赛果。",
-        "captureAction": "从G2当前半场未记录→点击三跑→小比分3:1；大比分仍狼W0D0、GRW1D0。不得把3:1标成整局最终成绩。"
+        "captureAction": "独立ScoreV2操作真实记录为T-MRC-SCORE-01；D14角色天赋由MAIN-MRC-SCORE-PRE 0–0状态开始。"
       },
       "globalBanInitialization": "用队伍页现有全局禁用入口/实际队伍数据服务设置生效列表；恢复比赛快照会清暂存记录，恢复后复核全局列表；不要依赖上一版G1连续推进记录。",
       "guidance": {
@@ -294,6 +294,132 @@
       ],
       "policy": "独立样本。识别前按这四角色和蜘蛛准备Player，避免按角色匹配失败；短标签“赛后数据识别”建立场景边界。不回填狼队/GR，也不接成SMART录像的赛后。横线保留缺项语义，是否写0按真实解析结果，不预造OCR成功值。",
       "teamNameNote": "采集夹具标签沿用示例队名，并非指定截图真实队伍；只展示该独立截图与实际统计回填。"
+    },
+    "MAIN-V13-WOLVES": {
+      "id": "MAIN-V13-WOLVES",
+      "label": "历史阵容：V13 Wolves MAIN（保留）",
+      "seriesContext": "系列赛模式BO3，当前第2局下半（用户称BO2下半）；不是把系列赛设为两局制",
+      "progress": "Game2SecondHalf",
+      "homeTeam": "Wolves",
+      "awayTeam": "Gr",
+      "survivorTeam": "Wolves",
+      "hunterTeam": "Gr",
+      "teamSourcePaths": [
+        "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/Examples/队伍信息导入示例-Wolves.json",
+        "../../neo-bpsys-wpf/neo-bpsys-wpf/Resources/Examples/队伍信息导入示例-GR.json"
+      ],
+      "teamColors": {
+        "Wolves": "#FF4892A1",
+        "Gr": "#FFD98098"
+      },
+      "survivorSlots": [
+        {
+          "index": 0,
+          "member": "Wolves_487",
+          "character": "杂技演员"
+        },
+        {
+          "index": 1,
+          "member": "Wolves_Jelly",
+          "character": "空军"
+        },
+        {
+          "index": 2,
+          "member": "Wolves_XMX",
+          "character": "大副"
+        },
+        {
+          "index": 3,
+          "member": "Wolves_DKing",
+          "character": "气象学家"
+        }
+      ],
+      "hunterSlot": {
+        "index": 0,
+        "member": "Gr_mlx",
+        "character": "歌剧演员"
+      },
+      "rosterPolicy": "沿用仓库示例名单，仅作展示排位，不宣称真实历史场次或当前战队名单；GR第二监管Gr_Jin用于下场→上场演示后恢复Gr_mlx。",
+      "survivorCurrentBans": [
+        "先知",
+        "古董商",
+        "幸运儿",
+        "病患"
+      ],
+      "hunterCurrentBans": [
+        "跛脚羊"
+      ],
+      "survivorGlobalBans": [
+        "咒术师",
+        "教授",
+        "逃脱大师",
+        "魔术师"
+      ],
+      "hunterGlobalBans": [
+        "喧嚣"
+      ],
+      "map": {
+        "name": "月亮河公园",
+        "enum": "MoonlitRiverPark",
+        "operationTeam": "Wolves",
+        "mapBpDemonstration": "T-MAP-WGC-05：Gr禁军工厂/圣心医院，Wolves选月亮河；同局准备蒙太奇，不在下半重新启动地图引导。"
+      },
+      "talents": {
+        "杂技演员": [
+          "BorrowedTime",
+          "KneeJerkReflex"
+        ],
+        "空军": [
+          "BorrowedTime",
+          "TideTurner"
+        ],
+        "大副": [
+          "BorrowedTime",
+          "TideTurner"
+        ],
+        "气象学家": [
+          "BorrowedTime",
+          "KneeJerkReflex"
+        ],
+        "歌剧演员": [
+          "Detention",
+          "TrumpCard"
+        ],
+        "hunterTrait": "Blink",
+        "note": "仅天赋功能演示预设；MAIN全貌T-MAIN-FULL-WGC-01与ScoreV2实录对应talent字段为false，不强制所有镜头都已选择这些预设。"
+      },
+      "score": {
+        "small": {
+          "Wolves": 3,
+          "Gr": 1
+        },
+        "major": {
+          "Wolves": {
+            "W": 0,
+            "D": 0
+          },
+          "Gr": {
+            "W": 1,
+            "D": 0
+          }
+        },
+        "interpretation": "用户指定小比分与大比分保留；BP录入前与独立ScoreV2录入后的实际快照分开。",
+        "initialization": "ScoreV2标准模式：G1上半狼求生1:3、下半GR求生2:2，G1狼3:5负，故大比分0:1；G2上半不填结果，G2下半狼求生三跑3:1。G2只存在一个半场结果时不结算整局大比分；这是独立展示快照，不补写虚构的第二局上半赛果。",
+        "captureAction": "从G2当前半场未记录→点击三跑→小比分3:1；大比分仍狼W0D0、GRW1D0。不得把3:1标成整局最终成绩。"
+      },
+      "globalBanInitialization": "用队伍页现有全局禁用入口/实际队伍数据服务设置生效列表；恢复比赛快照会清暂存记录，恢复后复核全局列表；不要依赖上一版G1连续推进记录。",
+      "guidance": {
+        "progress": "Game2SecondHalf",
+        "demonstrationSequence": [
+          "StartGuidance→BanSur[0,1]",
+          "人工选择先知/古董商→NextStep→BanHun[0]",
+          "人工选择跛脚羊→NextStep→PickSur[0,1]",
+          "zajiyanyuan+空格检索→Enter选杂技；选空军",
+          "按实际规则继续后续Ban/Pick/分配/天赋/监管步骤，供后续母带拆镜"
+        ],
+        "policy": "关闭SmartBP自动识别；使用现有开始/下一步按钮。一次NextStep只推进一个步骤，不要求剪辑显示所有等待；前台呼吸对应PickSur，不虚构Ban槽呼吸。",
+        "globalBanPreparation": "启动前确认4/1生效全局列表；清理可能覆盖它的旧暂存记录。StartGuidance会设置Ban数量并把非空记录复制到生效列表，启动后再次复核指定全局禁用。"
+      }
     }
   },
   "stateDefinitions": [
@@ -11664,5 +11790,38 @@
       "operations": "导入已有builtin派生示例包，记录真实确认与成功条目，前后各留约1秒；无须重做导出或激活",
       "reason": "T-PACKAGE-BUILTIN-09实际是完整英文界面；中文T-BPUI-SWITCH-01只到导出，不含成功导入。中文导出与激活已有，不要求重录。"
     }
-  ]
+  ],
+  "v14MrcProductionStatus": {
+    "designBaseline": "V14-MRC-mechanic-01; retains V13 motion/timing/music",
+    "currentMainContext": "MAIN-MRC",
+    "historicalMainContext": "MAIN-V13-WOLVES",
+    "officialMrcJsonSha256": "fcfba0b3c3465bbe7794f068b9fb00de62cf2cec00e2ff47d6c1163fe62e4fe8",
+    "mapping": "planning/V14MrcMigration.md",
+    "mechanicTransitionManifest": ".capture/delivery/v14-mechanic-transition-assets/transition-assets.json",
+    "roughCutSilent": ".capture/delivery/neo-bpsys-v3-zh-roughcut-v14-mrc-silent.mp4",
+    "roughCutWithCandidateMusic": ".capture/delivery/neo-bpsys-v3-zh-roughcut-v14-mrc-with-music.mp4",
+    "takes": [
+      "T-MRC-TEAM-04",
+      "T-MRC-TEAM-EN-03",
+      "T-MRC-TEAM-JA-01",
+      "T-MRC-GUIDANCE-01",
+      "T-MRC-BP-02",
+      "T-MRC-TALENT-03 frontend rejected: stale Wolves",
+      "T-MRC-SCORE-01",
+      "T-MRC-MAIN-FULL-01"
+    ],
+    "pending": [
+      "D26 three-language same-MRC-score manager/front",
+      "D03 separate color-picker popup HWND",
+      "D07-D11 English/Japanese localized MRC BP captures",
+      "D15 English/Japanese dedicated ScoreV2 operation",
+      "D22-D23 Designer typography and layer-order captures",
+      "D28 clean MRC Classic shell composition"
+    ],
+    "completedD14Locales": [
+      "T-MRC-TALENT-04",
+      "T-MRC-TALENT-EN-02",
+      "T-MRC-TALENT-JA-01"
+    ]
+  }
 }

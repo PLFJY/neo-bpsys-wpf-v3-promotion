@@ -86,7 +86,7 @@ internal sealed class BridgeWorker(ISharedDataService shared,IGameGuidanceServic
                 shared.CurrentGame.ResetMapBp();shared.CurrentGame.PickedMap=null;
                 return new{prepared="MAIN-PRE with empty map BP"};
             case "prepare-talent-demo":
-                await MainPreparation.Prepare("MAIN-FULL",shared,guidance,selection,score);
+                await MainPreparation.Prepare(arg??"MAIN-FULL",shared,guidance,selection,score);
                 var talentPlayers=shared.CurrentGame.SurPlayerList;
                 talentPlayers[0].Talent.KneeJerkReflex=false;talentPlayers[0].Talent.BorrowedTime=false;
                 talentPlayers[1].Talent.TideTurner=true;talentPlayers[1].Talent.BorrowedTime=true;
@@ -94,6 +94,13 @@ internal sealed class BridgeWorker(ISharedDataService shared,IGameGuidanceServic
                 talentPlayers[3].Talent.KneeJerkReflex=true;talentPlayers[3].Talent.BorrowedTime=true;
                 shared.CurrentGame.HunPlayer.Talent.Detention=true;shared.CurrentGame.HunPlayer.Talent.TrumpCard=true;
                 return new{prepared="MAIN-FULL with demo talents"};
+            case "prepare-mrc-transition":
+                await MainPreparation.Prepare("MAIN-MRC-SCORE-PRE",shared,guidance,selection,score);
+                return new{prepared="MRC D11-end / D14-start state; 0-0"};
+            case "clear-mrc-sur0":
+                await selection.SelectSurvivorAsync(0,null,false,false);
+                shared.CurrentGame.SurPlayerList[0].Member.ImageUri=null;
+                return new{prepared="Only SurPick0 character artwork cleared for native clean plates"};
             case "prepare-smartbp":
                 await MainPreparation.Prepare("MAIN-PRE",shared,guidance,selection,score);
                 var sourceSurvivorIds=new[]{"IHiganbanal","夜风之缚","磁兮小狗","叶落摘星"};
@@ -192,6 +199,8 @@ internal sealed class BridgeWorker(ISharedDataService shared,IGameGuidanceServic
                 return new{loaded,smartBp.IsModuleLoaded,moduleRoot=smartBp.ModuleRoot};
             case "show-bp":
                 frontedWindows.ShowWindow(neo_bpsys_wpf.Core.Enums.FrontedWindowType.BpWindow);return new{window="BpWindow",frontedCount=frontedWindows.FrontedWindows.Count};
+            case "show-cutscene":
+                frontedWindows.ShowWindow(neo_bpsys_wpf.Core.Enums.FrontedWindowType.CutSceneWindow);return new{window="CutSceneWindow",frontedCount=frontedWindows.FrontedWindows.Count};
             case "show-mapv2":
                 frontedWindows.ShowWindow(neo_bpsys_wpf.Core.Enums.FrontedWindowType.MapV2Window);return new{window="MapV2Window",frontedCount=frontedWindows.FrontedWindows.Count};
             case "shutdown": _=Application.Current.Dispatcher.BeginInvoke(new Action(()=>Application.Current.Shutdown()));return new{shuttingDown=true};

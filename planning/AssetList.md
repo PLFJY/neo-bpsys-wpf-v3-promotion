@@ -1,19 +1,30 @@
-# V13 素材索引与制作缺口
+# V14 MAIN-MRC 素材索引与制作缺口
 
-V13 D01–D30为当前唯一活动镜头ID。下表是生产状态摘要；源路径、轨道、实际PTS、事件和光标侧车在[AssetList.json](AssetList.json)的资产证据与[ShotList.json](ShotList.json)逐镜记录。未核实的源时码保持空值。
+V14 `V14-MRC-mechanic-01`是V13导演设计的数据/素材迁移，不重排镜头；D01–D30、5761帧、镜头时长、Windows Motion、音乐EDL均沿用已定稿版本。原Wolves素材继续作为历史资产保存，仅不进入新版MAIN-MRC成片。完整逐镜映射见[V14MrcMigration.md](V14MrcMigration.md)与[ShotList.json](ShotList.json)。
 
-| D组 | 现有材料 | 状态与补录 |
+| D组 | MAIN-MRC 状态 | 三语/粗剪处理 |
 |---|---|---|
-| D01–D03 | T-STARTUP-11、T-TEAM-WGC-08 BASE/FRONT、T-TEAM-PU02-EN-03、T-TEAM-PU02-JA-02 | D03主题色有中/英/日真实空阵容后台/前台候选；EN/JA两轨按各自HostTicks对齐。 |
-| D04 | T-TEAM-WGC-08 BASE/FRONT | 侧车确认四次逐个上场、前台名字依次出现；按实际事件PTS硬切入2.7秒V13镜头，无需重录PU04。 |
-| D05–D11 | T-MAP-WGC-05、T-GUIDANCE-WGC-02、T-BP-WGC-07 | 地图、引导、禁用/选角/歌剧演员入场可复用；检索串和前台提交需按真实事件复核。 |
-| D12–D14 | T-BP-WGC-07、T-TALENT-05、隔离runtime真实角色PNG | 角色HalfImage/BigImage资源存在；clean plate、CutScene同步前台需补。 |
-| D15–D19 | T-SCORE-03、T-SMART-WGC-21/29/32、T-POST-WGC-03 | 可复用。POST仅展示真实已填字段；EN/JA SmartBP是事件回放。 |
-| D20–D24 | T-DESIGN-BUILTIN-03、T-DESIGN-V13-01、T-DESIGN-V13-PARENT-08-DESIGNER、T-ANIMATION-AUTO-19 | 新take补到真实Designer窗口与控件拖动；PARENT-08-DESIGNER补无光标稳定态。显示器轨T-DESIGN-V13-PARENT-08及派生裁切含computer-use注入光标，拒收。仍缺干净父窗点击/原生开窗、resize手柄、队名字号及图层重排。Delay连线可复用。 |
-| D25–D26 | T-PACKAGE-ZH-PU03-03、T-PACKAGE-JA-PU03-04、T-PACKAGE-BUILTIN-09、PU01-03、PU02-EN-02、PU02-JA-02 | D25中文/日文builtin派生包导入/导出已录；D26同MAIN-SCORE的zh/en/ja布局切换及前台输出均有双轨，日文用户包名/描述保留源语言。 |
-| D27–D30 | 插件真实资料、经典三语shell、MAIN完整前台及品牌层 | 插件按V13做独立图形；经典shell与中文完整前台可复用；最终标题层后期制作。 |
+| D01 | Splash不依赖名单 | 复用T-STARTUP-11 |
+| D02–D04 | MRC/Gr JSON、色盘、四人上场 | zh `T-MRC-TEAM-04`；en `T-MRC-TEAM-EN-03`；ja `T-MRC-TEAM-JA-01`。色盘事件已核；popup独立窗未纳入视频。 |
+| D05–D06 | 地图无阵容依赖；MRC主BP需替换 | D05复用`T-MAP-WGC-05`；D06用`T-MRC-BP-02` |
+| D07–D11 | MRC禁用、检索、机械师与歌剧演员 | 中文`T-MRC-GUIDANCE-01`、`T-MRC-BP-02`；EN/JA局部待补 |
+| D12–D13 | 真实机械师资产与clean plate已备 | 最终转场留独立任务；绝不复用Acrobat小样 |
+| D14 | MRC机械师真实天赋与CutScene已补 | zh `T-MRC-TALENT-04`；en `T-MRC-TALENT-EN-02`；ja `T-MRC-TALENT-JA-01`，双轨HostTicks已记录 |
+| D15 | 3–1 MRC ScoreV2 | 中文`T-MRC-SCORE-01`；EN/JA完整前台另见D29，专门记分交互待补 |
+| D16–D19 | 独立SMART/POST场景 | 复用与MAIN分离的真实内容；不改比赛历史 |
+| D20–D24 | 独立Designer会话 | 既有真实素材复用；D22/23补录缺口保留 |
+| D25 | 包管理导出/导入 | 复用V13验证素材；builtin派生包，不包含用户BPUI |
+| D26 | 三语旧trio可见Wolves | V14粗剪以标注卡代替；需MRC-SCORE三语双窗复采 |
+| D27 | V14插件图形 | 四用途图形逐项出现、缩小归位、横向汇聚；无箭头/中央块 |
+| D28 | Classic shell三语 | 排除含旧Wolves MAIN画面；本版以缺口卡代替 |
+| D29 | MRC完整前台 | zh `T-MRC-MAIN-FULL-01`；en `...FULL-EN-04`；ja `...FULL-JA-02` |
+| D30 | 品牌尾板 | 复用V13品牌SVG与现有EDL |
 
-## 补录阻碍
+## V13 历史补录记录（仅作追溯，保留原证据）
+
+以下内容记录旧Wolves方案阶段的取材和阻碍；新方案当前缺口以上表和V14映射为准。
+
+## 历史补录阻碍（V13）
 
 - **PU01 / D26：**zh/en/ja的管理器1080×810与前台1440×810分别双轨WGC采集，同MAIN-SCORE数据、三布局有序切换；zh首帧HostTicks差0.46ms，en差0.16ms，ja差2.08ms，全部capture.cursorIncluded=false。时间码见JSON。ja-JP的UI设置标注日文准确性不保证，用户包名/说明保留源语言。V13要求署名“矢量工作室灯泡、林枫”；ACS2SP manifest Author为“矢量工作室”，文件名为`acs2sp_ui_1.0-矢量工作室灯泡设计、林枫制作.bpui`，真实前台未显示V13署名位置。不改名、不合成覆盖。
 - **PU02 / D09、D21–D23、D29：**D03中/英/日同状态主题色双窗、D25日文包管理及D26 en/ja双窗三布局源已录，其余英日真实可读UI短组仍未录齐。D09需具体名字检索与真实提交，D21–D23需Designer字号/图层/resize实操，D29需EN/JA同MAIN-SCORE前台；不能拿中文UI覆盖外语字幕。既有SmartBP与经典shell不重录。

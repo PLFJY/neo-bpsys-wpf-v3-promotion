@@ -12,7 +12,7 @@ internal static class MainPreparation
 {
     public static async Task Prepare(string state,ISharedDataService shared,IGameGuidanceService guidance,ICharacterSelectionService selection,IMatchScoreService score)
     {
-        var allowed=new[]{"MAIN-EMPTY","MAIN-TEAM","MAIN-MAP","MAIN-PRE","MAIN-FULL","MAIN-SCORE-PRE","MAIN-SCORE"};
+        var allowed=new[]{"MAIN-EMPTY","MAIN-TEAM","MAIN-MAP","MAIN-PRE","MAIN-FULL","MAIN-SCORE-PRE","MAIN-SCORE","MAIN-MRC-PRE","MAIN-MRC-SCORE-PRE","MAIN-MRC"};
         if(!allowed.Contains(state))throw new ArgumentException("Unknown MAIN state "+state);
         if(guidance.IsGuidanceStarted)guidance.StopGuidance();
         shared.TimerStop();
@@ -28,7 +28,11 @@ internal static class MainPreparation
         var teams=new[]{shared.HomeTeam,shared.AwayTeam};
         for(var i=0;i<2;i++)
         {
-            var imported=state=="MAIN-EMPTY"?new Team(i==0?Camp.Sur:Camp.Hun,i==0?TeamType.HomeTeam:TeamType.AwayTeam):JsonSerializer.Deserialize<Team>(File.ReadAllText(Path.Combine(examples,i==0?"队伍信息导入示例-Wolves.json":"队伍信息导入示例-GR.json")),options)!;
+            var isMrc=state.StartsWith("MAIN-MRC",StringComparison.Ordinal);
+            var example=isMrc
+                ?(i==0?"队伍信息导入示例-MRC.json":"队伍信息导入示例-GR.json")
+                :(i==0?"队伍信息导入示例-Wolves.json":"队伍信息导入示例-GR.json");
+            var imported=state=="MAIN-EMPTY"?new Team(i==0?Camp.Sur:Camp.Hun,i==0?TeamType.HomeTeam:TeamType.AwayTeam):JsonSerializer.Deserialize<Team>(File.ReadAllText(Path.Combine(examples,example)),options)!;
             teams[i].ImportTeamInfo(imported);teams[i].ClearGlobalBanRecords();
         }
         shared.CurrentGame.ResetMapBp();
@@ -46,8 +50,10 @@ internal static class MainPreparation
         var surGlobals=new[]{"咒术师.png","教授.png","逃脱大师.png","魔术师.png"};
         for(var i=0;i<surGlobals.Length;i++)shared.HomeTeam.GlobalBannedSurList[i]=shared.SurCharaDict[CharacterKey(shared.SurCharaDict,surGlobals[i])];
         shared.AwayTeam.GlobalBannedHunList[0]=shared.HunCharaDict[CharacterKey(shared.HunCharaDict,"喧嚣.png")];
-        if(state=="MAIN-PRE")return;
-        var bans=new[]{"先知.png","古董商.png","幸运儿.png","病患.png"};var picks=new[]{"杂技演员.png","空军.png","大副.png","气象学家.png"};
+        if(state is "MAIN-PRE" or "MAIN-MRC-PRE")return;
+        var bans=new[]{"先知.png","古董商.png","幸运儿.png","病患.png"};var picks=state.StartsWith("MAIN-MRC",StringComparison.Ordinal)
+            ?new[]{"机械师.png","空军.png","大副.png","气象学家.png"}
+            :new[]{"杂技演员.png","空军.png","大副.png","气象学家.png"};
         for(var i=0;i<4;i++)
         {
             await selection.BanCharacterAsync(Camp.Sur,i,shared.SurCharaDict[CharacterKey(shared.SurCharaDict,bans[i])],false);
@@ -59,7 +65,7 @@ internal static class MainPreparation
         shared.CurrentGame.GameProgress=GameProgress.Game1FirstHalf;score.SetCurrentHalfResult(GameResult.Out3);
         shared.CurrentGame.Swap();shared.CurrentGame.GameProgress=GameProgress.Game1SecondHalf;score.SetCurrentHalfResult(GameResult.Tie);
         shared.CurrentGame.Swap();shared.CurrentGame.GameProgress=GameProgress.Game2SecondHalf;
-        if(state!="MAIN-SCORE-PRE")score.SetCurrentHalfResult(GameResult.Escape3);
+        if(state is not ("MAIN-SCORE-PRE" or "MAIN-MRC-SCORE-PRE"))score.SetCurrentHalfResult(GameResult.Escape3);
     }
 
     private static string CharacterKey(IReadOnlyDictionary<string,Character> dictionary,string imageFileName)

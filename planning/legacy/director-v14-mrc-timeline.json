@@ -1,0 +1,239 @@
+{
+  "source": "director-v14-mrc.html",
+  "base": "V14-MRC-mechanic-01",
+  "fps": 60,
+  "durationFrames": 5761,
+  "durationSeconds": 96.01666666666667,
+  "canvas": [
+    1920,
+    1080
+  ],
+  "reviewCanvas": [
+    960,
+    540
+  ],
+  "chapters": [
+    {
+      "startSeconds": 0,
+      "endSeconds": 9.4,
+      "name": "赛事配置"
+    },
+    {
+      "startSeconds": 9.4,
+      "endSeconds": 22.52,
+      "name": "地图与角色 BP"
+    },
+    {
+      "startSeconds": 22.52,
+      "endSeconds": 36,
+      "name": "前台呈现"
+    },
+    {
+      "startSeconds": 36,
+      "endSeconds": 52.5,
+      "name": "智慧 BP / 赛后"
+    },
+    {
+      "startSeconds": 52.5,
+      "endSeconds": 67.8,
+      "name": "设计器"
+    },
+    {
+      "startSeconds": 67.8,
+      "endSeconds": 76.5,
+      "name": "布局包"
+    },
+    {
+      "startSeconds": 76.5,
+      "endSeconds": 84,
+      "name": "插件 / 经典"
+    },
+    {
+      "startSeconds": 84,
+      "endSeconds": 96.016667,
+      "name": "结尾"
+    }
+  ],
+  "shots": [
+    {
+      "startSeconds": 0,
+      "id": "启动",
+      "title": "品牌 / Splash → 居中后台，不展示前台",
+      "referenceLayer": "T-STARTUP-11"
+    },
+    {
+      "startSeconds": 2,
+      "id": "JSON 导入",
+      "title": "后台斜视选择 JSON，导入后回正；选手未上场",
+      "referenceLayer": "MRC 队伍母带 · 待重录"
+    },
+    {
+      "startSeconds": 4.5,
+      "id": "主题色",
+      "title": "后台色盘与空阵容前台同屏；拖动色盘，同步改变队伍主题色",
+      "referenceLayer": "MRC 队伍母带 · 待重录"
+    },
+    {
+      "startSeconds": 6.7,
+      "id": "选手管理",
+      "title": "保持双窗；逐个点击上场，选手名单逐个出现",
+      "referenceLayer": "MRC 队伍母带 · 待重录"
+    },
+    {
+      "startSeconds": 9.4,
+      "id": "地图 BP",
+      "title": "后台导航锚点不动；前台改为独立地图条",
+      "referenceLayer": "MRC 地图 BP · 待重录"
+    },
+    {
+      "startSeconds": 11.55,
+      "id": "地图 → 主 BP",
+      "title": "地图放大、整组上移；斜角中景后恢复双窗",
+      "referenceLayer": "MRC 地图 / 主 BP · 待重录"
+    },
+    {
+      "startSeconds": 14.3,
+      "id": "对局引导",
+      "title": "主 BP 左，后台右；真实引导状态",
+      "referenceLayer": "MRC 引导 · 待重录"
+    },
+    {
+      "startSeconds": 15.6,
+      "id": "禁用角色",
+      "title": "从双窗进入当前/全局禁用近景，再沿前台表面下探至角色槽位",
+      "referenceLayer": "MRC 角色 BP · 待重录"
+    },
+    {
+      "startSeconds": 17.1,
+      "id": "拼音与选角",
+      "title": "前两位首拼、后两位全拼；文字持续；JA/EN 按词表",
+      "referenceLayer": "MRC 角色 BP · 待重录"
+    },
+    {
+      "startSeconds": 20.15,
+      "id": "监管者待选",
+      "title": "同级匹配至监管者空槽，展开更宽的槽位，保留后台检索",
+      "referenceLayer": "MRC 角色 BP · 待重录"
+    },
+    {
+      "startSeconds": 22.52,
+      "id": "Drop",
+      "title": "原生歌剧演员入场后拉远至用户调整构图 X−135/Y−82/×0.76，延续下一镜",
+      "referenceLayer": "MRC 角色 BP · 待重录"
+    },
+    {
+      "startSeconds": 24.5,
+      "id": "立绘浮起",
+      "title": "主图独立、解除 clip、旧板退向右",
+      "referenceLayer": "机械师 HalfImage / BP Clean Plate · 待准备"
+    },
+    {
+      "startSeconds": 25.5,
+      "id": "跨越 / 落版",
+      "title": "面部配准；新板入场；BigImage 落版",
+      "referenceLayer": "机械师 BigImage / CutScene Clean Plate · 待准备"
+    },
+    {
+      "startSeconds": 27.5,
+      "id": "天赋特质",
+      "title": "过场缩右、后台左入、整体下移留字",
+      "referenceLayer": "MRC 机械师天赋双轨 · 待重录"
+    },
+    {
+      "startSeconds": 30.4,
+      "id": "ScoreV2",
+      "title": "保留后台位置，过场右退、独立记分输出右入",
+      "referenceLayer": "MRC ScoreV2 · 待重录"
+    },
+    {
+      "startSeconds": 36,
+      "id": "智慧 BP",
+      "title": "文字独占 → 缩向左上，开关进入",
+      "referenceLayer": "T-SMART-WGC-21"
+    },
+    {
+      "startSeconds": 38.4,
+      "id": "游戏识别",
+      "title": "游戏源/输出相互呼应，后台设置保持真实",
+      "referenceLayer": "T-SMART-WGC-21"
+    },
+    {
+      "startSeconds": 44.1,
+      "id": "自动应用",
+      "title": "厂长入场；三窗口揭示，停稳",
+      "referenceLayer": "T-SMART-WGC-21"
+    },
+    {
+      "startSeconds": 47.5,
+      "id": "赛后数据",
+      "title": "独立截图；全自动识别，剪去等待",
+      "referenceLayer": "T-POST-WGC-03"
+    },
+    {
+      "startSeconds": 52.5,
+      "id": "前台设计器",
+      "title": "后台 X−93/Y−51/×0.78；点击打开 v3 设计器，Windows 原生窗口动效",
+      "referenceLayer": "Designer · 实拍状态核对"
+    },
+    {
+      "startSeconds": 55,
+      "id": "自由布局",
+      "title": "斜向拖动角色控件，再拖缩放手柄",
+      "referenceLayer": "Designer · 实拍状态核对"
+    },
+    {
+      "startSeconds": 58.4,
+      "id": "属性编辑",
+      "title": "聚焦队名字号 40→64；画布中的文本同步放大，保留属性列",
+      "referenceLayer": "Designer · 实拍状态核对 / 局部补录"
+    },
+    {
+      "startSeconds": 60.5,
+      "id": "图层调整",
+      "title": "同一设计器向左侧图层列表移动，拖拽调整层级；保留画布",
+      "referenceLayer": "Designer · 实拍状态核对 / 局部补录"
+    },
+    {
+      "startSeconds": 62.8,
+      "id": "动画编辑器",
+      "title": "完成图层调整后进入节点窗口；Delay 拖入及连接",
+      "referenceLayer": "T-ANIMATION-AUTO-19"
+    },
+    {
+      "startSeconds": 67.8,
+      "id": "布局包管理",
+      "title": "导入、导出、启用，建立稳定双窗",
+      "referenceLayer": "T-PACKAGE / T-BPUI-SWITCH"
+    },
+    {
+      "startSeconds": 72,
+      "id": "三套布局",
+      "title": "左侧依次启用，右侧同步更换；作者名在预览下方",
+      "referenceLayer": "MRC 同数据三套布局 · 待重录"
+    },
+    {
+      "startSeconds": 76.5,
+      "id": "插件生态",
+      "title": "C · 用途图形依次出现、缩小归位、汇聚成完整构图",
+      "referenceLayer": "T-PLUGIN-WGC-02/03/01"
+    },
+    {
+      "startSeconds": 81,
+      "id": "经典模式",
+      "title": "设置 → 重启后经典界面，明确剪辑",
+      "referenceLayer": "T-CLASSIC-WGC-01/02/03/04"
+    },
+    {
+      "startSeconds": 84,
+      "id": "完整赛事前台",
+      "title": "回到 MAIN-SCORE，缓慢揭示完整阵容",
+      "referenceLayer": "MRC 完整前台 · 待重录"
+    },
+    {
+      "startSeconds": 90.5,
+      "id": "品牌",
+      "title": "前台收束，品牌与网址留屏",
+      "referenceLayer": "品牌图层"
+    }
+  ]
+}

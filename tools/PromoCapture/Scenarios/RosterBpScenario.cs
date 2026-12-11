@@ -13,17 +13,22 @@ internal static class RosterBpScenario
         ("xianzhi","先知"),("gudongshang","古董商"),("xingyuner","幸运儿"),("binghuan","病患")
     ];
 
-    private static readonly (string Pinyin,string Character)[] SurvivorPicks=
+    private static readonly (string Pinyin,string Character)[] WolvesSurvivorPicks=
     [
         ("zajiyanyuan","杂技演员"),("kongjun","空军"),("dafu","大副"),("qixiangxuejia","气象学家")
     ];
 
     public static void Run(int pid,string contextRoot,string output)
     {
+        var profileName=Path.GetFileName(contextRoot.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar));
+        var isMrc=profileName.StartsWith("MAIN-MRC",StringComparison.OrdinalIgnoreCase);
+        var survivorPicks=isMrc
+            ?new[]{("jxs","机械师"),("kj","空军"),("dafu","大副"),("qixiangxuejia","气象学家")}
+            :WolvesSurvivorPicks;
         output=Path.GetFullPath(output);
         var baseOutput=output+"-BACKEND.mkv";
         var frontOutput=output+"-FRONT.mkv";
-        BridgeClient.Call(contextRoot,"prepare","MAIN-PRE");
+        BridgeClient.Call(contextRoot,"prepare",isMrc?"MAIN-MRC-PRE":"MAIN-PRE");
         using var ui=new UiSession(pid);
         if(!NativeInput.Windows(pid).Any(window=>window.Title=="BP 主窗口"))BridgeClient.Call(contextRoot,"show-bp");
         ui.FormatBo3();
@@ -37,7 +42,7 @@ internal static class RosterBpScenario
         var initial=JsonDocument.Parse(BridgeClient.Call(contextRoot,"snapshot"));
         try
         {
-            VerifyInitial(initial.RootElement.GetProperty("result"));
+            VerifyInitial(initial.RootElement.GetProperty("result"),isMrc);
             var setup=new{takeId=Path.GetFileNameWithoutExtension(output),shotIds=new[]{"S09","S10","S11","S12","S14","S16"},state=initial.RootElement.Clone(),capture="WGC HWND backend plus alpha-preserving WGC HWND front"};
             recording.Mark("main-pre-state-verified",setup);frontRecording.Mark("main-pre-state-verified",new{home="Wolves",away="Gr",map="MoonlitRiverPark"});
             Thread.Sleep(1800);
@@ -58,9 +63,9 @@ internal static class RosterBpScenario
             }
 
             NavigatePage("选择角色");
-            for(var index=0;index<SurvivorPicks.Length;index++)
+            for(var index=0;index<survivorPicks.Length;index++)
             {
-                var (pinyin,character)=SurvivorPicks[index];
+                var (pinyin,character)=survivorPicks[index];
                 ui.ChooseCharacter("FirstSurvivorPickSelectorHost",index,pinyin,character);
                 recording.Mark("survivor-pick-committed",new{pinyin,character});
                 frontRecording.Mark("survivor-pick-committed",new{character});
@@ -73,7 +78,7 @@ internal static class RosterBpScenario
             ui.ChooseCharacter(hunterCombo,"gejuyanyuan","歌剧演员");
             using(var selected=JsonDocument.Parse(BridgeClient.Call(contextRoot,"snapshot")))
             {
-                VerifyFinal(selected.RootElement.GetProperty("result"));
+                VerifyFinal(selected.RootElement.GetProperty("result"),isMrc,survivorPicks);
                 recording.Mark("approved-lineup-verified",selected.RootElement.Clone());frontRecording.Mark("approved-lineup-verified");
             }
 
@@ -109,9 +114,9 @@ internal static class RosterBpScenario
         finally{initial.Dispose();}
     }
 
-    private static void VerifyInitial(JsonElement state)
+    private static void VerifyInitial(JsonElement state,bool isMrc)
     {
-        Require(state.GetProperty("home").GetString()=="Wolves"&&state.GetProperty("away").GetString()=="Gr","Wolves vs Gr");
+        Require(state.GetProperty("home").GetString()==(isMrc?"MRC":"Wolves")&&state.GetProperty("away").GetString()=="Gr","home team vs Gr");
         Require(state.GetProperty("progress").GetString()=="Game2SecondHalf","Game 2 second half");
         Require(state.GetProperty("map").GetString()=="MoonlitRiverPark","Moonlit River Park");
     }
@@ -124,13 +129,13 @@ internal static class RosterBpScenario
         Require(First(state,"hunGlobalBans").SequenceEqual(new[]{"喧嚣"}),"global hunter ban");
     }
 
-    private static void VerifyFinal(JsonElement state)
+    private static void VerifyFinal(JsonElement state,bool isMrc,(string Pinyin,string Character)[] survivorPicks)
     {
         VerifyBans(state);
         var players=state.GetProperty("survivors");
-        var members=new[]{"Wolves_487","Wolves_Jelly","Wolves_XMX","Wolves_DKing"};
-        for(var i=0;i<SurvivorPicks.Length;i++)
-            Require(players[i].GetProperty("member").GetString()==members[i]&&players[i].GetProperty("character").GetString()==SurvivorPicks[i].Character,$"survivor slot {i} committed to {SurvivorPicks[i].Character}");
+        var members=isMrc?new[]{"MRC_XiaoD","MRC_HuaC","MRC_Nanako","MRC_XiaoX"}:new[]{"Wolves_487","Wolves_Jelly","Wolves_XMX","Wolves_DKing"};
+        for(var i=0;i<survivorPicks.Length;i++)
+            Require(players[i].GetProperty("member").GetString()==members[i]&&players[i].GetProperty("character").GetString()==survivorPicks[i].Character,$"survivor slot {i} committed to {survivorPicks[i].Character}");
         Require(state.GetProperty("hunter").GetProperty("character").GetString()=="歌剧演员","hunter committed to 歌剧演员");
     }
 

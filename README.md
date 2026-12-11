@@ -1,13 +1,14 @@
 # neo-bpsys v3 Promo Production
 
-> 当前制作基准：经审阅定稿的 V13。当前分镜不再沿用旧N/S视觉顺序。
+> 当前制作基准：V14 MAIN-MRC 数据迁移；沿用经审阅定稿的 V13 镜头、运镜、章节与音乐 EDL。当前分镜不再沿用旧N/S视觉顺序。
 
 - [制作摘要](planning/FinalPlanSummary.md)
 - [D01–D30逐镜分镜](planning/Storyboard.md)
 - [机器分镜与D镜素材/Locale轨道](planning/ShotList.json)
 - [素材与补录清单](planning/AssetList.md) / [JSON索引](planning/AssetList.json)
 - [Windows Motion研究与D镜应用](planning/MotionDirection.md)
-- [V13导演预演](planning/legacy/director-v13.html) · [60fps时间轴](planning/legacy/director-v13-timeline.json)
+- [V14 MRC导演审阅稿](planning/legacy/director-v14-mrc.html) · [V14时间轴](planning/legacy/director-v14-mrc-timeline.json) · [V13历史导演稿](planning/legacy/director-v13.html)
+- [V14阵容/素材迁移表](planning/V14MrcMigration.md) · [机械师转场资产清单](planning/MechanicTransitionAssetsV14.md)
 - [采集工具使用](tools/PromoCapture/README.md) · [采集进度与证据](tools/PromoCapture/Progress.md)
 
 `captures/` 与 `.capture/` 为本地媒体区，已忽略。宣传仓库提交仅包含轻量规划/索引；媒体、音乐、BPUI及解包资源不上传。

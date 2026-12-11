@@ -1,6 +1,6 @@
 # PromoCapture
 
-> 当前制作基准：经审阅定稿的V13，D01–D30、96.016667秒；逐镜操作与来源见[ShotList](../../planning/ShotList.json)及[素材/补录索引](../../planning/AssetList.md)。本页旧S/N编号只作为历史take证据，不代表当前视觉顺序。BPUI包含builtin、IGL、ACS2SP；包、媒体和侧车留本地。
+> 当前制作基准：V14 MAIN-MRC迁移沿用经审阅定稿的V13，D01–D30、96.016667秒；逐镜操作与来源见[ShotList](../../planning/ShotList.json)及[素材/补录索引](../../planning/AssetList.md)。本页旧S/N编号只作为历史take证据，不代表当前视觉顺序。BPUI包含builtin、IGL、ACS2SP；包、媒体和侧车留本地。
 
 
 Phase 2.2实际采集与索引已完成，有限素材问题见 `Progress.md`。成片规格为 **1920×1080、60 FPS**；窗口素材保持原生尺寸和比例。
@@ -70,7 +70,7 @@ pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-TEA
 pwsh -File tools/PromoCapture/ProbeRecording.ps1 -Path captures/validation/T-TEAM-XX-FRONT.mkv
 ```
 
-从宣传片仓库根目录执行。T-TEAM实际操作当前profile语言中的队伍页、两个导入按钮及文件框，导入Wolves和Gr，应用主题色，并真实切换Wolves上场名单及Gr监管者上/下场。传入`isolated-profile-root`时所有业务快照和语言设置均来自该隔离profile；省略时沿用`.capture/environments/MAIN`。操作状态以业务快照核验。BASE使用全屏黑底WGC显示器源作为操作/弹窗参考，FRONT为独立WGC/BGRA窗口轨；产品窗口移动至采集位置但不改自身尺寸，录制结束后可恢复窗口层级。文件已存在时拒绝覆盖。
+从宣传片仓库根目录执行。T-TEAM实际操作当前profile语言中的队伍页、导入按钮及文件框。历史默认演示为Wolves和Gr；传入`MAIN-MRC`、`MAIN-MRC-EN`或`MAIN-MRC-JA`隔离profile时，场景读取本地官方MRC JSON、Gr并真实操作PortableColorPicker、MRC名单及Gr监管者上/下场。色相滑块位置从popup UIA几何读取，不依赖固定屏幕偏移。传入`isolated-profile-root`时所有业务快照和语言设置均来自该隔离profile；省略时沿用`.capture/environments/MAIN`。操作状态以业务快照核验。BASE使用全屏黑底WGC显示器源作为操作/弹窗参考，FRONT为独立WGC/BGRA窗口轨；产品窗口移动至采集位置但不改自身尺寸，录制结束后可恢复窗口层级。文件已存在时拒绝覆盖。
 
 `windows <PID>`列出可见Win32窗口；`inspect-window <PID> <HWND>`读取指定窗口UIA；`open-file <PID> <path>`仅完成已存在且属于该进程的文件框。`prepare-roster <PID>`通过真实UI上场本片指定选手。`select-progress`已改为真实点击展开后的列表项。
 
@@ -82,13 +82,13 @@ dotnet run --project tools/PromoCapture --no-build -- scenario T-GUIDANCE <PID> 
 
 此场景通过产品 UI 开始 Game 2 下半引导，依次执行求生者禁选、监管者禁选，再推进到求生者选角，并用共享比赛快照确认每一步已经提交。输出 `-BASE.mkv` 是加黑色遮罩的1920×1080 WGC显示器同步参考画面；`-FRONT.mkv` 是1440×810（产品WindowSettings原生尺寸）、保留Alpha的独立WGC前台。合成时以WGC前台替换参考画面中已压平的前台，勿单独将BASE当作透明前台成片。两轨都禁用鼠标图像绘制，分别配套`.events.json`与`.cursor.json`。
 
-指定 Wolves–Gr 阵容由 `T-MATCH-FULL` 生成：
+`T-MATCH-FULL` 依据隔离context支持历史 Wolves–Gr 或 V14 MAIN-MRC：
 
 ```powershell
 dotnet run --project tools/PromoCapture --no-build -- scenario T-MATCH-FULL <PID> .capture/environments/MAIN captures/validation/T-MATCH-FULL-XX
 ```
 
-场景会准备并逐项核对Game 2下半：杂技演员、空军、大副、气象学家对歌剧演员；求生者当前禁选先知、古董商、幸运儿、病患；监管者当前禁选跛脚羊；全局禁选咒术师、教授、逃脱大师、魔术师、喧嚣；地图月亮河公园；小比分3–1与大比分W0 D0 / W1 D0。随后启动产品倒计时，输出带黑色遮罩的BASE参考画面及保留Alpha的WGC前台图层。
+场景核对G2下半、MRC或Wolves对应队员/角色、当前与全局禁用、月亮河公园及3–1/W0D0/W1D0比分；按profile语言检查真实UI窗口与“开始/Start/開始”计时按钮。EN/JA输出名按真实localized window title识别。随后启动产品倒计时，输出BASE与原生比例Alpha WGC前台图层。
 
 T-MANUAL-BP不能作为成功素材：那段角色只输入了文本，未确认业务提交和前台立绘。双窗口WGC合成也未取得有效帧，已从采集命令中移除；需要多个窗口时分开采集，再在后期合成。准确状态见 [Progress.md](Progress.md)。不要复用失败诊断录像作宣传片素材。
 
@@ -166,3 +166,6 @@ EN/JA使用软件正式 `en_US` / `ja_JP` 本地化资源、同一中文OBS游�
 `data/smartbp-recognition-replay.json`是事件数据。EN/JA场景记录 `recognition-replay`，不能宣传成对应语言游戏画面经过OCR验证。英文最终take为 `T-SMART-WGC-29-EN`，日文最终take为 `T-SMART-WGC-32-JA`。两份录制都以后台、builtin透明前台及输入游戏为独立WGC HWND轨，保留各轨 `.events.json` / `.cursor.json`。英/日游戏画面共用 `../../OBS-2026-02-28 22-30-48.mp4` 原片源时码，不重新采集游戏录像；日文GAME轨在源219.230秒后冻结，不能用于后段。事件时码、实际播放器偏差、媒体规格及镜头关联见 `planning/ShotList.json` 的S18–S24和 `planning/AssetList.json` A28/A29。
 
 使用前需按目标语言设置隔离环境 `Config.json` 的 `Language`，并保证当前Bridge已由隔离构建复制。不要在正式软件配置中开启演示回放。代表性有效take在素材索引中标注；不要覆盖它们。诊断take仅供故障分析。
+
+
+V14 `T-TALENT` 在 MAIN-MRC profile 中实际定位并录制CutSceneWindow，而非BP Main Window；MRC talent BASE/FRONT双轨分开WGC采集、HostTicks对齐。支持zh-CN/en-US/ja-JP导航词与窗口标题。
