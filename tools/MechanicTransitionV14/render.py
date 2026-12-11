@@ -128,12 +128,20 @@ class Renderer:
         yy,xx=np.mgrid[0:self.height,0:self.width].astype(np.float32)
         rr=np.sqrt(((xx/self.width-.73)/1.10)**2+((yy/self.height-.15)/1.15)**2)
         t=np.clip(rr/1.05,0,1)[:,:,None]
-        bg=mix(np.array([86,108,120])/255,np.array([32,49,59])/255,t)
+        theme=CFG.get('theme',{})
+        stops=theme.get('backgroundStops')
+        if stops:
+            positions=[s['position'] for s in stops]
+            bg=np.stack([np.interp(t[:,:,0],positions,[s['rgb'][c] for s in stops])/255 for c in range(3)],axis=2)
+        else:
+            rgb=theme.get('backgroundRgb',[[86,108,120],[32,49,59]])
+            bg=mix(np.array(rgb[0])/255,np.array(rgb[-1])/255,t)
         self.background=np.concatenate([bg.astype(np.float32),np.ones((self.height,self.width,1),np.float32)],axis=2)
         self.font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',round(70*self.ratio))
         self.text=np.zeros((self.height,self.width,4),np.uint8)
         ti=Image.fromarray(self.text); td=ImageDraw.Draw(ti)
-        td.text((self.width/2,182*self.ratio),'与游戏内一致的天赋特质选择',font=self.font,fill=(242,245,246),anchor='mm')
+        title_color=tuple(CFG.get('theme',{}).get('textRgb',[242,245,246]))
+        td.text((self.width/2,182*self.ratio),'与游戏内一致的天赋特质选择',font=self.font,fill=title_color,anchor='mm')
         self.title=premultiply(np.array(ti))
 
     def plane(self,img,pose,camera,crop=None):
@@ -237,17 +245,18 @@ class Renderer:
 
     def close(self): self.front.close(); self.back.close()
 
-def video(renderer,start,end,path,png=False):
+def video(renderer,start,end,path,png=False,output_dir=None):
     cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{renderer.width}x{renderer.height}','-r','60','-i','pipe:0',
       '-an','-vf','scale=in_range=full:out_range=tv:out_color_matrix=bt709','-c:v','libx264','-preset','slow','-crf','16','-pix_fmt','yuv420p',
       '-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv','-movflags','+faststart',str(path)]
     proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
-    if png:(OUT/'frames').mkdir(exist_ok=True)
+    frame_dir=(output_dir or OUT)/'frames'
+    if png:frame_dir.mkdir(parents=True,exist_ok=True)
     try:
         for f in range(start,end):
             im=renderer.render(f)
             proc.stdin.write(im.tobytes())
-            if png: Image.fromarray(im).save(OUT/'frames'/f'{f:04d}.png')
+            if png: Image.fromarray(im).save(frame_dir/f'{f:04d}.png')
             if (f-start)%30==0: print(f'{f}/{end}',flush=True)
     finally:
         proc.stdin.close(); proc.wait(); renderer.close()
@@ -257,16 +266,21 @@ def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--width',type=int,default=1920)
     ap.add_argument('--frames',type=int,nargs='*'); ap.add_argument('--review',action='store_true')
     ap.add_argument('--png',action='store_true'); ap.add_argument('--geometry',action='store_true')
-    args=ap.parse_args(); r=Renderer(args.width)
+    ap.add_argument('--theme-json',type=Path); ap.add_argument('--output-dir',type=Path)
+    args=ap.parse_args()
+    if args.theme_json: CFG['theme']=json.loads(args.theme_json.read_text(encoding='utf-8'))
+    output_dir=args.output_dir or OUT
+    output_dir.mkdir(parents=True,exist_ok=True)
+    r=Renderer(args.width)
     if args.geometry:
-        (OUT/'frame-geometry.json').write_text(json.dumps({'fps':60,'startFrame':1470,'frames':[{'frame':f,**geometry(f)} for f in range(1470,1651)]},indent=2))
+        (output_dir/'frame-geometry.json').write_text(json.dumps({'fps':60,'startFrame':1470,'frames':[{'frame':f,**geometry(f)} for f in range(1470,1651)]},indent=2))
     if args.frames:
         for f in args.frames:
-            Image.fromarray(r.render(f)).save(OUT/f'frame-{f:04d}.png')
+            Image.fromarray(r.render(f)).save(output_dir/f'frame-{f:04d}.png')
         r.close()
     else:
         start,end=CFG['review' if args.review else 'transition']
         name='review-D11-D14' if args.review else 'transition-D12-D13'
-        video(r,start,end,OUT/(name+f'-{args.width}x{args.width*9//16}-60.mp4'),args.png)
+        video(r,start,end,output_dir/(name+f'-{args.width}x{args.width*9//16}-60.mp4'),args.png,output_dir)
 
 if __name__=='__main__':main()

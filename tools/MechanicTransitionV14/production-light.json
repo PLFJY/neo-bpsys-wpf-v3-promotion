@@ -1,0 +1,8 @@
+{
+  "backgroundStops": [
+    {"position": 0.0, "rgb": [242, 243, 245]},
+    {"position": 0.5, "rgb": [213, 217, 224]},
+    {"position": 1.0, "rgb": [173, 181, 193]}
+  ],
+  "textRgb": [32, 37, 46]
+}

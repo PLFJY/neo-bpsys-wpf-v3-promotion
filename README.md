@@ -9,6 +9,7 @@
 - [Windows Motion研究与D镜应用](planning/MotionDirection.md)
 - [V14 MRC导演审阅稿](planning/legacy/director-v14-mrc.html) · [V14时间轴](planning/legacy/director-v14-mrc-timeline.json) · [V13历史导演稿](planning/legacy/director-v13.html)
 - [V14阵容/素材迁移表](planning/V14MrcMigration.md) · [机械师转场资产清单](planning/MechanicTransitionAssetsV14.md)
+- [Remotion 正式制作工程与运行方式](tools/PromoRemotion/README.md)
 - [采集工具使用](tools/PromoCapture/README.md) · [采集进度与证据](tools/PromoCapture/Progress.md)
 
 `captures/` 与 `.capture/` 为本地媒体区，已忽略。宣传仓库提交仅包含轻量规划/索引；媒体、音乐、BPUI及解包资源不上传。

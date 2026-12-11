@@ -3737,13 +3737,13 @@
       "sources": [
         {
           "path": "../captures/validation/T-MRC-TALENT-04-BASE.mkv",
-          "sourceInSeconds": 4.8,
-          "sourceOutSeconds": 7.7,
+      "sourceInSeconds": 7.0,
+      "sourceOutSeconds": 9.9,
           "role": "synchronized-backend",
           "events": "../captures/validation/T-MRC-TALENT-04-BASE.mkv.events.json",
           "cursor": "../captures/validation/T-MRC-TALENT-04-BASE.cursor.json",
           "selection": "captured_verified_take",
-          "note": "zh-CN MRC/XiaoD Mechanic, 0-0; actual CutSceneWindow front with talents selected; synchronized to backend by HostTicks.",
+      "note": "zh-CN MRC/XiaoD Mechanic, 0-0; actual CutSceneWindow front with talents selected. Use BASE 7.0s with FRONT 5.2511119s; the event offset is approximately 1.749 seconds.",
           "nativeSize": [
             1080,
             810
@@ -3752,13 +3752,13 @@
         },
         {
           "path": "../captures/validation/T-MRC-TALENT-04-FRONT.mkv",
-          "sourceInSeconds": 4.8,
-          "sourceOutSeconds": 7.7,
+      "sourceInSeconds": 5.2511119,
+      "sourceOutSeconds": 8.1511119,
           "role": "synchronized-frontend",
           "events": "../captures/validation/T-MRC-TALENT-04-FRONT.mkv.events.json",
           "cursor": "../captures/validation/T-MRC-TALENT-04-FRONT.cursor.json",
           "selection": "captured_verified_take",
-          "note": "zh-CN MRC/XiaoD Mechanic, 0-0; actual CutSceneWindow front with talents selected; synchronized to backend by HostTicks.",
+      "note": "zh-CN MRC/XiaoD Mechanic, 0-0; actual CutSceneWindow front with talents selected. Use BASE 7.0s with FRONT 5.2511119s; the event offset is approximately 1.749 seconds.",
           "nativeSize": [
             1440,
             810
@@ -3771,13 +3771,13 @@
           "sourceTracks": [
             {
               "path": "../captures/validation/T-MRC-TALENT-04-BASE.mkv",
-              "sourceInSeconds": 4.8,
-              "sourceOutSeconds": 7.7,
+      "sourceInSeconds": 7.0,
+      "sourceOutSeconds": 9.9,
               "role": "synchronized-backend",
               "events": "../captures/validation/T-MRC-TALENT-04-BASE.mkv.events.json",
               "cursor": "../captures/validation/T-MRC-TALENT-04-BASE.cursor.json",
               "selection": "captured_verified_take",
-              "note": "zh-CN MRC/XiaoD Mechanic, 0-0; actual CutSceneWindow front with talents selected; synchronized to backend by HostTicks.",
+      "note": "zh-CN MRC/XiaoD Mechanic, 0-0; actual CutSceneWindow front with talents selected. Use BASE 7.0s with FRONT 5.2511119s; the event offset is approximately 1.749 seconds.",
               "nativeSize": [
                 1080,
                 810
@@ -3786,13 +3786,13 @@
             },
             {
               "path": "../captures/validation/T-MRC-TALENT-04-FRONT.mkv",
-              "sourceInSeconds": 4.8,
-              "sourceOutSeconds": 7.7,
+      "sourceInSeconds": 5.2511119,
+      "sourceOutSeconds": 8.1511119,
               "role": "synchronized-frontend",
               "events": "../captures/validation/T-MRC-TALENT-04-FRONT.mkv.events.json",
               "cursor": "../captures/validation/T-MRC-TALENT-04-FRONT.cursor.json",
               "selection": "captured_verified_take",
-              "note": "zh-CN MRC/XiaoD Mechanic, 0-0; actual CutSceneWindow front with talents selected; synchronized to backend by HostTicks.",
+      "note": "zh-CN MRC/XiaoD Mechanic, 0-0; actual CutSceneWindow front with talents selected. Use BASE 7.0s with FRONT 5.2511119s; the event offset is approximately 1.749 seconds.",
               "nativeSize": [
                 1440,
                 810
@@ -3804,19 +3804,20 @@
           "timecodeRanges": [
             {
               "path": "../captures/validation/T-MRC-TALENT-04-BASE.mkv",
-              "sourceInSeconds": 4.8,
-              "sourceOutSeconds": 7.7
+      "sourceInSeconds": 7.0,
+      "sourceOutSeconds": 9.9
             },
             {
               "path": "../captures/validation/T-MRC-TALENT-04-FRONT.mkv",
-              "sourceInSeconds": 4.8,
-              "sourceOutSeconds": 7.7
+      "sourceInSeconds": 5.2511119,
+      "sourceOutSeconds": 8.1511119
             }
           ],
           "firstFrameHostTicks": {
             "base": 520105460453,
             "front": 520122949394,
-            "frontMinusBaseMs": 1.7488941
+    "frontMinusBaseMs": 1748.8941,
+    "sameEventMediaOffsetSeconds": 1.7488881
           }
         },
         "en-US": {

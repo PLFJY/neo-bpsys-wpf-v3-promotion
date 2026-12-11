@@ -1,0 +1,28 @@
+{
+  "name": "neo-bpsys-promo-remotion",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "prepare:zh": "node scripts/prepare-assets.mjs zh-CN",
+    "prepare:en": "node scripts/prepare-assets.mjs en-US",
+    "prepare:ja": "node scripts/prepare-assets.mjs ja-JP",
+    "studio": "remotion studio src/index.ts --browser-executable=\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" --chrome-mode=chrome-for-testing",
+    "prerender:zh": "npm run prepare:zh",
+    "prerender:en": "npm run prepare:en",
+    "prerender:ja": "npm run prepare:ja",
+    "render:zh": "remotion render src/index.ts PromoV14 ../../.capture/delivery/promo-remotion/neo-bpsys-v3-zh-CN-review.mp4 --props=src/props.zh.json --browser-executable=\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" --chrome-mode=chrome-for-testing --codec=h264 --crf=17 --x264-preset=fast --concurrency=2",
+    "render:mechanic": "remotion render src/index.ts PromoV14 ../../.capture/delivery/promo-remotion/mechanic-light/mechanic-remotion-D12-D13.mp4 --frames=1470-1649 --props=src/props.zh.json --browser-executable=\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" --chrome-mode=chrome-for-testing --codec=h264 --crf=17 --x264-preset=fast --concurrency=2",
+    "render:en": "remotion render src/index.ts PromoV14 ../../.capture/delivery/promo-remotion/neo-bpsys-v3-en-US-review.mp4 --props=src/props.en.json --browser-executable=\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" --chrome-mode=chrome-for-testing --codec=h264 --crf=17 --x264-preset=fast --concurrency=2",
+    "render:ja": "remotion render src/index.ts PromoV14 ../../.capture/delivery/promo-remotion/neo-bpsys-v3-ja-JP-review.mp4 --props=src/props.ja.json --browser-executable=\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" --chrome-mode=chrome-for-testing --codec=h264 --crf=17 --x264-preset=fast --concurrency=2"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "react": "19.2.1",
+    "react-dom": "19.2.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3"
+  }
+}
