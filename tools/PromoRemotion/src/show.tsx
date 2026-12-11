@@ -92,7 +92,6 @@ function cameraFor(shot: string, local: number, duration: number): React.CSSProp
   if (shot === 'D06') { x = mix(92, 0, frameAt(local, 0, 44)); scale = mix(1.08, 1, frameAt(local, 0, 44)); }
   if (shot === 'D07') { x = mix(115, 0, frameAt(local, 0, 42)); }
   if (shot === 'D08') { rotateY = mix(-3.5, 0, frameAt(local, 0, 34)); }
-  if (shot === 'D09') { scale = 1 + 0.035 * frameAt(local, 0, duration); }
   if (shot === 'D14') { scale = mix(1.1, 1, frameAt(local, 0, 60)); x = mix(25, 0, frameAt(local, 0, 60)); }
   if (shot === 'D16') { scale = mix(1.08, 1, frameAt(local, 0, 45)); }
   if (shot === 'D18') { x = mix(60, 0, frameAt(local, 0, 48)); }
@@ -190,6 +189,23 @@ const MousePointer: React.FC<{points: NonNullable<MediaSegment['cursorPoints']>}
   </div>;
 };
 
+function focusVideoStyle(shotId: string, segment: MediaSegment, box: Box, frame: number): React.CSSProperties {
+  if (shotId !== 'D09' || segment.role !== 'search-and-submit' || !segment.cursorPoints?.length) return {position: 'absolute', inset: 0};
+  const segmentFrame = frame - segment.startFrame;
+  const target = segment.cursorPoints.reduce((best, point) => Math.abs(point.frame - 15) < Math.abs(best.frame - 15) ? point : best, segment.cursorPoints[0]);
+  const fx = Math.max(0.08, Math.min(0.92, target.x / Math.max(1, target.width)));
+  const fy = Math.max(0.08, Math.min(0.92, target.y / Math.max(1, target.height)));
+  const zoom = 1.16;
+  const settle = interpolate(segmentFrame, [4, 20], [0, 1], {...clamp, easing: ease});
+  const dx = (960 - (box.x + fx * box.w)) * settle;
+  const dy = (540 - (box.y + fy * box.h)) * settle;
+  return {
+    position: 'absolute', inset: 0, overflow: 'hidden',
+    transform: `translate3d(${dx}px,${dy}px,0) scale(${mix(1, zoom, settle)})`,
+    transformOrigin: `${fx * 100}% ${fy * 100}%`,
+  };
+}
+
 function MechTransition() {
   return <Sequence from={1470} durationInFrames={180} name="D12–D13 · approved mechanic transition">
     <OffthreadVideo src={staticFile('generated/mechanic-light/transition-D12-D13-1920x1080-60.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'fill'}} />
@@ -240,8 +256,10 @@ export const PromoV14: React.FC<{locale: Locale}> = ({locale}) => {
             const playbackRate = Math.max(0.15, Math.min(4, segment.sourceFrames / frames));
             return <Sequence key={`${ti}-${si}`} from={from} durationInFrames={frames} name={`${shot.id} ${segment.role}`}>
               <div style={{...style, position: 'absolute', overflow: 'hidden'}}>
-                <OffthreadVideo src={src} muted transparent={segment.alpha} playbackRate={playbackRate} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain'}} />
-                {segment.cursorPoints?.length ? <MousePointer points={segment.cursorPoints} /> : null}
+                <div style={focusVideoStyle(shot.id, segment, box, local)}>
+                  <OffthreadVideo src={src} muted transparent={segment.alpha} playbackRate={playbackRate} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain'}} />
+                  {segment.cursorPoints?.length ? <MousePointer points={segment.cursorPoints} /> : null}
+                </div>
               </div>
             </Sequence>;
           });
