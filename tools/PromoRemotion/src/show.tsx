@@ -144,20 +144,22 @@ const PluginIcon: React.FC<{index: number; label: string; progress: number}> = (
     <><rect x="16" y="22" width="64" height="45" rx="4"/><path d="m30 44 11 11 24-25M8 78h80M48 67v11"/></>,
     <><path d="m48 8 34 20v40L48 88 14 68V28zM14 28l34 21 34-21M48 49v39"/><path d="m31 18 34 21"/></>,
   ];
-  const from = index * 54;
-  const enter = interpolate(progress, [from, from + 18], [0, 1], {...clamp, easing: ease});
-  const settle = interpolate(progress, [from + 18, from + 72], [0, 1], clamp);
-  const finalX = 300 + index * 440;
-  const startX = [440, 820, 1200, 1570][index];
+  const from = Math.round([0.38, 1.23, 2.08, 2.93][index] * 60);
+  const enter = interpolate(progress, [from, from + 21], [0, 1], {...clamp, easing: ease});
+  const settle = interpolate(progress, [from + 13, from + 43], [0, 1], {...clamp, easing: ease});
+  const finalX = 270 + index * 460;
+  const startX = 960;
   const x = mix(startX, finalX, settle);
-  const y = mix(450, 435, settle);
-  const size = mix(158, 104, settle);
+  const y = mix(560, 494, settle);
+  const size = mix(480, 300, settle);
   const opacity = Math.min(1, enter);
   const pop = mix(0.68, 1.06, enter) * (enter > 0.99 ? mix(1.06, 1, settle) : 1);
-  return <div style={{position: 'absolute', left: x - size/2, top: y - size/2, width: size, height: size, opacity, transform: `scale(${pop})`, transformOrigin: 'center', color: colors[index]}}>
-    <svg viewBox="0 0 96 96" width="100%" height="100%" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">{shapes[index]}</svg>
-    <div style={{position: 'absolute', top: '114%', width: 300, left: '50%', transform: 'translateX(-50%)', color: dark, textAlign: 'center', fontSize: 25, whiteSpace: 'nowrap', opacity: settle}}>{label}</div>
-  </div>;
+  return <>
+    <div style={{position: 'absolute', left: x - size/2, top: y - size/2, width: size, height: size, opacity, transform: `scale(${pop})`, transformOrigin: 'center', color: colors[index]}}>
+      <svg viewBox="0 0 96 96" width="100%" height="100%" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">{shapes[index]}</svg>
+    </div>
+    <div style={{position: 'absolute', left: x - 180, top: 740, width: 360, color: dark, textAlign: 'center', fontSize: 25, whiteSpace: 'nowrap', opacity: settle}}>{label}</div>
+  </>;
 };
 
 function BrandEndcard({local, duration}: {local: number; duration: number}) {
