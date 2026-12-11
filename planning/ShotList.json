@@ -610,126 +610,308 @@
         "zh-CN": {
           "sourceTracks": [
             {
-              "path": "../captures/validation/T-MRC-TEAM-04-BACKEND.mkv",
-              "sourceInSeconds": 30.9,
-              "sourceOutSeconds": 33.1,
-              "role": "primary",
-              "events": "../captures/validation/T-MRC-TEAM-04-BACKEND.mkv.events.json",
-              "cursor": "../captures/validation/T-MRC-TEAM-04-BACKEND.cursor.json",
+              "path": "../captures/validation/T-MRC-TEAM-PU-D03-ZH-02-BACKEND.mkv",
+              "sourceInSeconds": 32.5616,
+              "sourceOutSeconds": 34.1116,
+              "role": "backend",
+              "events": "../captures/validation/T-MRC-TEAM-PU-D03-ZH-02-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-PU-D03-ZH-02-BACKEND.cursor.json",
               "selection": "captured_verified_take",
-              "note": "",
+              "note": "Color change is aligned to the actual drag event and paired front response.",
               "nativeSize": [
                 1080,
                 810
               ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 723549766683,
+              "segments": [
+                {
+                  "sourceInSeconds": 32.5616,
+                  "sourceOutSeconds": 34.1116,
+                  "event": "portable-color-picker-drag-choice",
+                  "operation": "drag hue; color feedback #FF813F47→restored #FF3F4581"
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-PU-D03-ZH-02-FRONT.mkv",
+              "sourceInSeconds": 30.9615,
+              "sourceOutSeconds": 32.5115,
+              "role": "transparent-front",
+              "events": "../captures/validation/T-MRC-TEAM-PU-D03-ZH-02-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-PU-D03-ZH-02-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Transparent frontend shows empty-roster home color response; align using its own firstVideoFrameHostTicks.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 723565768954,
+              "segments": [
+                {
+                  "sourceInSeconds": 30.9615,
+                  "sourceOutSeconds": 32.5115,
+                  "event": "portable-color-picker-drag-choice"
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-PU-D03-ZH-02-COLOR-POPUP.mkv",
+              "sourceInSeconds": 1.8532,
+              "sourceOutSeconds": 3.4532,
+              "role": "native-popup",
+              "events": "../captures/validation/T-MRC-TEAM-PU-D03-ZH-02-COLOR-POPUP.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-PU-D03-ZH-02-COLOR-POPUP.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "PortableColorPicker HWND itself; visible hue slider drag. Independent stream clock.",
+              "nativeSize": [
+                202,
+                382
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 723857351218,
+              "segments": [
+                {
+                  "sourceInSeconds": 1.8532,
+                  "sourceOutSeconds": 3.4532,
+                  "event": "portable-color-picker-drag-choice"
+                }
+              ]
             }
           ],
-          "status": "captured_partial",
+          "status": "captured_verified_take",
           "timecodeRanges": [
             {
-              "path": "../captures/validation/T-MRC-TEAM-04-BACKEND.mkv",
-              "sourceInSeconds": 30.9,
-              "sourceOutSeconds": 33.1
+              "path": "../captures/validation/T-MRC-TEAM-PU-D03-ZH-02-BACKEND.mkv",
+              "sourceInSeconds": 32.5616,
+              "sourceOutSeconds": 34.1116,
+              "event": "portable-color-picker-drag-choice"
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-PU-D03-ZH-02-FRONT.mkv",
+              "sourceInSeconds": 30.9615,
+              "sourceOutSeconds": 32.5115,
+              "event": "portable-color-picker-drag-choice"
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-PU-D03-ZH-02-COLOR-POPUP.mkv",
+              "sourceInSeconds": 1.8532,
+              "sourceOutSeconds": 3.4532,
+              "event": "portable-color-picker-drag-choice"
             }
           ],
-          "workflowTake": "T-MRC-TEAM-04"
+          "workflowTake": "T-MRC-TEAM-PU-D03-ZH-02",
+          "note": "Real popup HWND plus empty-roster background/frontend color response; color returns to the official MRC #3f4581. Independent WGC clocks are stored per stream.",
+          "streamTimebaseMediaZeroHostTicks": {
+            "backend": 723549766683,
+            "front": 723565768954,
+            "popup": 723857351218
+          }
         },
         "en-US": {
           "sourceTracks": [
             {
-              "path": "../captures/validation/T-MRC-TEAM-EN-03-BACKEND.mkv",
-              "sourceInSeconds": 0,
-              "sourceOutSeconds": 85,
-              "role": "workflow",
-              "events": "../captures/validation/T-MRC-TEAM-EN-03-BACKEND.mkv.events.json",
-              "cursor": "../captures/validation/T-MRC-TEAM-EN-03-BACKEND.cursor.json",
+              "path": "../captures/validation/T-MRC-TEAM-PU-D03-EN-01-BACKEND.mkv",
+              "sourceInSeconds": 36.8365,
+              "sourceOutSeconds": 38.3865,
+              "role": "backend",
+              "events": "../captures/validation/T-MRC-TEAM-PU-D03-EN-01-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-PU-D03-EN-01-BACKEND.cursor.json",
               "selection": "captured_verified_take",
-              "note": "完整真实工作流；根据事件及轨道首帧时钟取段。",
+              "note": "Color change is aligned to the actual drag event and paired front response.",
               "nativeSize": [
                 1080,
                 810
               ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 721132175904,
+              "segments": [
+                {
+                  "sourceInSeconds": 36.8365,
+                  "sourceOutSeconds": 38.3865,
+                  "event": "portable-color-picker-drag-choice",
+                  "operation": "drag hue; color feedback #FF813F47→restored #FF3F4581"
+                }
+              ]
             },
             {
-              "path": "../captures/validation/T-MRC-TEAM-EN-03-FRONT.mkv",
-              "sourceInSeconds": 0,
-              "sourceOutSeconds": 85,
-              "role": "workflow",
-              "events": "../captures/validation/T-MRC-TEAM-EN-03-FRONT.mkv.events.json",
-              "cursor": "../captures/validation/T-MRC-TEAM-EN-03-FRONT.cursor.json",
+              "path": "../captures/validation/T-MRC-TEAM-PU-D03-EN-01-FRONT.mkv",
+              "sourceInSeconds": 35.4179,
+              "sourceOutSeconds": 36.9679,
+              "role": "transparent-front",
+              "events": "../captures/validation/T-MRC-TEAM-PU-D03-EN-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-PU-D03-EN-01-FRONT.cursor.json",
               "selection": "captured_verified_take",
-              "note": "完整真实工作流；WGC透明前台。",
+              "note": "Transparent frontend shows empty-roster home color response; align using its own firstVideoFrameHostTicks.",
               "nativeSize": [
                 1440,
                 810
               ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 721146362657,
+              "segments": [
+                {
+                  "sourceInSeconds": 35.4179,
+                  "sourceOutSeconds": 36.9679,
+                  "event": "portable-color-picker-drag-choice"
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-PU-D03-EN-01-COLOR-POPUP.mkv",
+              "sourceInSeconds": 1.7598,
+              "sourceOutSeconds": 3.3598,
+              "role": "native-popup",
+              "events": "../captures/validation/T-MRC-TEAM-PU-D03-EN-01-COLOR-POPUP.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-PU-D03-EN-01-COLOR-POPUP.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "PortableColorPicker HWND itself; visible hue slider drag. Independent stream clock.",
+              "nativeSize": [
+                202,
+                382
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 721483443913,
+              "segments": [
+                {
+                  "sourceInSeconds": 1.7598,
+                  "sourceOutSeconds": 3.3598,
+                  "event": "portable-color-picker-drag-choice"
+                }
+              ]
             }
           ],
           "status": "captured_verified_take",
           "timecodeRanges": [
             {
-              "path": "../captures/validation/T-MRC-TEAM-EN-03-BACKEND.mkv",
-              "sourceInSeconds": 0,
-              "sourceOutSeconds": 85
+              "path": "../captures/validation/T-MRC-TEAM-PU-D03-EN-01-BACKEND.mkv",
+              "sourceInSeconds": 36.8365,
+              "sourceOutSeconds": 38.3865,
+              "event": "portable-color-picker-drag-choice"
             },
             {
-              "path": "../captures/validation/T-MRC-TEAM-EN-03-FRONT.mkv",
-              "sourceInSeconds": 0,
-              "sourceOutSeconds": 85
+              "path": "../captures/validation/T-MRC-TEAM-PU-D03-EN-01-FRONT.mkv",
+              "sourceInSeconds": 35.4179,
+              "sourceOutSeconds": 36.9679,
+              "event": "portable-color-picker-drag-choice"
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-PU-D03-EN-01-COLOR-POPUP.mkv",
+              "sourceInSeconds": 1.7598,
+              "sourceOutSeconds": 3.3598,
+              "event": "portable-color-picker-drag-choice"
             }
           ],
-          "workflowTake": "T-MRC-TEAM-EN-03"
+          "workflowTake": "T-MRC-TEAM-PU-D03-EN-01",
+          "note": "Real popup HWND plus empty-roster background/frontend color response; color returns to the official MRC #3f4581. Independent WGC clocks are stored per stream.",
+          "streamTimebaseMediaZeroHostTicks": {
+            "backend": 721132175904,
+            "front": 721146362657,
+            "popup": 721483443913
+          }
         },
         "ja-JP": {
           "sourceTracks": [
             {
-              "path": "../captures/validation/T-MRC-TEAM-JA-01-BACKEND.mkv",
-              "sourceInSeconds": 0,
-              "sourceOutSeconds": 85,
-              "role": "workflow",
-              "events": "../captures/validation/T-MRC-TEAM-JA-01-BACKEND.mkv.events.json",
-              "cursor": "../captures/validation/T-MRC-TEAM-JA-01-BACKEND.cursor.json",
+              "path": "../captures/validation/T-MRC-TEAM-JA-02-BACKEND.mkv",
+              "sourceInSeconds": 35.2796,
+              "sourceOutSeconds": 36.8296,
+              "role": "backend",
+              "events": "../captures/validation/T-MRC-TEAM-JA-02-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-JA-02-BACKEND.cursor.json",
               "selection": "captured_verified_take",
-              "note": "完整真实工作流；根据事件及轨道首帧时钟取段。",
+              "note": "Color change is aligned to the actual drag event and paired front response.",
               "nativeSize": [
                 1080,
                 810
               ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 710926846889,
+              "segments": [
+                {
+                  "sourceInSeconds": 35.2796,
+                  "sourceOutSeconds": 36.8296,
+                  "event": "portable-color-picker-drag-choice",
+                  "operation": "drag hue; color feedback #FF813F47→restored #FF3F4581"
+                }
+              ]
             },
             {
-              "path": "../captures/validation/T-MRC-TEAM-JA-01-FRONT.mkv",
-              "sourceInSeconds": 0,
-              "sourceOutSeconds": 85,
-              "role": "workflow",
-              "events": "../captures/validation/T-MRC-TEAM-JA-01-FRONT.mkv.events.json",
-              "cursor": "../captures/validation/T-MRC-TEAM-JA-01-FRONT.cursor.json",
+              "path": "../captures/validation/T-MRC-TEAM-JA-02-FRONT.mkv",
+              "sourceInSeconds": 34.0084,
+              "sourceOutSeconds": 35.5584,
+              "role": "transparent-front",
+              "events": "../captures/validation/T-MRC-TEAM-JA-02-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-JA-02-FRONT.cursor.json",
               "selection": "captured_verified_take",
-              "note": "完整真实工作流；WGC透明前台。",
+              "note": "Transparent frontend shows empty-roster home color response; align using its own firstVideoFrameHostTicks.",
               "nativeSize": [
                 1440,
                 810
               ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 710939559762,
+              "segments": [
+                {
+                  "sourceInSeconds": 34.0084,
+                  "sourceOutSeconds": 35.5584,
+                  "event": "portable-color-picker-drag-choice"
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-JA-02-COLOR-POPUP.mkv",
+              "sourceInSeconds": 1.8522,
+              "sourceOutSeconds": 3.4522,
+              "role": "native-popup",
+              "events": "../captures/validation/T-MRC-TEAM-JA-02-COLOR-POPUP.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-JA-02-COLOR-POPUP.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "PortableColorPicker HWND itself; visible hue slider drag. Independent stream clock.",
+              "nativeSize": [
+                202,
+                382
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 711261621188,
+              "segments": [
+                {
+                  "sourceInSeconds": 1.8522,
+                  "sourceOutSeconds": 3.4522,
+                  "event": "portable-color-picker-drag-choice"
+                }
+              ]
             }
           ],
           "status": "captured_verified_take",
           "timecodeRanges": [
             {
-              "path": "../captures/validation/T-MRC-TEAM-JA-01-BACKEND.mkv",
-              "sourceInSeconds": 0,
-              "sourceOutSeconds": 85
+              "path": "../captures/validation/T-MRC-TEAM-JA-02-BACKEND.mkv",
+              "sourceInSeconds": 35.2796,
+              "sourceOutSeconds": 36.8296,
+              "event": "portable-color-picker-drag-choice"
             },
             {
-              "path": "../captures/validation/T-MRC-TEAM-JA-01-FRONT.mkv",
-              "sourceInSeconds": 0,
-              "sourceOutSeconds": 85
+              "path": "../captures/validation/T-MRC-TEAM-JA-02-FRONT.mkv",
+              "sourceInSeconds": 34.0084,
+              "sourceOutSeconds": 35.5584,
+              "event": "portable-color-picker-drag-choice"
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-JA-02-COLOR-POPUP.mkv",
+              "sourceInSeconds": 1.8522,
+              "sourceOutSeconds": 3.4522,
+              "event": "portable-color-picker-drag-choice"
             }
           ],
-          "workflowTake": "T-MRC-TEAM-JA-01"
+          "workflowTake": "T-MRC-TEAM-JA-02",
+          "note": "Real popup HWND plus empty-roster background/frontend color response; color returns to the official MRC #3f4581. Independent WGC clocks are stored per stream.",
+          "streamTimebaseMediaZeroHostTicks": {
+            "backend": 710926846889,
+            "front": 710939559762,
+            "popup": 711261621188
+          }
         }
       },
       "closingComposition": "前台仍是空阵容，队色更新已在对应动作后可见。",
@@ -942,101 +1124,151 @@
         "zh-CN": {
           "sourceTracks": [
             {
-              "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
-              "sourceInSeconds": 36.8,
-              "sourceOutSeconds": 37.474999999999994,
-              "role": "primary-sequence-segment",
-              "events": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv.events.json",
-              "cursor": "../captures/validation/T-MRC-TEAM-04-FRONT.cursor.json",
+              "path": "../captures/validation/T-MRC-TEAM-04-BACKEND.mkv",
+              "sourceInSeconds": 37.8967,
+              "sourceOutSeconds": 49.4689,
+              "role": "backend-clicks",
+              "events": "../captures/validation/T-MRC-TEAM-04-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-TEAM-04-BACKEND.cursor.json",
               "selection": "captured_verified_take",
-              "note": "四个真实前台上场事件，按事件先后硬切，保留每段成员名。",
+              "note": "Four actual Enter clicks; each mapped by member and business event.",
               "nativeSize": [
-                1440,
+                1080,
                 810
               ],
               "clockKind": "wgc-first-video-frame-monotonic-clock",
-              "member": "MRC_XiaoD",
-              "timelineInSeconds": 0,
-              "timelineOutSeconds": 0.675
+              "timebaseMediaZeroHostTicks": 470767810039,
+              "segments": [
+                {
+                  "sourceInSeconds": 37.8967,
+                  "sourceOutSeconds": 38.5767,
+                  "event": "member-on-field",
+                  "member": "MRC_XiaoD"
+                },
+                {
+                  "sourceInSeconds": 41.5226,
+                  "sourceOutSeconds": 42.2026,
+                  "event": "member-on-field",
+                  "member": "MRC_HuaC"
+                },
+                {
+                  "sourceInSeconds": 45.078,
+                  "sourceOutSeconds": 45.758,
+                  "event": "member-on-field",
+                  "member": "MRC_Nanako"
+                },
+                {
+                  "sourceInSeconds": 48.7889,
+                  "sourceOutSeconds": 49.4689,
+                  "event": "member-on-field",
+                  "member": "MRC_XiaoX"
+                }
+              ]
             },
             {
               "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
-              "sourceInSeconds": 40.45,
-              "sourceOutSeconds": 41.125,
-              "role": "primary-sequence-segment",
+              "sourceInSeconds": 36.7315,
+              "sourceOutSeconds": 48.2937,
+              "role": "transparent-front-list-response",
               "events": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv.events.json",
               "cursor": "../captures/validation/T-MRC-TEAM-04-FRONT.cursor.json",
               "selection": "captured_verified_take",
-              "note": "四个真实前台上场事件，按事件先后硬切，保留每段成员名。",
+              "note": "Four visible list additions; segment cuts retain the response to each backend click.",
               "nativeSize": [
                 1440,
                 810
               ],
               "clockKind": "wgc-first-video-frame-monotonic-clock",
-              "member": "MRC_HuaC",
-              "timelineInSeconds": 0.675,
-              "timelineOutSeconds": 1.35
-            },
-            {
-              "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
-              "sourceInSeconds": 44.0,
-              "sourceOutSeconds": 44.675,
-              "role": "primary-sequence-segment",
-              "events": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv.events.json",
-              "cursor": "../captures/validation/T-MRC-TEAM-04-FRONT.cursor.json",
-              "selection": "captured_verified_take",
-              "note": "四个真实前台上场事件，按事件先后硬切，保留每段成员名。",
-              "nativeSize": [
-                1440,
-                810
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock",
-              "member": "MRC_Nanako",
-              "timelineInSeconds": 1.35,
-              "timelineOutSeconds": 2.0250000000000004
-            },
-            {
-              "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
-              "sourceInSeconds": 47.7,
-              "sourceOutSeconds": 48.375,
-              "role": "primary-sequence-segment",
-              "events": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv.events.json",
-              "cursor": "../captures/validation/T-MRC-TEAM-04-FRONT.cursor.json",
-              "selection": "captured_verified_take",
-              "note": "四个真实前台上场事件，按事件先后硬切，保留每段成员名。",
-              "nativeSize": [
-                1440,
-                810
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock",
-              "member": "MRC_XiaoX",
-              "timelineInSeconds": 2.025,
-              "timelineOutSeconds": 2.7
+              "timebaseMediaZeroHostTicks": 470780162193,
+              "segments": [
+                {
+                  "sourceInSeconds": 36.7315,
+                  "sourceOutSeconds": 37.4015,
+                  "event": "member-on-field",
+                  "timelineInSeconds": 0,
+                  "timelineOutSeconds": 0.675,
+                  "member": "MRC_XiaoD"
+                },
+                {
+                  "sourceInSeconds": 40.3574,
+                  "sourceOutSeconds": 41.0274,
+                  "event": "member-on-field",
+                  "timelineInSeconds": 0.675,
+                  "timelineOutSeconds": 1.35,
+                  "member": "MRC_HuaC"
+                },
+                {
+                  "sourceInSeconds": 43.9128,
+                  "sourceOutSeconds": 44.5828,
+                  "event": "member-on-field",
+                  "timelineInSeconds": 1.35,
+                  "timelineOutSeconds": 2.0250000000000004,
+                  "member": "MRC_Nanako"
+                },
+                {
+                  "sourceInSeconds": 47.6237,
+                  "sourceOutSeconds": 48.2937,
+                  "event": "member-on-field",
+                  "timelineInSeconds": 2.025,
+                  "timelineOutSeconds": 2.7,
+                  "member": "MRC_XiaoX"
+                }
+              ]
             }
           ],
           "status": "captured_verified_take",
           "timecodeRanges": [
             {
-              "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
-              "sourceInSeconds": 36.8,
-              "sourceOutSeconds": 37.474999999999994
+              "path": "../captures/validation/T-MRC-TEAM-04-BACKEND.mkv",
+              "sourceInSeconds": 37.8967,
+              "sourceOutSeconds": 38.5767,
+              "event": "member-on-field"
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-04-BACKEND.mkv",
+              "sourceInSeconds": 41.5226,
+              "sourceOutSeconds": 42.2026,
+              "event": "member-on-field"
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-04-BACKEND.mkv",
+              "sourceInSeconds": 45.078,
+              "sourceOutSeconds": 45.758,
+              "event": "member-on-field"
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-04-BACKEND.mkv",
+              "sourceInSeconds": 48.7889,
+              "sourceOutSeconds": 49.4689,
+              "event": "member-on-field"
             },
             {
               "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
-              "sourceInSeconds": 40.45,
-              "sourceOutSeconds": 41.125
+              "sourceInSeconds": 36.7315,
+              "sourceOutSeconds": 37.4015,
+              "event": "member-on-field"
             },
             {
               "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
-              "sourceInSeconds": 44.0,
-              "sourceOutSeconds": 44.675
+              "sourceInSeconds": 40.3574,
+              "sourceOutSeconds": 41.0274,
+              "event": "member-on-field"
             },
             {
               "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
-              "sourceInSeconds": 47.7,
-              "sourceOutSeconds": 48.375
+              "sourceInSeconds": 43.9128,
+              "sourceOutSeconds": 44.5828,
+              "event": "member-on-field"
+            },
+            {
+              "path": "../captures/validation/T-MRC-TEAM-04-FRONT.mkv",
+              "sourceInSeconds": 47.6237,
+              "sourceOutSeconds": 48.2937,
+              "event": "member-on-field"
             }
-          ]
+          ],
+          "workflowTake": "T-MRC-TEAM-04",
+          "note": "MRC four-player entry: four backend clicks mapped to matching independent-clock frontend name/list changes."
         },
         "en-US": {
           "sourceTracks": [
@@ -1327,29 +1559,146 @@
               "clockKind": "wgc-first-video-frame-monotonic-clock"
             }
           ],
-          "status": "review_existing_source",
-          "timecodeRanges": [
-            {
-              "path": "../captures/validation/T-MAP-WGC-05-BACKEND.mkv",
-              "sourceInSeconds": 6.9,
-              "sourceOutSeconds": 8.3
-            },
-            {
-              "path": "../captures/validation/T-MAP-WGC-05-FRONT.mkv",
-              "sourceInSeconds": 6.2,
-              "sourceOutSeconds": 7.3
-            }
-          ]
+          "status": "captured_verified_take",
+          "timecodeRanges": [],
+          "workflowTake": "T-MAP-WGC-05-BACKEND",
+          "note": "Existing T-MAP-WGC-05 review: sampled Chinese map cards contain no Wolves name, crest, or player text; keep as candidate trim."
         },
         "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-MAP-EN-03-BACKEND.mkv",
+              "sourceInSeconds": 6.2456,
+              "sourceOutSeconds": 7.6956,
+              "role": "localized-map-controls",
+              "events": "../captures/validation/T-MRC-MAP-EN-03-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-MAP-EN-03-BACKEND.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Localized readable map controls; event sidecar confirms map selection and both bans.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 720244584368,
+              "segments": [
+                {
+                  "sourceInSeconds": 6.2456,
+                  "sourceOutSeconds": 7.6956,
+                  "event": "match-map-selected",
+                  "operation": "select MoonlitRiverPark"
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-MRC-MAP-EN-03-FRONT.mkv",
+              "sourceInSeconds": 6.545599999999999,
+              "sourceOutSeconds": 7.7456,
+              "role": "localized-map-output",
+              "events": "../captures/validation/T-MRC-MAP-EN-03-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-MAP-EN-03-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "MRC frontend map feedback aligned to the map event on its own media clock.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 720256497708,
+              "segments": [
+                {
+                  "sourceInSeconds": 6.545599999999999,
+                  "sourceOutSeconds": 7.7456,
+                  "event": "match-map-selected"
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-MAP-EN-03-BACKEND.mkv",
+              "sourceInSeconds": 6.2456,
+              "sourceOutSeconds": 7.6956,
+              "event": "match-map-selected"
+            },
+            {
+              "path": "../captures/validation/T-MRC-MAP-EN-03-FRONT.mkv",
+              "sourceInSeconds": 6.545599999999999,
+              "sourceOutSeconds": 7.7456,
+              "event": "match-map-selected"
+            }
+          ],
+          "workflowTake": "T-MRC-MAP-EN-03",
+          "note": "Readable localized Map BP controls and MRC map output; no visible Wolves data."
         },
         "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-MAP-JA-01-BACKEND.mkv",
+              "sourceInSeconds": 6.5748999999999995,
+              "sourceOutSeconds": 8.024899999999999,
+              "role": "localized-map-controls",
+              "events": "../captures/validation/T-MRC-MAP-JA-01-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-MAP-JA-01-BACKEND.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Localized readable map controls; event sidecar confirms map selection and both bans.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 725058498980,
+              "segments": [
+                {
+                  "sourceInSeconds": 6.5748999999999995,
+                  "sourceOutSeconds": 8.024899999999999,
+                  "event": "match-map-selected",
+                  "operation": "select MoonlitRiverPark"
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-MRC-MAP-JA-01-FRONT.mkv",
+              "sourceInSeconds": 6.874899999999999,
+              "sourceOutSeconds": 8.0749,
+              "role": "localized-map-output",
+              "events": "../captures/validation/T-MRC-MAP-JA-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-MAP-JA-01-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "MRC frontend map feedback aligned to the map event on its own media clock.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 725073909683,
+              "segments": [
+                {
+                  "sourceInSeconds": 6.874899999999999,
+                  "sourceOutSeconds": 8.0749,
+                  "event": "match-map-selected"
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-MAP-JA-01-BACKEND.mkv",
+              "sourceInSeconds": 6.5748999999999995,
+              "sourceOutSeconds": 8.024899999999999,
+              "event": "match-map-selected"
+            },
+            {
+              "path": "../captures/validation/T-MRC-MAP-JA-01-FRONT.mkv",
+              "sourceInSeconds": 6.874899999999999,
+              "sourceOutSeconds": 8.0749,
+              "event": "match-map-selected"
+            }
+          ],
+          "workflowTake": "T-MRC-MAP-JA-01",
+          "note": "Readable localized Map BP controls and MRC map output; no visible Wolves data."
         }
       },
       "closingComposition": "MapV2原生比例地图条停稳。",
@@ -1415,38 +1764,112 @@
           "sourceTracks": [
             {
               "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
-              "sourceInSeconds": 1,
+              "sourceInSeconds": 1.0,
               "sourceOutSeconds": 3.75,
-              "role": "primary",
+              "role": "localized-MRC-BP-plate",
               "events": "../captures/validation/T-MRC-BP-02-FRONT.mkv.events.json",
               "cursor": "../captures/validation/T-MRC-BP-02-FRONT.cursor.json",
               "selection": "captured_verified_take",
-              "note": "MRC原生主BP新底板；D05纯地图独立素材不受队伍影响。",
+              "note": "Map and role BP plate; verified MRC/Gr dataset and localized frontend.",
               "nativeSize": [
                 1440,
                 810
               ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 484211577893,
+              "segments": [
+                {
+                  "sourceInSeconds": 1.0,
+                  "sourceOutSeconds": 3.75
+                }
+              ]
             }
           ],
           "status": "captured_verified_take",
           "timecodeRanges": [
             {
               "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
-              "sourceInSeconds": 1,
-              "sourceOutSeconds": 3.75
+              "sourceInSeconds": 1.0,
+              "sourceOutSeconds": 3.75,
+              "event": null
             }
-          ]
+          ],
+          "workflowTake": "T-MRC-BP-02",
+          "note": "Localized MRC/Gr BP frontend; use D05 map operation as a separate shot."
         },
         "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-FRONT.mkv",
+              "sourceInSeconds": 1.0,
+              "sourceOutSeconds": 3.75,
+              "role": "localized-MRC-BP-plate",
+              "events": "../captures/validation/T-MRC-BP-EN-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-BP-EN-01-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Map and role BP plate; verified MRC/Gr dataset and localized frontend.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 714422312177,
+              "segments": [
+                {
+                  "sourceInSeconds": 1.0,
+                  "sourceOutSeconds": 3.75
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-FRONT.mkv",
+              "sourceInSeconds": 1.0,
+              "sourceOutSeconds": 3.75,
+              "event": null
+            }
+          ],
+          "workflowTake": "T-MRC-BP-EN-01",
+          "note": "Localized MRC/Gr BP frontend; use D05 map operation as a separate shot."
         },
         "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-FRONT.mkv",
+              "sourceInSeconds": 1.0,
+              "sourceOutSeconds": 3.75,
+              "role": "localized-MRC-BP-plate",
+              "events": "../captures/validation/T-MRC-BP-JA-04-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-BP-JA-04-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Map and role BP plate; verified MRC/Gr dataset and localized frontend.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 709183100955,
+              "segments": [
+                {
+                  "sourceInSeconds": 1.0,
+                  "sourceOutSeconds": 3.75
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-FRONT.mkv",
+              "sourceInSeconds": 1.0,
+              "sourceOutSeconds": 3.75,
+              "event": null
+            }
+          ],
+          "workflowTake": "T-MRC-BP-JA-04",
+          "note": "Localized MRC/Gr BP frontend; use D05 map operation as a separate shot."
         }
       },
       "closingComposition": "主BP画面完整揭示，后台/前台回到双窗关系。",
@@ -1559,39 +1982,197 @@
         "zh-CN": {
           "sourceTracks": [
             {
+              "path": "../captures/validation/T-MRC-GUIDANCE-01-BASE.mkv",
+              "sourceInSeconds": 0.5,
+              "sourceOutSeconds": 9.0,
+              "role": "guidance-setup",
+              "events": "../captures/validation/T-MRC-GUIDANCE-01-BASE.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-GUIDANCE-01-BASE.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Real guidance flow and ban actions; event sidecar records this isolated MRC state.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 503956944511,
+              "segments": [
+                {
+                  "sourceInSeconds": 0.5,
+                  "sourceOutSeconds": 9.0
+                }
+              ]
+            },
+            {
               "path": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.mkv",
-              "sourceInSeconds": 1,
+              "sourceInSeconds": 1.0,
               "sourceOutSeconds": 2.3,
-              "role": "primary",
+              "role": "guidance-output",
               "events": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.mkv.events.json",
               "cursor": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.cursor.json",
               "selection": "captured_verified_take",
-              "note": "MRC引导真实前台；快照核验G2下半与月亮河公园。",
+              "note": "Frontend guidance entry visible; WGC response clock is independent.",
               "nativeSize": [
                 1440,
                 810
               ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 503972434297,
+              "segments": [
+                {
+                  "sourceInSeconds": 1.0,
+                  "sourceOutSeconds": 2.3
+                }
+              ]
             }
           ],
           "status": "captured_verified_take",
           "timecodeRanges": [
             {
+              "path": "../captures/validation/T-MRC-GUIDANCE-01-BASE.mkv",
+              "sourceInSeconds": 0.5,
+              "sourceOutSeconds": 9.0,
+              "event": null
+            },
+            {
               "path": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.mkv",
-              "sourceInSeconds": 1,
-              "sourceOutSeconds": 2.3
+              "sourceInSeconds": 1.0,
+              "sourceOutSeconds": 2.3,
+              "event": null
             }
-          ]
+          ],
+          "workflowTake": "T-MRC-GUIDANCE-01",
+          "note": "Real localized guidance flow with synchronized setup and native frontend event."
         },
         "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-EN-01-BASE.mkv",
+              "sourceInSeconds": 0.5,
+              "sourceOutSeconds": 9.0,
+              "role": "guidance-setup",
+              "events": "../captures/validation/T-MRC-GUIDANCE-EN-01-BASE.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-GUIDANCE-EN-01-BASE.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Real guidance flow and ban actions; event sidecar records this isolated MRC state.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 715334711841,
+              "segments": [
+                {
+                  "sourceInSeconds": 0.5,
+                  "sourceOutSeconds": 9.0
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-EN-01-FRONT.mkv",
+              "sourceInSeconds": 1.0,
+              "sourceOutSeconds": 2.3,
+              "role": "guidance-output",
+              "events": "../captures/validation/T-MRC-GUIDANCE-EN-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-GUIDANCE-EN-01-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Frontend guidance entry visible; WGC response clock is independent.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 715348368337,
+              "segments": [
+                {
+                  "sourceInSeconds": 1.0,
+                  "sourceOutSeconds": 2.3
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-EN-01-BASE.mkv",
+              "sourceInSeconds": 0.5,
+              "sourceOutSeconds": 9.0,
+              "event": null
+            },
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-EN-01-FRONT.mkv",
+              "sourceInSeconds": 1.0,
+              "sourceOutSeconds": 2.3,
+              "event": null
+            }
+          ],
+          "workflowTake": "T-MRC-GUIDANCE-EN-01",
+          "note": "Real localized guidance flow with synchronized setup and native frontend event."
         },
         "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-JA-01-BASE.mkv",
+              "sourceInSeconds": 0.5,
+              "sourceOutSeconds": 9.0,
+              "role": "guidance-setup",
+              "events": "../captures/validation/T-MRC-GUIDANCE-JA-01-BASE.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-GUIDANCE-JA-01-BASE.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Real guidance flow and ban actions; event sidecar records this isolated MRC state.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 725346736937,
+              "segments": [
+                {
+                  "sourceInSeconds": 0.5,
+                  "sourceOutSeconds": 9.0
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-JA-01-FRONT.mkv",
+              "sourceInSeconds": 1.0,
+              "sourceOutSeconds": 2.3,
+              "role": "guidance-output",
+              "events": "../captures/validation/T-MRC-GUIDANCE-JA-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-GUIDANCE-JA-01-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Frontend guidance entry visible; WGC response clock is independent.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 725361446008,
+              "segments": [
+                {
+                  "sourceInSeconds": 1.0,
+                  "sourceOutSeconds": 2.3
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-JA-01-BASE.mkv",
+              "sourceInSeconds": 0.5,
+              "sourceOutSeconds": 9.0,
+              "event": null
+            },
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-JA-01-FRONT.mkv",
+              "sourceInSeconds": 1.0,
+              "sourceOutSeconds": 2.3,
+              "event": null
+            }
+          ],
+          "workflowTake": "T-MRC-GUIDANCE-JA-01",
+          "note": "Real localized guidance flow with synchronized setup and native frontend event."
         }
       },
       "closingComposition": "真实引导当前步骤与高亮停稳。",
@@ -1679,39 +2260,197 @@
         "zh-CN": {
           "sourceTracks": [
             {
+              "path": "../captures/validation/T-MRC-GUIDANCE-01-BASE.mkv",
+              "sourceInSeconds": 0.5,
+              "sourceOutSeconds": 9.0,
+              "role": "guidance-setup",
+              "events": "../captures/validation/T-MRC-GUIDANCE-01-BASE.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-GUIDANCE-01-BASE.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Real guidance flow and ban actions; event sidecar records this isolated MRC state.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 503956944511,
+              "segments": [
+                {
+                  "sourceInSeconds": 0.5,
+                  "sourceOutSeconds": 9.0
+                }
+              ]
+            },
+            {
               "path": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.mkv",
               "sourceInSeconds": 2.5,
-              "sourceOutSeconds": 4,
-              "role": "primary",
+              "sourceOutSeconds": 4.0,
+              "role": "current-global-ban-output",
               "events": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.mkv.events.json",
               "cursor": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.cursor.json",
               "selection": "captured_verified_take",
-              "note": "同一引导take真实禁用前台；业务快照核验当前与全局禁用。",
+              "note": "Current and global ban response visible; event/state sidecar verifies ban layers.",
               "nativeSize": [
                 1440,
                 810
               ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 503972434297,
+              "segments": [
+                {
+                  "sourceInSeconds": 2.5,
+                  "sourceOutSeconds": 4.0
+                }
+              ]
             }
           ],
           "status": "captured_verified_take",
           "timecodeRanges": [
             {
+              "path": "../captures/validation/T-MRC-GUIDANCE-01-BASE.mkv",
+              "sourceInSeconds": 0.5,
+              "sourceOutSeconds": 9.0,
+              "event": null
+            },
+            {
               "path": "../captures/validation/T-MRC-GUIDANCE-01-FRONT.mkv",
               "sourceInSeconds": 2.5,
-              "sourceOutSeconds": 4
+              "sourceOutSeconds": 4.0,
+              "event": null
             }
-          ]
+          ],
+          "workflowTake": "T-MRC-GUIDANCE-01",
+          "note": "Real current/global bans and frontend response from the same localized guidance take."
         },
         "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-EN-01-BASE.mkv",
+              "sourceInSeconds": 0.5,
+              "sourceOutSeconds": 9.0,
+              "role": "guidance-setup",
+              "events": "../captures/validation/T-MRC-GUIDANCE-EN-01-BASE.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-GUIDANCE-EN-01-BASE.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Real guidance flow and ban actions; event sidecar records this isolated MRC state.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 715334711841,
+              "segments": [
+                {
+                  "sourceInSeconds": 0.5,
+                  "sourceOutSeconds": 9.0
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-EN-01-FRONT.mkv",
+              "sourceInSeconds": 2.5,
+              "sourceOutSeconds": 4.0,
+              "role": "current-global-ban-output",
+              "events": "../captures/validation/T-MRC-GUIDANCE-EN-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-GUIDANCE-EN-01-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Current and global ban response visible; event/state sidecar verifies ban layers.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 715348368337,
+              "segments": [
+                {
+                  "sourceInSeconds": 2.5,
+                  "sourceOutSeconds": 4.0
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-EN-01-BASE.mkv",
+              "sourceInSeconds": 0.5,
+              "sourceOutSeconds": 9.0,
+              "event": null
+            },
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-EN-01-FRONT.mkv",
+              "sourceInSeconds": 2.5,
+              "sourceOutSeconds": 4.0,
+              "event": null
+            }
+          ],
+          "workflowTake": "T-MRC-GUIDANCE-EN-01",
+          "note": "Real current/global bans and frontend response from the same localized guidance take."
         },
         "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-JA-01-BASE.mkv",
+              "sourceInSeconds": 0.5,
+              "sourceOutSeconds": 9.0,
+              "role": "guidance-setup",
+              "events": "../captures/validation/T-MRC-GUIDANCE-JA-01-BASE.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-GUIDANCE-JA-01-BASE.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Real guidance flow and ban actions; event sidecar records this isolated MRC state.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 725346736937,
+              "segments": [
+                {
+                  "sourceInSeconds": 0.5,
+                  "sourceOutSeconds": 9.0
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-JA-01-FRONT.mkv",
+              "sourceInSeconds": 2.5,
+              "sourceOutSeconds": 4.0,
+              "role": "current-global-ban-output",
+              "events": "../captures/validation/T-MRC-GUIDANCE-JA-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-GUIDANCE-JA-01-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Current and global ban response visible; event/state sidecar verifies ban layers.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 725361446008,
+              "segments": [
+                {
+                  "sourceInSeconds": 2.5,
+                  "sourceOutSeconds": 4.0
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-JA-01-BASE.mkv",
+              "sourceInSeconds": 0.5,
+              "sourceOutSeconds": 9.0,
+              "event": null
+            },
+            {
+              "path": "../captures/validation/T-MRC-GUIDANCE-JA-01-FRONT.mkv",
+              "sourceInSeconds": 2.5,
+              "sourceOutSeconds": 4.0,
+              "event": null
+            }
+          ],
+          "workflowTake": "T-MRC-GUIDANCE-JA-01",
+          "note": "Real current/global bans and frontend response from the same localized guidance take."
         }
       },
       "closingComposition": "当前禁用与全局禁用清晰可读，焦点落在角色槽位。",
@@ -1809,38 +2548,448 @@
           "sourceTracks": [
             {
               "path": "../captures/validation/T-MRC-BP-02-BACKEND.mkv",
-              "sourceInSeconds": 33.5,
-              "sourceOutSeconds": 36.55,
-              "role": "primary",
+              "sourceInSeconds": 34.3704,
+              "sourceOutSeconds": 48.4443,
+              "role": "search-and-submit",
               "events": "../captures/validation/T-MRC-BP-02-BACKEND.mkv.events.json",
               "cursor": "../captures/validation/T-MRC-BP-02-BACKEND.cursor.json",
               "selection": "captured_verified_take",
-              "note": "MRC拼音搜索及选择事件；实际中日英词表已核。",
+              "note": "Four real searches, result choice and submit events. Japanese kkgsh is confirmed as Mechanic (機械技師), not Acrobat.",
               "nativeSize": [
                 1080,
                 810
               ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 484199556879,
+              "segments": [
+                {
+                  "sourceInSeconds": 34.3704,
+                  "sourceOutSeconds": 35.2704,
+                  "event": "survivor-pick-committed",
+                  "query": "jxs",
+                  "character": "Mechanic"
+                },
+                {
+                  "sourceInSeconds": 38.2905,
+                  "sourceOutSeconds": 39.1905,
+                  "event": "survivor-pick-committed",
+                  "query": "kj",
+                  "character": "Coordinator"
+                },
+                {
+                  "sourceInSeconds": 42.4353,
+                  "sourceOutSeconds": 43.3353,
+                  "event": "survivor-pick-committed",
+                  "query": "dafu",
+                  "character": "First Officer"
+                },
+                {
+                  "sourceInSeconds": 47.5443,
+                  "sourceOutSeconds": 48.4443,
+                  "event": "survivor-pick-committed",
+                  "query": "qixiangxuejia",
+                  "character": "Meteorologist"
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
+              "sourceInSeconds": 33.2984,
+              "sourceOutSeconds": 47.2222,
+              "role": "transparent-pick-feedback",
+              "events": "../captures/validation/T-MRC-BP-02-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-BP-02-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Each frontend feedback segment is paired to its backend commit by event and independent first-frame clock.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 484211577893,
+              "segments": [
+                {
+                  "sourceInSeconds": 33.2984,
+                  "sourceOutSeconds": 34.0484,
+                  "event": "survivor-pick-committed",
+                  "query": "jxs",
+                  "character": "Mechanic"
+                },
+                {
+                  "sourceInSeconds": 37.2184,
+                  "sourceOutSeconds": 37.9684,
+                  "event": "survivor-pick-committed",
+                  "query": "kj",
+                  "character": "Coordinator"
+                },
+                {
+                  "sourceInSeconds": 41.3632,
+                  "sourceOutSeconds": 42.1132,
+                  "event": "survivor-pick-committed",
+                  "query": "dafu",
+                  "character": "First Officer"
+                },
+                {
+                  "sourceInSeconds": 46.4722,
+                  "sourceOutSeconds": 47.2222,
+                  "event": "survivor-pick-committed",
+                  "query": "qixiangxuejia",
+                  "character": "Meteorologist"
+                }
+              ]
             }
           ],
           "status": "captured_verified_take",
           "timecodeRanges": [
             {
               "path": "../captures/validation/T-MRC-BP-02-BACKEND.mkv",
-              "sourceInSeconds": 33.5,
-              "sourceOutSeconds": 36.55
+              "sourceInSeconds": 34.3704,
+              "sourceOutSeconds": 35.2704,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-02-BACKEND.mkv",
+              "sourceInSeconds": 38.2905,
+              "sourceOutSeconds": 39.1905,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-02-BACKEND.mkv",
+              "sourceInSeconds": 42.4353,
+              "sourceOutSeconds": 43.3353,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-02-BACKEND.mkv",
+              "sourceInSeconds": 47.5443,
+              "sourceOutSeconds": 48.4443,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
+              "sourceInSeconds": 33.2984,
+              "sourceOutSeconds": 34.0484,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
+              "sourceInSeconds": 37.2184,
+              "sourceOutSeconds": 37.9684,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
+              "sourceInSeconds": 41.3632,
+              "sourceOutSeconds": 42.1132,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
+              "sourceInSeconds": 46.4722,
+              "sourceOutSeconds": 47.2222,
+              "event": "survivor-pick-committed"
             }
-          ]
+          ],
+          "workflowTake": "T-MRC-BP-02",
+          "note": "Four individually indexed search/submit events with matching frontend selected-character feedback; no continuous-backend-only mapping."
         },
         "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-BACKEND.mkv",
+              "sourceInSeconds": 35.6341,
+              "sourceOutSeconds": 50.3458,
+              "role": "search-and-submit",
+              "events": "../captures/validation/T-MRC-BP-EN-01-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-BP-EN-01-BACKEND.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Four real searches, result choice and submit events. Japanese kkgsh is confirmed as Mechanic (機械技師), not Acrobat.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 714408480090,
+              "segments": [
+                {
+                  "sourceInSeconds": 35.6341,
+                  "sourceOutSeconds": 36.5341,
+                  "event": "survivor-pick-committed",
+                  "query": "Mechanic",
+                  "character": "Mechanic"
+                },
+                {
+                  "sourceInSeconds": 39.9073,
+                  "sourceOutSeconds": 40.8073,
+                  "event": "survivor-pick-committed",
+                  "query": "Coordinator",
+                  "character": "Coordinator"
+                },
+                {
+                  "sourceInSeconds": 44.4774,
+                  "sourceOutSeconds": 45.3774,
+                  "event": "survivor-pick-committed",
+                  "query": "First Officer",
+                  "character": "First Officer"
+                },
+                {
+                  "sourceInSeconds": 49.4458,
+                  "sourceOutSeconds": 50.3458,
+                  "event": "survivor-pick-committed",
+                  "query": "Meteorologist",
+                  "character": "Meteorologist"
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-FRONT.mkv",
+              "sourceInSeconds": 34.3809,
+              "sourceOutSeconds": 48.9426,
+              "role": "transparent-pick-feedback",
+              "events": "../captures/validation/T-MRC-BP-EN-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-BP-EN-01-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Each frontend feedback segment is paired to its backend commit by event and independent first-frame clock.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 714422312177,
+              "segments": [
+                {
+                  "sourceInSeconds": 34.3809,
+                  "sourceOutSeconds": 35.1309,
+                  "event": "survivor-pick-committed",
+                  "query": "Mechanic",
+                  "character": "Mechanic"
+                },
+                {
+                  "sourceInSeconds": 38.6541,
+                  "sourceOutSeconds": 39.4041,
+                  "event": "survivor-pick-committed",
+                  "query": "Coordinator",
+                  "character": "Coordinator"
+                },
+                {
+                  "sourceInSeconds": 43.2242,
+                  "sourceOutSeconds": 43.9742,
+                  "event": "survivor-pick-committed",
+                  "query": "First Officer",
+                  "character": "First Officer"
+                },
+                {
+                  "sourceInSeconds": 48.1926,
+                  "sourceOutSeconds": 48.9426,
+                  "event": "survivor-pick-committed",
+                  "query": "Meteorologist",
+                  "character": "Meteorologist"
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-BACKEND.mkv",
+              "sourceInSeconds": 35.6341,
+              "sourceOutSeconds": 36.5341,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-BACKEND.mkv",
+              "sourceInSeconds": 39.9073,
+              "sourceOutSeconds": 40.8073,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-BACKEND.mkv",
+              "sourceInSeconds": 44.4774,
+              "sourceOutSeconds": 45.3774,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-BACKEND.mkv",
+              "sourceInSeconds": 49.4458,
+              "sourceOutSeconds": 50.3458,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-FRONT.mkv",
+              "sourceInSeconds": 34.3809,
+              "sourceOutSeconds": 35.1309,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-FRONT.mkv",
+              "sourceInSeconds": 38.6541,
+              "sourceOutSeconds": 39.4041,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-FRONT.mkv",
+              "sourceInSeconds": 43.2242,
+              "sourceOutSeconds": 43.9742,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-FRONT.mkv",
+              "sourceInSeconds": 48.1926,
+              "sourceOutSeconds": 48.9426,
+              "event": "survivor-pick-committed"
+            }
+          ],
+          "workflowTake": "T-MRC-BP-EN-01",
+          "note": "Four individually indexed search/submit events with matching frontend selected-character feedback; no continuous-backend-only mapping."
         },
         "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-BACKEND.mkv",
+              "sourceInSeconds": 45.8924,
+              "sourceOutSeconds": 65.0652,
+              "role": "search-and-submit",
+              "events": "../captures/validation/T-MRC-BP-JA-04-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-BP-JA-04-BACKEND.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Four real searches, result choice and submit events. Japanese kkgsh is confirmed as Mechanic (機械技師), not Acrobat.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 709169649561,
+              "segments": [
+                {
+                  "sourceInSeconds": 45.8924,
+                  "sourceOutSeconds": 46.7924,
+                  "event": "survivor-pick-committed",
+                  "query": "kkgsh",
+                  "character": "Mechanic"
+                },
+                {
+                  "sourceInSeconds": 51.8151,
+                  "sourceOutSeconds": 52.7151,
+                  "event": "survivor-pick-committed",
+                  "query": "kgn",
+                  "character": "Coordinator"
+                },
+                {
+                  "sourceInSeconds": 57.9516,
+                  "sourceOutSeconds": 58.8516,
+                  "event": "survivor-pick-committed",
+                  "query": "ittoukoukaishi",
+                  "character": "First Officer"
+                },
+                {
+                  "sourceInSeconds": 64.1652,
+                  "sourceOutSeconds": 65.0652,
+                  "event": "survivor-pick-committed",
+                  "query": "kishougakusha",
+                  "character": "Meteorologist"
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-FRONT.mkv",
+              "sourceInSeconds": 44.6773,
+              "sourceOutSeconds": 63.7003,
+              "role": "transparent-pick-feedback",
+              "events": "../captures/validation/T-MRC-BP-JA-04-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-BP-JA-04-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Each frontend feedback segment is paired to its backend commit by event and independent first-frame clock.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 709183100955,
+              "segments": [
+                {
+                  "sourceInSeconds": 44.6773,
+                  "sourceOutSeconds": 45.4273,
+                  "event": "survivor-pick-committed",
+                  "query": "kkgsh",
+                  "character": "Mechanic"
+                },
+                {
+                  "sourceInSeconds": 50.6,
+                  "sourceOutSeconds": 51.35,
+                  "event": "survivor-pick-committed",
+                  "query": "kgn",
+                  "character": "Coordinator"
+                },
+                {
+                  "sourceInSeconds": 56.7364,
+                  "sourceOutSeconds": 57.4864,
+                  "event": "survivor-pick-committed",
+                  "query": "ittoukoukaishi",
+                  "character": "First Officer"
+                },
+                {
+                  "sourceInSeconds": 62.9503,
+                  "sourceOutSeconds": 63.7003,
+                  "event": "survivor-pick-committed",
+                  "query": "kishougakusha",
+                  "character": "Meteorologist"
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-BACKEND.mkv",
+              "sourceInSeconds": 45.8924,
+              "sourceOutSeconds": 46.7924,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-BACKEND.mkv",
+              "sourceInSeconds": 51.8151,
+              "sourceOutSeconds": 52.7151,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-BACKEND.mkv",
+              "sourceInSeconds": 57.9516,
+              "sourceOutSeconds": 58.8516,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-BACKEND.mkv",
+              "sourceInSeconds": 64.1652,
+              "sourceOutSeconds": 65.0652,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-FRONT.mkv",
+              "sourceInSeconds": 44.6773,
+              "sourceOutSeconds": 45.4273,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-FRONT.mkv",
+              "sourceInSeconds": 50.6,
+              "sourceOutSeconds": 51.35,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-FRONT.mkv",
+              "sourceInSeconds": 56.7364,
+              "sourceOutSeconds": 57.4864,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-FRONT.mkv",
+              "sourceInSeconds": 62.9503,
+              "sourceOutSeconds": 63.7003,
+              "event": "survivor-pick-committed"
+            }
+          ],
+          "workflowTake": "T-MRC-BP-JA-04",
+          "note": "Four individually indexed search/submit events with matching frontend selected-character feedback; no continuous-backend-only mapping."
         }
       },
       "closingComposition": "四名求生角色实际提交并出现在前台。",
@@ -1924,38 +3073,238 @@
           "sourceTracks": [
             {
               "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
-              "sourceInSeconds": 45.4,
-              "sourceOutSeconds": 47.7667,
-              "role": "primary",
+              "sourceInSeconds": 33.4284,
+              "sourceOutSeconds": 47.4722,
+              "role": "role-selection-slot-feedback",
               "events": "../captures/validation/T-MRC-BP-02-FRONT.mkv.events.json",
               "cursor": "../captures/validation/T-MRC-BP-02-FRONT.cursor.json",
               "selection": "captured_verified_take",
-              "note": "MRC空/待选角色槽前台；按HostTicks与事件校时。",
+              "note": "Real MRC survivor role selection response; per-query segment list retained.",
               "nativeSize": [
                 1440,
                 810
               ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 484211577893,
+              "segments": [
+                {
+                  "sourceInSeconds": 33.4284,
+                  "sourceOutSeconds": 34.2984,
+                  "event": "survivor-pick-committed",
+                  "query": "jxs",
+                  "character": "Mechanic"
+                },
+                {
+                  "sourceInSeconds": 37.3484,
+                  "sourceOutSeconds": 38.2184,
+                  "event": "survivor-pick-committed",
+                  "query": "kj",
+                  "character": "Coordinator"
+                },
+                {
+                  "sourceInSeconds": 41.4932,
+                  "sourceOutSeconds": 42.3632,
+                  "event": "survivor-pick-committed",
+                  "query": "dafu",
+                  "character": "First Officer"
+                },
+                {
+                  "sourceInSeconds": 46.6022,
+                  "sourceOutSeconds": 47.4722,
+                  "event": "survivor-pick-committed",
+                  "query": "qixiangxuejia",
+                  "character": "Meteorologist"
+                }
+              ]
             }
           ],
           "status": "captured_verified_take",
           "timecodeRanges": [
             {
               "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
-              "sourceInSeconds": 45.4,
-              "sourceOutSeconds": 47.7667
+              "sourceInSeconds": 33.4284,
+              "sourceOutSeconds": 34.2984,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
+              "sourceInSeconds": 37.3484,
+              "sourceOutSeconds": 38.2184,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
+              "sourceInSeconds": 41.4932,
+              "sourceOutSeconds": 42.3632,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
+              "sourceInSeconds": 46.6022,
+              "sourceOutSeconds": 47.4722,
+              "event": "survivor-pick-committed"
             }
-          ]
+          ],
+          "workflowTake": "T-MRC-BP-02",
+          "note": "MRC role slots visibly progress through the four verified picks."
         },
         "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-FRONT.mkv",
+              "sourceInSeconds": 34.5109,
+              "sourceOutSeconds": 49.1926,
+              "role": "role-selection-slot-feedback",
+              "events": "../captures/validation/T-MRC-BP-EN-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-BP-EN-01-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Real MRC survivor role selection response; per-query segment list retained.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 714422312177,
+              "segments": [
+                {
+                  "sourceInSeconds": 34.5109,
+                  "sourceOutSeconds": 35.3809,
+                  "event": "survivor-pick-committed",
+                  "query": "Mechanic",
+                  "character": "Mechanic"
+                },
+                {
+                  "sourceInSeconds": 38.7841,
+                  "sourceOutSeconds": 39.6541,
+                  "event": "survivor-pick-committed",
+                  "query": "Coordinator",
+                  "character": "Coordinator"
+                },
+                {
+                  "sourceInSeconds": 43.3542,
+                  "sourceOutSeconds": 44.2242,
+                  "event": "survivor-pick-committed",
+                  "query": "First Officer",
+                  "character": "First Officer"
+                },
+                {
+                  "sourceInSeconds": 48.3226,
+                  "sourceOutSeconds": 49.1926,
+                  "event": "survivor-pick-committed",
+                  "query": "Meteorologist",
+                  "character": "Meteorologist"
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-FRONT.mkv",
+              "sourceInSeconds": 34.5109,
+              "sourceOutSeconds": 35.3809,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-FRONT.mkv",
+              "sourceInSeconds": 38.7841,
+              "sourceOutSeconds": 39.6541,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-FRONT.mkv",
+              "sourceInSeconds": 43.3542,
+              "sourceOutSeconds": 44.2242,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-FRONT.mkv",
+              "sourceInSeconds": 48.3226,
+              "sourceOutSeconds": 49.1926,
+              "event": "survivor-pick-committed"
+            }
+          ],
+          "workflowTake": "T-MRC-BP-EN-01",
+          "note": "MRC role slots visibly progress through the four verified picks."
         },
         "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-FRONT.mkv",
+              "sourceInSeconds": 44.8073,
+              "sourceOutSeconds": 63.9503,
+              "role": "role-selection-slot-feedback",
+              "events": "../captures/validation/T-MRC-BP-JA-04-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-BP-JA-04-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Real MRC survivor role selection response; per-query segment list retained.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 709183100955,
+              "segments": [
+                {
+                  "sourceInSeconds": 44.8073,
+                  "sourceOutSeconds": 45.6773,
+                  "event": "survivor-pick-committed",
+                  "query": "kkgsh",
+                  "character": "Mechanic"
+                },
+                {
+                  "sourceInSeconds": 50.73,
+                  "sourceOutSeconds": 51.6,
+                  "event": "survivor-pick-committed",
+                  "query": "kgn",
+                  "character": "Coordinator"
+                },
+                {
+                  "sourceInSeconds": 56.8664,
+                  "sourceOutSeconds": 57.7364,
+                  "event": "survivor-pick-committed",
+                  "query": "ittoukoukaishi",
+                  "character": "First Officer"
+                },
+                {
+                  "sourceInSeconds": 63.0803,
+                  "sourceOutSeconds": 63.9503,
+                  "event": "survivor-pick-committed",
+                  "query": "kishougakusha",
+                  "character": "Meteorologist"
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-FRONT.mkv",
+              "sourceInSeconds": 44.8073,
+              "sourceOutSeconds": 45.6773,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-FRONT.mkv",
+              "sourceInSeconds": 50.73,
+              "sourceOutSeconds": 51.6,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-FRONT.mkv",
+              "sourceInSeconds": 56.8664,
+              "sourceOutSeconds": 57.7364,
+              "event": "survivor-pick-committed"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-FRONT.mkv",
+              "sourceInSeconds": 63.0803,
+              "sourceOutSeconds": 63.9503,
+              "event": "survivor-pick-committed"
+            }
+          ],
+          "workflowTake": "T-MRC-BP-JA-04",
+          "note": "MRC role slots visibly progress through the four verified picks."
         }
       },
       "closingComposition": "监管者角色槽保持待选，后台检索仍可见。",
@@ -2039,39 +3388,161 @@
         "zh-CN": {
           "sourceTracks": [
             {
+              "path": "../captures/validation/T-MRC-BP-02-BACKEND.mkv",
+              "sourceInSeconds": 53.5512,
+              "sourceOutSeconds": 54.5512,
+              "role": "hunter-approved-lineup",
+              "events": "../captures/validation/T-MRC-BP-02-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-BP-02-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Four survivor choices and Opera Singer are verified in the backend snapshot; actual timer starts afterward. Native gameplay ingress is not proven.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 484199556879
+            },
+            {
               "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
-              "sourceInSeconds": 52.2,
-              "sourceOutSeconds": 54.1833,
-              "role": "primary",
+              "sourceInSeconds": 52.3491,
+              "sourceOutSeconds": 53.3491,
+              "role": "hunter-selection-frontend",
               "events": "../captures/validation/T-MRC-BP-02-FRONT.mkv.events.json",
               "cursor": "../captures/validation/T-MRC-BP-02-FRONT.cursor.json",
-              "selection": "captured_verified_take",
-              "note": "歌剧演员原生选择；后期保留V13 X−135/Y−82/×0.76。",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Frontend reflects the approved lineup event; this clip ends before an in-game native gameplay entrance.",
               "nativeSize": [
                 1440,
                 810
               ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 484211577893
             }
           ],
-          "status": "captured_verified_take",
+          "status": "candidate_trim_within_verified_take",
+          "workflowTake": "T-MRC-BP-02",
           "timecodeRanges": [
             {
+              "path": "../captures/validation/T-MRC-BP-02-BACKEND.mkv",
+              "sourceInSeconds": 53.5512,
+              "sourceOutSeconds": 54.5512,
+              "event": "approved-lineup-verified"
+            },
+            {
               "path": "../captures/validation/T-MRC-BP-02-FRONT.mkv",
-              "sourceInSeconds": 52.2,
-              "sourceOutSeconds": 54.1833
+              "sourceInSeconds": 52.3491,
+              "sourceOutSeconds": 53.3491,
+              "event": "approved-lineup-verified"
             }
-          ]
+          ],
+          "note": "The hunter role is selected and the approved MRC lineup is visible; an actual gameplay/native-entry transition remains a true gap."
         },
         "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-BACKEND.mkv",
+              "sourceInSeconds": 55.5367,
+              "sourceOutSeconds": 56.5367,
+              "role": "hunter-approved-lineup",
+              "events": "../captures/validation/T-MRC-BP-EN-01-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-BP-EN-01-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Four survivor choices and Opera Singer are verified in the backend snapshot; actual timer starts afterward. Native gameplay ingress is not proven.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 714408480090
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-FRONT.mkv",
+              "sourceInSeconds": 54.1535,
+              "sourceOutSeconds": 55.1535,
+              "role": "hunter-selection-frontend",
+              "events": "../captures/validation/T-MRC-BP-EN-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-BP-EN-01-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Frontend reflects the approved lineup event; this clip ends before an in-game native gameplay entrance.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 714422312177
+            }
+          ],
+          "status": "candidate_trim_within_verified_take",
+          "workflowTake": "T-MRC-BP-EN-01",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-BACKEND.mkv",
+              "sourceInSeconds": 55.5367,
+              "sourceOutSeconds": 56.5367,
+              "event": "approved-lineup-verified"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-EN-01-FRONT.mkv",
+              "sourceInSeconds": 54.1535,
+              "sourceOutSeconds": 55.1535,
+              "event": "approved-lineup-verified"
+            }
+          ],
+          "note": "The hunter role is selected and the approved MRC lineup is visible; an actual gameplay/native-entry transition remains a true gap."
         },
         "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-BACKEND.mkv",
+              "sourceInSeconds": 71.2217,
+              "sourceOutSeconds": 72.2217,
+              "role": "hunter-approved-lineup",
+              "events": "../captures/validation/T-MRC-BP-JA-04-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-BP-JA-04-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Four survivor choices and Opera Singer are verified in the backend snapshot; actual timer starts afterward. Native gameplay ingress is not proven.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 709169649561
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-FRONT.mkv",
+              "sourceInSeconds": 69.8766,
+              "sourceOutSeconds": 70.8766,
+              "role": "hunter-selection-frontend",
+              "events": "../captures/validation/T-MRC-BP-JA-04-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-BP-JA-04-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "Frontend reflects the approved lineup event; this clip ends before an in-game native gameplay entrance.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 709183100955
+            }
+          ],
+          "status": "candidate_trim_within_verified_take",
+          "workflowTake": "T-MRC-BP-JA-04",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-BACKEND.mkv",
+              "sourceInSeconds": 71.2217,
+              "sourceOutSeconds": 72.2217,
+              "event": "approved-lineup-verified"
+            },
+            {
+              "path": "../captures/validation/T-MRC-BP-JA-04-FRONT.mkv",
+              "sourceInSeconds": 69.8766,
+              "sourceOutSeconds": 70.8766,
+              "event": "approved-lineup-verified"
+            }
+          ],
+          "note": "The hunter role is selected and the approved MRC lineup is visible; an actual gameplay/native-entry transition remains a true gap."
         }
       },
       "closingComposition": "歌剧演员入场完成，镜头落到D12立绘起点。",
@@ -2139,18 +3610,21 @@
       "localeTracks": {
         "zh-CN": {
           "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "status": "separate_specialist_scope",
+          "timecodeRanges": [],
+          "note": "Mechanic transition owned by the separate transition task; do not change its composition or asset package here."
         },
         "en-US": {
           "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "status": "separate_specialist_scope",
+          "timecodeRanges": [],
+          "note": "Mechanic transition owned by the separate transition task; do not change its composition or asset package here."
         },
         "ja-JP": {
           "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "status": "separate_specialist_scope",
+          "timecodeRanges": [],
+          "note": "Mechanic transition owned by the separate transition task; do not change its composition or asset package here."
         }
       },
       "closingComposition": "HalfImage在浮起终点放大且解除裁切。",
@@ -2201,18 +3675,21 @@
       "localeTracks": {
         "zh-CN": {
           "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "status": "separate_specialist_scope",
+          "timecodeRanges": [],
+          "note": "Mechanic transition owned by the separate transition task; do not change its composition or asset package here."
         },
         "en-US": {
           "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "status": "separate_specialist_scope",
+          "timecodeRanges": [],
+          "note": "Mechanic transition owned by the separate transition task; do not change its composition or asset package here."
         },
         "ja-JP": {
           "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "status": "separate_specialist_scope",
+          "timecodeRanges": [],
+          "note": "Mechanic transition owned by the separate transition task; do not change its composition or asset package here."
         }
       },
       "closingComposition": "BigImage按真实画布比例落版，原生层级遮挡恢复。",
@@ -2552,14 +4029,162 @@
           ]
         },
         "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-SCORE-EN-03-BASE.mkv",
+              "sourceInSeconds": 2.0,
+              "sourceOutSeconds": 9.2,
+              "role": "scorev2-operations",
+              "events": "../captures/validation/T-MRC-SCORE-EN-03-BASE.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-SCORE-EN-03-BASE.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "MAIN-MRC-SCORE contract; three real runs, minor 3–1 and series W0D0 / Gr W1D0. Result event PTS 5.7017.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 718525230795,
+              "segments": [
+                {
+                  "sourceInSeconds": 2.0,
+                  "sourceOutSeconds": 9.2,
+                  "event": "score-v2-result-selected",
+                  "operation": "three-run score; 3–1 MRC"
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-MRC-SCORE-EN-03-FRONT.mkv",
+              "sourceInSeconds": 1.0,
+              "sourceOutSeconds": 9.0,
+              "role": "scorev2-output",
+              "events": "../captures/validation/T-MRC-SCORE-EN-03-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-SCORE-EN-03-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Independent frontend output; result event PTS 4.5073. Pair by each stream timebase and result event.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 718537175056,
+              "segments": [
+                {
+                  "sourceInSeconds": 1.0,
+                  "sourceOutSeconds": 9.0,
+                  "event": "score-v2-result-selected",
+                  "operation": "3–1 score animation"
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-SCORE-EN-03-BASE.mkv",
+              "sourceInSeconds": 2.0,
+              "sourceOutSeconds": 9.2,
+              "event": "score-v2-result-selected"
+            },
+            {
+              "path": "../captures/validation/T-MRC-SCORE-EN-03-FRONT.mkv",
+              "sourceInSeconds": 1.0,
+              "sourceOutSeconds": 9.0,
+              "event": "score-v2-result-selected"
+            }
+          ],
+          "workflowTake": "T-MRC-SCORE-EN-03",
+          "note": "Three real ScoreV2 runs, 3–1 small score, MRC W0D0 / Gr W1D0 series contract; dedicated localized backend and synchronized frontend.",
+          "scoreContract": {
+            "home": "MRC",
+            "away": "Gr",
+            "minor": "3–1",
+            "series": "MRC W0D0 / Gr W1D0"
+          },
+          "streamTimebaseMediaZeroHostTicks": {
+            "backend": 718525230795,
+            "front": 718537175056
+          }
         },
         "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-SCORE-JA-03-BASE.mkv",
+              "sourceInSeconds": 2.0,
+              "sourceOutSeconds": 9.2,
+              "role": "scorev2-operations",
+              "events": "../captures/validation/T-MRC-SCORE-JA-03-BASE.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-SCORE-JA-03-BASE.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "MAIN-MRC-SCORE contract; three real runs, minor 3–1 and series W0D0 / Gr W1D0. Result event PTS 5.8214.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 728151571384,
+              "segments": [
+                {
+                  "sourceInSeconds": 2.0,
+                  "sourceOutSeconds": 9.2,
+                  "event": "score-v2-result-selected",
+                  "operation": "three-run score; 3–1 MRC"
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-MRC-SCORE-JA-03-FRONT.mkv",
+              "sourceInSeconds": 1.0,
+              "sourceOutSeconds": 9.0,
+              "role": "scorev2-output",
+              "events": "../captures/validation/T-MRC-SCORE-JA-03-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-SCORE-JA-03-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Independent frontend output; result event PTS 4.25. Pair by each stream timebase and result event.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 728167286152,
+              "segments": [
+                {
+                  "sourceInSeconds": 1.0,
+                  "sourceOutSeconds": 9.0,
+                  "event": "score-v2-result-selected",
+                  "operation": "3–1 score animation"
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-SCORE-JA-03-BASE.mkv",
+              "sourceInSeconds": 2.0,
+              "sourceOutSeconds": 9.2,
+              "event": "score-v2-result-selected"
+            },
+            {
+              "path": "../captures/validation/T-MRC-SCORE-JA-03-FRONT.mkv",
+              "sourceInSeconds": 1.0,
+              "sourceOutSeconds": 9.0,
+              "event": "score-v2-result-selected"
+            }
+          ],
+          "workflowTake": "T-MRC-SCORE-JA-03",
+          "note": "Three real ScoreV2 runs, 3–1 small score, MRC W0D0 / Gr W1D0 series contract; dedicated localized backend and synchronized frontend.",
+          "scoreContract": {
+            "home": "MRC",
+            "away": "Gr",
+            "minor": "3–1",
+            "series": "MRC W0D0 / Gr W1D0"
+          },
+          "streamTimebaseMediaZeroHostTicks": {
+            "backend": 728151571384,
+            "front": 728167286152
+          }
         }
       },
       "closingComposition": "ScoreV2输出3–1与Wolves W0D0/Gr W1D0。",
@@ -3896,14 +5521,162 @@
           ]
         },
         "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../../Screenshot OBS-2026-10-10 21-09-53.png",
+              "role": "postgame-source",
+              "sourceInSeconds": null,
+              "sourceOutSeconds": null
+            },
+            {
+              "path": "../captures/validation/T-POST-WGC-03-BACKEND.mkv",
+              "sourceInSeconds": 3.8,
+              "sourceOutSeconds": 4.5,
+              "role": "primary",
+              "events": "../captures/validation/T-POST-WGC-03-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-POST-WGC-03-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1010,
+                800
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-POST-WGC-03-BACKEND.mkv",
+              "sourceInSeconds": 37.2,
+              "sourceOutSeconds": 38.5,
+              "role": "primary",
+              "events": "../captures/validation/T-POST-WGC-03-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-POST-WGC-03-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1010,
+                800
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-POST-WGC-03-FRONT.mkv",
+              "sourceInSeconds": 3,
+              "sourceOutSeconds": 4,
+              "role": "primary",
+              "events": "../captures/validation/T-POST-WGC-03-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-POST-WGC-03-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "shared_language_independent_source",
+          "timecodeRanges": [
+            {
+              "path": "../../Screenshot OBS-2026-10-10 21-09-53.png",
+              "sourceInSeconds": null,
+              "sourceOutSeconds": null
+            },
+            {
+              "path": "../captures/validation/T-POST-WGC-03-BACKEND.mkv",
+              "sourceInSeconds": 3.8,
+              "sourceOutSeconds": 4.5
+            },
+            {
+              "path": "../captures/validation/T-POST-WGC-03-BACKEND.mkv",
+              "sourceInSeconds": 37.2,
+              "sourceOutSeconds": 38.5
+            },
+            {
+              "path": "../captures/validation/T-POST-WGC-03-FRONT.mkv",
+              "sourceInSeconds": 3,
+              "sourceOutSeconds": 4
+            }
+          ],
+          "note": "Same historical game/OCR source is reused across locale versions; localized narration/subtitles are postproduction layers, not a second capture."
         },
         "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../../Screenshot OBS-2026-10-10 21-09-53.png",
+              "role": "postgame-source",
+              "sourceInSeconds": null,
+              "sourceOutSeconds": null
+            },
+            {
+              "path": "../captures/validation/T-POST-WGC-03-BACKEND.mkv",
+              "sourceInSeconds": 3.8,
+              "sourceOutSeconds": 4.5,
+              "role": "primary",
+              "events": "../captures/validation/T-POST-WGC-03-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-POST-WGC-03-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1010,
+                800
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-POST-WGC-03-BACKEND.mkv",
+              "sourceInSeconds": 37.2,
+              "sourceOutSeconds": 38.5,
+              "role": "primary",
+              "events": "../captures/validation/T-POST-WGC-03-BACKEND.mkv.events.json",
+              "cursor": "../captures/validation/T-POST-WGC-03-BACKEND.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1010,
+                800
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            },
+            {
+              "path": "../captures/validation/T-POST-WGC-03-FRONT.mkv",
+              "sourceInSeconds": 3,
+              "sourceOutSeconds": 4,
+              "role": "primary",
+              "events": "../captures/validation/T-POST-WGC-03-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-POST-WGC-03-FRONT.cursor.json",
+              "selection": "candidate_trim_within_verified_take",
+              "note": "",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock"
+            }
+          ],
+          "status": "shared_language_independent_source",
+          "timecodeRanges": [
+            {
+              "path": "../../Screenshot OBS-2026-10-10 21-09-53.png",
+              "sourceInSeconds": null,
+              "sourceOutSeconds": null
+            },
+            {
+              "path": "../captures/validation/T-POST-WGC-03-BACKEND.mkv",
+              "sourceInSeconds": 3.8,
+              "sourceOutSeconds": 4.5
+            },
+            {
+              "path": "../captures/validation/T-POST-WGC-03-BACKEND.mkv",
+              "sourceInSeconds": 37.2,
+              "sourceOutSeconds": 38.5
+            },
+            {
+              "path": "../captures/validation/T-POST-WGC-03-FRONT.mkv",
+              "sourceInSeconds": 3,
+              "sourceOutSeconds": 4
+            }
+          ],
+          "note": "Same historical game/OCR source is reused across locale versions; localized narration/subtitles are postproduction layers, not a second capture."
         }
       },
       "closingComposition": "真实识别结果短暂停留，保留可见缺项。",
@@ -3996,39 +5769,203 @@
         "zh-CN": {
           "sourceTracks": [
             {
-              "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
-              "sourceInSeconds": 3.5,
-              "sourceOutSeconds": 7.5,
-              "role": "primary",
-              "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
-              "cursor": null,
-              "selection": "candidate_trim_within_verified_take",
-              "note": "",
+              "path": "../captures/validation/T-DESIGN-V14-ZH-02-PARENT-OPEN.mkv",
+              "sourceInSeconds": 0.2,
+              "sourceOutSeconds": 3.2,
+              "role": "parent-window-real-open",
+              "events": "../captures/validation/T-DESIGN-V14-ZH-02-PARENT-OPEN.mkv.events.json",
+              "cursor": "../captures/validation/T-DESIGN-V14-ZH-02-PARENT-OPEN.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "WGC native parent window. Real SendInput click; native designer HWND opens at recorded event PTS.",
               "nativeSize": [
                 1280,
                 720
               ],
-              "clockKind": "legacy-no-first-frame-anchor"
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 743468270050,
+              "segments": [
+                {
+                  "sourceInSeconds": 0.2,
+                  "sourceOutSeconds": 3.2,
+                  "event": "open-v3-designer-clicked"
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-DESIGN-V14-ZH-02-DESIGNER-OPEN.mkv",
+              "sourceInSeconds": 0.7,
+              "sourceOutSeconds": 2.8,
+              "role": "native-designer-window-open",
+              "events": "../captures/validation/T-DESIGN-V14-ZH-02-DESIGNER-OPEN.mkv.events.json",
+              "cursor": "../captures/validation/T-DESIGN-V14-ZH-02-DESIGNER-OPEN.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Independent WGC of the actual Windows designer HWND; stable native UI after open.",
+              "nativeSize": [
+                1280,
+                720
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 743493838013,
+              "segments": [
+                {
+                  "sourceInSeconds": 0.7,
+                  "sourceOutSeconds": 2.8,
+                  "event": "designer-open-stable"
+                }
+              ]
             }
           ],
-          "status": "review_existing_source",
+          "status": "captured_verified_take",
           "timecodeRanges": [
             {
-              "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
-              "sourceInSeconds": 3.5,
-              "sourceOutSeconds": 7.5
+              "path": "../captures/validation/T-DESIGN-V14-ZH-02-PARENT-OPEN.mkv",
+              "sourceInSeconds": 0.2,
+              "sourceOutSeconds": 3.2,
+              "event": "open-v3-designer-clicked"
+            },
+            {
+              "path": "../captures/validation/T-DESIGN-V14-ZH-02-DESIGNER-OPEN.mkv",
+              "sourceInSeconds": 0.7,
+              "sourceOutSeconds": 2.8,
+              "event": "designer-open-stable"
             }
-          ]
+          ],
+          "workflowTake": "T-DESIGN-V14-ZH-02",
+          "note": "Real parent button click and native Windows Designer opening; separate HWND clocks retained."
         },
         "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-DESIGN-V14-EN-01-PARENT-OPEN.mkv",
+              "sourceInSeconds": 0.2,
+              "sourceOutSeconds": 3.2,
+              "role": "parent-window-real-open",
+              "events": "../captures/validation/T-DESIGN-V14-EN-01-PARENT-OPEN.mkv.events.json",
+              "cursor": "../captures/validation/T-DESIGN-V14-EN-01-PARENT-OPEN.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "WGC native parent window. Real SendInput click; native designer HWND opens at recorded event PTS.",
+              "nativeSize": [
+                1280,
+                720
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 746510446547,
+              "segments": [
+                {
+                  "sourceInSeconds": 0.2,
+                  "sourceOutSeconds": 3.2,
+                  "event": "open-v3-designer-clicked"
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-DESIGN-V14-EN-01-DESIGNER-OPEN.mkv",
+              "sourceInSeconds": 0.7,
+              "sourceOutSeconds": 2.8,
+              "role": "native-designer-window-open",
+              "events": "../captures/validation/T-DESIGN-V14-EN-01-DESIGNER-OPEN.mkv.events.json",
+              "cursor": "../captures/validation/T-DESIGN-V14-EN-01-DESIGNER-OPEN.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Independent WGC of the actual Windows designer HWND; stable native UI after open.",
+              "nativeSize": [
+                1280,
+                720
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 746531254282,
+              "segments": [
+                {
+                  "sourceInSeconds": 0.7,
+                  "sourceOutSeconds": 2.8,
+                  "event": "designer-open-stable"
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-DESIGN-V14-EN-01-PARENT-OPEN.mkv",
+              "sourceInSeconds": 0.2,
+              "sourceOutSeconds": 3.2,
+              "event": "open-v3-designer-clicked"
+            },
+            {
+              "path": "../captures/validation/T-DESIGN-V14-EN-01-DESIGNER-OPEN.mkv",
+              "sourceInSeconds": 0.7,
+              "sourceOutSeconds": 2.8,
+              "event": "designer-open-stable"
+            }
+          ],
+          "workflowTake": "T-DESIGN-V14-EN-01",
+          "note": "Real parent button click and native Windows Designer opening; separate HWND clocks retained."
         },
         "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-DESIGN-V14-JA-01-PARENT-OPEN.mkv",
+              "sourceInSeconds": 0.2,
+              "sourceOutSeconds": 3.2,
+              "role": "parent-window-real-open",
+              "events": "../captures/validation/T-DESIGN-V14-JA-01-PARENT-OPEN.mkv.events.json",
+              "cursor": "../captures/validation/T-DESIGN-V14-JA-01-PARENT-OPEN.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "WGC native parent window. Real SendInput click; native designer HWND opens at recorded event PTS.",
+              "nativeSize": [
+                1280,
+                720
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 748753672085,
+              "segments": [
+                {
+                  "sourceInSeconds": 0.2,
+                  "sourceOutSeconds": 3.2,
+                  "event": "open-v3-designer-clicked"
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-DESIGN-V14-JA-01-DESIGNER-OPEN.mkv",
+              "sourceInSeconds": 0.7,
+              "sourceOutSeconds": 2.8,
+              "role": "native-designer-window-open",
+              "events": "../captures/validation/T-DESIGN-V14-JA-01-DESIGNER-OPEN.mkv.events.json",
+              "cursor": "../captures/validation/T-DESIGN-V14-JA-01-DESIGNER-OPEN.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Independent WGC of the actual Windows designer HWND; stable native UI after open.",
+              "nativeSize": [
+                1280,
+                720
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 748776494998,
+              "segments": [
+                {
+                  "sourceInSeconds": 0.7,
+                  "sourceOutSeconds": 2.8,
+                  "event": "designer-open-stable"
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-DESIGN-V14-JA-01-PARENT-OPEN.mkv",
+              "sourceInSeconds": 0.2,
+              "sourceOutSeconds": 3.2,
+              "event": "open-v3-designer-clicked"
+            },
+            {
+              "path": "../captures/validation/T-DESIGN-V14-JA-01-DESIGNER-OPEN.mkv",
+              "sourceInSeconds": 0.7,
+              "sourceOutSeconds": 2.8,
+              "event": "designer-open-stable"
+            }
+          ],
+          "workflowTake": "T-DESIGN-V14-JA-01",
+          "note": "Real parent button click and native Windows Designer opening; separate HWND clocks retained."
         }
       },
       "closingComposition": "真实Designer原生窗口全貌稳定。",
@@ -4094,39 +6031,113 @@
         "zh-CN": {
           "sourceTracks": [
             {
-              "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
-              "sourceInSeconds": 3.5,
-              "sourceOutSeconds": 7.5,
-              "role": "primary",
-              "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
-              "cursor": null,
-              "selection": "candidate_trim_within_verified_take",
-              "note": "",
+              "path": "../captures/validation/T-DESIGN-V14-ZH-02-D21-DRAG.mkv",
+              "sourceInSeconds": 3.5312,
+              "sourceOutSeconds": 8.8398,
+              "role": "real-diagonal-drag-and-resize",
+              "events": "../captures/validation/T-DESIGN-V14-ZH-02-D21-DRAG.mkv.events.json",
+              "cursor": "../captures/validation/T-DESIGN-V14-ZH-02-D21-DRAG.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Real SendInput diagonal canvas drag followed by bottom-right resize-handle drag; unsaved layout discarded.",
               "nativeSize": [
                 1280,
                 720
               ],
-              "clockKind": "legacy-no-first-frame-anchor"
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 743533250520,
+              "segments": [
+                {
+                  "sourceInSeconds": 3.5312,
+                  "sourceOutSeconds": 8.8398
+                }
+              ]
             }
           ],
-          "status": "review_existing_source",
+          "status": "captured_verified_take",
           "timecodeRanges": [
             {
-              "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
-              "sourceInSeconds": 3.5,
-              "sourceOutSeconds": 7.5
+              "path": "../captures/validation/T-DESIGN-V14-ZH-02-D21-DRAG.mkv",
+              "sourceInSeconds": 3.5312,
+              "sourceOutSeconds": 8.8398,
+              "event": null
             }
-          ]
+          ],
+          "workflowTake": "T-DESIGN-V14-ZH-02",
+          "note": "Visual selection resize confirmed; SurPick0 changed from 141×161 to 205×208.5 in captured sample. Unsaved layout discarded after capture."
         },
         "en-US": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-DESIGN-V14-EN-01-D21-DRAG.mkv",
+              "sourceInSeconds": 3.4395,
+              "sourceOutSeconds": 8.7791,
+              "role": "real-diagonal-drag-and-resize",
+              "events": "../captures/validation/T-DESIGN-V14-EN-01-D21-DRAG.mkv.events.json",
+              "cursor": "../captures/validation/T-DESIGN-V14-EN-01-D21-DRAG.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Real SendInput diagonal canvas drag followed by bottom-right resize-handle drag; unsaved layout discarded.",
+              "nativeSize": [
+                1280,
+                720
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 746573039136,
+              "segments": [
+                {
+                  "sourceInSeconds": 3.4395,
+                  "sourceOutSeconds": 8.7791
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-DESIGN-V14-EN-01-D21-DRAG.mkv",
+              "sourceInSeconds": 3.4395,
+              "sourceOutSeconds": 8.7791,
+              "event": null
+            }
+          ],
+          "workflowTake": "T-DESIGN-V14-EN-01",
+          "note": "Visual selection resize confirmed; SurPick0 changed from 141×161 to 205×208.5 in captured sample. Unsaved layout discarded after capture."
         },
         "ja-JP": {
-          "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-DESIGN-V14-JA-01-D21-DRAG.mkv",
+              "sourceInSeconds": 3.4335,
+              "sourceOutSeconds": 8.7835,
+              "role": "real-diagonal-drag-and-resize",
+              "events": "../captures/validation/T-DESIGN-V14-JA-01-D21-DRAG.mkv.events.json",
+              "cursor": "../captures/validation/T-DESIGN-V14-JA-01-D21-DRAG.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Real SendInput diagonal canvas drag followed by bottom-right resize-handle drag; unsaved layout discarded.",
+              "nativeSize": [
+                1280,
+                720
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 748817558556,
+              "segments": [
+                {
+                  "sourceInSeconds": 3.4335,
+                  "sourceOutSeconds": 8.7835
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-DESIGN-V14-JA-01-D21-DRAG.mkv",
+              "sourceInSeconds": 3.4335,
+              "sourceOutSeconds": 8.7835,
+              "event": null
+            }
+          ],
+          "workflowTake": "T-DESIGN-V14-JA-01",
+          "note": "Visual selection resize confirmed; SurPick0 changed from 141×161 to 205×208.5 in captured sample. Unsaved layout discarded after capture."
         }
       },
       "closingComposition": "角色控件完成斜向移动与尺寸调整。",
@@ -4205,61 +6216,22 @@
       ],
       "localeTracks": {
         "zh-CN": {
-          "sourceTracks": [
-            {
-              "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
-              "sourceInSeconds": 6.7,
-              "sourceOutSeconds": 7.7,
-              "role": "primary",
-              "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
-              "cursor": null,
-              "selection": "candidate_trim_within_verified_take",
-              "note": "",
-              "nativeSize": [
-                1280,
-                720
-              ],
-              "clockKind": "legacy-no-first-frame-anchor"
-            },
-            {
-              "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
-              "sourceInSeconds": 19.5,
-              "sourceOutSeconds": 21.5,
-              "role": "primary",
-              "events": "../captures/validation/T-DESIGN-BUILTIN-03.mkv.events.json",
-              "cursor": null,
-              "selection": "candidate_trim_within_verified_take",
-              "note": "",
-              "nativeSize": [
-                1280,
-                720
-              ],
-              "clockKind": "legacy-no-first-frame-anchor"
-            }
-          ],
-          "status": "review_existing_source",
-          "timecodeRanges": [
-            {
-              "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
-              "sourceInSeconds": 6.7,
-              "sourceOutSeconds": 7.7
-            },
-            {
-              "path": "../captures/validation/T-DESIGN-BUILTIN-03.mkv",
-              "sourceInSeconds": 19.5,
-              "sourceOutSeconds": 21.5
-            }
-          ]
+          "sourceTracks": [],
+          "status": "needs_capture",
+          "timecodeRanges": [],
+          "note": "No valid take: FontSize property row was not exposed to PromoCapture UIA after selecting Timer; no value was changed, no take is accepted."
         },
         "en-US": {
           "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "status": "needs_capture",
+          "timecodeRanges": [],
+          "note": "No valid take: FontSize property row was not exposed to PromoCapture UIA after selecting Timer; no value was changed, no take is accepted."
         },
         "ja-JP": {
           "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "status": "needs_capture",
+          "timecodeRanges": [],
+          "note": "No valid take: FontSize property row was not exposed to PromoCapture UIA after selecting Timer; no value was changed, no take is accepted."
         }
       },
       "closingComposition": "队名字号属性变化在真实画布反馈。",
@@ -4308,18 +6280,21 @@
       "localeTracks": {
         "zh-CN": {
           "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "status": "needs_capture",
+          "timecodeRanges": [],
+          "note": "No valid take: real layer reorder with visible canvas occlusion change not recorded."
         },
         "en-US": {
           "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "status": "needs_capture",
+          "timecodeRanges": [],
+          "note": "No valid take: real layer reorder with visible canvas occlusion change not recorded."
         },
         "ja-JP": {
           "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "status": "needs_capture",
+          "timecodeRanges": [],
+          "note": "No valid take: real layer reorder with visible canvas occlusion change not recorded."
         }
       },
       "closingComposition": "图层次序改变并在画布形成对应遮挡。",
@@ -4447,12 +6422,14 @@
         "en-US": {
           "sourceTracks": [],
           "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "timecodeRanges": [],
+          "note": "Existing Delay drag/wire take is Chinese UI only; localized graph controls not recorded."
         },
         "ja-JP": {
           "sourceTracks": [],
           "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "timecodeRanges": [],
+          "note": "Existing Delay drag/wire take is Chinese UI only; localized graph controls not recorded."
         }
       },
       "closingComposition": "Delay已接入Parallel.Branch2，保留真实连线状态。",
@@ -4770,219 +6747,475 @@
       "sources": [],
       "localeTracks": {
         "zh-CN": {
-          "sourceTracks": [],
-          "status": "localized_pickup_required",
-          "timecodeRanges": []
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-ZH-01-MANAGER.mkv",
+              "sourceInSeconds": 4.9942,
+              "sourceOutSeconds": 18.9459,
+              "role": "layout-manager",
+              "events": "../captures/validation/T-MRC-LAYOUT-TRIO-ZH-01-MANAGER.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-LAYOUT-TRIO-ZH-01-MANAGER.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Actual manager actions and active package labels; builtin→IGL→ACS2SP; main MRC-SCORE snapshot stays identical.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 736076825726,
+              "segments": [
+                {
+                  "sourceInSeconds": 4.9942,
+                  "sourceOutSeconds": 6.4942,
+                  "event": "layout-activated",
+                  "timelineInSeconds": 0.0,
+                  "timelineOutSeconds": 1.5,
+                  "layoutState": "builtin"
+                },
+                {
+                  "sourceInSeconds": 11.0361,
+                  "sourceOutSeconds": 12.5361,
+                  "event": "layout-activated",
+                  "timelineInSeconds": 1.5,
+                  "timelineOutSeconds": 3.0,
+                  "layoutState": "IGL"
+                },
+                {
+                  "sourceInSeconds": 17.4459,
+                  "sourceOutSeconds": 18.9459,
+                  "event": "layout-activated",
+                  "timelineInSeconds": 3.0,
+                  "timelineOutSeconds": 4.5,
+                  "layoutState": "ACS2SP"
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-ZH-01-FRONT.mkv",
+              "sourceInSeconds": 3.6661,
+              "sourceOutSeconds": 17.6178,
+              "role": "transparent-frontend-output",
+              "events": "../captures/validation/T-MRC-LAYOUT-TRIO-ZH-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-LAYOUT-TRIO-ZH-01-FRONT.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Actual frontend window output responding to manager package changes; own WGC clock. No cursor.",
+              "nativeSize": [
+                1440,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 736090106700,
+              "segments": [
+                {
+                  "sourceInSeconds": 3.6661,
+                  "sourceOutSeconds": 5.1661,
+                  "event": "layout-activated",
+                  "timelineInSeconds": 0.0,
+                  "timelineOutSeconds": 1.5,
+                  "layoutState": "builtin"
+                },
+                {
+                  "sourceInSeconds": 9.708,
+                  "sourceOutSeconds": 11.208,
+                  "event": "layout-activated",
+                  "timelineInSeconds": 1.5,
+                  "timelineOutSeconds": 3.0,
+                  "layoutState": "IGL"
+                },
+                {
+                  "sourceInSeconds": 16.1178,
+                  "sourceOutSeconds": 17.6178,
+                  "event": "layout-activated",
+                  "timelineInSeconds": 3.0,
+                  "timelineOutSeconds": 4.5,
+                  "layoutState": "ACS2SP"
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-ZH-01-MANAGER.mkv",
+              "sourceInSeconds": 4.9942,
+              "sourceOutSeconds": 6.4942,
+              "event": "layout-activated"
+            },
+            {
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-ZH-01-MANAGER.mkv",
+              "sourceInSeconds": 11.0361,
+              "sourceOutSeconds": 12.5361,
+              "event": "layout-activated"
+            },
+            {
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-ZH-01-MANAGER.mkv",
+              "sourceInSeconds": 17.4459,
+              "sourceOutSeconds": 18.9459,
+              "event": "layout-activated"
+            },
+            {
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-ZH-01-FRONT.mkv",
+              "sourceInSeconds": 3.6661,
+              "sourceOutSeconds": 5.1661,
+              "event": "layout-activated"
+            },
+            {
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-ZH-01-FRONT.mkv",
+              "sourceInSeconds": 9.708,
+              "sourceOutSeconds": 11.208,
+              "event": "layout-activated"
+            },
+            {
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-ZH-01-FRONT.mkv",
+              "sourceInSeconds": 16.1178,
+              "sourceOutSeconds": 17.6178,
+              "event": "layout-activated"
+            }
+          ],
+          "workflowTake": "T-MRC-LAYOUT-TRIO-ZH-01",
+          "note": "Same MRC-SCORE data in all layouts. Each manager click is matched to frontend visible response using separate firstVideoFrameHostTicks; builtin restored after capture.",
+          "streamTimebaseMediaZeroHostTicks": {
+            "manager": 736076825726,
+            "front": 736090106700
+          },
+          "postProductionElements": [
+            {
+              "layoutState": "IGL",
+              "text": "制作：安勒个德啊",
+              "timelineInSeconds": 1.5,
+              "timelineOutSeconds": 3.0,
+              "placement": "below frontend preview",
+              "type": "postproduction-text-layer"
+            },
+            {
+              "layoutState": "ACS2SP",
+              "text": "制作：矢量工作室灯泡、林枫",
+              "timelineInSeconds": 3.0,
+              "timelineOutSeconds": 4.5,
+              "placement": "below frontend preview",
+              "type": "postproduction-text-layer"
+            }
+          ],
+          "packageDataContract": {
+            "home": "MRC",
+            "away": "Gr",
+            "minor": "3–1",
+            "series": "MRC W0D0 / Gr W1D0"
+          }
         },
         "en-US": {
           "sourceTracks": [
             {
-              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-EN-02-MANAGER.mkv",
-              "sourceInSeconds": 2.0,
-              "sourceOutSeconds": 15.5,
-              "role": "manager",
-              "events": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-EN-02-MANAGER.mkv.events.json",
-              "cursor": null,
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-EN-01-MANAGER.mkv",
+              "sourceInSeconds": 5.2531,
+              "sourceOutSeconds": 18.8083,
+              "role": "layout-manager",
+              "events": "../captures/validation/T-MRC-LAYOUT-TRIO-EN-01-MANAGER.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-LAYOUT-TRIO-EN-01-MANAGER.cursor.json",
               "selection": "captured_verified_take",
-              "note": "English UI in layout manager; package-provided labels/names are preserved.；同一MAIN-SCORE数据，真实WGC窗口capture.cursorIncluded=false。",
+              "note": "Actual manager actions and active package labels; builtin→IGL→ACS2SP; main MRC-SCORE snapshot stays identical.",
               "nativeSize": [
                 1080,
                 810
               ],
               "clockKind": "wgc-first-video-frame-monotonic-clock",
-              "timebaseMediaZeroHostTicks": 116818353386,
+              "timebaseMediaZeroHostTicks": 736994131671,
               "segments": [
                 {
-                  "layoutState": "builtin",
-                  "sourceInSeconds": 2.0,
-                  "sourceOutSeconds": 3.5,
+                  "sourceInSeconds": 5.2531,
+                  "sourceOutSeconds": 6.7531,
+                  "event": "layout-activated",
                   "timelineInSeconds": 0.0,
-                  "timelineOutSeconds": 1.5
+                  "timelineOutSeconds": 1.5,
+                  "layoutState": "builtin"
                 },
                 {
-                  "layoutState": "IGL",
-                  "sourceInSeconds": 6.0,
-                  "sourceOutSeconds": 7.5,
+                  "sourceInSeconds": 11.3434,
+                  "sourceOutSeconds": 12.8434,
+                  "event": "layout-activated",
                   "timelineInSeconds": 1.5,
-                  "timelineOutSeconds": 3.0
+                  "timelineOutSeconds": 3.0,
+                  "layoutState": "IGL"
                 },
                 {
-                  "layoutState": "ACS2SP",
-                  "sourceInSeconds": 14.0,
-                  "sourceOutSeconds": 15.5,
+                  "sourceInSeconds": 17.3083,
+                  "sourceOutSeconds": 18.8083,
+                  "event": "layout-activated",
                   "timelineInSeconds": 3.0,
-                  "timelineOutSeconds": 4.5
+                  "timelineOutSeconds": 4.5,
+                  "layoutState": "ACS2SP"
                 }
               ]
             },
             {
-              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-EN-02-FRONT.mkv",
-              "sourceInSeconds": 2.0,
-              "sourceOutSeconds": 15.5,
-              "role": "front",
-              "events": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-EN-02-FRONT.mkv.events.json",
-              "cursor": null,
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-EN-01-FRONT.mkv",
+              "sourceInSeconds": 3.7268,
+              "sourceOutSeconds": 17.2821,
+              "role": "transparent-frontend-output",
+              "events": "../captures/validation/T-MRC-LAYOUT-TRIO-EN-01-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-LAYOUT-TRIO-EN-01-FRONT.cursor.json",
               "selection": "captured_verified_take",
-              "note": "English UI in layout manager; package-provided labels/names are preserved.；同一MAIN-SCORE数据，真实WGC窗口capture.cursorIncluded=false。",
+              "note": "Actual frontend window output responding to manager package changes; own WGC clock. No cursor.",
               "nativeSize": [
                 1440,
                 810
               ],
               "clockKind": "wgc-first-video-frame-monotonic-clock",
-              "timebaseMediaZeroHostTicks": 116818354986,
+              "timebaseMediaZeroHostTicks": 737009394299,
               "segments": [
                 {
-                  "layoutState": "builtin",
-                  "sourceInSeconds": 2.0,
-                  "sourceOutSeconds": 3.5,
+                  "sourceInSeconds": 3.7268,
+                  "sourceOutSeconds": 5.2268,
+                  "event": "layout-activated",
                   "timelineInSeconds": 0.0,
-                  "timelineOutSeconds": 1.5
+                  "timelineOutSeconds": 1.5,
+                  "layoutState": "builtin"
                 },
                 {
-                  "layoutState": "IGL",
-                  "sourceInSeconds": 6.0,
-                  "sourceOutSeconds": 7.5,
+                  "sourceInSeconds": 9.8172,
+                  "sourceOutSeconds": 11.3172,
+                  "event": "layout-activated",
                   "timelineInSeconds": 1.5,
-                  "timelineOutSeconds": 3.0
+                  "timelineOutSeconds": 3.0,
+                  "layoutState": "IGL"
                 },
                 {
-                  "layoutState": "ACS2SP",
-                  "sourceInSeconds": 14.0,
-                  "sourceOutSeconds": 15.5,
+                  "sourceInSeconds": 15.7821,
+                  "sourceOutSeconds": 17.2821,
+                  "event": "layout-activated",
                   "timelineInSeconds": 3.0,
-                  "timelineOutSeconds": 4.5
+                  "timelineOutSeconds": 4.5,
+                  "layoutState": "ACS2SP"
                 }
               ]
             }
           ],
-          "status": "captured_verified",
+          "status": "captured_verified_take",
           "timecodeRanges": [
             {
-              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-EN-02-MANAGER.mkv",
-              "sourceInSeconds": 2.0,
-              "sourceOutSeconds": 15.5,
-              "cuts": [
-                2.0,
-                6.0,
-                14.0
-              ]
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-EN-01-MANAGER.mkv",
+              "sourceInSeconds": 5.2531,
+              "sourceOutSeconds": 6.7531,
+              "event": "layout-activated"
             },
             {
-              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-EN-02-FRONT.mkv",
-              "sourceInSeconds": 2.0,
-              "sourceOutSeconds": 15.5,
-              "cuts": [
-                2.0,
-                6.0,
-                14.0
-              ]
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-EN-01-MANAGER.mkv",
+              "sourceInSeconds": 11.3434,
+              "sourceOutSeconds": 12.8434,
+              "event": "layout-activated"
+            },
+            {
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-EN-01-MANAGER.mkv",
+              "sourceInSeconds": 17.3083,
+              "sourceOutSeconds": 18.8083,
+              "event": "layout-activated"
+            },
+            {
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-EN-01-FRONT.mkv",
+              "sourceInSeconds": 3.7268,
+              "sourceOutSeconds": 5.2268,
+              "event": "layout-activated"
+            },
+            {
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-EN-01-FRONT.mkv",
+              "sourceInSeconds": 9.8172,
+              "sourceOutSeconds": 11.3172,
+              "event": "layout-activated"
+            },
+            {
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-EN-01-FRONT.mkv",
+              "sourceInSeconds": 15.7821,
+              "sourceOutSeconds": 17.2821,
+              "event": "layout-activated"
             }
-          ]
+          ],
+          "workflowTake": "T-MRC-LAYOUT-TRIO-EN-01",
+          "note": "Same MRC-SCORE data in all layouts. Each manager click is matched to frontend visible response using separate firstVideoFrameHostTicks; builtin restored after capture.",
+          "streamTimebaseMediaZeroHostTicks": {
+            "manager": 736994131671,
+            "front": 737009394299
+          },
+          "postProductionElements": [
+            {
+              "layoutState": "IGL",
+              "text": "制作：安勒个德啊",
+              "timelineInSeconds": 1.5,
+              "timelineOutSeconds": 3.0,
+              "placement": "below frontend preview",
+              "type": "postproduction-text-layer"
+            },
+            {
+              "layoutState": "ACS2SP",
+              "text": "制作：矢量工作室灯泡、林枫",
+              "timelineInSeconds": 3.0,
+              "timelineOutSeconds": 4.5,
+              "placement": "below frontend preview",
+              "type": "postproduction-text-layer"
+            }
+          ],
+          "packageDataContract": {
+            "home": "MRC",
+            "away": "Gr",
+            "minor": "3–1",
+            "series": "MRC W0D0 / Gr W1D0"
+          }
         },
         "ja-JP": {
           "sourceTracks": [
             {
-              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-JA-02-MANAGER.mkv",
-              "sourceInSeconds": 2.0,
-              "sourceOutSeconds": 15.5,
-              "role": "manager",
-              "events": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-JA-02-MANAGER.mkv.events.json",
-              "cursor": null,
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-JA-04-MANAGER.mkv",
+              "sourceInSeconds": 5.4491,
+              "sourceOutSeconds": 19.8025,
+              "role": "layout-manager",
+              "events": "../captures/validation/T-MRC-LAYOUT-TRIO-JA-04-MANAGER.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-LAYOUT-TRIO-JA-04-MANAGER.cursor.json",
               "selection": "captured_verified_take",
-              "note": "Japanese UI setting; some user package names/descriptions remain in their original language and the setting shows its accuracy disclaimer.；同一MAIN-SCORE数据，真实WGC窗口capture.cursorIncluded=false。",
+              "note": "Actual manager actions and active package labels; builtin→IGL→ACS2SP; main MRC-SCORE snapshot stays identical.",
               "nativeSize": [
                 1080,
                 810
               ],
               "clockKind": "wgc-first-video-frame-monotonic-clock",
-              "timebaseMediaZeroHostTicks": 121061211685,
+              "timebaseMediaZeroHostTicks": 734568021196,
               "segments": [
                 {
-                  "layoutState": "builtin",
-                  "sourceInSeconds": 2.0,
-                  "sourceOutSeconds": 3.5,
+                  "sourceInSeconds": 5.4491,
+                  "sourceOutSeconds": 6.9491,
+                  "event": "layout-activated",
                   "timelineInSeconds": 0.0,
-                  "timelineOutSeconds": 1.5
+                  "timelineOutSeconds": 1.5,
+                  "layoutState": "builtin"
                 },
                 {
-                  "layoutState": "IGL",
-                  "sourceInSeconds": 5.0,
-                  "sourceOutSeconds": 6.5,
+                  "sourceInSeconds": 11.9718,
+                  "sourceOutSeconds": 13.4718,
+                  "event": "layout-activated",
                   "timelineInSeconds": 1.5,
-                  "timelineOutSeconds": 3.0
+                  "timelineOutSeconds": 3.0,
+                  "layoutState": "IGL"
                 },
                 {
-                  "layoutState": "ACS2SP",
-                  "sourceInSeconds": 14.0,
-                  "sourceOutSeconds": 15.5,
+                  "sourceInSeconds": 18.3025,
+                  "sourceOutSeconds": 19.8025,
+                  "event": "layout-activated",
                   "timelineInSeconds": 3.0,
-                  "timelineOutSeconds": 4.5
+                  "timelineOutSeconds": 4.5,
+                  "layoutState": "ACS2SP"
                 }
               ]
             },
             {
-              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-JA-02-FRONT.mkv",
-              "sourceInSeconds": 2.0,
-              "sourceOutSeconds": 15.5,
-              "role": "front",
-              "events": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-JA-02-FRONT.mkv.events.json",
-              "cursor": null,
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-JA-04-FRONT.mkv",
+              "sourceInSeconds": 4.0899,
+              "sourceOutSeconds": 18.4433,
+              "role": "transparent-frontend-output",
+              "events": "../captures/validation/T-MRC-LAYOUT-TRIO-JA-04-FRONT.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-LAYOUT-TRIO-JA-04-FRONT.cursor.json",
               "selection": "captured_verified_take",
-              "note": "Japanese UI setting; some user package names/descriptions remain in their original language and the setting shows its accuracy disclaimer.；同一MAIN-SCORE数据，真实WGC窗口capture.cursorIncluded=false。",
+              "note": "Actual frontend window output responding to manager package changes; own WGC clock. No cursor.",
               "nativeSize": [
                 1440,
                 810
               ],
               "clockKind": "wgc-first-video-frame-monotonic-clock",
-              "timebaseMediaZeroHostTicks": 121061190837,
+              "timebaseMediaZeroHostTicks": 734581613823,
               "segments": [
                 {
-                  "layoutState": "builtin",
-                  "sourceInSeconds": 2.0,
-                  "sourceOutSeconds": 3.5,
+                  "sourceInSeconds": 4.0899,
+                  "sourceOutSeconds": 5.5899,
+                  "event": "layout-activated",
                   "timelineInSeconds": 0.0,
-                  "timelineOutSeconds": 1.5
+                  "timelineOutSeconds": 1.5,
+                  "layoutState": "builtin"
                 },
                 {
-                  "layoutState": "IGL",
-                  "sourceInSeconds": 5.0,
-                  "sourceOutSeconds": 6.5,
+                  "sourceInSeconds": 10.6125,
+                  "sourceOutSeconds": 12.1125,
+                  "event": "layout-activated",
                   "timelineInSeconds": 1.5,
-                  "timelineOutSeconds": 3.0
+                  "timelineOutSeconds": 3.0,
+                  "layoutState": "IGL"
                 },
                 {
-                  "layoutState": "ACS2SP",
-                  "sourceInSeconds": 14.0,
-                  "sourceOutSeconds": 15.5,
+                  "sourceInSeconds": 16.9433,
+                  "sourceOutSeconds": 18.4433,
+                  "event": "layout-activated",
                   "timelineInSeconds": 3.0,
-                  "timelineOutSeconds": 4.5
+                  "timelineOutSeconds": 4.5,
+                  "layoutState": "ACS2SP"
                 }
               ]
             }
           ],
-          "status": "captured_partial_localization",
+          "status": "captured_verified_take",
           "timecodeRanges": [
             {
-              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-JA-02-MANAGER.mkv",
-              "sourceInSeconds": 2.0,
-              "sourceOutSeconds": 15.5,
-              "cuts": [
-                2.0,
-                5.0,
-                14.0
-              ]
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-JA-04-MANAGER.mkv",
+              "sourceInSeconds": 5.4491,
+              "sourceOutSeconds": 6.9491,
+              "event": "layout-activated"
             },
             {
-              "path": "../captures/validation/T-PACKAGE-LAYOUT-TRIO-PU02-JA-02-FRONT.mkv",
-              "sourceInSeconds": 2.0,
-              "sourceOutSeconds": 15.5,
-              "cuts": [
-                2.0,
-                5.0,
-                14.0
-              ]
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-JA-04-MANAGER.mkv",
+              "sourceInSeconds": 11.9718,
+              "sourceOutSeconds": 13.4718,
+              "event": "layout-activated"
+            },
+            {
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-JA-04-MANAGER.mkv",
+              "sourceInSeconds": 18.3025,
+              "sourceOutSeconds": 19.8025,
+              "event": "layout-activated"
+            },
+            {
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-JA-04-FRONT.mkv",
+              "sourceInSeconds": 4.0899,
+              "sourceOutSeconds": 5.5899,
+              "event": "layout-activated"
+            },
+            {
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-JA-04-FRONT.mkv",
+              "sourceInSeconds": 10.6125,
+              "sourceOutSeconds": 12.1125,
+              "event": "layout-activated"
+            },
+            {
+              "path": "../captures/validation/T-MRC-LAYOUT-TRIO-JA-04-FRONT.mkv",
+              "sourceInSeconds": 16.9433,
+              "sourceOutSeconds": 18.4433,
+              "event": "layout-activated"
             }
-          ]
+          ],
+          "workflowTake": "T-MRC-LAYOUT-TRIO-JA-04",
+          "note": "Same MRC-SCORE data in all layouts. Each manager click is matched to frontend visible response using separate firstVideoFrameHostTicks; builtin restored after capture.",
+          "streamTimebaseMediaZeroHostTicks": {
+            "manager": 734568021196,
+            "front": 734581613823
+          },
+          "postProductionElements": [
+            {
+              "layoutState": "IGL",
+              "text": "制作：安勒个德啊",
+              "timelineInSeconds": 1.5,
+              "timelineOutSeconds": 3.0,
+              "placement": "below frontend preview",
+              "type": "postproduction-text-layer"
+            },
+            {
+              "layoutState": "ACS2SP",
+              "text": "制作：矢量工作室灯泡、林枫",
+              "timelineInSeconds": 3.0,
+              "timelineOutSeconds": 4.5,
+              "placement": "below frontend preview",
+              "type": "postproduction-text-layer"
+            }
+          ],
+          "packageDataContract": {
+            "home": "MRC",
+            "away": "Gr",
+            "minor": "3–1",
+            "series": "MRC W0D0 / Gr W1D0"
+          }
         }
       },
       "closingComposition": "ACS2SP同MAIN-SCORE完整阵容与比分稳定可读；不新增、覆盖或重绘作者署名。",
@@ -5087,6 +7320,24 @@
             }
           ]
         }
+      ],
+      "postProductionElements": [
+        {
+          "layoutState": "IGL",
+          "text": "制作：安勒个德啊",
+          "timelineInSeconds": 1.5,
+          "timelineOutSeconds": 3.0,
+          "placement": "below frontend preview",
+          "type": "postproduction-text-layer"
+        },
+        {
+          "layoutState": "ACS2SP",
+          "text": "制作：矢量工作室灯泡、林枫",
+          "timelineInSeconds": 3.0,
+          "timelineOutSeconds": 4.5,
+          "placement": "below frontend preview",
+          "type": "postproduction-text-layer"
+        }
       ]
     },
     {
@@ -5113,18 +7364,21 @@
       "localeTracks": {
         "zh-CN": {
           "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "status": "postproduction_element_ready",
+          "timecodeRanges": [],
+          "note": "C-scheme static SVG is ready; sequential appearance, shrink-to-cluster, and horizontal convergence are formal motion integration, no capture required."
         },
         "en-US": {
           "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "status": "postproduction_element_ready",
+          "timecodeRanges": [],
+          "note": "C-scheme static SVG is ready; sequential appearance, shrink-to-cluster, and horizontal convergence are formal motion integration, no capture required."
         },
         "ja-JP": {
           "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "status": "postproduction_element_ready",
+          "timecodeRanges": [],
+          "note": "C-scheme static SVG is ready; sequential appearance, shrink-to-cluster, and horizontal convergence are formal motion integration, no capture required."
         }
       },
       "closingComposition": "四个用途图形缩小并汇聚成完整关系图。",
@@ -5205,143 +7459,203 @@
         "zh-CN": {
           "sourceTracks": [
             {
-              "path": "../captures/validation/T-SCORE-03-BASE.mkv",
-              "sourceInSeconds": 4,
-              "sourceOutSeconds": 4.6,
-              "role": "modern-backend-reference",
-              "events": "../captures/validation/T-SCORE-03-BASE.mkv.events.json",
-              "cursor": null,
-              "selection": "candidate_trim_within_verified_take",
-              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
-              "nativeSize": [
-                1920,
-                1080
-              ],
-              "clockKind": "legacy-no-first-frame-anchor"
-            },
-            {
-              "path": "../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.mkv",
-              "sourceInSeconds": 4,
-              "sourceOutSeconds": 6.4,
-              "role": "primary",
-              "events": "../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.mkv.events.json",
-              "cursor": "../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.cursor.json",
-              "selection": "candidate_trim_within_verified_take",
-              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
-              "nativeSize": [
-                1280,
-                760
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            }
-          ],
-          "status": "review_existing_source",
-          "timecodeRanges": [
-            {
-              "path": "../captures/validation/T-SCORE-03-BASE.mkv",
-              "sourceInSeconds": 4,
-              "sourceOutSeconds": 4.6
-            },
-            {
-              "path": "../captures/validation/T-CLASSIC-WGC-03-ZH-SHELL.mkv",
-              "sourceInSeconds": 4,
-              "sourceOutSeconds": 6.4
-            }
-          ]
-        },
-        "en-US": {
-          "sourceTracks": [
-            {
-              "path": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv",
-              "sourceInSeconds": 5.3,
-              "sourceOutSeconds": 5.9,
-              "role": "modern-backend-reference",
-              "events": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv.events.json",
-              "cursor": null,
-              "selection": "candidate_trim_within_verified_take",
-              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
-              "nativeSize": [
-                1280,
-                720
-              ],
-              "clockKind": "legacy-no-first-frame-anchor"
-            },
-            {
-              "path": "../captures/validation/T-CLASSIC-WGC-02-EN-SHELL.mkv",
-              "sourceInSeconds": 4,
-              "sourceOutSeconds": 6.4,
-              "role": "primary",
-              "events": "../captures/validation/T-CLASSIC-WGC-02-EN-SHELL.mkv.events.json",
-              "cursor": "../captures/validation/T-CLASSIC-WGC-02-EN-SHELL.cursor.json",
-              "selection": "candidate_trim_within_verified_take",
-              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
-              "nativeSize": [
-                1280,
-                760
-              ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
-            }
-          ],
-          "status": "review_existing_source",
-          "timecodeRanges": [
-            {
-              "path": "../captures/validation/T-PACKAGE-BUILTIN-09.mkv",
-              "sourceInSeconds": 5.3,
-              "sourceOutSeconds": 5.9
-            },
-            {
-              "path": "../captures/validation/T-CLASSIC-WGC-02-EN-SHELL.mkv",
-              "sourceInSeconds": 4,
-              "sourceOutSeconds": 6.4
-            }
-          ]
-        },
-        "ja-JP": {
-          "sourceTracks": [
-            {
-              "path": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
-              "sourceInSeconds": 151,
-              "sourceOutSeconds": 151.6,
-              "role": "modern-backend-reference",
-              "events": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv.events.json",
-              "cursor": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.cursor.json",
-              "selection": "candidate_trim_within_verified_take",
-              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "path": "../captures/validation/T-MRC-SCORE-01-BASE.mkv",
+              "sourceInSeconds": 2.0,
+              "sourceOutSeconds": 6.2,
+              "role": "modern-MRC-backend-reference",
+              "events": "../captures/validation/T-MRC-SCORE-01-BASE.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-SCORE-01-BASE.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Modern backend reference now uses MRC/Gr ScoreV2 contract; supersedes Wolves T-SCORE-03 / PACKAGE references.",
               "nativeSize": [
                 1080,
                 810
               ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 487523871093,
+              "segments": [
+                {
+                  "sourceInSeconds": 2.0,
+                  "sourceOutSeconds": 6.2
+                }
+              ]
             },
             {
-              "path": "../captures/validation/T-CLASSIC-WGC-04-JA-SHELL.mkv",
-              "sourceInSeconds": 4,
-              "sourceOutSeconds": 6.4,
-              "role": "primary",
-              "events": "../captures/validation/T-CLASSIC-WGC-04-JA-SHELL.mkv.events.json",
-              "cursor": "../captures/validation/T-CLASSIC-WGC-04-JA-SHELL.cursor.json",
-              "selection": "candidate_trim_within_verified_take",
-              "note": "Legacy takes without firstVideoFrame timebase require visible-event sync; never compare same media seconds across tracks.",
+              "path": "../captures/validation/T-MRC-CLASSIC-ZH-02.mkv",
+              "sourceInSeconds": 0.634,
+              "sourceOutSeconds": 6.9,
+              "role": "isolated-MRC-classic-shell",
+              "events": "../captures/validation/T-MRC-CLASSIC-ZH-02.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-CLASSIC-ZH-02.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Native Classic Backend Shell HWND in isolated MAIN-MRC classic profile; snapshot MRC/Gr, Game2SecondHalf, 3–1, W0D0 / W1D0; cursorIncluded=false.",
               "nativeSize": [
                 1280,
                 760
               ],
-              "clockKind": "wgc-first-video-frame-monotonic-clock"
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 738967869261,
+              "segments": [
+                {
+                  "sourceInSeconds": 0.634,
+                  "sourceOutSeconds": 6.9
+                }
+              ]
             }
           ],
-          "status": "review_existing_source",
+          "status": "captured_verified_take",
           "timecodeRanges": [
             {
-              "path": "../captures/validation/T-SMART-WGC-32-JA-BACKEND.mkv",
-              "sourceInSeconds": 151,
-              "sourceOutSeconds": 151.6
+              "path": "../captures/validation/T-MRC-SCORE-01-BASE.mkv",
+              "sourceInSeconds": 2.0,
+              "sourceOutSeconds": 6.2,
+              "event": null
             },
             {
-              "path": "../captures/validation/T-CLASSIC-WGC-04-JA-SHELL.mkv",
-              "sourceInSeconds": 4,
-              "sourceOutSeconds": 6.4
+              "path": "../captures/validation/T-MRC-CLASSIC-ZH-02.mkv",
+              "sourceInSeconds": 0.634,
+              "sourceOutSeconds": 6.9,
+              "event": null
             }
-          ]
+          ],
+          "workflowTake": "T-MRC-CLASSIC-ZH-02",
+          "note": "Modern backend and classic shell both show the MAIN-MRC state. Classic native HWND verified from state event; no visible old Wolves data.",
+          "classicStateEventSeconds": 0.634,
+          "modernScoreResultEventSeconds": 5.7
+        },
+        "en-US": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-SCORE-EN-03-BASE.mkv",
+              "sourceInSeconds": 2.0,
+              "sourceOutSeconds": 6.2,
+              "role": "modern-MRC-backend-reference",
+              "events": "../captures/validation/T-MRC-SCORE-EN-03-BASE.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-SCORE-EN-03-BASE.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Modern backend reference now uses MRC/Gr ScoreV2 contract; supersedes Wolves T-SCORE-03 / PACKAGE references.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 718525230795,
+              "segments": [
+                {
+                  "sourceInSeconds": 2.0,
+                  "sourceOutSeconds": 6.2
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-MRC-CLASSIC-EN-01.mkv",
+              "sourceInSeconds": 0.8145,
+              "sourceOutSeconds": 6.9,
+              "role": "isolated-MRC-classic-shell",
+              "events": "../captures/validation/T-MRC-CLASSIC-EN-01.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-CLASSIC-EN-01.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Native Classic Backend Shell HWND in isolated MAIN-MRC classic profile; snapshot MRC/Gr, Game2SecondHalf, 3–1, W0D0 / W1D0; cursorIncluded=false.",
+              "nativeSize": [
+                1280,
+                760
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 739436557026,
+              "segments": [
+                {
+                  "sourceInSeconds": 0.8145,
+                  "sourceOutSeconds": 6.9
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-SCORE-EN-03-BASE.mkv",
+              "sourceInSeconds": 2.0,
+              "sourceOutSeconds": 6.2,
+              "event": null
+            },
+            {
+              "path": "../captures/validation/T-MRC-CLASSIC-EN-01.mkv",
+              "sourceInSeconds": 0.8145,
+              "sourceOutSeconds": 6.9,
+              "event": null
+            }
+          ],
+          "workflowTake": "T-MRC-CLASSIC-EN-01",
+          "note": "Modern backend and classic shell both show the MAIN-MRC state. Classic native HWND verified from state event; no visible old Wolves data.",
+          "classicStateEventSeconds": 0.8145,
+          "modernScoreResultEventSeconds": 5.7017
+        },
+        "ja-JP": {
+          "sourceTracks": [
+            {
+              "path": "../captures/validation/T-MRC-SCORE-JA-03-BASE.mkv",
+              "sourceInSeconds": 2.0,
+              "sourceOutSeconds": 6.2,
+              "role": "modern-MRC-backend-reference",
+              "events": "../captures/validation/T-MRC-SCORE-JA-03-BASE.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-SCORE-JA-03-BASE.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Modern backend reference now uses MRC/Gr ScoreV2 contract; supersedes Wolves T-SCORE-03 / PACKAGE references.",
+              "nativeSize": [
+                1080,
+                810
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 728151571384,
+              "segments": [
+                {
+                  "sourceInSeconds": 2.0,
+                  "sourceOutSeconds": 6.2
+                }
+              ]
+            },
+            {
+              "path": "../captures/validation/T-MRC-CLASSIC-JA-01.mkv",
+              "sourceInSeconds": 0.8042,
+              "sourceOutSeconds": 6.9,
+              "role": "isolated-MRC-classic-shell",
+              "events": "../captures/validation/T-MRC-CLASSIC-JA-01.mkv.events.json",
+              "cursor": "../captures/validation/T-MRC-CLASSIC-JA-01.cursor.json",
+              "selection": "captured_verified_take",
+              "note": "Native Classic Backend Shell HWND in isolated MAIN-MRC classic profile; snapshot MRC/Gr, Game2SecondHalf, 3–1, W0D0 / W1D0; cursorIncluded=false.",
+              "nativeSize": [
+                1280,
+                760
+              ],
+              "clockKind": "wgc-first-video-frame-monotonic-clock",
+              "timebaseMediaZeroHostTicks": 739712567436,
+              "segments": [
+                {
+                  "sourceInSeconds": 0.8042,
+                  "sourceOutSeconds": 6.9
+                }
+              ]
+            }
+          ],
+          "status": "captured_verified_take",
+          "timecodeRanges": [
+            {
+              "path": "../captures/validation/T-MRC-SCORE-JA-03-BASE.mkv",
+              "sourceInSeconds": 2.0,
+              "sourceOutSeconds": 6.2,
+              "event": null
+            },
+            {
+              "path": "../captures/validation/T-MRC-CLASSIC-JA-01.mkv",
+              "sourceInSeconds": 0.8042,
+              "sourceOutSeconds": 6.9,
+              "event": null
+            }
+          ],
+          "workflowTake": "T-MRC-CLASSIC-JA-01",
+          "note": "Modern backend and classic shell both show the MAIN-MRC state. Classic native HWND verified from state event; no visible old Wolves data.",
+          "classicStateEventSeconds": 0.8042,
+          "modernScoreResultEventSeconds": 5.8214
         }
       },
       "closingComposition": "重启后的中文经典后台稳定可读。",
@@ -5551,18 +7865,21 @@
       "localeTracks": {
         "zh-CN": {
           "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "status": "postproduction_element_ready",
+          "timecodeRanges": [],
+          "note": "Brand end card SVG is available; final timing and locale-specific copy are handled in the final motion composition."
         },
         "en-US": {
           "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "status": "postproduction_element_ready",
+          "timecodeRanges": [],
+          "note": "Brand end card SVG is available; final timing and locale-specific copy are handled in the final motion composition."
         },
         "ja-JP": {
           "sourceTracks": [],
-          "status": "needs_localized_capture",
-          "timecodeRanges": []
+          "status": "postproduction_element_ready",
+          "timecodeRanges": [],
+          "note": "Brand end card SVG is available; final timing and locale-specific copy are handled in the final motion composition."
         }
       },
       "closingComposition": "neo-bpsys v3与网址清晰留屏，随音乐尾响结束。",
@@ -5631,5 +7948,15 @@
       "startFrame": 5040,
       "endFrameExclusive": 5761
     }
-  ]
+  ],
+  "v14CaptureAudit": {
+    "auditedShots": 30,
+    "auditedLocales": [
+      "zh-CN",
+      "en-US",
+      "ja-JP"
+    ],
+    "basis": "Current ShotList localeTracks reviewed against source sidecars, firstVideoFrameHostTicks and event PTS. D12-D13 and D27 are their stated specialist/postproduction scopes. D22-D23 and D24 EN/JA remain explicit capture gaps.",
+    "reviewDate": "2026-12-11"
+  }
 }

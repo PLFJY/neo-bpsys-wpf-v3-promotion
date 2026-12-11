@@ -376,3 +376,30 @@ Phase 2.1工具和录制能力说明仍在下方历史日志中。历史记录�
 - 真实机械师Half/Big PNG原尺寸、RGBA/alpha/hash、原生主BP/CutScene帧、仅清空SurPick0目标图的Clean Plate v2及当前WPF布局/DPI已准备，详情见`planning/MechanicTransitionAssetsV14.md`；最终运动实现另行负责。
 - 新版zh粗剪静音/候选音乐版在`.capture/delivery/neo-bpsys-v3-zh-roughcut-v14-mrc-{silent,with-music}.mp4`，960×540、60/1、5761帧、96.016667秒。主BP/天赋/Score与完整前台使用MRC实录；D12/13、D26、D28是明示占位；D22/23沿用已有明示缺口。D27 SVG已校正，不使用箭头/中央汇聚盒。音乐依旧待人耳审听。
 - 还缺D03 popup独立画面、D07–D11英日、D15英日专用ScoreV2操作、D26 MRC三语同步布局双窗、D28不含旧MAIN的Classic实录，以及D22/23真实Designer操作。逐镜状态见`planning/V14MrcMigration.md`与ShotList；媒体和sidecar始终留在忽略目录。
+
+
+
+## V14 MAIN-MRC 补录收尾（2026-12-11晚）
+
+本节覆盖较早的“V14迁移”待录列表；有效媒体及侧车留在Git忽略的`captures/validation/`。Windows WGC窗口采集显示`cursorIncluded=false`，所有跨窗口时间按事件与各自`firstVideoFrameHostTicks`校准。
+
+### 已新增/确认的有效take
+
+- **D03三语颜色popup：**中文`T-MRC-TEAM-PU-D03-ZH-02`、英文`T-MRC-TEAM-PU-D03-EN-01`、日文`T-MRC-TEAM-JA-02`各含BACKEND/FRONT/COLOR-POPUP。真实PortableColorPicker popup HWND的色盘拖动PTS：ZH 2.5532s、EN 2.4598s、JA 2.5522s；后台同事件PTS ZH 33.3116、EN 37.5865、JA 36.0296；透明前台响应PTS ZH 31.7115、EN 36.1679、JA 34.7584。三语均从`#FF3F4581`拖至`#FF813F47`，空名单前台反馈并恢复原MRC色。每流时间零点HostTicks在ShotList写明。
+- **D04中文上场：**复用`T-MRC-TEAM-04`母带。后台MRC_XiaoD/HuaC/Nanako/XiaoX上场点击PTS依次38.2167/41.8427/45.3980/49.1089；前台名单响应PTS 36.9815/40.6074/44.1628/47.8737。ShotList按人逐段映射双轨；没有重复录已满足动作。
+- **D05–D10中英日地图/BP：**地图EN `T-MRC-MAP-EN-03` (MoonlitRiverPark 6.9456s、禁 ArmsFactory 9.2056s、SacredHeartHospital 11.2781s)；JA `T-MRC-MAP-JA-01` (7.2749/9.4347/11.5435s)。旧中文`T-MAP-WGC-05`抽帧无Wolves队名、队徽、选手字样，继续复用。地图前台本地化片及三语MRC BP板都单独映射。
+- **D07–D10本地化引导/角色BP：**EN `T-MRC-GUIDANCE-EN-01`、JA `T-MRC-GUIDANCE-JA-01`有后台引导与前台当前/全局禁用状态。角色BP使用ZH `T-MRC-BP-02`、EN `T-MRC-BP-EN-01`、JA `T-MRC-BP-JA-04`；每语四个真实检索/提交和前台反馈已拆段。ZH query jxs/kj/dafu/qixiangxuejia；EN Mechanic/Coordinator/First Officer/Meteorologist；JA kkgsh/kgn/ittoukoukaishi/kishougakusha。JA的kkgsh真实结果是机械师（機械技師），不是杂技演员。
+- **D15英日ScoreV2：**`T-MRC-SCORE-EN-03`、`T-MRC-SCORE-JA-03`均含后台和透明前台独立轨。真实Run及3–1结果可用；后台/前台结果事件PTS分别EN 5.7017/4.5073s、JA 5.8214/4.2500s。比分契约MRC 3–1，系列MRC W0D0 / Gr W1D0。
+- **D20/D21三语Designer：**有效take组为ZH `T-DESIGN-V14-ZH-02`、EN `T-DESIGN-V14-EN-01`、JA `T-DESIGN-V14-JA-01`；三段分别录真实父窗按键、原生Designer HWND稳定画面、斜向拖动与右下缩放手柄。D21事件区间ZH 3.5312–8.8398s、EN 3.4395–8.7791s、JA 3.4335–8.7835s。中文代表帧显示SurPick0宽高141×161→205×208.5。操作均用PromoCapture/SendInput；关闭时放弃活动布局更改。
+- **D26同数据三语三布局：**ZH `T-MRC-LAYOUT-TRIO-ZH-01`、EN `...EN-01`、JA `...JA-04`各有MANAGER/FRONT双轨，同MAIN-MRC-SCORE状态真实builtin→IGL→ACS2SP；操作/可见前台事件和两条流各自HostTicks见ShotList。操作完成后profile恢复builtin。原D26 EN/JA Wolves来源转历史。署名“制作：安勒个德啊”及“制作：矢量工作室灯泡、林枫”只加入前台预览下方后期独立文字层，不改BPUI。
+- **D28三语Classic：**`T-MRC-CLASSIC-ZH-02`、`T-MRC-CLASSIC-EN-01`、`T-MRC-CLASSIC-JA-01`隔离profile真实录原生classic HWND；快照均为MRC/Gr、Game2SecondHalf、3–1与系列比分。现代后台参考替换成同语种MRC ScoreV2素材，旧Wolves modern/classic片移到legacySources。
+
+### 实际剩余缺口和失败记录
+
+- **D11：**三语`T-MRC-BP-*`确认MRC四名求生者及歌剧演员监管者，倒计时也录到；实际进入游戏加载/原生对局仍没有证据，当前只作候选，不标完成。
+- **D22：**尝试将真实文字控件Timer字号从当前实际值调大；本地化属性面板的字号属性行未被PromoCapture UIA可靠检索，未接受或保存字号修改。诊断take `T-DESIGN-V14-JA-02/03/04-D22-FONT`不进入正式素材。异常后曾出现原生“未保存の変更”框，流程现在在`finally`中先识别打开的模态框、点击“変更を破棄/放弃修改”并等待设计器关闭，之后才退回主窗口；不会将布局保存。D22仍缺有效镜头。
+- **D23：**没有完成真实图层列表重排并确认画布遮挡关系变化的有效take。
+- **D24：**已有中文`T-ANIMATION-AUTO-19`真实Delay节点拖入/连线；英日局部化节点操作本轮未采。
+- D12/D13由独立机械师转场任务负责；D27使用定稿C方案后期动效，不录插件UI。未重制粗剪、未开正式Remotion成片。
+
+代表帧联系表：`.capture/delivery/v14-mrc-review-contact.png`；源图`captures/validation/review-frames/`。正式逐镜时码/状态见`planning/ShotList.json`和`planning/V14MrcMigration.md`。

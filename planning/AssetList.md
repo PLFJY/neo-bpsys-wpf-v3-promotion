@@ -5,18 +5,18 @@ V14 `V14-MRC-mechanic-01`是V13导演设计的数据/素材迁移，不重排镜
 | D组 | MAIN-MRC 状态 | 三语/粗剪处理 |
 |---|---|---|
 | D01 | Splash不依赖名单 | 复用T-STARTUP-11 |
-| D02–D04 | MRC/Gr JSON、色盘、四人上场 | zh `T-MRC-TEAM-04`；en `T-MRC-TEAM-EN-03`；ja `T-MRC-TEAM-JA-01`。色盘事件已核；popup独立窗未纳入视频。 |
-| D05–D06 | 地图无阵容依赖；MRC主BP需替换 | D05复用`T-MAP-WGC-05`；D06用`T-MRC-BP-02` |
-| D07–D11 | MRC禁用、检索、机械师与歌剧演员 | 中文`T-MRC-GUIDANCE-01`、`T-MRC-BP-02`；EN/JA局部待补 |
+| D02–D04 | MRC/Gr JSON、独立色盘popup、四人上场 | D02复用三语team take；D03三语`T-MRC-TEAM-PU-D03-*`新增popup HWND+后台+透明前台；D04中文四个点击/名单变化逐段配对。
+| D05–D06 | 地图界面与MRC BP板 | 中文复用无可见Wolves标识的`T-MAP-WGC-05`；EN/JA分别用`T-MRC-MAP-EN-03`/`JA-01`；三语BP板用`T-MRC-BP-02/EN-01/JA-04`。
+| D07–D11 | 引导、当前/全局禁用、检索与选角 | EN/JA已补GUIDANCE与BP双轨；三语四次检索/提交均有对应前台分段。D11确认歌剧演员与阵容倒计时，但实际游戏加载/原生入场仍缺。
 | D12–D13 | 真实机械师资产与clean plate已备 | 最终转场留独立任务；绝不复用Acrobat小样 |
 | D14 | MRC机械师真实天赋与CutScene已补 | zh `T-MRC-TALENT-04`；en `T-MRC-TALENT-EN-02`；ja `T-MRC-TALENT-JA-01`，双轨HostTicks已记录 |
-| D15 | 3–1 MRC ScoreV2 | 中文`T-MRC-SCORE-01`；EN/JA完整前台另见D29，专门记分交互待补 |
+| D15 | 三跑MRC ScoreV2 | zh复用`T-MRC-SCORE-01`；EN/JA使用`T-MRC-SCORE-EN-03`/`JA-03`后台+前台。均核对小比分3–1、系列MRC W0D0 / Gr W1D0。
 | D16–D19 | 独立SMART/POST场景 | 复用与MAIN分离的真实内容；不改比赛历史 |
-| D20–D24 | 独立Designer会话 | 既有真实素材复用；D22/23补录缺口保留 |
+| D20–D24 | 独立Designer会话 | D20/21三语已录真实父窗点击/原生开窗/斜向拖拽与缩放；D22字号属性未取得可用UIA行、D23图层遮挡排序仍缺；D24中文`T-ANIMATION-AUTO-19`可复用，EN/JA局部化操作未录。
 | D25 | 包管理导出/导入 | 复用V13验证素材；builtin派生包，不包含用户BPUI |
-| D26 | 三语旧trio可见Wolves | V14粗剪以标注卡代替；需MRC-SCORE三语双窗复采 |
+| D26 | 三语相同MRC-SCORE双窗trio | `T-MRC-LAYOUT-TRIO-ZH-01`/`EN-01`/`JA-04`，管理器和透明前台WGC按事件校准；旧Wolves trio仅在legacy。指定作者信息为前台预览下方独立后期文字层。
 | D27 | V14插件图形 | 四用途图形逐项出现、缩小归位、横向汇聚；无箭头/中央块 |
-| D28 | Classic shell三语 | 排除含旧Wolves MAIN画面；本版以缺口卡代替 |
+| D28 | 三语MRC Classic shell | `T-MRC-CLASSIC-ZH-02`/`EN-01`/`JA-01`与ScoreV2 MRC后台；旧Wolves现代/经典片段已移历史。
 | D29 | MRC完整前台 | zh `T-MRC-MAIN-FULL-01`；en `...FULL-EN-04`；ja `...FULL-JA-02` |
 | D30 | 品牌尾板 | 复用V13品牌SVG与现有EDL |
 
@@ -48,3 +48,19 @@ N30 GameData前台实际只有监管者Gr统计，四求生表为空；后台OCR
 历史英文T-PACKAGE-BUILTIN-01容器未正常封口，完整解码提示File ended prematurely（末PTS16.767秒），不选它；最终EN管理器选用封口完整、21.500秒且画面干净的T09。T07虽可解码但含桌面/通知，仅作语言核验参考。
 
 智慧BP追加可见性核验：T21 BACKEND约82.5秒是SmartBP设置页，自动应用已开、当前步骤为分配角色；没有可见的角色选择表。N24/N25用前台禁用/选角结果证明已应用，不后期补造后台角色值。源179.910与234.937秒业务快照均有四求生Ban、梦之女巫，第二监管Ban为空；不沿用旧稿亡灵/博士别名已成功的假定。
+
+## V14 补录收尾与事件映射（2026-12-11）
+
+| 镜头 | 活动素材/时间依据 | 状态与可用范围 |
+|---|---|---|
+| D03 | 三语各 `BACKEND`、`FRONT`、`COLOR-POPUP`；拖色事件PTS与每流首帧时钟写入 ShotList | 有效；真实popup独立WGC，空名单色彩反馈和恢复均可用，光标排除 |
+| D04 | 中文 `T-MRC-TEAM-04` 后台点击38.2167/41.8427/45.3980/49.1089s；前台名单响应36.9815/40.6074/44.1628/47.8737s | 复用有效母带；四人各自成段，按独立HostTicks配对 |
+| D09 | `T-MRC-BP-02` / `EN-01` / `JA-04`，四个检索/提交事件与前台反馈拆段 | 有效；JA `kkgsh`确实选中机械师，不误选杂技演员 |
+| D15 | EN/JA `T-MRC-SCORE-*` 双轨 | 有效；三个真实Run与同步前台输出，小比分与系列分符合MAIN-MRC-SCORE |
+| D20–D21 | `T-DESIGN-V14-{ZH-02,EN-01,JA-01}` 的 `PARENT-OPEN`、`DESIGNER-OPEN`、`D21-DRAG` | 有效；真实SendInput、原生窗口WGC、斜向拖拽和缩放；退出时放弃活动布局改动 |
+| D22–D23 | 无有效take | D22字号属性定位失败，未改变/保存字号；D23未录成图层顺序改变和可见遮挡响应 |
+| D24 | `T-ANIMATION-AUTO-19` | 中文Delay节点/端口线有效；英日局部化操作未录 |
+| D26 | `T-MRC-LAYOUT-TRIO-{ZH-01,EN-01,JA-04}` MANAGER+FRONT | 有效；同一MRC数据下builtin→IGL→ACS2SP，旧Wolves轨仅历史。署名是后期独立文字层 |
+| D28 | `T-MRC-CLASSIC-{ZH-02,EN-01,JA-01}` 与同语言ScoreV2后台 | 有效；三语classic与modern后台数据一致为MRC/Gr，3–1；旧Wolves来源移出活动轨 |
+
+全新媒体、截图、事件/光标侧车和profile均位于Git忽略目录。定位失败的D22诊断take不作活动来源。逐镜三语状态、具体片段和`timebaseMediaZeroHostTicks`见`AssetList.json`与`ShotList.json`。

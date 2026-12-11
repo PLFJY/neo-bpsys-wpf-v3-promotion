@@ -158,7 +158,7 @@ internal static class Program
                     break;
                 case "scenario":
                     if(args[1]=="T-STARTUP")Print(CaptureStartup(Path.GetFullPath(args[2]),Path.GetFullPath(args[3]),Path.GetFullPath(args[4]),int.Parse(args[5])));
-                    else if(args[1]=="T-TEAM")Scenarios.TeamScenario.Run(int.Parse(args[2]),Path.GetFullPath(args[3]),args[4],args.Length>5?Path.GetFullPath(args[5]):null);
+                    else if(args[1]=="T-TEAM")Scenarios.TeamScenario.Run(int.Parse(args[2]),Path.GetFullPath(args[3]),args[4],args.Length>5?Path.GetFullPath(args[5]):null,args.Length>6&&args[6]=="color-only");
                     else if(args[1]=="T-MANUAL-BP")Scenarios.PickScenario.Run(int.Parse(args[2]),args[3]);
                     else if(args[1]=="T-GUIDANCE")Scenarios.GuidanceScenario.Run(int.Parse(args[2]),args[3],args.Length>4?args[4]:".capture/environments/MAIN");
                     else if(args[1]=="T-DESIGN")Scenarios.DesignerScenario.Run(int.Parse(args[2]),long.Parse(args[3]),args[4]);
@@ -172,6 +172,8 @@ internal static class Program
                     else if(args[1]=="T-BP")Scenarios.RosterBpScenario.Run(int.Parse(args[2]),args[3],args[4]);
                     else if(args[1]=="T-MAP")Scenarios.MapBpScenario.Run(int.Parse(args[2]),args[3],args[4]);
                     else if(args[1]=="T-PACKAGE")Scenarios.PackageScenario.Run(int.Parse(args[2]),args[3],args[4]);
+                    else if(args[1]=="T-MRC-LAYOUT-TRIO")Scenarios.MrcLayoutTrioScenario.Run(int.Parse(args[2]),args[3],args[4]);
+                    else if(args[1]=="T-MRC-CLASSIC")Scenarios.MrcClassicScenario.Run(int.Parse(args[2]),args[3],Path.GetFullPath(args[4]+".mkv"));
                     else if(args[1]=="T-POST")Scenarios.PostgameScenario.Run(int.Parse(args[2]),args[3],Path.GetFullPath(args[4]),args[5],args[6]);
                     else throw new ArgumentException("Scenario not implemented: "+args[1]);
                     break;
@@ -428,11 +430,10 @@ internal static class Program
     private static void CloseSoftware(int pid)
     {
         using var process=Process.GetProcessById(pid);
-        if(!process.CloseMainWindow())
-        {
-            if(process.HasExited)return;
+        var closeRequested=process.CloseMainWindow();
+        if(process.HasExited)return;
+        if(!closeRequested&&!NativeInput.Windows(pid).Any(window=>window.Title is "Warning" or "警告"))
             throw new InvalidOperationException("Process has no closeable main window");
-        }
         var clock=Stopwatch.StartNew();
         var confirmed=false;
         while(!process.HasExited&&clock.ElapsedMilliseconds<15000)
@@ -442,11 +443,11 @@ internal static class Program
             {
                 using var automation=new UIA3Automation();
                 var dialog=automation.FromHandle(new IntPtr(prompt.Handle));
-                if(dialog.Name is not ("是否确认退出" or "Are you sure you want to exit?"))
+                if(dialog.Name is not ("是否确认退出" or "Are you sure you want to exit?" or "終了してもよろしいですか？"))
                     throw new InvalidOperationException("Refusing to answer an unrelated modal while closing: "+dialog.Name);
                 if(!confirmed)
                 {
-                    var buttonName=dialog.Name=="是否确认退出"?"确认":"Confirm";
+                    var buttonName=dialog.Name switch{"是否确认退出"=>"确认","終了してもよろしいですか？"=>"確認",_=>"Confirm"};
                     var button=dialog.FindAllDescendants(cf=>cf.ByName(buttonName).And(cf.ByControlType(FlaUI.Core.Definitions.ControlType.Button))).Single();
                     var bounds=button.BoundingRectangle;
                     NativeInput.Click(new Point(bounds.Left+bounds.Width/2,bounds.Top+bounds.Height/2),120,80,120);

@@ -29,6 +29,12 @@ internal sealed class UiSession(int pid) : IDisposable
         }
     }
 
+    public static string ReadLanguage(string contextRoot)
+    {
+        using var config=System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(contextRoot,"AppData","Config.json")));
+        return config.RootElement.TryGetProperty("Language",out var value)?value.GetString()??"zh_Hans":"zh_Hans";
+    }
+
     public static bool IsBackendTitle(string title)=>title is "后台管理" or "Backend" or "Classic Backend Shell" or "バックエンド管理" or "クラシック導播台";
 
     public void RefreshRoot()
@@ -85,6 +91,39 @@ internal sealed class UiSession(int pid) : IDisposable
     }
 
     public void Navigate(string text)=>NavigateAny(text);
+
+    public void NavigateSidebar(int index,params string[] texts)
+    {
+        if(index<0)throw new ArgumentOutOfRangeException(nameof(index));
+        var root=Root;var viewport=Find(root,"MenuItemsScrollViewer");
+        AutomationElement? Target()=>root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
+            .Where(element=>texts.Any(text=>element.Name.Trim().Equals(text.Trim(),StringComparison.OrdinalIgnoreCase)))
+            .Where(element=>element.BoundingRectangle.Width>0&&element.BoundingRectangle.Height>0
+                &&element.BoundingRectangle.Left<viewport.BoundingRectangle.Right)
+            .OrderBy(element=>element.BoundingRectangle.Left).FirstOrDefault();
+        NativeInput.Activate(root.Properties.NativeWindowHandle.Value);
+        var target=Target();
+        if(target is not null)
+        {
+            for(var attempt=0;attempt<24;attempt++)
+            {
+                var area=viewport.BoundingRectangle;var bounds=target.BoundingRectangle;
+                var center=new Point(bounds.Left+bounds.Width/2,bounds.Top+bounds.Height/2);
+                if(center.Y>=area.Top&&center.Y<area.Bottom)break;
+                if(viewport.Patterns.Scroll.IsSupported)
+                    viewport.Patterns.Scroll.Pattern.Scroll(ScrollAmount.NoAmount,center.Y<area.Top?ScrollAmount.LargeDecrement:ScrollAmount.LargeIncrement);
+                else { NativeInput.Move(new Point(area.Right-20,area.Bottom-20),80);NativeInput.Scroll(center.Y<area.Top?720:-720); }
+                Thread.Sleep(100);RefreshRoot();root=Root;viewport=Find(root,"MenuItemsScrollViewer");target=Target()
+                    ??throw new InvalidOperationException("Sidebar item disappeared while scrolling: "+string.Join(" / ",texts));
+            }
+            Click(target);
+            Thread.Sleep(450);RefreshRoot();
+            return;
+        }
+        var viewportBounds=viewport.BoundingRectangle;
+        NativeInput.Click(new Point(viewportBounds.Left+80,viewportBounds.Top+20+44*index),180,120,350);
+        Thread.Sleep(450);RefreshRoot();
+    }
 
     public void NavigateAny(params string[] texts)
     {
@@ -197,8 +236,21 @@ internal sealed class UiSession(int pid) : IDisposable
     }
 
     /// <summary>Require the built-in BPUI before any demonstration output is recorded.</summary>
-    public string RequireBuiltInLayoutActive()
+    public string RequireBuiltInLayoutActive(string? contextRoot=null)
     {
+        // Isolated PromoCapture profiles use the same active-package.json that
+        // FrontedLayoutPackageManager reads. Checking that source of truth avoids
+        // a fragile UIA search for localized nested tabs while retaining the
+        // UI fallback for callers without a profile path.
+        if(!string.IsNullOrWhiteSpace(contextRoot))
+        {
+            var statePath=Path.Combine(Path.GetFullPath(contextRoot),"AppData","FrontedLayoutPackages","active-package.json");
+            if(!File.Exists(statePath))return "builtin (profile state)";
+            using var state=System.Text.Json.JsonDocument.Parse(File.ReadAllText(statePath));
+            var packageId=state.RootElement.TryGetProperty("PackageId",out var value)?value.GetString():null;
+            if(string.Equals(packageId,"builtin",StringComparison.OrdinalIgnoreCase))return "builtin (profile state)";
+            throw new InvalidOperationException("Demo capture requires the built-in BPUI; active layout is: "+packageId);
+        }
         DismissNotifications();
         var later=Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Button))
             .SingleOrDefault(element=>element.Name is "稍后阅读" or "Read later" or "後で読む");
@@ -220,14 +272,14 @@ internal sealed class UiSession(int pid) : IDisposable
         }
         var frontTab=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
             .Where(element=>element.Name.Trim() is "前台窗口" or "Frontend Windows" or "All frontend windows" or "フロントウィンドウ" or "全てのフロントエンド画面")
-            .Where(element=>!element.IsOffscreen&&element.BoundingRectangle.Width>0).OrderBy(element=>element.BoundingRectangle.Top).FirstOrDefault(),"frontend windows tab",30000);
+            .Where(element=>element.BoundingRectangle.Width>0&&element.BoundingRectangle.Height>0).OrderBy(element=>element.BoundingRectangle.Top).FirstOrDefault(),"frontend windows tab",30000);
         NativeInput.Activate(Root.Properties.NativeWindowHandle.Value);
         Click(frontTab);
         Thread.Sleep(150);
         RefreshRoot();
         var packageTab=Wait(()=>Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text))
             .Where(element=>element.Name.Trim() is "布局包" or "Layout Packages" or "レイアウトパッケージ")
-            .Where(element=>!element.IsOffscreen&&element.BoundingRectangle.Width>0).OrderBy(element=>element.BoundingRectangle.Top).FirstOrDefault(),"layout packages tab",30000);
+            .Where(element=>element.BoundingRectangle.Width>0&&element.BoundingRectangle.Height>0).OrderBy(element=>element.BoundingRectangle.Top).FirstOrDefault(),"layout packages tab",30000);
         NativeInput.Activate(Root.Properties.NativeWindowHandle.Value);
         Click(packageTab);
         Thread.Sleep(150);

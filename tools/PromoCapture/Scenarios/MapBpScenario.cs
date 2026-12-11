@@ -10,16 +10,23 @@ internal static class MapBpScenario
 {
     public static void Run(int pid,string contextRoot,string output)
     {
+        var profileName=Path.GetFileName(contextRoot.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar));
+        var isMrc=profileName.StartsWith("MAIN-MRC",StringComparison.OrdinalIgnoreCase);
+        var language=UiSession.ReadLanguage(contextRoot);
         output=Path.GetFullPath(output);
-        BridgeClient.Call(contextRoot,"prepare-map-demo");
+        BridgeClient.Call(contextRoot,"prepare-map-demo",isMrc?"MRC":null);
         BridgeClient.Call(contextRoot,"show-mapv2");
         using var ui=new UiSession(pid);
         ui.FormatBo3();
-        ui.RequireBuiltInLayoutActive();
-        ui.Navigate("地图禁选");
-        var front=UiSession.Wait(()=>NativeInput.Windows(pid).Where(window=>window.Handle!=ui.Root.Properties.NativeWindowHandle.Value.ToInt64())
-            .SingleOrDefault(window=>window.Title.Contains("MapV2",StringComparison.OrdinalIgnoreCase)||window.Title.Contains("地图",StringComparison.OrdinalIgnoreCase)),"MapV2 front window",10000);
+        ui.RequireBuiltInLayoutActive(contextRoot);
         var backendHandle=ui.Root.Properties.NativeWindowHandle.Value;
+        ui.NavigateSidebar(2,language switch{"en_US"=>"Map BP","ja_JP"=>"マップBP",_=>"地图禁选"});
+        _=UiSession.Wait(()=>ui.Root.FindAllDescendants(cf=>cf.ByAutomationId("PickMapCombobox")).SingleOrDefault(),"Map BP page controls",5000);
+        var front=UiSession.Wait(()=>NativeInput.Windows(pid).Where(window=>window.Handle!=ui.Root.Properties.NativeWindowHandle.Value.ToInt64())
+            .SingleOrDefault(window=>window.Title.Contains("MapV2",StringComparison.OrdinalIgnoreCase)
+                ||window.Title.Contains("Map BP",StringComparison.OrdinalIgnoreCase)
+                ||window.Title.Contains("地图",StringComparison.OrdinalIgnoreCase)
+                ||window.Title.Contains("マップ",StringComparison.OrdinalIgnoreCase)),"MapV2 front window",10000);
         var frontHandle=new IntPtr(front.Handle);
         // MapV2Window's shipped canvas is 1905x255 with a 1270x170 window;
         // preserve that ultra-wide ratio instead of forcing the generic 16:9 BP bounds.
@@ -27,8 +34,8 @@ internal static class MapBpScenario
         using var recording=new Recording(output+"-BACKEND.mkv","ffv1","gfxcapture",[backendHandle.ToInt64()]);
         using var frontRecording=new Recording(output+"-FRONT.mkv","ffv1","gfxcapture",[frontHandle.ToInt64()]);
         using var initial=JsonDocument.Parse(BridgeClient.Call(contextRoot,"snapshot"));
-        recording.Mark("scenario-start",new{takeId=Path.GetFileNameWithoutExtension(output),shotIds=new[]{"S06","S07","S08","S15","S17"},state=initial.RootElement.Clone(),capture="WGC HWND backend plus alpha-preserving WGC HWND MapV2 front"});
-        frontRecording.Mark("scenario-start",new{map="none",layout="MapV2Window"});
+        recording.Mark("scenario-start",new{takeId=Path.GetFileNameWithoutExtension(output),locale=language,team=isMrc?"MRC":"Wolves",shotIds=new[]{"S06","S07","S08","S15","S17"},state=initial.RootElement.Clone(),capture="WGC HWND backend plus alpha-preserving WGC HWND MapV2 front"});
+        frontRecording.Mark("scenario-start",new{locale=language,team=isMrc?"MRC":"Wolves",map="none",layout="MapV2Window"});
         Thread.Sleep(1500);
 
         NativeInput.Activate(backendHandle);Thread.Sleep(350);
@@ -78,6 +85,8 @@ internal static class MapBpScenario
             ui.Click(toggle);Thread.Sleep(500);
         }
     }
+
+    private static bool IsBpTitle(string title)=>title is "BP 主窗口" or "BP Main Window" or "BP メインウィンドウ" or "BPメインウィンドウ";
 
     private static bool MapState(JsonElement state,string key,string property)=>state.GetProperty("mapV2").EnumerateArray().Any(map=>map.GetProperty("map").GetString()==key&&map.GetProperty(property).GetBoolean());
     private static void Require(bool condition,string expected)

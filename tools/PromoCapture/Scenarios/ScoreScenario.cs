@@ -11,15 +11,19 @@ internal static class ScoreScenario
     {
         var profileName=Path.GetFileName(contextRoot.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar));
         var isMrc=profileName.StartsWith("MAIN-MRC",StringComparison.OrdinalIgnoreCase);
+        var language=UiSession.ReadLanguage(contextRoot);
         output=Path.GetFullPath(output);
         var baseOutput=output+"-BASE.mkv";
         var frontOutput=output+"-FRONT.mkv";
         BridgeClient.Call(contextRoot,"prepare",isMrc?"MAIN-MRC-SCORE-PRE":"MAIN-SCORE-PRE");
         using var ui=new UiSession(pid);
-        if(!NativeInput.Windows(pid).Any(window=>window.Title=="BP 主窗口"))BridgeClient.Call(contextRoot,"show-bp");
+        if(!NativeInput.Windows(pid).Any(window=>IsBpTitle(window.Title)))BridgeClient.Call(contextRoot,"show-bp");
         ui.FormatBo3();
         if(!isMrc)ui.RequireBuiltInLayoutActive();
-        var front=UiSession.Wait(()=>NativeInput.Windows(pid).SingleOrDefault(window=>window.Title=="BP 主窗口"),"BP front window",10000);
+        var scoreHeading=language switch{"en_US"=>"Score Control","ja_JP"=>"スコア制御",_=>"比分控制"};
+        if(!ui.Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Text)).Any(element=>element.Name.Trim()==scoreHeading))
+            ui.NavigateSidebar(7,scoreHeading);
+        var front=UiSession.Wait(()=>NativeInput.Windows(pid).SingleOrDefault(window=>IsBpTitle(window.Title)),"BP front window",10000);
         var backendHandle=ui.Root.Properties.NativeWindowHandle.Value;
         var frontHandle=new IntPtr(front.Handle);
         using var stage=new CaptureStage(backendHandle,frontHandle);
@@ -31,14 +35,16 @@ internal static class ScoreScenario
             VerifyPre(state.RootElement.GetProperty("result"),isMrc);
             var setup=new{takeId=Path.GetFileNameWithoutExtension(output),shotIds=new[]{"S38","S39","S50"},state=state.RootElement.Clone(),capture="WGC HWND backend plus alpha-preserving WGC HWND front"};
             recording.Mark("score-v2-pre-state-verified",setup);
-            frontRecording.Mark("score-v2-pre-state-verified",new{teams="Wolves vs Gr",progress="Game 2 second half"});
+            frontRecording.Mark("score-v2-pre-state-verified",new{teams=isMrc?"MRC vs Gr":"Wolves vs Gr",progress="Game 2 second half"});
             Thread.Sleep(1600);
             NativeInput.Activate(backendHandle);
-            ui.Navigate("比分控制");
             var backendBounds=NativeInput.WindowBounds(backendHandle);
             var resultRadios=ui.Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.RadioButton))
-                .Where(element=>string.IsNullOrWhiteSpace(element.Name)&&element.BoundingRectangle.Left>backendBounds.Left+150).ToArray();
-            if(resultRadios.Length<5)throw new InvalidOperationException("Expected the five ScoreV2 result controls; found "+resultRadios.Length);
+                .Where(element=>string.IsNullOrWhiteSpace(element.Name)
+                    &&element.BoundingRectangle.Left>backendBounds.Left+150
+                    &&element.BoundingRectangle.Top>=backendBounds.Top+250
+                    &&element.BoundingRectangle.Top<backendBounds.Top+600).ToArray();
+            if(resultRadios.Length<5)throw new InvalidOperationException($"Expected the five ScoreV2 result controls; found {resultRadios.Length} inside {backendBounds}. Candidates: "+string.Join(";",ui.Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.RadioButton)).Select(element=>$"{element.Name}@{element.BoundingRectangle}")));
             var firstColumn=resultRadios.Min(element=>element.BoundingRectangle.Left);
             var threeEscapes=resultRadios.Where(element=>Math.Abs(element.BoundingRectangle.Left-firstColumn)<2)
                 .OrderBy(element=>element.BoundingRectangle.Top).Skip(1).First();
@@ -51,10 +57,10 @@ internal static class ScoreScenario
             },"ScoreV2 three-escape result",5000))
             {
                 VerifyFinal(updated.RootElement.GetProperty("result"),isMrc);
-                recording.Mark("score-v2-result-selected",updated.RootElement.Clone());
+                recording.Mark("score-v2-result-selected",new{team=isMrc?"MRC":"Wolves",snapshot=updated.RootElement.Clone()});
                 frontRecording.Mark("score-v2-result-selected",new{home="3",away="1",homeMajor="W0 D0",awayMajor="W1 D0"});
             }
-            var timer=ui.Root.FindAllDescendants(cf=>cf.ByName("开始").And(cf.ByControlType(ControlType.Button))).Single();
+            var timer=ui.Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Button)).Single(element=>new[]{"开始","Start","開始"}.Contains(element.Name.Trim(),StringComparer.OrdinalIgnoreCase));
             ui.Click(timer);
             var clock=Stopwatch.StartNew();string? remaining=null;
             while(clock.Elapsed<TimeSpan.FromSeconds(3))
@@ -72,6 +78,8 @@ internal static class ScoreScenario
         }
         finally{state.Dispose();}
     }
+
+    private static bool IsBpTitle(string title)=>title is "BP 主窗口" or "BP Main Window" or "BP メインウィンドウ" or "BPメインウィンドウ";
 
     private static void VerifyPre(JsonElement state,bool isMrc)
     {

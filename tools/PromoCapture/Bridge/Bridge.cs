@@ -82,7 +82,7 @@ internal sealed class BridgeWorker(ISharedDataService shared,IGameGuidanceServic
             case "hide-game-data":
                 frontedWindows.HideWindow("GameDataWindow");return new{window="GameDataWindow",visible=false};
             case "prepare-map-demo":
-                await MainPreparation.Prepare("MAIN-PRE",shared,guidance,selection,score);
+                await MainPreparation.Prepare(arg=="MRC"?"MAIN-MRC-PRE":"MAIN-PRE",shared,guidance,selection,score);
                 shared.CurrentGame.ResetMapBp();shared.CurrentGame.PickedMap=null;
                 return new{prepared="MAIN-PRE with empty map BP"};
             case "prepare-talent-demo":

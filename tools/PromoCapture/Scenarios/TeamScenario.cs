@@ -8,7 +8,7 @@ namespace PromoCapture.Scenarios;
 /// <summary>Runs the full team import, theme color, and field-status flow.</summary>
 internal static class TeamScenario
 {
-    public static void Run(int pid,string repositoryRoot,string output,string? isolatedContextRoot=null)
+    public static void Run(int pid,string repositoryRoot,string output,string? isolatedContextRoot=null,bool colorOnly=false)
     {
         var contextRoot=isolatedContextRoot is null
             ?Path.Combine(Path.GetFullPath(repositoryRoot),".capture","environments","MAIN")
@@ -25,17 +25,12 @@ internal static class TeamScenario
         using var ui=new UiSession(pid);
         if(NativeInput.Windows(pid).Any(x=>x.ClassName=="#32770"))throw new InvalidOperationException("Close the pending modal before starting a fresh team workflow");
         ui.FormatBo3();
-        ui.RequireBuiltInLayoutActive();
+        ui.RequireBuiltInLayoutActive(contextRoot);
         if(!NativeInput.Windows(pid).Any(IsBpWindow))BridgeClient.Call(contextRoot,"show-bp");
         var language=ReadLanguage(contextRoot);
         var (onFieldLabel,offFieldLabel)=FieldLabels(language);
-        ui.Navigate(language switch
-        {
-            "en_US"=>"Team Information",
-            "ja_JP"=>"チーム情報",
-            _=>"队伍信息"
-        });
         var backendHandle=ui.Root.Properties.NativeWindowHandle.Value;
+        ui.NavigateSidebar(1,language switch{"en_US"=>"Team Information","ja_JP"=>"チーム情報",_=>"队伍信息"});
         var front=UiSession.Wait(()=>NativeInput.Windows(pid).SingleOrDefault(IsBpWindow),"BP front window",10000);
         var frontHandle=new IntPtr(front.Handle);
         using var stage=new CaptureStage(backendHandle,frontHandle);
@@ -111,6 +106,7 @@ internal static class TeamScenario
                 .OrderBy(window=>window.BoundingRectangle.Width).FirstOrDefault()
                 ??throw new InvalidOperationException("PortableColorPicker popup window was not exposed by UIA");
             var pickerBounds=pickerWindow.BoundingRectangle;
+            var pickerHandle=pickerWindow.Properties.NativeWindowHandle.Value;
             var hueSlider=ui.Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Slider))
                 .Where(slider=>!slider.IsOffscreen&&slider.BoundingRectangle.Width>=90&&slider.BoundingRectangle.Height<=20
                     &&slider.BoundingRectangle.Top>=pickerBounds.Top&&slider.BoundingRectangle.Bottom<=pickerBounds.Bottom
@@ -120,13 +116,20 @@ internal static class TeamScenario
             var hueBounds=hueSlider.BoundingRectangle;
             var hueY=hueBounds.Top+hueBounds.Height/2;
             var huePath=new[]{new Point(hueBounds.Left+8,hueY),new Point(hueBounds.Right-8,hueY)};
-            NativeInput.Drag(huePath,520);
-            Thread.Sleep(80);
-            var chosenColor=Snapshot(contextRoot).GetProperty("homeColor").GetString();
-            if(string.Equals(chosenColor,homeColor,StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("PortableColorPicker hue drag did not change the MRC color");
-            record.Mark("portable-color-picker-drag-choice",new{before=homeColor,after=chosenColor,points=huePath});
-            frontRecord.Mark("portable-color-picker-drag-choice",new{before=homeColor,after=chosenColor});
+            string? chosenColor;
+            using(var popupRecord=new Recording(output+"-COLOR-POPUP.mkv","ffv1","gfxcapture",[pickerHandle.ToInt64()]))
+            {
+                popupRecord.Mark("color-picker-popup-open",new{hwnd=pickerHandle.ToInt64(),locale=language,windowBounds=pickerBounds});
+                NativeInput.Drag(huePath,520);
+                Thread.Sleep(80);
+                chosenColor=Snapshot(contextRoot).GetProperty("homeColor").GetString();
+                if(string.Equals(chosenColor,homeColor,StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidOperationException("PortableColorPicker hue drag did not change the MRC color");
+                record.Mark("portable-color-picker-drag-choice",new{before=homeColor,after=chosenColor,points=huePath});
+                frontRecord.Mark("portable-color-picker-drag-choice",new{before=homeColor,after=chosenColor});
+                popupRecord.Mark("portable-color-picker-drag-choice",new{before=homeColor,after=chosenColor,points=huePath});
+                Thread.Sleep(500); // leave a readable settled-color hold in the native popup HWND
+            }
             // Preserve the approved MRC brand color after demonstrating a real picker choice.
             colorEdit=ui.Root.FindAllDescendants(cf=>cf.ByControlType(ControlType.Edit))
                 .Where(edit=>edit.Patterns.Value.IsSupported&&edit.BoundingRectangle.Left<1000&&Math.Abs(edit.BoundingRectangle.Top-editBounds.Top)<8)
@@ -143,6 +146,15 @@ internal static class TeamScenario
         UiSession.Wait(()=>Snapshot(contextRoot).GetProperty("homeColor").GetString()==homeColor?new object():null,"applied home theme color");
         record.Mark("home-theme-color-applied",new{color=homeColor});frontRecord.Mark("home-theme-color-applied",new{color=homeColor});
 
+        if(colorOnly)
+        {
+            using var verified=JsonDocument.Parse(BridgeClient.Call(contextRoot,"snapshot"));
+            Require(verified.RootElement.GetProperty("result").GetProperty("homeColor").GetString()==homeColor,"restored MRC brand color");
+            record.Mark("color-only-state-verified",verified.RootElement.Clone());frontRecord.Mark("color-only-state-verified");
+            NativeInput.Move(new Point(1160,1000),250);Thread.Sleep(700);
+            record.Mark("scenario-complete");frontRecord.Mark("scenario-complete");
+            return;
+        }
         foreach(var member in survivorMembers)SetField(member,true);
         SetField("Gr_mlx",true);
         SetField(survivorMembers[3],false);

@@ -9,17 +9,18 @@ internal static class GuidanceScenario
     {
         var profileName=Path.GetFileName(contextRoot.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar));
         var isMrc=profileName.StartsWith("MAIN-MRC",StringComparison.OrdinalIgnoreCase);
+        var language=UiSession.ReadLanguage(contextRoot);
         var preState=isMrc?"MAIN-MRC-PRE":"MAIN-PRE";
         output=Path.GetFullPath(output);
         var backendOutput=output+"-BASE.mkv";
         var frontOutput=output+"-FRONT.mkv";
         BridgeClient.Call(contextRoot,"prepare",preState);
-        using var ui=new UiSession(pid);ui.FormatBo3();ui.RequireBuiltInLayoutActive();
-        if(!NativeInput.Windows(pid).Any(w=>w.Title=="BP 主窗口"))ui.OpenFront("BP 主窗口");
+        using var ui=new UiSession(pid);ui.FormatBo3();ui.RequireBuiltInLayoutActive(contextRoot);
+        if(!NativeInput.Windows(pid).Any(w=>IsBpTitle(w.Title)))BridgeClient.Call(contextRoot,"show-bp");
         // Leave package management before the promo take so the community
         // example packs in the MAIN profile never appear in guidance footage.
-        ui.Navigate("禁用求生者");
-        var front=NativeInput.Windows(pid).Single(w=>w.Title=="BP 主窗口");
+        ui.NavigateAny("禁用求生者","Ban Survivor","サバイバーBAN");
+        var front=NativeInput.Windows(pid).Single(w=>IsBpTitle(w.Title));
         var backendHandle=ui.Root.Properties.NativeWindowHandle.Value;
         var frontHandle=new IntPtr(front.Handle);
         // Keep an opaque black matte under the transparent output. The base
@@ -34,8 +35,9 @@ internal static class GuidanceScenario
         // product's own NewGame InfoBar entrance animation is captured.
         BridgeClient.Call(contextRoot,"prepare",preState);
         ui.WaitForInfoBarCloseButton();
-        recording.Mark("new-game-infobar-open",new{message="新对局已创建",closeButton="CloseButton"});
-        frontRecording.Mark("new-game-infobar-open",new{message="新对局已创建"});
+        var infoMessage=language switch{"en_US"=>"New game created","ja_JP"=>"新しい試合を作成しました",_=>"新对局已创建"};
+        recording.Mark("new-game-infobar-open",new{message=infoMessage,closeButton="CloseButton"});
+        frontRecording.Mark("new-game-infobar-open",new{message=infoMessage});
         // Keep the native InfoBar readable long enough to register before
         // moving to its close button and preserving the exit animation.
         Thread.Sleep(1200);
@@ -50,16 +52,19 @@ internal static class GuidanceScenario
         }
         ui.Click(ui.Find(ui.Root,"StartGameGuidanceButton"));
         Check("BanSur",0);
-        ui.ChooseCharacter("FirstBanSurvivorSelectorHost",0,"xianzhi","先知");
-        ui.ChooseCharacter("FirstBanSurvivorSelectorHost",1,"gudongshang","古董商");
+        var firstBan=language switch{"en_US"=>new[]{"Seer","Antiquarian"},"ja_JP"=>new[]{"占い師","骨董商"},_=>new[]{"xianzhi","gudongshang"}};
+        ui.ChooseCharacter("FirstBanSurvivorSelectorHost",0,firstBan[0],language=="zh_Hans"?"先知":firstBan[0]);
+        ui.ChooseCharacter("FirstBanSurvivorSelectorHost",1,firstBan[1],language=="zh_Hans"?"古董商":firstBan[1]);
         using(var before=State())
         {
             var bans=before.RootElement.GetProperty("result").GetProperty("surBans");
-            if(bans[0].GetString()!="先知" || bans[1].GetString()!="古董商")throw new InvalidOperationException("Survivor bans not committed");
+            var expected=language switch{"en_US"=>new[]{"Seer","Antiquarian"},"ja_JP"=>new[]{"占い師","骨董商"},_=>new[]{"先知","古董商"}};
+            if(bans[0].GetString()!=expected[0] || bans[1].GetString()!=expected[1])throw new InvalidOperationException("Survivor bans not committed");
         }
         ui.Click(ui.Find(ui.Root,"NextGuidanceStepButton"));Check("BanHun",1);
-        ui.ChooseCharacter("FirstBanHunterSelectorHost",0,"bojiaoyang","跛脚羊");
-        using(var before=State())if(before.RootElement.GetProperty("result").GetProperty("hunBans")[0].GetString()!="跛脚羊")throw new InvalidOperationException("Hunter ban not committed");
+        var goatman=language switch{"en_US"=>"Goatman","ja_JP"=>"「足萎えの羊」",_=>"跛脚羊"};
+        ui.ChooseCharacter("FirstBanHunterSelectorHost",0,language=="zh_Hans"?"bojiaoyang":goatman,goatman);
+        using(var before=State())if(before.RootElement.GetProperty("result").GetProperty("hunBans")[0].GetString()!=goatman)throw new InvalidOperationException("Hunter ban not committed");
         recording.Mark("next-to-pick-click");
         frontRecording.Mark("next-to-pick-click");
         ui.Click(ui.Find(ui.Root,"NextGuidanceStepButton"));Check("PickSur",2);
@@ -85,4 +90,6 @@ internal static class GuidanceScenario
             throw new InvalidOperationException($"Guidance did not reach {action}; latest snapshot: {last}");
         }
     }
+
+    private static bool IsBpTitle(string title)=>title is "BP 主窗口" or "BP Main Window" or "BP メインウィンドウ" or "BPメインウィンドウ";
 }
